@@ -103,6 +103,22 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   Para escrever o `roteiro_jogo.json`: rodar `preparar`, ABRIR as imagens de `folhas/` e ler `mapa.md`; cada trecho
   usa só o que aparece nos quadros daquele intervalo. Abertura de retenção e 3 CTAs curtos (regra geral) também valem.
 
+### Urso Popô (@UrsoPopô, ID [preencher])
+- Tema: canal infantil (pré-escola): músicas e lições curtas (cores, números, formas, animais, partes do corpo,
+  rotina). Personagem fixo: o Urso Popô, ficha e referências em `biblioteca/urso-popo/` (nunca mudar a cor nem a cara).
+- Idioma: português (Brasil). Vídeos de ~2 a 3 min (referência do dono: "Aprendendo com o Popô", 2 min 41 s).
+- Formato: letra/roteiro em trechos de ~8 s (um clipe por trecho), rima simples e refrão repetido; legenda com a
+  letra na tela. Marcar "Feito para crianças" no YouTube. Cada vídeo precisa ensinar algo de verdade (o YouTube
+  rebaixa conteúdo infantil de IA repetitivo).
+- Como o dono fazia (2026-11-28): animação no Google Flow (Veo) e música no Suno, ambos no plano GRÁTIS. Suno grátis
+  NÃO pode ser monetizado (ajuda oficial do Suno; assinar depois não libera as antigas): refazer as músicas antes da
+  monetização. Flow grátis: 50 créditos/dia, ~5 clipes de 8 s; uso comercial do grátis sem regra oficial clara.
+  Proposta em discussão: música no ACE-Step (aberto, uso comercial, no Windows) e animação misturada (clipes do
+  Flow nos momentos-chave + cenas animadas daqui com o Popô).
+- Entregáveis por vídeo: letra/roteiro, prompts do Flow por trecho (com a descrição fixa), edição, thumb no estilo
+  das do canal (urso grande de um lado, título colorido com contorno branco do outro), título + 3 alternativas, descrição.
+- Meta: 1.000 inscritos.
+
 ### Modelo para canal novo
 ```
 ### <Nome> (<@handle>, ID <UC...>)
