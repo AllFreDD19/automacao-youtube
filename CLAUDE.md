@@ -146,6 +146,12 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
     arquivos de vídeo (lento, mas a ferramenta espera). Filmes históricos em domínio público: Internet Archive,
     só das coleções `universal_newsreels` e `prelinger` (nas outras a licença declarada costuma estar errada).
   - ffmpeg lendo endereço da internet na nuvem: passar `-http_proxy config.PROXY` (ele não lê HTTPS_PROXY).
+  - Reserva quando o Wikimedia cai (pedido do dono em 2026-11-28): `python -m automacao.museus <pasta> '{"cena": "busca"}'
+    saida.json`, que tenta Cleveland Museum of Art e Met (CC0), Wellcome Collection (domínio público/CC BY) e Library of
+    Congress ("No known restrictions"), todos sem chave. Bons para pinturas, esculturas, gravuras e objetos antigos;
+    fracos para foto atual de lugar. Para isso, no Windows: Pixabay e Unsplash (chaves no `.env`). Vídeos de reserva
+    sem chave: Internet Archive (`universal_newsreels`, `prelinger`) e NASA. Smithsonian Open Access precisa de chave
+    grátis do api.data.gov (não configurada).
 - Estilo dos documentários (aprovado em 2026-11-20, referência: canal "O Mundo e Tudo ao Redor"), Impérios e Le
   Disciple: misturado. Fotos e vídeos reais na maior parte; cenas animadas (`automacao/animacao.py`: ilustração
   plana por IA + câmera lenta + partículas) nas cenas abstratas, de ideia, metáfora ou sem foto boa. Tela cheia 16:9

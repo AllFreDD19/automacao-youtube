@@ -1,5 +1,7 @@
-"""Imagens de acervos de museus em domínio público (CC0), sem chave: Metropolitan Museum (Met) e Cleveland Museum of
-Art. Úteis quando o Wikimedia está limitando (429): pinturas, esculturas, objetos antigos e gravuras.
+"""Reserva de imagens quando o Wikimedia está limitando (429), todas grátis e sem chave, testadas na nuvem em 2026-11-28:
+Cleveland Museum of Art e Metropolitan Museum (CC0: pinturas, esculturas, objetos antigos), Wellcome Collection
+(domínio público/CC BY: gravuras, mapas, história, medicina, arte) e Library of Congress (fotos e gravuras históricas;
+só itens com "No known restrictions").
 
 Uso:  python -m automacao.museus <pasta_projeto> '{"12": "Diogenes", "40": "Inca khipu"}' saida.json
 Para cada cena, baixa a 1a obra de domínio público com imagem e grava visuais/cena_XXX_m.jpg (1920x1080, a obra
@@ -44,6 +46,37 @@ def _cma(q):
     return None, None
 
 
+def _wellcome(q):
+    r = requests.get("https://api.wellcomecollection.org/catalogue/v2/images", params={"query": q, "pageSize": 10},
+                     headers=H, timeout=60)
+    for im in r.json().get("results", []):
+        loc = (im.get("locations") or [{}])[0]
+        lic = (loc.get("license") or {}).get("id", "")
+        if lic in ("pdm", "cc-0", "cc-by") and loc.get("url", "").endswith("/info.json"):
+            url = loc["url"].replace("/info.json", "/full/!1920,1920/0/default.jpg")
+            titulo = (im.get("source") or {}).get("title", "")
+            return url, {"arquivo": titulo[:90], "autor": "Wellcome Collection",
+                         "licenca": (loc.get("license") or {}).get("label", lic), "url": "https://wellcomecollection.org/works/" + (im.get("source") or {}).get("id", "")}
+    return None, None
+
+
+def _loc(q):
+    r = requests.get("https://www.loc.gov/photos/", params={"q": q, "fo": "json", "c": 8}, headers=H, timeout=60)
+    for x in r.json().get("results", []):
+        try:
+            it = requests.get(x["url"], params={"fo": "json"}, headers=H, timeout=60).json().get("item", {})
+        except (requests.RequestException, ValueError, KeyError):
+            continue
+        direitos = " ".join(it.get("rights_advisory") or [])
+        imgs = [u for u in (it.get("image_url") or []) if u.startswith("http")]
+        if "No known restrictions" in direitos and imgs:
+            return imgs[-1].split("#")[0], {"arquivo": (it.get("title") or "")[:90],
+                                            "autor": ", ".join(it.get("contributor_names") or []) or "Library of Congress",
+                                            "licenca": "No known restrictions (Library of Congress)", "url": x["url"]}
+        time.sleep(1)
+    return None, None
+
+
 def preparar(conteudo, destino):
     im = Image.open(io.BytesIO(conteudo)).convert("RGB")
     fundo = im.resize((1920, 1080)).filter(ImageFilter.GaussianBlur(40)).point(lambda v: int(v * 0.45))
@@ -59,7 +92,7 @@ def buscar(pasta, pedidos):
     res = {}
     for cena, q in pedidos.items():
         url, cred = None, None
-        for fonte in (_cma, _met):
+        for fonte in (_cma, _met, _wellcome, _loc):
             try:
                 url, cred = fonte(q)
             except (requests.RequestException, ValueError):
