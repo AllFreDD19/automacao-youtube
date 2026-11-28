@@ -191,6 +191,14 @@ def gerar_legendas(roteiro, destino, palavras_por_bloco=6):
     blocos, inicio_cena = [], 0.0
     for cena in roteiro["cenas"]:
         palavras = cena["narracao"].split()
+        tempos = cena.get("tempos")
+        if tempos and len(tempos) == len(palavras):
+            # tempos reais das palavras (alinhados pelo Whisper): o bloco começa quando a 1a palavra é dita
+            for i in range(0, len(palavras), palavras_por_bloco):
+                tb = tempos[i:i + palavras_por_bloco]
+                blocos.append((tb[0][0], tb[-1][1], " ".join(palavras[i:i + palavras_por_bloco])))
+            inicio_cena += cena["duracao"] + PAUSA
+            continue
         partes = [" ".join(palavras[i:i + palavras_por_bloco]) for i in range(0, len(palavras), palavras_por_bloco)]
         total_chars = sum(len(p) for p in partes) or 1
         t = inicio_cena
@@ -199,6 +207,12 @@ def gerar_legendas(roteiro, destino, palavras_por_bloco=6):
             blocos.append((t, t + dur, p))
             t += dur
         inicio_cena += cena["duracao"] + PAUSA
+    # cada bloco fica na tela até o próximo começar (se a pausa for curta), sem sobrepor
+    blocos.sort()
+    for k in range(len(blocos) - 1):
+        ini, fim, texto = blocos[k]
+        prox = blocos[k + 1][0]
+        blocos[k] = (ini, min(prox, fim + 0.6) if prox > fim else prox, texto)
     linhas = []
     for i, (ini, fim, texto) in enumerate(blocos, 1):
         linhas += [str(i), f"{_tempo_srt(ini)} --> {_tempo_srt(fim)}", texto, ""]

@@ -94,7 +94,7 @@ VOZ = _env("VOZ", "pt-BR-AntonioNeural")
 # Remy Multilingual nos dois, com a velocidade medida nas narrações originais. Comando: rodar voz <canal> <texto.txt>
 VOZES_CANAIS = {
     # Escolhida pelo dono em 2026-11-20 (opção 4 da comparação com o áudio original do canal)
-    "le-disciple": {"voz": "en-AU-WilliamMultilingualNeural", "velocidade": "+11%", "tom": "-2Hz", "eq": "leve"},
+    "le-disciple": {"voz": "en-AU-WilliamMultilingualNeural", "velocidade": "+4%", "tom": "-2Hz", "eq": "leve"},
     "imperios": {"voz": "fr-FR-RemyMultilingualNeural", "velocidade": "-9%"},
     # provisória até o dono escolher a voz grave do canal
     "jogos": {"voz": "pt-BR-AntonioNeural", "velocidade": "+0%"},

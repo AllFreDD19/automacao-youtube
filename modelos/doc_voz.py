@@ -99,6 +99,8 @@ def alinhar(pasta):
                        check=True)
         c["audio"] = str(destino.relative_to(pasta))
         c["duracao"] = round(narracao.duracao_audio(destino), 3)
+        # tempo de cada palavra (no vídeo final, que segue a gravação sem cortes): legenda sincronizada
+        c["tempos"] = [[round(tempo[k][0], 2), round(tempo[k][1], 2)] for k, j in enumerate(dono) if j == i]
     salvar(pasta, r)
     # cena com ritmo fora do normal = recorte suspeito: mostra o que o Whisper ouviu nela
     t, taxas = 0.0, []

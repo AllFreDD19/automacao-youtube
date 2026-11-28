@@ -18,7 +18,7 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
 - Os vídeos têm 15 ou 30 minutos. Perguntar qual, se o pedido não disser.
 - Velocidade real medida nas narrações dos canais (2026-11-19), que a voz Remy reproduz:
   - Impérios Caídos: ~946 caracteres/min. 15 min = ~14.000 caracteres; 30 min = ~28.000.
-  - Le Disciple: ~1.120 caracteres/min. 15 min = ~17.000 caracteres; 30 min = ~33.500.
+  - Le Disciple (+4% desde 2026-11-28): ~1.060 caracteres/min. 15 min = ~16.000 caracteres; 30 min = ~32.000.
   - Outros canais/vozes: ~735 caracteres/min (conta antiga) até medir a voz deles.
 - Ao preencher o BLOCO DE ENTRADA do Prompt Mestre, usar esse total no campo de caracteres; nunca o padrão de 40.000.
 
@@ -28,7 +28,8 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
 
 ### Le Disciple du Savoir (@LeDiscipleduSavoir, ID UCe06mEV939UUr0k6-vYs7Qg)
 - Tema: filosofia e sabedoria antiga (estoicismo, desenvolvimento pessoal), narração personificada (sábio barbudo, ~50 anos).
-- Idioma: francês. Voz: William Multilingual (`en-AU-WilliamMultilingualNeural`, falando francês) +11%, tom -2Hz,
+- Idioma: francês. Voz: William Multilingual (`en-AU-WilliamMultilingualNeural`, falando francês) +4% (era +11%; o dono achou
+  rápido em 2026-11-28), tom -2Hz,
   eq leve, pela ferramenta: `rodar voz le-disciple <texto.txt>` (escolhida pelo dono em 2026-11-20, opção 4 da
   comparação com o áudio original do canal; antes era Remy +8%, que variava demais o tom). O original: F0 108 Hz,
   variação 16 Hz, centroide 1.117 Hz; a William com esses ajustes deu 106 Hz, 22 Hz e 1.109 Hz.
@@ -174,6 +175,9 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   o dono pode trocar.
 - Ritmo: uma frase por cena (~8 s); fala > 9 s ganha segundo visual na metade. Meta de 50% das cenas em vídeo
   (é meta: imagem certa vale mais que vídeo sem relação).
+- Legenda: usa o tempo real de cada palavra (o `alinhar` grava `tempos` em cada cena); sem isso, divide por igual.
+- Movimento 3D (`automacao/paralaxe.py`, teste em 2026-11-28): IA local de profundidade (Depth Anything V2, ONNX,
+  baixa sozinha para `modelos_ia/`) move o que está perto mais que o fundo. Aguarda aprovação do dono para entrar na edição.
 - Edição: transições por xfade (fusão entre cenas; zoom/flash na virada de seção), só na imagem: o áudio fica intacto.
 - Thumbnail: padrão desde 2026-11-20 é o estilo "impacto" (`automacao/thumb_impacto.py`, referências do dono:
   MrBeast e GameplayRJ): um foco gigante recortado (rembg) com contorno claro e brilho, fundo do tema saturado e
