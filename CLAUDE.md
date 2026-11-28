@@ -251,4 +251,11 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   (Cleveland Museum of Art e Met, CC0, sem chave: pinturas, esculturas, objetos antigos) e cenas realistas sem pessoas no
   AI Horde quando o Pollinations erra o objeto (desenhava a jarra de Diógenes como garrafa moderna). Biografia de pessoa
   real (Diógenes, Pizarro, Buda): animações só com objetos, lugares e multidões anônimas; a pessoa só em obra de arte antiga.
-
+- 4 vídeos de uma vez (2026-11-28, Mongóis, Irã, Solidão, Marco Aurélio): a API do Commons responde 429 com Retry-After de
+  ~20-40 s (respeitar e repetir) e o download da imagem pede 600 s: ~1 foto a cada 20 min. Limitar a ~3-6 fotos-chave por
+  vídeo (retratos de época, mapas) e o resto animação. A busca por palavra nos museus (`museus.py`) erra retratos de
+  pessoas (para "Seneca bust" veio outro homem): só usar para obras/objetos e conferir cada uma; retrato de pessoa pelo
+  nome exato do arquivo no Commons. Pollinations ainda desenha arranha-céus em "cidades antigas" e carros modernos:
+  pedir "mud brick walls and domes", "medieval", e revisar a folha.
+- Urso Popô: nem Pollinations nem AI Horde repetem o personagem (saiu outro bicho): poses novas só pelo Flow/ChatGPT
+  com a ficha fixa e a referência anexada.

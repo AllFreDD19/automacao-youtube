@@ -17,6 +17,8 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-11-27 | ATUAL | China x Taiwan: de 1949 a novembro de 2026 | projetos/imperios-taiwan |
 | 2026-11-28 | antigo | Queda do Império Inca (1532) | projetos/imperios-incas |
 | 2026-11-28 | ATUAL | Guerra no Sudão: de Bashir a novembro de 2026 | projetos/imperios-sudan |
+| 2026-11-28 | antigo | Império Mongol: de Gengis Kan à queda (peste, sucessão) | projetos/imperios-mongoles |
+| 2026-11-28 | ATUAL | Guerra do Irã e estreito de Ormuz (fev.-nov. de 2026) | projetos/imperios-iran |
 
 ## Le Disciple du Savoir (francês)
 | Data | Tipo | Tema | Pasta |
@@ -27,3 +29,5 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-11-27 | livro | Sêneca, "De la brièveté de la vie" | projetos/disciple-brievete |
 | 2026-11-28 | livro | Hermann Hesse, "Siddhartha" | projetos/disciple-siddhartha |
 | 2026-11-28 | filosofia | Diógenes de Sinope (cínicos) | projetos/disciple-diogene |
+| 2026-11-28 | filosofia | A solidão escolhida (Pascal, Montaigne, Sêneca, Thoreau, Arendt) | projetos/disciple-solitude |
+| 2026-11-28 | livro | Marco Aurélio, "Pensées pour moi-même" | projetos/disciple-marc-aurele |
