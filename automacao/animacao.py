@@ -242,7 +242,7 @@ def texto_png(linhas, destino, faixas=True):
     im = Image.new("RGBA", (LARGURA, ALTURA))
     d = ImageDraw.Draw(im)
     f1, f2 = config.fonte_texto(28, True), config.fonte_texto(70, True)
-    base_y = ALTURA - (FAIXA_CINEMA + 60 if faixas else 170)  # sem faixas: acima da legenda
+    base_y = ALTURA - (FAIXA_CINEMA + 60 if faixas else 290)  # sem faixas: acima da legenda (que ocupa ~840-1035)
     x = 96
     if grande:
         caixa = d.textbbox((0, 0), grande.upper(), font=f2)
