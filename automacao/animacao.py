@@ -170,6 +170,10 @@ def renderizar(imagem, destino, duracao, efeito="poeira", semente=0, paleta=None
         efeito = PALETAS[paleta]["efeito"] if paleta in PALETAS else "poeira"
     cor_luz = PALETAS[paleta]["luz"] if paleta in PALETAS else (255, 236, 200)
     rnd = random.Random(semente)
+    try:  # movimento de verdade (pedido do dono em 2026-11-28): profundidade 3D, vento, névoa e luz pulsando
+        return _renderizar_vivo(imagem, destino, duracao, efeito, semente, cor_luz, rnd)
+    except Exception as e:  # noqa: BLE001  sem onnxruntime/opencv ou sem o modelo: só câmera, como antes
+        print("  movimento 3D indisponível, usando zoom simples:", e)
     base = Image.open(imagem).convert("RGB")
     margem = ZOOM_FINAL + 0.04  # folga para o deslize lateral
     base = base.resize((int(LARGURA * margem), int(ALTURA * margem)), Image.LANCZOS)
@@ -196,6 +200,34 @@ def renderizar(imagem, destino, duracao, efeito="poeira", semente=0, paleta=None
                 _desenhar(ImageDraw.Draw(cam), efeito, ps, q, cor_luz)
                 quadro = Image.alpha_composite(quadro.convert("RGBA"), cam).convert("RGB")
             ff.stdin.write(quadro.tobytes())
+    finally:
+        ff.stdin.close()
+        ff.wait()
+    if ff.returncode != 0:
+        raise RuntimeError(f"animação falhou: {destino}")
+    return destino
+
+
+def _renderizar_vivo(imagem, destino, duracao, efeito, semente, cor_luz, rnd):
+    import numpy as np
+    from . import paralaxe
+    ps = _particulas(efeito, rnd)
+
+    def particulas(q, f):
+        if not ps:
+            return f
+        cam = Image.new("RGBA", (LARGURA, ALTURA))
+        _desenhar(ImageDraw.Draw(cam), efeito, ps, q, cor_luz)
+        return np.asarray(Image.alpha_composite(Image.fromarray(f).convert("RGBA"), cam).convert("RGB"))
+
+    ff = subprocess.Popen([config.ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                           "-s", f"{LARGURA}x{ALTURA}", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
+                           "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", str(destino)],
+                          stdin=subprocess.PIPE)
+    try:
+        for f in paralaxe.quadros(Image.open(imagem), duracao, 1 if semente % 2 else -1, extra=particulas,
+                                  vivo=True, semente=semente, cor_luz=cor_luz):
+            ff.stdin.write(np.ascontiguousarray(f).tobytes())
     finally:
         ff.stdin.close()
         ff.wait()

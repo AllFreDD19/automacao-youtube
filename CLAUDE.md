@@ -29,7 +29,7 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
 ### Le Disciple du Savoir (@LeDiscipleduSavoir, ID UCe06mEV939UUr0k6-vYs7Qg)
 - Tema: filosofia e sabedoria antiga (estoicismo, desenvolvimento pessoal), narração personificada (sábio barbudo, ~50 anos).
 - Idioma: francês. Voz: William Multilingual (`en-AU-WilliamMultilingualNeural`, falando francês) +4% (era +11%; o dono achou
-  rápido em 2026-11-28), tom -2Hz,
+  rápido em 2026-11-28 e aprovou +4%; não mexer mais no timbre: é a voz do personagem), tom -2Hz,
   eq leve, pela ferramenta: `rodar voz le-disciple <texto.txt>` (escolhida pelo dono em 2026-11-20, opção 4 da
   comparação com o áudio original do canal; antes era Remy +8%, que variava demais o tom). O original: F0 108 Hz,
   variação 16 Hz, centroide 1.117 Hz; a William com esses ajustes deu 106 Hz, 22 Hz e 1.109 Hz.
@@ -176,8 +176,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
 - Ritmo: uma frase por cena (~8 s); fala > 9 s ganha segundo visual na metade. Meta de 50% das cenas em vídeo
   (é meta: imagem certa vale mais que vídeo sem relação).
 - Legenda: usa o tempo real de cada palavra (o `alinhar` grava `tempos` em cada cena); sem isso, divide por igual.
-- Movimento 3D (`automacao/paralaxe.py`, teste em 2026-11-28): IA local de profundidade (Depth Anything V2, ONNX,
-  baixa sozinha para `modelos_ia/`) move o que está perto mais que o fundo. Aguarda aprovação do dono para entrar na edição.
+- Movimento nas animações (pedido do dono em 2026-11-28: "animações mesmo, não imagens paradas"; SÓ nas cenas
+  animadas, fotos ficam como estão): `automacao/paralaxe.py` (IA local de profundidade, Depth Anything V2 ONNX, baixa
+  sozinha para `modelos_ia/`): câmera 3D (perto anda mais que o fundo), vento ondulando as silhuetas, névoa passando
+  no fundo e luz pulsando, mais as partículas. ~5 s de processamento por 7 s de cena. Sem onnx/opencv volta ao zoom.
 - Edição: transições por xfade (fusão entre cenas; zoom/flash na virada de seção), só na imagem: o áudio fica intacto.
 - Thumbnail: padrão desde 2026-11-20 é o estilo "impacto" (`automacao/thumb_impacto.py`, referências do dono:
   MrBeast e GameplayRJ): um foco gigante recortado (rembg) com contorno claro e brilho, fundo do tema saturado e

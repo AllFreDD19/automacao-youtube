@@ -59,7 +59,7 @@ def _fundo(visual, tipo, dur, semente, efeito=None, paleta=None):
         # Ilustração animada (câmera lenta + partículas), guardada ao lado da imagem para reaproveitar
         if efeito not in animacao.EFEITOS:
             efeito = animacao.PALETAS.get(paleta, {}).get("efeito", "poeira")
-        animado = visual.with_name(f"{visual.stem}_anim_{efeito}_{dur:.2f}.mp4")
+        animado = visual.with_name(f"{visual.stem}_vivo_{efeito}_{dur:.2f}.mp4")
         if not animado.exists() or animado.stat().st_mtime < visual.stat().st_mtime:
             animacao.renderizar(visual, animado, dur + 0.1, efeito, semente, paleta)
         visual, tipo = animado, "video"

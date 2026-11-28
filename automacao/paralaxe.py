@@ -5,6 +5,7 @@ animações, para a passagem de animação para foto não ficar estranha).
 
 Uso:  python -m automacao.paralaxe <imagem> <saida.mp4> [duracao]
 """
+import math
 import subprocess
 import sys
 from pathlib import Path
@@ -45,8 +46,17 @@ def profundidade(im):
     return cv2.GaussianBlur(d, (0, 0), 6)  # bordas suaves: menos "rasgos" no recorte
 
 
-def quadros(im, duracao, lado=1, forca=0.035, zoom=0.06, extra=None):
+def _ruido(rnd, w, h, escala):
+    """Campo de ruído suave (0..1) do tamanho w x h."""
+    import cv2
+    pequeno = rnd.random((max(2, h // escala), max(2, w // escala))).astype(np.float32)
+    return cv2.GaussianBlur(cv2.resize(pequeno, (w, h), interpolation=cv2.INTER_CUBIC), (0, 0), escala / 3)
+
+
+def quadros(im, duracao, lado=1, forca=0.035, zoom=0.06, extra=None, vivo=False, semente=0, cor_luz=(255, 236, 200)):
     """Gera os quadros (np.uint8 HxWx3) com câmera que desliza e aproxima; perto anda mais que longe.
+    vivo=True (cenas animadas): além da câmera, a cena se mexe: vento ondulando as silhuetas da frente, névoa
+    passando no fundo e a luz pulsando devagar.
     extra(q, quadro) -> quadro: para desenhar partículas por cima."""
     import cv2
     base = im.convert("RGB").resize((LARGURA, ALTURA), Image.LANCZOS)
@@ -54,6 +64,22 @@ def quadros(im, duracao, lado=1, forca=0.035, zoom=0.06, extra=None):
     d = profundidade(base)
     xs, ys = np.meshgrid(np.arange(LARGURA, dtype=np.float32), np.arange(ALTURA, dtype=np.float32))
     n = max(1, int(duracao * FPS))
+    if vivo:  # campos calculados em 1/4 da resolução e ampliados (bem mais rápido, o movimento é suave)
+        rnd = np.random.default_rng(semente)
+        pw, ph = LARGURA // 4, ALTURA // 4
+        dp = cv2.resize(d, (pw, ph), interpolation=cv2.INTER_AREA)
+        fase_x, fase_y = _ruido(rnd, pw, ph, 40) * 6.28, _ruido(rnd, pw, ph, 40) * 6.28
+        yy = np.linspace(0, 1, ph, dtype=np.float32)[:, None]
+        vento = (np.clip(dp * 1.4 - 0.2, 0, 1) * (0.6 + 0.4 * yy)).astype(np.float32)  # perto e embaixo
+        nevoa = _ruido(rnd, pw * 2, ph, 55)
+        nevoa = np.clip((nevoa - nevoa.mean()) * 3 + 0.5, 0, 1).astype(np.float32)
+        fundo = (0.22 * (1 - dp) ** 1.5).astype(np.float32)
+        luz = np.array(cor_luz, dtype=np.float32)
+        claros = np.clip((img.mean(axis=2, keepdims=True).astype(np.float32) - 120) / 135, 0, 1)
+        brilho = np.clip(claros * luz * 0.10, 0, 255).astype(np.uint8)
+        tela_luz = np.empty_like(img)
+        tela_luz[:] = np.array(cor_luz, dtype=np.uint8)
+        rumo = int(rnd.choice([-1, 1]))
     for q in range(n):
         t = q / max(1, n - 1)
         s = t * t * (3 - 2 * t)
@@ -63,17 +89,29 @@ def quadros(im, duracao, lado=1, forca=0.035, zoom=0.06, extra=None):
         cx, cy = LARGURA / 2, ALTURA / 2
         mx = (xs - cx) / z + cx - dx * d
         my = (ys - cy) / z + cy - dy * d
+        if vivo:
+            seg = q / FPS
+            wx = cv2.resize(3.2 * vento * np.sin(seg * 1.7 + fase_x), (LARGURA, ALTURA), interpolation=cv2.INTER_LINEAR)
+            wy = cv2.resize(1.6 * vento * np.sin(seg * 1.3 + fase_y), (LARGURA, ALTURA), interpolation=cv2.INTER_LINEAR)
+            mx, my = mx + wx, my + wy
         f = cv2.remap(img, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        if vivo:
+            desl = int(rumo * seg * 38 / 4) % pw
+            a = np.roll(nevoa, -desl, axis=1)[:, :pw] * fundo  # névoa clara andando atrás das silhuetas
+            a = cv2.resize(a, (LARGURA, ALTURA), interpolation=cv2.INTER_LINEAR)
+            pulso = 0.5 + 0.5 * math.sin(seg * 1.1)  # o que brilha respira
+            f = cv2.blendLinear(f, tela_luz, 1 - a, a)
+            f = cv2.addWeighted(f, 1.0, brilho, pulso, 0)
         yield extra(q, f) if extra else f
 
 
-def renderizar(imagem, destino, duracao, lado=1, extra=None):
+def renderizar(imagem, destino, duracao, lado=1, extra=None, vivo=False):
     ff = subprocess.Popen([config.ffmpeg(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                            "-s", f"{LARGURA}x{ALTURA}", "-r", str(FPS), "-i", "-", "-c:v", "libx264",
                            "-preset", "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", str(destino)],
                           stdin=subprocess.PIPE)
     try:
-        for f in quadros(Image.open(imagem), duracao, lado, extra=extra):
+        for f in quadros(Image.open(imagem), duracao, lado, extra=extra, vivo=vivo):
             ff.stdin.write(np.ascontiguousarray(f).tobytes())
     finally:
         ff.stdin.close()
@@ -82,4 +120,4 @@ def renderizar(imagem, destino, duracao, lado=1, extra=None):
 
 
 if __name__ == "__main__":
-    renderizar(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 6)
+    renderizar(sys.argv[1], sys.argv[2], float(sys.argv[3]) if len(sys.argv) > 3 else 6, vivo=True)
