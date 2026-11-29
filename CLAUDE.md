@@ -43,6 +43,11 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   (`referencias/`) e troca só o lado do texto (`thumb_impacto.disciple`, ver `biblioteca/disciple/LEIA.md`): palavra
   grande dourada, ornamento, autor em prateado. Poses novas: o dono gera no ChatGPT com o prompt fixo + referência
   anexada, SEM texto. Não usar ref_7 (outro homem).
+  - Desde 2026-11-29 (pedido do dono): NÃO usar mais ref_1..8; usar as POSES NOVAS das grades que ele mandou
+    (`referencias/poses/gradeN_MM.jpg`, 48 poses). São pequenas (414x310): `thumb_impacto.disciple_pose(...)`
+    amplia 4x com IA (`automacao/ampliar.py`, Real-ESRGAN, BSD-3; cache em `modelos_ia/poses_4x/`), põe o
+    personagem do lado oposto ao texto e funde com um fundo de biblioteca. Lista e exemplos:
+    `modelos/nuvem/thumbs_poses.py`. Escolher a pose pela expressão que combina com o texto e variar entre vídeos.
 - Pauta (pedido do dono em 2026-11-22): 2 vídeos por dia. Um de filosofia, sociologia, cultura ou meditação
   (guiada) e um de releitura/análise de um livro.
 - Tamanho: vídeos de 15 ou 30 minutos (ver "Tamanho dos roteiros"). Meta: 1.000 inscritos; 1 a 2 vídeos por dia.

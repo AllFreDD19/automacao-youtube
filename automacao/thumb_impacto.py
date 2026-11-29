@@ -659,3 +659,43 @@ def disciple(destino, personagem, palavra, autor=None, lado_texto="esquerda", fu
         _linha_metalica(tela, _espacado(autor), cx, y + 50, t_autor, est["l2"], contorno=est["c2"])
     print(f"  {Path(destino).name}: estilo disciple")
     return _salvar(tela, destino)
+
+
+def base_pose(pose, lado_texto="esquerda", fundo=None, centro=0.68, destino=None):
+    """Monta a imagem 16:9 do Disciple a partir de uma POSE nova (as poses das grades do dono são 4:3 e pequenas,
+    414x310): amplia 4x com IA (automacao.ampliar, Real-ESRGAN), põe o personagem do lado oposto ao texto e funde
+    com o fundo (biblioteca) do lado do texto. Devolve o caminho da imagem pronta para usar em disciple()."""
+    from automacao.ampliar import ampliar
+    pasta = Path(__file__).resolve().parents[1] / "modelos_ia" / "poses_4x"  # fora do git (pesado)
+    pasta.mkdir(parents=True, exist_ok=True)
+    cache = pasta / (Path(pose).stem + "_4x.png")
+    p = Image.open(cache) if cache.exists() else ampliar(Image.open(pose))
+    if not cache.exists():
+        p.save(cache)
+    p = p.resize((round(p.width * A / p.height), A), Image.LANCZOS)
+    if lado_texto == "direita":
+        centro = 1 - centro
+    x0 = round(L * centro - p.width / 2)
+    tela = cobrir(Image.open(fundo).convert("RGB")) if fundo else Image.new("RGB", (L, A), (20, 14, 8))
+    tela = ImageEnhance.Brightness(tela).enhance(0.72)
+    if lado_texto == "direita":
+        tela = tela.transpose(Image.FLIP_LEFT_RIGHT)
+    # máscara da pose: opaca, com a borda do lado do texto esfumada em ~22% da largura dela
+    m = Image.new("L", p.size, 255)
+    borda = int(p.width * 0.22)
+    lin = [min(255, int(255 * x / borda)) for x in range(p.width)]
+    if lado_texto == "direita":
+        lin = lin[::-1]
+    lm = Image.new("L", (p.width, 1))
+    lm.putdata(lin)
+    m = lm.resize(p.size)
+    tela.paste(p, (x0, 0), m)
+    destino = destino or str(cache.with_name(Path(pose).stem + f"_base_{lado_texto}.jpg"))
+    tela.save(destino, quality=95)
+    return destino
+
+
+def disciple_pose(destino, pose, palavra, autor=None, lado_texto="esquerda", fundo=None, centro=0.68, **kw):
+    """Thumb do Disciple com uma pose nova (ver base_pose). kw vai para disciple() (estilo, tom, y_centro)."""
+    base = base_pose(pose, lado_texto, fundo, centro)
+    return disciple(destino, base, palavra, autor, lado_texto, None, **kw)

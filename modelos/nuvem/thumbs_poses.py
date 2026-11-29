@@ -1,0 +1,23 @@
+"""Thumbs do Disciple com as POSES NOVAS do dono (pedido de 2026-11-29: não usar mais ref_1..8).
+Uso: thumbs_poses.py  (edita a lista abaixo). Poses em biblioteca/disciple/referencias/poses/gradeN_MM.jpg."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+os.chdir(sys.path[0])
+from automacao import thumb_impacto as t
+P = 'biblioteca/disciple/referencias/poses/'; F = 'biblioteca/disciple/fundos/'
+LISTA = [
+ ('projetos/disciple-nietzsche/thumb_disciple_1.jpg', 'grade1_02', "~ET SI TOUT\nREVENAIT ?", 'NIETZSCHE', 'esquerda', 'fundo_1', 'imperial'),
+ ('projetos/disciple-nietzsche/thumb_disciple_2.jpg', 'grade1_04', 'AMOR\nFATI', 'NIETZSCHE', 'esquerda', 'fundo_2', 'sangue'),
+ ('projetos/disciple-nietzsche/thumb_disciple_3.jpg', 'grade3_09', "~DEVIENS CE\nQUE TU ES", 'NIETZSCHE', 'esquerda', 'fundo_3', 'bronze'),
+ ('projetos/disciple-sun-tzu/thumb_disciple_1.jpg', 'grade2_01', "~VAINCRE\nSANS COMBATTRE", 'SUN TZU', 'esquerda', 'agora_1', 'sangue'),
+ ('projetos/disciple-sun-tzu/thumb_disciple_2.jpg', 'grade3_03', "SOIS\nCOMME L'EAU", 'SUN TZU', 'esquerda', 'rio_2', 'gelo'),
+ ('projetos/disciple-sun-tzu/thumb_disciple_3.jpg', 'grade1_06', "~CONNAIS-TOI\nTOI-MÊME", "L'ART DE LA GUERRE", 'esquerda', 'fundo_1', 'bronze'),
+ ('projetos/disciple-lao-tseu/thumb_disciple_1.jpg', 'grade3_12', "~LA FORCE\nDE L'EAU", 'LAO TSEU', 'esquerda', 'rio_1', 'gelo'),
+ ('projetos/disciple-lao-tseu/thumb_disciple_2.jpg', 'grade2_12', 'NE FORCE\nPLUS RIEN', 'LAO TSEU', 'esquerda', 'fundo_2', 'imperial'),
+ ('projetos/disciple-lao-tseu/thumb_disciple_3.jpg', 'grade1_10', 'LE NON-\nAGIR', 'TAO TE KING', 'esquerda', 'fundo_3', 'classico'),
+]
+for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
+    if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):
+        continue
+    t.disciple_pose(dest, P + pose + '.jpg', pal, autor, lado, F + fundo + '.jpg', estilo=estilo)
+    print('ok', dest, flush=True)
