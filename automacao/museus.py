@@ -104,6 +104,7 @@ def buscar(pasta, pedidos):
             continue
         try:
             dados = requests.get(url, headers=H, timeout=120).content
+            (Path(pasta) / "visuais").mkdir(exist_ok=True)  # projeto novo ainda sem a pasta (2026-11-29)
             preparar(dados, Path(pasta) / "visuais" / f"cena_{int(cena):03d}_m.jpg")
             res[cena] = cred
             print(cena, cred["arquivo"], "|", cred["licenca"], flush=True)

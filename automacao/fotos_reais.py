@@ -12,7 +12,8 @@ Fontes, todas grátis, sem chave e testadas na nuvem em 2026-11-29:
 Uso:
   python -m automacao.fotos_reais acervo <pasta> "Category:2026 Iran war" "Strait of Hormuz" ...
       baixa miniaturas para <pasta>/acervo/ e monta folhas numeradas (acervo_folha_1.jpg, ...). Termo começando
-      com "Category:" lista a categoria (e as subcategorias diretas); "nasa:termo" busca na NASA; o resto busca no
+      com "Category:" lista a categoria (e as subcategorias diretas); "nasa:termo" busca na NASA; "flickr:termo" só no
+      Openverse (Flickr e outros, sem o Commons); o resto busca no
       Commons e no Flickr/Openverse. --max=N limita as fotos por termo (padrão 60). Na nuvem o Commons manda
       uma rajada e depois pede 600 s de espera (a ferramenta espera): rodar em segundo plano logo depois do roteiro.
       No Windows não há esse limite.
@@ -38,6 +39,10 @@ H = {"User-Agent": config.USER_AGENT}
 OPENVERSE = "https://api.openverse.org/v1/images/"
 NASA = "https://images-api.nasa.gov/search"
 POR_FOLHA = 30
+# Em 2026-11-29 a nuvem levou 429 de 600 s em quase toda foto do Commons depois da primeira rajada (6 fotos em 40 min):
+# depois de ESPERAS_COMMONS esperas, desiste do Commons nesta rodada e segue com as outras fontes
+ESPERAS_COMMONS = 2
+_commons_bloqueado = [0]
 
 
 def _limpa(s):
@@ -105,7 +110,7 @@ def _busca_commons(termo, n=40):
     return [x["title"] for x in j.get("query", {}).get("search", [])]
 
 
-def _openverse(termo, n=30):
+def _openverse(termo, n=20):  # anônimo: no máximo 20 por página
     try:
         r = requests.get(OPENVERSE, headers=H, timeout=60, params={
             "q": termo, "license": "pdm,cc0,by,by-sa", "page_size": n, "mature": "false"})
@@ -198,6 +203,8 @@ def acervo(pasta, termos, maximo=60):
             novos = _infos_commons(_categoria(termo))
         elif termo.startswith("nasa:"):
             novos = _nasa(termo[5:])
+        elif termo.startswith("flickr:"):  # só Openverse (sem o Commons, quando ele está bloqueando)
+            novos = _openverse(termo[7:])
         else:
             novos = _infos_commons(_busca_commons(termo)) + _openverse(termo)
         print(f"{termo}: {len(novos)} fotos (baixando até {maximo})", flush=True)
@@ -207,12 +214,19 @@ def acervo(pasta, termos, maximo=60):
             vistos.add(it["url"])
             it["n"] = len(itens) + 1
             it["termo"] = termo
+            if it["fonte"] == "commons" and _commons_bloqueado[0] >= ESPERAS_COMMONS:
+                continue
             try:
-                for _ in range(4):
+                for _ in range(2):
                     r = requests.get(it["preview"], headers=H, timeout=60)
                     if r.status_code != 429:
                         break
                     espera = int(r.headers.get("Retry-After") or 60)
+                    if it["fonte"] == "commons":
+                        _commons_bloqueado[0] += 1
+                        if _commons_bloqueado[0] >= ESPERAS_COMMONS:
+                            print("  Commons bloqueado (429 de 600 s repetido): seguindo só com Openverse/NASA", flush=True)
+                            break
                     print(f"  limite do servidor: esperando {espera} s", flush=True)
                     time.sleep(espera + 2)
                 r.raise_for_status()
