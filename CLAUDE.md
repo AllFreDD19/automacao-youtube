@@ -163,6 +163,15 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
     arquivos de vídeo (lento, mas a ferramenta espera). Filmes históricos em domínio público: Internet Archive,
     só das coleções `universal_newsreels` e `prelinger` (nas outras a licença declarada costuma estar errada).
   - ffmpeg lendo endereço da internet na nuvem: passar `-http_proxy config.PROXY` (ele não lê HTTPS_PROXY).
+  - Fotos REAIS de atualidades (pedido do dono em 2026-11-29: "mais imagens reais"): `python -m automacao.fotos_reais
+    acervo <pasta> "Category:2026 Iran war" "nasa:Strait of Hormuz" "termo" --max=50` monta `acervo/` + folhas
+    numeradas (`acervo_folha_N.jpg`); depois `usar <pasta> '{"cena": nº}'` grava `cena_XXX_r.jpg` e o crédito. Para
+    fato recente a CATEGORIA do Commons é a melhor fonte (fotos do governo dos EUA em domínio público, agências
+    iranianas/russas/ucranianas em CC BY, fotógrafos); o Flickr pelo Openverse (DoD, DVIDSHUB, President of Ukraine)
+    tem índice parado em ~2023-24: contexto, não o fato do mês. Bloqueados aqui: DVIDS e Flickr API (chave na URL),
+    defense.gov, navy.mil, centcom.mil, president.gov.ua (403), tasnim/mehr/kremlin (sem conexão). Na nuvem o
+    upload.wikimedia.org manda uma rajada e depois 600 s de espera: rodar o acervo em segundo plano logo depois do
+    roteiro, em paralelo à narração e às animações. Pedir 1280 px (não 1920) ajuda: a de 1920 não gerada leva 429.
   - Reserva quando o Wikimedia cai (pedido do dono em 2026-11-28): `python -m automacao.museus <pasta> '{"cena": "busca"}'
     saida.json`, que tenta Cleveland Museum of Art e Met (CC0), Wellcome Collection (domínio público/CC BY) e Library of
     Congress ("No known restrictions"), todos sem chave. Bons para pinturas, esculturas, gravuras e objetos antigos;

@@ -28,8 +28,14 @@ def _recortar(url, destino, inicio, duracao=20):
 
 
 def _baixar(url, destino, timeout=180, headers=None):
+    # Commons: a miniatura de 1920 px que ainda não existe precisa ser gerada e é o que leva 429 com espera de
+    # 600 s; a de 1280 (e a de 960) da mesma foto vinha na hora (teste de 2026-11-29). Tenta as menores antes de esperar.
+    alternativas = [url.replace("/1920px-", f"/{w}px-") for w in (1280, 960)] if "/1920px-" in url else []
     for tentativa in range(4):
         r = requests.get(url, stream=True, timeout=timeout, headers=headers)
+        while r.status_code == 429 and alternativas:
+            r.close()
+            r = requests.get(alternativas.pop(0), stream=True, timeout=timeout, headers=headers)
         if r.status_code != 429 or tentativa == 3:
             break
         # Limite de pedidos (Wikimedia): espera o que o servidor pede, sem insistir antes
