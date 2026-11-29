@@ -3,8 +3,14 @@ pasta, plano = sys.argv[1], sys.argv[2]
 spec = importlib.util.spec_from_file_location("p", plano); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
 r = json.load(open(f'{pasta}/roteiro.json'))
 assert len(r['cenas']) == len(m.P), (len(r['cenas']), len(m.P))
+import re
 for c in r['cenas']:
     p = m.P[c['id']]
+    # cena que já tem foto real (usar/museus/Commons) fica com a foto: antes o plano a apagava (Nietzsche, 2026-11-29)
+    if re.search(r'_[rmwd]\.jpg$', c.get('visual_arquivo', '')):
+        if p[0] == 'a' and len(p) > 3:
+            c['texto_tela'] = p[3]
+        continue
     for k in ('visual','prompt_animacao','efeito','texto_tela','busca_wiki','busca_stock','busca_segura'): c.pop(k, None)
     if p[0] == 'd':  # imagem limpa do Disciple (biblioteca/disciple/limpas)
         import shutil, os
