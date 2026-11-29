@@ -23,18 +23,22 @@ INFO = RAIZ / "biblioteca/disciple/referencias/poses.json"
 
 
 def rosto_x(img):
+    """Posição horizontal do maior rosto (0..1) com o YuNet do OpenCV (MIT; o Haar não existe no OpenCV 5)."""
     import cv2
     import numpy as np
-    cinza = cv2.cvtColor(np.asarray(img.convert("RGB")), cv2.COLOR_RGB2GRAY)
-    det = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
-    caras = det.detectMultiScale(cinza, 1.1, 5, minSize=(cinza.shape[1] // 12, cinza.shape[1] // 12))
-    if len(caras) == 0:
-        det = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_profileface.xml")
-        caras = det.detectMultiScale(cinza, 1.1, 4, minSize=(cinza.shape[1] // 12, cinza.shape[1] // 12))
-    if len(caras) == 0:
+    from huggingface_hub import hf_hub_download
+    modelo = hf_hub_download("opencv/face_detection_yunet", "face_detection_yunet_2023mar.onnx",
+                             cache_dir=str(RAIZ / "modelos_ia" / "hf"))
+    bgr = cv2.cvtColor(np.asarray(img.convert("RGB")), cv2.COLOR_RGB2BGR)
+    h, w = bgr.shape[:2]
+    escala = 640 / w
+    bgr = cv2.resize(bgr, (640, round(h * escala)))
+    det = cv2.FaceDetectorYN_create(modelo, "", (bgr.shape[1], bgr.shape[0]), 0.6)
+    _, caras = det.detect(bgr)
+    if caras is None or len(caras) == 0:
         return None
-    x, y, w, h = max(caras, key=lambda c: c[2] * c[3])
-    return round((x + w / 2) / cinza.shape[1], 3)
+    x, y, cw, ch = max(caras, key=lambda c: c[2] * c[3])[:4]
+    return round(float((x + cw / 2) / bgr.shape[1]), 3)
 
 
 def main():

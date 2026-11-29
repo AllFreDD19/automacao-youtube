@@ -673,9 +673,16 @@ def base_pose(pose, lado_texto="esquerda", fundo=None, centro=0.68, destino=None
     if not cache.exists():
         p.save(cache)
     p = p.resize((round(p.width * A / p.height), A), Image.LANCZOS)
+    info = Path(__file__).resolve().parents[1] / "biblioteca/disciple/referencias/poses.json"
+    rx = json.loads(info.read_text()).get(Path(pose).stem, {}).get("rosto_x") if info.exists() else None
     if lado_texto == "direita":
         centro = 1 - centro
-    x0 = round(L * centro - p.width / 2)
+    if rx is not None:  # rosto a 70% (texto à esquerda) ou 30% (texto à direita) da thumb, sem buraco na borda
+        alvo = 0.70 if lado_texto == "esquerda" else 0.30
+        x0 = round(L * alvo - rx * p.width)
+        x0 = max(x0, L - p.width) if lado_texto == "esquerda" else min(x0, 0)
+    else:
+        x0 = round(L * centro - p.width / 2)
     tela = cobrir(Image.open(fundo).convert("RGB")) if fundo else Image.new("RGB", (L, A), (20, 14, 8))
     tela = ImageEnhance.Brightness(tela).enhance(0.72)
     if lado_texto == "direita":
@@ -695,7 +702,12 @@ def base_pose(pose, lado_texto="esquerda", fundo=None, centro=0.68, destino=None
     return destino
 
 
-def disciple_pose(destino, pose, palavra, autor=None, lado_texto="esquerda", fundo=None, centro=0.68, **kw):
-    """Thumb do Disciple com uma pose nova (ver base_pose). kw vai para disciple() (estilo, tom, y_centro)."""
+def disciple_pose(destino, pose, palavra, autor=None, lado_texto=None, fundo=None, centro=0.68, **kw):
+    """Thumb do Disciple com uma pose nova (ver base_pose). kw vai para disciple() (estilo, tom, y_centro).
+    lado_texto=None: usa o lado livre gravado em referencias/poses.json (modelos/nuvem/preparar_poses.py)."""
+    if lado_texto is None:
+        info = Path(__file__).resolve().parents[1] / "biblioteca/disciple/referencias/poses.json"
+        dados = json.loads(info.read_text()).get(Path(pose).stem, {}) if info.exists() else {}
+        lado_texto = dados.get("lado_texto") or "esquerda"
     base = base_pose(pose, lado_texto, fundo, centro)
     return disciple(destino, base, palavra, autor, lado_texto, None, **kw)
