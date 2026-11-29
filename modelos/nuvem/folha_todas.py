@@ -1,6 +1,6 @@
 import json, sys
 from PIL import Image, ImageDraw
-P=sys.argv[1]; r=json.load(open(f'{P}/roteiro.json')); cs=r['cenas'][int(sys.argv[3]):int(sys.argv[4])]
+P=sys.argv[1]; r=json.load(open(f'{P}/roteiro.json')); cs=[c for c in r['cenas'] if int(sys.argv[3]) <= int(c['id']) <= int(sys.argv[4])]  # ids de/até, inclusive (antes pulava a 1a cena de cada folha)
 W=Image.new('RGB',(10*240,((len(cs)+9)//10)*150),'black'); d=ImageDraw.Draw(W)
 for i,c in enumerate(cs):
     f=f"{P}/{c.get('visual_arquivo','')}"
