@@ -111,12 +111,25 @@ def _busca_commons(termo, n=40):
 
 
 def _openverse(termo, n=20):  # anônimo: no máximo 20 por página
-    try:
-        r = requests.get(OPENVERSE, headers=H, timeout=60, params={
-            "q": termo, "license": "pdm,cc0,by,by-sa", "page_size": n, "mature": "false"})
-        hits = r.json().get("results", []) if r.status_code == 200 else []
-    except (requests.RequestException, ValueError):
-        return []
+    hits = []
+    for tentativa in range(4):  # 429 vinha como "0 fotos": esperar o Retry-After e repetir
+        try:
+            r = requests.get(OPENVERSE, headers=H, timeout=60, params={
+                "q": termo, "license": "pdm,cc0,by,by-sa", "page_size": n, "mature": "false"})
+        except requests.RequestException:
+            time.sleep(10 * (tentativa + 1))
+            continue
+        if r.status_code == 429 or r.status_code >= 500:
+            espera = r.headers.get("Retry-After")
+            espera = int(espera) if espera and espera.isdigit() else 30 * (tentativa + 1)
+            print(f"  openverse {r.status_code}: esperando {espera} s", flush=True)
+            time.sleep(min(espera, 300))
+            continue
+        try:
+            hits = r.json().get("results", []) if r.status_code == 200 else []
+        except ValueError:
+            hits = []
+        break
     saida = []
     for x in hits:
         if (x.get("width") or 0) < 700:

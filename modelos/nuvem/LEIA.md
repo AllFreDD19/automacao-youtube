@@ -15,4 +15,6 @@ Scripts usados nas sessões da nuvem para produzir os vídeos do Impérios e do 
    `wiki_busca.py`/`wiki_direto.py` (Commons, devagar).
 7. Revisão: `folha_todas.py <pasta> saida.jpg inicio fim`; trocas com `anims_troca.py` + `aplicar_trocas.py`
    (`COPIAR='destino:origem'` reaproveita um visual), `virar_anim.py` troca foto por animação.
+   Antes de editar: `fotos_soltas.py <pasta>` (foto baixada que o roteiro não usa) e `conferir_avisos.py <pasta>`
+   (aviso "NSFW" do Pollinations no lugar da cena). Animação local na CPU: `fila_animacoes --local`.
 8. `aplicar_meta.py <pasta>` (meta.json com títulos, descrição, tags, fontes) e `python3 modelos/doc_voz.py <pasta> editar`.

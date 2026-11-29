@@ -286,5 +286,13 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   - Laço de espera `while pgrep -f 'texto'` casa com o próprio bash que contém o texto e nunca sai: usar o PID.
   - Animar só DEPOIS de aplicar as fotos reais (senão gera imagem para cena que vira foto). Filas extras do AI Horde
     (`--sem-pollinations`) rodam juntas, mas 4 ao mesmo tempo deixam cada lote bem mais lento (~10 min).
+  - Terceira fonte de animação: gerador LOCAL na CPU (`fila_animacoes --local`: DreamShaper 8 + LCM, licença
+    OpenRAIL com uso comercial; ~27 s por imagem, ~5 GB de memória). Só quando não há Whisper nem `editar` rodando.
+  - O Pollinations às vezes devolve, com status 200, a imagem de aviso "NSFW content detected" no lugar da cena:
+    a fila agora detecta e refaz; nas pastas antigas rodar `modelos/nuvem/conferir_avisos.py <pastas> --apagar`.
+  - Pollinations desenha galeões europeus mesmo pedindo junco chinês (Angkor): navio asiático antigo = foto real.
+  - Nietzsche perdeu 5 fotos reais do roteiro (plano reaplicado depois do `usar`): antes de editar, rodar
+    `modelos/nuvem/fotos_soltas.py <pasta>` (lista fotos baixadas que o roteiro não usa).
+  - Openverse com 429 aparecia como "0 fotos" (Nuuk, Persepolis): agora espera o Retry-After e repete.
 - Urso Popô: nem Pollinations nem AI Horde repetem o personagem (saiu outro bicho): poses novas só pelo Flow/ChatGPT
   com a ficha fixa e a referência anexada.
