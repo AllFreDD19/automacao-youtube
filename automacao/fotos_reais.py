@@ -110,8 +110,14 @@ def _busca_commons(termo, n=40):
     return [x["title"] for x in j.get("query", {}).get("search", [])]
 
 
+_OPENVERSE_ESGOTADO = False  # cota diária anônima acabou (Retry-After de horas): parar de pedir nesta execução
+
+
 def _openverse(termo, n=20):  # anônimo: no máximo 20 por página
+    global _OPENVERSE_ESGOTADO
     hits = []
+    if _OPENVERSE_ESGOTADO:
+        return []
     for tentativa in range(4):  # 429 vinha como "0 fotos": esperar o Retry-After e repetir
         try:
             r = requests.get(OPENVERSE, headers=H, timeout=60, params={
@@ -122,6 +128,11 @@ def _openverse(termo, n=20):  # anônimo: no máximo 20 por página
         if r.status_code == 429 or r.status_code >= 500:
             espera = r.headers.get("Retry-After")
             espera = int(espera) if espera and espera.isdigit() else 30 * (tentativa + 1)
+            if espera > 900:
+                _OPENVERSE_ESGOTADO = True
+                print(f"  openverse: cota anônima do dia esgotada (volta em ~{espera // 3600} h); "
+                      "use museus/Commons até lá", flush=True)
+                return []
             print(f"  openverse {r.status_code}: esperando {espera} s", flush=True)
             time.sleep(min(espera, 300))
             continue
