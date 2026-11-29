@@ -1,0 +1,194 @@
+{
+ "grade1_01": {
+  "rosto_x": 0.586,
+  "lado_texto": "esquerda"
+ },
+ "grade1_02": {
+  "rosto_x": 0.542,
+  "lado_texto": "esquerda"
+ },
+ "grade1_03": {
+  "rosto_x": 0.537,
+  "lado_texto": "esquerda"
+ },
+ "grade1_04": {
+  "rosto_x": 0.5,
+  "lado_texto": "esquerda"
+ },
+ "grade1_05": {
+  "rosto_x": 0.658,
+  "lado_texto": "esquerda"
+ },
+ "grade1_06": {
+  "rosto_x": 0.521,
+  "lado_texto": "esquerda"
+ },
+ "grade1_07": {
+  "rosto_x": 0.575,
+  "lado_texto": "esquerda"
+ },
+ "grade1_08": {
+  "rosto_x": 0.548,
+  "lado_texto": "esquerda"
+ },
+ "grade1_09": {
+  "rosto_x": 0.65,
+  "lado_texto": "esquerda"
+ },
+ "grade1_10": {
+  "rosto_x": 0.556,
+  "lado_texto": "esquerda"
+ },
+ "grade1_11": {
+  "rosto_x": 0.523,
+  "lado_texto": "esquerda"
+ },
+ "grade1_12": {
+  "rosto_x": 0.563,
+  "lado_texto": "esquerda"
+ },
+ "grade2_01": {
+  "rosto_x": 0.617,
+  "lado_texto": "esquerda"
+ },
+ "grade2_02": {
+  "rosto_x": 0.603,
+  "lado_texto": "esquerda"
+ },
+ "grade2_03": {
+  "rosto_x": 0.522,
+  "lado_texto": "esquerda"
+ },
+ "grade2_04": {
+  "rosto_x": 0.496,
+  "lado_texto": "direita"
+ },
+ "grade2_05": {
+  "rosto_x": 0.761,
+  "lado_texto": "esquerda"
+ },
+ "grade2_06": {
+  "rosto_x": 0.536,
+  "lado_texto": "esquerda"
+ },
+ "grade2_07": {
+  "rosto_x": 0.522,
+  "lado_texto": "esquerda"
+ },
+ "grade2_08": {
+  "rosto_x": 0.503,
+  "lado_texto": "esquerda"
+ },
+ "grade2_09": {
+  "rosto_x": 0.546,
+  "lado_texto": "esquerda"
+ },
+ "grade2_10": {
+  "rosto_x": 0.56,
+  "lado_texto": "esquerda"
+ },
+ "grade2_11": {
+  "rosto_x": 0.545,
+  "lado_texto": "esquerda"
+ },
+ "grade2_12": {
+  "rosto_x": 0.522,
+  "lado_texto": "esquerda"
+ },
+ "grade3_01": {
+  "rosto_x": 0.546,
+  "lado_texto": "esquerda"
+ },
+ "grade3_02": {
+  "rosto_x": 0.556,
+  "lado_texto": "esquerda"
+ },
+ "grade3_03": {
+  "rosto_x": 0.518,
+  "lado_texto": "esquerda"
+ },
+ "grade3_04": {
+  "rosto_x": 0.415,
+  "lado_texto": "direita"
+ },
+ "grade3_05": {
+  "rosto_x": 0.501,
+  "lado_texto": "esquerda"
+ },
+ "grade3_06": {
+  "rosto_x": 0.566,
+  "lado_texto": "esquerda"
+ },
+ "grade3_07": {
+  "rosto_x": 0.479,
+  "lado_texto": "direita"
+ },
+ "grade3_08": {
+  "rosto_x": 0.534,
+  "lado_texto": "esquerda"
+ },
+ "grade3_09": {
+  "rosto_x": 0.72,
+  "lado_texto": "esquerda"
+ },
+ "grade3_10": {
+  "rosto_x": 0.573,
+  "lado_texto": "esquerda"
+ },
+ "grade3_11": {
+  "rosto_x": 0.554,
+  "lado_texto": "esquerda"
+ },
+ "grade3_12": {
+  "rosto_x": 0.492,
+  "lado_texto": "direita"
+ },
+ "grade4_01": {
+  "rosto_x": 0.573,
+  "lado_texto": "esquerda"
+ },
+ "grade4_02": {
+  "rosto_x": 0.502,
+  "lado_texto": "esquerda"
+ },
+ "grade4_03": {
+  "rosto_x": 0.59,
+  "lado_texto": "esquerda"
+ },
+ "grade4_04": {
+  "rosto_x": 0.486,
+  "lado_texto": "direita"
+ },
+ "grade4_05": {
+  "rosto_x": 0.61,
+  "lado_texto": "esquerda"
+ },
+ "grade4_06": {
+  "rosto_x": 0.468,
+  "lado_texto": "direita"
+ },
+ "grade4_07": {
+  "rosto_x": 0.51,
+  "lado_texto": "esquerda"
+ },
+ "grade4_08": {
+  "rosto_x": 0.526,
+  "lado_texto": "esquerda"
+ },
+ "grade4_09": {
+  "rosto_x": 0.572,
+  "lado_texto": "esquerda"
+ },
+ "grade4_10": {
+  "rosto_x": 0.512,
+  "lado_texto": "esquerda"
+ },
+ "grade4_11": {
+  "rosto_x": 0.564,
+  "lado_texto": "esquerda"
+ },
+ "grade4_12": {
+  "rosto_x": 0.586,
+  "lado_texto": "esquerda"
+ }
+}
