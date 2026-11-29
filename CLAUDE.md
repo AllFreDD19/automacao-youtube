@@ -304,5 +304,8 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   - A máquina da nuvem reinicia quando a sessão fica parada esperando o dono e mata tudo que roda em segundo plano
     (aconteceu 2 vezes em 2026-11-29). Ao voltar: `uptime`; se reiniciou, relançar edições e filas. Um mp4 gravado
     pela metade (sem "moov atom") era reaproveitado e quebrava a edição: agora `edicao._valido` confere antes.
+- Escala (mais de 4 vídeos/dia, pedido do dono em 2026-11-29): gargalos medidos e soluções em
+  `modelos/nuvem/ESCALA.md`. Depois de um reinício da máquina: `python3 modelos/nuvem/retomar.py [--rodar]`;
+  depois de entregar: `retomar.py --entregue projetos/<pasta>` e apagar `cenas/`, mp4 e `visuais/*_vivo_*.mp4`.
 - Urso Popô: nem Pollinations nem AI Horde repetem o personagem (saiu outro bicho): poses novas só pelo Flow/ChatGPT
   com a ficha fixa e a referência anexada.
