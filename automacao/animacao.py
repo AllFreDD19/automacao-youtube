@@ -62,6 +62,15 @@ PALETAS = {
 PREFIXO = ("Minimalist flat 2D vector illustration, paper-cut silhouette art: dark flat foreground silhouettes "
            "against a softly glowing gradient background, backlit, no realistic details: ")
 PALETAS_CANAIS = {"imperios": "epico", "le-disciple": "reflexao"}  # quando o roteiro não escolhe
+# Estilo CURTO e DEPOIS do assunto (teste de 2026-11-29): com o PREFIXO longo na frente, os geradores perdiam o
+# assunto (AI Horde devolvia fundos vazios e até óculos escuros; o Pollinations, formas abstratas). Com o assunto
+# primeiro, os dois desenharam a cena pedida no mesmo estilo de silhueta recortada contra a luz.
+ESTILO_CURTO = (", paper-cut silhouette art, flat dark silhouettes backlit against a glowing gradient sky, minimalist, "
+                "{cores}")
+
+
+def texto_prompt(prompt, paleta):
+    return prompt.rstrip(". ") + ESTILO_CURTO.format(cores=PALETAS[paleta]["cores"])
 MISTURA_PALETA = 0.55
 
 
@@ -92,7 +101,7 @@ def gerar_imagem(prompt, destino, semente, paleta="aprendizado"):
     from . import visuais
     paleta = paleta if paleta in PALETAS else "aprendizado"
     # O estilo vem ANTES da cena: no fim do texto a IA às vezes ignorava e fazia foto realista (biblioteca clara)
-    texto = PREFIXO + prompt + ESTILO.format(cores=PALETAS[paleta]["cores"])
+    texto = texto_prompt(prompt, paleta)
     bruto = None
     if config.NVIDIA_API_KEY and config.IMAGEM_PROVEDOR == "nvidia":
         try:

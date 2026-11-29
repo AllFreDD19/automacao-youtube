@@ -26,9 +26,9 @@ from PIL import Image
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from automacao import animacao, thumb_impacto  # noqa: E402
 
-LOTE_HORDE = 4
-NEG_ANIM = ("photo, photorealistic, realistic skin, text, letters, watermark, logo, signature, modern cars, "
-            "skyscrapers, deformed, extra limbs, faces in detail")
+LOTE_HORDE = 8
+NEG_ANIM = ("photo, photorealistic, text, letters, watermark, logo, signature, deformed, empty scene, blank, "
+            "nudity, modern cars, skyscrapers")
 _trava = threading.Lock()
 
 
@@ -43,7 +43,7 @@ def _acabamento(im, destino, paleta, corte=0.0):
 
 
 def _texto(prompt, paleta):
-    return animacao.PREFIXO + prompt + animacao.ESTILO.format(cores=animacao.PALETAS[paleta]["cores"])
+    return animacao.texto_prompt(prompt, paleta)
 
 
 def _tarefas(pastas):
