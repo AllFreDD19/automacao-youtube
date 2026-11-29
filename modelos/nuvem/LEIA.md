@@ -7,8 +7,10 @@ Scripts usados nas sessões da nuvem para produzir os vídeos do Impérios e do 
 2. Disciple: `juntar_dis.py <pasta>` (junta cenas curtas).
 3. `python3 main.py voz <imperios|le-disciple> <pasta>/para_gravar.txt`, depois
    `python3 -m automacao.transcrever <mp3> <pasta>/palavras.json <es|fr>` e `python3 modelos/doc_voz.py <pasta> alinhar`.
+   Depois: `conferir_narracao.py <pasta>` (parágrafo do texto que não aparece no áudio = narração com defeito).
 4. Plano visual `plano_X.py` (dict P: `A(prompt, efeito, texto)` = animação) aplicado com `aplicar_plano.py`.
-5. Animações: `so_imagens.py <pasta> [rev]` (dois processos, um de trás para frente) e `registrar.py <pasta>`.
+5. Animações: `python -m automacao.fila_animacoes <pastas...>` (uma fila só usa o Pollinations; filas extras com
+   `--sem-pollinations` rodam só no AI Horde em paralelo) e `registrar.py <pasta>`.
 6. Fotos reais: `python -m automacao.fotos_reais acervo|usar`, `python -m automacao.museus` + `aplicar_museus.py`,
    `wiki_busca.py`/`wiki_direto.py` (Commons, devagar).
 7. Revisão: `folha_todas.py <pasta> saida.jpg inicio fim`; trocas com `anims_troca.py` + `aplicar_trocas.py`

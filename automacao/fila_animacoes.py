@@ -7,7 +7,7 @@ atropelavam (cada um esperando e repetindo). Aqui:
 - AI Horde (rede comunitária, chave anônima): lotes de várias imagens de uma vez, em paralelo ao Pollinations.
 As duas saídas passam pelo mesmo acabamento das animações (corte 16:9 + mapa de cores da paleta do vídeo).
 
-Uso: python -m automacao.fila_animacoes projetos/a projetos/b ...   (grava visuais/cena_XXX.jpg; não mexe no
+Uso: python -m automacao.fila_animacoes projetos/a projetos/b ... [--sem-horde|--sem-pollinations]   (grava visuais/cena_XXX.jpg; não mexe no
 roteiro.json: depois rode registrar.py, que marca as animações prontas)
 """
 import io
@@ -126,10 +126,10 @@ def trabalhador_horde(fila, feitos):
                 _devolver(fila, t)
 
 
-def rodar(pastas, horde=True):
+def rodar(pastas, horde=True, pollinations=True):
     fila, feitos = _tarefas(pastas), []
     print(f"{len(fila)} animações na fila", flush=True)
-    ts = [threading.Thread(target=trabalhador_pollinations, args=(fila, feitos))]
+    ts = [threading.Thread(target=trabalhador_pollinations, args=(fila, feitos))] if pollinations else []
     if horde:
         ts.append(threading.Thread(target=trabalhador_horde, args=(fila, feitos)))
     for t in ts:
@@ -141,4 +141,5 @@ def rodar(pastas, horde=True):
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    rodar(args, horde="--sem-horde" not in sys.argv)
+    # --sem-pollinations: segunda fila rodando junto com outra (o Pollinations aceita 1 imagem a cada 45 s por IP)
+    rodar(args, horde="--sem-horde" not in sys.argv, pollinations="--sem-pollinations" not in sys.argv)

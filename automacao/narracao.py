@@ -177,7 +177,14 @@ def narrar_texto(texto, destino, voz, velocidade="+0%", tom="+0Hz", eq=None):
     blocos = [b.strip() for b in re.split(r"\n\s*\n", texto) if b.strip()]
     pasta = destino.parent / f"_{destino.stem}_blocos"
     pasta.mkdir(parents=True, exist_ok=True)
-    tarefas = [(b, pasta / f"bloco_{i:03d}.mp3") for i, b in enumerate(blocos, 1)]
+    # o nome leva um hash do texto e da voz: blocos de uma rodada interrompida só são reaproveitados se o texto for
+    # o mesmo (em 2026-11-29 o roteiro ampliado reaproveitou blocos velhos pelo número e o áudio perdeu parágrafos)
+    import hashlib
+    chave = lambda b: hashlib.sha1(f"{voz}|{velocidade}|{tom}|{b}".encode()).hexdigest()[:10]
+    tarefas = [(b, pasta / f"bloco_{i:03d}_{chave(b)}.mp3") for i, b in enumerate(blocos, 1)]
+    for velho in pasta.glob("bloco_*.mp3"):
+        if velho not in {d for _, d in tarefas}:
+            velho.unlink()
     faltam = [(b, d) for b, d in tarefas if not d.exists() or d.stat().st_size == 0]
     print(f"  {len(blocos)} bloco(s), {len(texto):,} caracteres, voz {voz} ({velocidade}, tom {tom}, eq {eq or '-'})")
     if faltam:
