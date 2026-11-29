@@ -17,3 +17,10 @@
 São pequenas (414x310): servem para escolher pose/expressão e como referência de rosto, mas para a thumb
 precisam do original grande (pedir ao dono o arquivo da pose escolhida). Grades 1-3: roupa de veludo escuro
 com bordado dourado (a oficial). Grade 4: variação de casaco de tweed, uma com óculos (usar só se o dono quiser).
+
+## Poses prontas para thumb (2026-11-29, pedido do dono: "vamos usar as 48")
+`modelos/nuvem/preparar_poses.py` ampliou as 48 com IA (Real-ESRGAN 4x, `modelos_ia/poses_4x/`, fora do git; numa
+máquina nova basta rodar o script de novo) e gravou em `referencias/poses.json` a posição do rosto e o lado livre
+para o texto. Folha numerada: `referencias/poses_folha.jpg`. Uso: `thumb_impacto.disciple_pose(destino, pose,
+"PALAVRA", "AUTOR", None, fundo, estilo=...)` (None = lado automático). Exemplos em `modelos/nuvem/thumbs_poses.py`.
+Já usadas: Nietzsche 1_02, 1_04, 3_09; Sun Tzu 2_01, 3_03, 1_06; Lao Tseu 3_12, 2_12, 1_10; Rilke 1_07, 2_02, 1_11.
