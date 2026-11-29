@@ -298,6 +298,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   - Pollinations desenha galeões europeus mesmo pedindo junco chinês (Angkor): navio asiático antigo = foto real.
   - Nietzsche perdeu 5 fotos reais do roteiro (plano reaplicado depois do `usar`): antes de editar, rodar
     `modelos/nuvem/fotos_soltas.py <pasta>` (lista fotos baixadas que o roteiro não usa).
-  - Openverse com 429 aparecia como "0 fotos" (Nuuk, Persepolis): agora espera o Retry-After e repete.
+  - Openverse com 429 aparecia como "0 fotos" (Nuuk, Persepolis): agora espera o Retry-After e repete. A cota
+    anônima é DIÁRIA: com Retry-After de horas a ferramenta desiste na hora (usar museus/Commons até o dia seguinte).
+  - A máquina da nuvem reinicia quando a sessão fica parada esperando o dono e mata tudo que roda em segundo plano
+    (aconteceu 2 vezes em 2026-11-29). Ao voltar: `uptime`; se reiniciou, relançar edições e filas. Um mp4 gravado
+    pela metade (sem "moov atom") era reaproveitado e quebrava a edição: agora `edicao._valido` confere antes.
 - Urso Popô: nem Pollinations nem AI Horde repetem o personagem (saiu outro bicho): poses novas só pelo Flow/ChatGPT
   com a ficha fixa e a referência anexada.

@@ -52,6 +52,16 @@ def _rodar(args, cwd=None):
         raise RuntimeError(f"ffmpeg falhou: {r.stderr[-1500:]}")
 
 
+def _valido(arquivo):
+    """Vídeo existe e abre. Um reinício da máquina no meio da gravação deixa mp4 sem o 'moov atom', que antes era
+    reaproveitado como se estivesse pronto e quebrava a edição inteira (Nietzsche, 2026-11-29)."""
+    if not arquivo.exists() or arquivo.stat().st_size == 0:
+        return False
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(arquivo)],
+                       capture_output=True, text=True)
+    return r.returncode == 0 and r.stdout.strip() not in ("", "N/A")
+
+
 def _fundo(visual, tipo, dur, semente, efeito=None, paleta=None):
     """Entrada do FFmpeg e filtro de um visual que ocupa `dur` segundos."""
     ajuste = f"scale={LARGURA}:{ALTURA}:force_original_aspect_ratio=increase,crop={LARGURA}:{ALTURA}"
@@ -60,7 +70,7 @@ def _fundo(visual, tipo, dur, semente, efeito=None, paleta=None):
         if efeito not in animacao.EFEITOS:
             efeito = animacao.PALETAS.get(paleta, {}).get("efeito", "poeira")
         animado = visual.with_name(f"{visual.stem}_vivo_{efeito}_{dur:.2f}.mp4")
-        if not animado.exists() or animado.stat().st_mtime < visual.stat().st_mtime:
+        if not _valido(animado) or animado.stat().st_mtime < visual.stat().st_mtime:
             animacao.renderizar(visual, animado, dur + 0.1, efeito, semente, paleta)
         visual, tipo = animado, "video"
     if visual and visual.exists() and tipo == "video":
@@ -270,7 +280,7 @@ def editar(roteiro, pasta_projeto, nome_saida="video_final.mp4"):
         if cena.get("apresentador_video"):
             fontes.append(pasta_projeto / cena["apresentador_video"])
         desatualizado = destino.exists() and any(f.stat().st_mtime > destino.stat().st_mtime for f in fontes)
-        if (refazer_todas or not destino.exists() or desatualizado
+        if (refazer_todas or not _valido(destino) or desatualizado
                 or caudas_antes.get(str(cena["id"])) != _assinatura(cena, cauda, faixas)):
             pendentes.append((cena, destino, cauda))
         itens.append({"arquivo": destino, "d": cena["duracao"] + PAUSA, "cauda": cauda, "transicao": tipo})
