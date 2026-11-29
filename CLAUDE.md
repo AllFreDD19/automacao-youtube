@@ -266,5 +266,17 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   pessoas (para "Seneca bust" veio outro homem): só usar para obras/objetos e conferir cada uma; retrato de pessoa pelo
   nome exato do arquivo no Commons. Pollinations ainda desenha arranha-céus em "cidades antigas" e carros modernos:
   pedir "mud brick walls and domes", "medieval", e revisar a folha.
+- Maratona (2026-11-29, Epicuro, Egito, Profeta, Venezuela): 
+  - Pollinations grátis: 1 imagem a cada 45 s por IP (402 FREE_LIMIT) e entrega o modelo "sana" mesmo pedindo flux.
+    Nunca rodar vários so_imagens: usar `python -m automacao.fila_animacoes <pastas...>` (Pollinations no ritmo + AI
+    Horde em lotes de 8, ~5 min por lote; ~130 imagens/h no total) e depois `registrar.py` em cada pasta.
+  - Prompt de animação: ASSUNTO PRIMEIRO e estilo curto depois (`animacao.texto_prompt`). Com o prefixo longo na
+    frente, o Horde devolvia fundo vazio/óculos escuros e o Pollinations formas abstratas.
+  - Fotos reais: Egito rendeu 54 de 149 cenas reais (museus CC0 de Cleveland + Flickr/Openverse de Abu Simbel, Karnak,
+    Philae, Giza + NASA). Venezuela: 20 (Chávez, enterro 2013, protestos, migrantes, USS Iwo Jima). Para lugares e
+    objetos, `fotos_reais acervo "flickr:<lugar>"` acerta muito; museus acertam objetos, erram pessoas.
+  - Thumbs do Impérios podem usar FOTO REAL de fundo (`t.epico(..., imagem=Image.open(foto))`): ficaram fortes.
+    Cortar marca d'água do fotógrafo antes.
+  - Scripts do pipeline ficam em `modelos/nuvem/` (o scratchpad foi apagado uma vez com a reinicialização).
 - Urso Popô: nem Pollinations nem AI Horde repetem o personagem (saiu outro bicho): poses novas só pelo Flow/ChatGPT
   com a ficha fixa e a referência anexada.
