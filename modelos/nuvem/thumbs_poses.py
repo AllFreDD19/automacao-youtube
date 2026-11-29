@@ -15,6 +15,10 @@ LISTA = [
  ('projetos/disciple-lao-tseu/thumb_disciple_1.jpg', 'grade3_12', "~LA FORCE\nDE L'EAU", 'LAO TSEU', 'esquerda', 'rio_1', 'gelo'),
  ('projetos/disciple-lao-tseu/thumb_disciple_2.jpg', 'grade2_12', 'NE FORCE\nPLUS RIEN', 'LAO TSEU', 'esquerda', 'fundo_2', 'imperial'),
  ('projetos/disciple-lao-tseu/thumb_disciple_3.jpg', 'grade1_10', 'LE NON-\nAGIR', 'TAO TE KING', 'esquerda', 'fundo_3', 'classico'),
+
+ ('projetos/disciple-rilke/thumb_disciple_1.jpg', 'grade1_07', '~VIVEZ LES\nQUESTIONS', 'RILKE', None, 'fundo_1', 'imperial'),
+ ('projetos/disciple-rilke/thumb_disciple_2.jpg', 'grade2_02', 'DOIS-JE ?', 'RILKE', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-rilke/thumb_disciple_3.jpg', 'grade1_11', '~VOTRE TRISTESSE\nVOUS CHANGE', 'RILKE', None, 'fundo_3', 'gelo'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):

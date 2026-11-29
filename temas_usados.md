@@ -24,6 +24,7 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-11-29 | antigo | Angkor e o Império Khmer (secas e monções) | projetos/imperios-angkor |
 | 2026-11-29 | ATUAL | Groenlândia: de Erik, o Vermelho, ao acordo EUA-Dinamarca (até nov. de 2026) | projetos/imperios-groenlandia |
 | 2026-11-29 | antigo | Império Persa aquemênida: de Ciro à queda diante de Alexandre (330 a.C.) | projetos/imperios-persia |
+| 2026-11-29 | ATUAL | Coreia do Norte e os hackers: do Sony 2014 ao roubo de US$ 6,3 bi da Binance (até nov. de 2026) | projetos/imperios-coreia |
 
 ## Le Disciple du Savoir (francês)
 | Data | Tipo | Tema | Pasta |
@@ -41,3 +42,4 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-11-29 | filosofia | Nietzsche: eterno retorno e amor fati | projetos/disciple-nietzsche |
 | 2026-11-29 | livro | Sun Tzu, "L'Art de la guerre" | projetos/disciple-sun-tzu |
 | 2026-11-29 | filosofia | Lao Tseu, o Tao e o não-agir (wu wei; Tchouang Tseu e o cozinheiro Ding) | projetos/disciple-lao-tseu |
+| 2026-11-29 | livro | Rilke, "Lettres à un jeune poète" | projetos/disciple-rilke |
