@@ -299,7 +299,8 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   - Nietzsche perdeu 5 fotos reais do roteiro (plano reaplicado depois do `usar`): antes de editar, rodar
     `modelos/nuvem/fotos_soltas.py <pasta>` (lista fotos baixadas que o roteiro não usa).
   - Openverse com 429 aparecia como "0 fotos" (Nuuk, Persepolis): agora espera o Retry-After e repete. A cota
-    anônima é DIÁRIA: com Retry-After de horas a ferramenta desiste na hora (usar museus/Commons até o dia seguinte).
+    anônima é DIÁRIA (acabou 2 vezes em 2026-11-29, depois de ~60 termos): com Retry-After de horas a ferramenta desiste
+    na hora. Gastar a cota nos termos de lugar/objeto mais importantes (`--max=3` a 5) e o resto com museus/Commons.
   - A máquina da nuvem reinicia quando a sessão fica parada esperando o dono e mata tudo que roda em segundo plano
     (aconteceu 2 vezes em 2026-11-29). Ao voltar: `uptime`; se reiniciou, relançar edições e filas. Um mp4 gravado
     pela metade (sem "moov atom") era reaproveitado e quebrava a edição: agora `edicao._valido` confere antes.

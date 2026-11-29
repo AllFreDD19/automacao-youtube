@@ -45,3 +45,4 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-11-29 | filosofia | Lao Tseu, o Tao e o não-agir (wu wei; Tchouang Tseu e o cozinheiro Ding) | projetos/disciple-lao-tseu |
 | 2026-11-29 | livro | Rilke, "Lettres à un jeune poète" | projetos/disciple-rilke |
 | 2026-11-29 | meditação | Meditação guiada da gratidão (Marco Aurélio livro I, Sêneca, Epicuro, premeditação dos males) | projetos/disciple-gratitude |
+| 2026-11-29 | livro | Saint-Exupéry, "Le Petit Prince" | projetos/disciple-petit-prince |
