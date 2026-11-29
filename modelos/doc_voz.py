@@ -92,15 +92,22 @@ def alinhar(pasta):
         cortes.append(max(ini[i] - MARGEM, fim[i - 1], cortes[-1] + 0.3))
     cortes.append(total)
     (pasta / "audio").mkdir(exist_ok=True)
+    # Decodifica o MP3 uma vez só: cortar direto do MP3 fazia o ffmpeg ler desde o início a cada cena
+    # (narração de 28 min com 150 cenas levava mais de 10 min só nesta etapa, 2026-11-29)
+    inteiro = pasta / "audio" / "_narracao_inteira.wav"
+    subprocess.run([config.ffmpeg(), "-y", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", "48000",
+                    "-c:a", "pcm_s16le", str(inteiro)], check=True)
+    audio = inteiro
     for i, c in enumerate(r["cenas"]):
         destino = pasta / "audio" / f"cena_{c['id']:03d}.wav"
-        subprocess.run([config.ffmpeg(), "-y", "-v", "error", "-i", str(audio), "-ss", f"{cortes[i]:.3f}",
-                        "-to", f"{cortes[i + 1]:.3f}", "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", str(destino)],
-                       check=True)
+        subprocess.run([config.ffmpeg(), "-y", "-v", "error", "-ss", f"{cortes[i]:.3f}", "-i", str(audio),
+                        "-t", f"{cortes[i + 1] - cortes[i]:.3f}", "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le",
+                        str(destino)], check=True)
         c["audio"] = str(destino.relative_to(pasta))
         c["duracao"] = round(narracao.duracao_audio(destino), 3)
         # tempo de cada palavra (no vídeo final, que segue a gravação sem cortes): legenda sincronizada
         c["tempos"] = [[round(tempo[k][0], 2), round(tempo[k][1], 2)] for k, j in enumerate(dono) if j == i]
+    inteiro.unlink(missing_ok=True)
     salvar(pasta, r)
     # cena com ritmo fora do normal = recorte suspeito: mostra o que o Whisper ouviu nela
     t, taxas = 0.0, []

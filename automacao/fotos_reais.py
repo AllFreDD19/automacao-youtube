@@ -246,6 +246,7 @@ def usar(pasta, escolhas):
     itens = {it["n"]: it for it in json.loads((pasta / "acervo.json").read_text(encoding="utf-8"))}
     rot = json.loads((pasta / "roteiro.json").read_text(encoding="utf-8"))
     cenas = {str(c["id"]): c for c in rot["cenas"]}
+    (pasta / "visuais").mkdir(exist_ok=True)  # projeto novo ainda sem a pasta
     for cena, n in escolhas.items():
         it, c = itens[int(n)], cenas[str(cena)]
         destino = pasta / "visuais" / f"cena_{int(cena):03d}_r.jpg"
@@ -256,7 +257,16 @@ def usar(pasta, escolhas):
                 _ajustar(Image.open(local)).save(destino, quality=92)  # já é a foto de 1280 px
                 bruto = None
             else:
-                visuais._baixar(it["url"], bruto, headers=H)
+                urls = [it["url"]]
+                if it["fonte"] == "nasa":  # nem toda imagem da NASA tem a versão ~large (403): tenta as outras
+                    urls += [it["url"].replace("~large", s) for s in ("~orig", "~medium")] + [it["preview"]]
+                for i, u in enumerate(urls):
+                    try:
+                        visuais._baixar(u, bruto, headers=H)
+                        break
+                    except requests.RequestException:
+                        if i == len(urls) - 1:
+                            raise
                 _ajustar(Image.open(bruto)).save(destino, quality=92)
         except Exception as e:  # noqa: BLE001
             print(cena, "falhou:", e)
