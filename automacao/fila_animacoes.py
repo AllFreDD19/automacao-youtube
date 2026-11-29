@@ -84,6 +84,8 @@ def trabalhador_pollinations(fila, feitos):
         if not lote:
             return
         t = lote[0]
+        if t["destino"].exists():  # outra fila (rodando junto) já fez esta
+            continue
         espera = proximo - time.time()
         if espera > 0:
             time.sleep(espera)
@@ -107,9 +109,11 @@ def trabalhador_pollinations(fila, feitos):
 
 def trabalhador_horde(fila, feitos):
     while True:
-        lote = _pegar(fila, LOTE_HORDE)
+        lote = [t for t in _pegar(fila, LOTE_HORDE) if not t["destino"].exists()]
         if not lote:
-            return
+            if not fila:
+                return
+            continue
         neg_antigo = thumb_impacto.NEGATIVO
         thumb_impacto.NEGATIVO = NEG_ANIM  # o negativo padrão (das thumbs realistas) proíbe ilustração
         try:

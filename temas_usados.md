@@ -19,6 +19,9 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-11-28 | ATUAL | Guerra no Sudão: de Bashir a novembro de 2026 | projetos/imperios-sudan |
 | 2026-11-28 | antigo | Império Mongol: de Gengis Kan à queda (peste, sucessão) | projetos/imperios-mongoles |
 | 2026-11-28 | ATUAL | Guerra do Irã e estreito de Ormuz (fev.-nov. de 2026) | projetos/imperios-iran |
+| 2026-11-29 | antigo | Antigo Egito: de Ramsés II ao fim dos hieróglifos (394) | projetos/imperios-egipto |
+| 2026-11-29 | ATUAL | Venezuela: de Chávez à captura de Maduro (até nov. de 2026) | projetos/imperios-venezuela |
+| 2026-11-29 | antigo | Angkor e o Império Khmer (secas e monções) | projetos/imperios-angkor |
 
 ## Le Disciple du Savoir (francês)
 | Data | Tipo | Tema | Pasta |
@@ -31,3 +34,7 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-11-28 | filosofia | Diógenes de Sinope (cínicos) | projetos/disciple-diogene |
 | 2026-11-28 | filosofia | A solidão escolhida (Pascal, Montaigne, Sêneca, Thoreau, Arendt) | projetos/disciple-solitude |
 | 2026-11-28 | livro | Marco Aurélio, "Pensées pour moi-même" | projetos/disciple-marc-aurele |
+| 2026-11-29 | filosofia | Epicuro e o verdadeiro prazer (tetrapharmakos) | projetos/disciple-epicure |
+| 2026-11-29 | livro | Khalil Gibran, "Le Prophète" | projetos/disciple-prophete |
+| 2026-11-29 | filosofia | Nietzsche: eterno retorno e amor fati | projetos/disciple-nietzsche |
+| 2026-11-29 | livro | Sun Tzu, "L'Art de la guerre" | projetos/disciple-sun-tzu |

@@ -277,6 +277,14 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
     objetos, `fotos_reais acervo "flickr:<lugar>"` acerta muito; museus acertam objetos, erram pessoas.
   - Thumbs do Impérios podem usar FOTO REAL de fundo (`t.epico(..., imagem=Image.open(foto))`): ficaram fortes.
     Cortar marca d'água do fotógrafo antes.
-  - Scripts do pipeline ficam em `modelos/nuvem/` (o scratchpad foi apagado uma vez com a reinicialização).
+  - Scripts do pipeline ficam em `modelos/nuvem/` (o scratchpad foi apagado uma vez com a reinicialização); planos
+    visuais em `modelos/nuvem/planos/`.
+  - Narração refeita depois de mudar o roteiro reaproveitava blocos velhos pelo número (Angkor perdeu 2 parágrafos):
+    agora o bloco leva hash do texto. Depois de toda narração: `modelos/nuvem/conferir_narracao.py <pasta>`.
+  - Memória (15 GB): Whisper + edição (4 ffmpeg) + outro modelo de IA juntos = processo morto. Uma transcrição por
+    vez; nada pesado durante o `editar`.
+  - Laço de espera `while pgrep -f 'texto'` casa com o próprio bash que contém o texto e nunca sai: usar o PID.
+  - Animar só DEPOIS de aplicar as fotos reais (senão gera imagem para cena que vira foto). Filas extras do AI Horde
+    (`--sem-pollinations`) rodam juntas, mas 4 ao mesmo tempo deixam cada lote bem mais lento (~10 min).
 - Urso Popô: nem Pollinations nem AI Horde repetem o personagem (saiu outro bicho): poses novas só pelo Flow/ChatGPT
   com a ficha fixa e a referência anexada.
