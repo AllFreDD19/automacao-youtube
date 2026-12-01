@@ -2,7 +2,8 @@
 (pedido do dono em 2026-12-01: "um arquivo com o vídeo, thumb, descrição e título junto").
 
 Conteúdo: <título>.mp4, <título>.txt (título, 3 alternativos e descrição com fontes e créditos), as 3 thumbs
-(sem as versões _celular/_cena de conferência), roteiro_completo.txt e, no Le Disciple, entregaveis.md.
+(sem as versões _celular/_cena de conferência), roteiro_completo.txt, no Le Disciple entregaveis.md, e a pasta
+shorts/ (short_N.mp4 + short_N.txt com título e descrição; ver fazer_shorts.py).
 O mp4 vai sem recompressão (ZIP_STORED: vídeo já é comprimido; só junta). Saída: <pasta>/<título>.zip.
 Entregar com SendUserFile e depois limpar o disco (retomar.py --entregue; apagar cenas/, mp4, zip e _vivo_).
 """
@@ -33,6 +34,8 @@ def montar(pasta):
             z.write(t, f"thumb_{i}.jpg", compress_type=zipfile.ZIP_STORED)
         for f in extras:
             z.write(f, f.name, compress_type=zipfile.ZIP_DEFLATED)
+        for f in sorted((pasta / "shorts").glob("short_*.*")) if (pasta / "shorts").exists() else []:
+            z.write(f, f"shorts/{f.name}", compress_type=zipfile.ZIP_STORED if f.suffix == ".mp4" else zipfile.ZIP_DEFLATED)
     print(destino, f"({destino.stat().st_size / 1e6:.0f} MB, {len(thumbs)} thumbs)")
     return destino
 
