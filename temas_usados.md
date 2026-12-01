@@ -26,6 +26,10 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-11-29 | antigo | Império Persa aquemênida: de Ciro à queda diante de Alexandre (330 a.C.) | projetos/imperios-persia |
 | 2026-11-29 | antigo | Colapso maia (Tikal, Calakmul, secas, lidar 2018) | projetos/imperios-mayas |
 | 2026-11-29 | ATUAL | Coreia do Norte e os hackers: do Sony 2014 ao roubo de US$ 6,3 bi da Binance (até nov. de 2026) | projetos/imperios-coreia |
+| 2026-12-01 | ATUAL | Mali: bloqueio de combustível do JNIM e a capital sitiada (até nov. de 2026) | projetos/imperios-mali |
+| 2026-12-01 | ATUAL | Mianmar: guerra civil, Min Aung Hlaing presidente e a sentença da CIJ (até nov. de 2026) | projetos/imperios-myanmar |
+| 2026-12-01 | antigo | Queda do Império Otomano (1918-1922, fim do sultanato) | projetos/imperios-otomano |
+| 2026-12-01 | antigo | Troia: Schliemann, Wilusa e o mito | projetos/imperios-troya |
 
 ## Le Disciple du Savoir (francês)
 | Data | Tipo | Tema | Pasta |
@@ -46,3 +50,7 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-11-29 | livro | Rilke, "Lettres à un jeune poète" | projetos/disciple-rilke |
 | 2026-11-29 | meditação | Meditação guiada da gratidão (Marco Aurélio livro I, Sêneca, Epicuro, premeditação dos males) | projetos/disciple-gratitude |
 | 2026-11-29 | livro | Saint-Exupéry, "Le Petit Prince" | projetos/disciple-petit-prince |
+| 2026-12-01 | filosofia | Sócrates: o oráculo, o julgamento e a cicuta | projetos/disciple-socrate |
+| 2026-12-01 | filosofia | Camus e o mito de Sísifo (o absurdo) | projetos/disciple-camus |
+| 2026-12-01 | livro | Voltaire, "Candide" | projetos/disciple-candide |
+| 2026-12-01 | livro | Thoreau, "Walden" | projetos/disciple-walden |
