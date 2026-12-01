@@ -13,6 +13,7 @@ roteiro.json: depois rode registrar.py, que marca as animações prontas)
 import io
 import json
 import math
+import os
 import re
 import sys
 import threading
@@ -96,6 +97,11 @@ def _devolver(fila, t):
         print("  desisti:", t["destino"].name, flush=True)
 
 
+# Sem chave: 1 imagem a cada 45 s por IP. Com a chave da conta grátis (credencial do ambiente para
+# image.pollinations.ai, o proxy injeta), o limite é menor: POLLINATIONS_INTERVALO=6 (o 402 ainda faz esperar).
+INTERVALO_POLLINATIONS = float(os.environ.get("POLLINATIONS_INTERVALO", "46"))
+
+
 def trabalhador_pollinations(fila, feitos):
     proximo = 0.0
     while True:
@@ -114,7 +120,7 @@ def trabalhador_pollinations(fila, feitos):
             r = requests.get(url, timeout=240)
         except requests.RequestException:
             r = None
-        proximo = time.time() + 46
+        proximo = time.time() + INTERVALO_POLLINATIONS
         if r is not None and r.ok and r.headers.get("content-type", "").startswith("image/") and \
                 _aviso_pollinations(Image.open(io.BytesIO(r.content))):
             print(f"  pollinations devolveu aviso no lugar da imagem: {t['destino'].name}", flush=True)
@@ -133,7 +139,7 @@ def trabalhador_pollinations(fila, feitos):
             continue
         if r is not None and r.status_code == 402:
             m = re.search(r"Retry after (\d+)", r.text)
-            proximo = time.time() + (int(m.group(1)) + 2 if m else 46)
+            proximo = time.time() + (int(m.group(1)) + 2 if m else max(46, INTERVALO_POLLINATIONS))
         _devolver(fila, t)
 
 

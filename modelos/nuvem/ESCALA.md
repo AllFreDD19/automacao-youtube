@@ -44,11 +44,12 @@ Gargalo real: EDIÇÃO (~45 min) e ANIMAÇÕES (~45 min por vídeo). Com uma edi
    a chave entraria pelo formulário seguro de credenciais, nunca pelo chat.
 4. Duas sessões da nuvem em paralelo (cada uma com sua máquina e seu IP): dobra Pollinations, edição e
    transcrição. Atenção ao Commons (limite é por User-Agent/contato, não por máquina: nunca 2 buscas juntas).
-5. Pollinations com conta grátis (token) tira o limite de 1 imagem/45 s por IP. Também só com o dono.
+5. Pollinations com conta grátis (token) tira o limite de 1 imagem/45 s por IP. O dono recusou a chave em
+   2026-12-01: não pedir de novo. A fila já aceita `POLLINATIONS_INTERVALO` se um dia houver chave.
 6. Reaproveitar: planos de cena parecidos entre vídeos do mesmo tema; banco de animações já aprovadas
    (silhuetas genéricas de "multidão", "estrelas", "lanternas") para os CTAs e trechos abstratos.
 
-## Fluxo diário recomendado para 6-8 vídeos (só nuvem)
+## Fluxo diário recomendado para 6-8 vídeos (só nuvem) — meta do dono desde 2026-12-01: 3-4 por canal
 - Manhã: escrever e narrar todos os roteiros (Edge TTS é leve); fotos (Flickr/museus) logo depois de cada roteiro,
   antes de acabar a cota do Openverse; transcrições em fila, uma por vez.
 - Plano visual de cada vídeo assim que a transcrição sai; animar DEPOIS das fotos aplicadas.

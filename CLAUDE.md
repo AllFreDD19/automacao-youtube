@@ -6,7 +6,8 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
 ## Decisões do dono (valem para todos os canais)
 - Conversa no chat: sempre em português (Brasil), inclusive explicações técnicas e resumos.
 - Meta: expandir para mais canais. Cada canal novo ganha uma seção em "Canais" (copiar o modelo no fim da seção).
-- Meta de cada canal: 1.000 inscritos. Ritmo: 1 a 2 vídeos por dia em cada canal.
+- Meta de cada canal: 1.000 inscritos. Ritmo (dono, 2026-12-01): 3 a 4 vídeos por dia em cada canal de documentário
+  (Impérios e Le Disciple), metade de cada tipo da pauta do canal. Como dar conta: `modelos/nuvem/ESCALA.md`.
 - Roteiros seguem o Prompt Mestre em `prompts/roteiro_mestre.md` (não alterar sem pedido): abertura de retenção nos
   primeiros 30-45 s (1a frase confirma título e thumb, 2+ loops de curiosidade, revelação só no último terço) e
   regra dos 3 CTAs (depois da abertura, no meio do vídeo e no final).
@@ -48,9 +49,9 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
     amplia 4x com IA (`automacao/ampliar.py`, Real-ESRGAN, BSD-3; cache em `modelos_ia/poses_4x/`), põe o
     personagem do lado oposto ao texto e funde com um fundo de biblioteca. Lista e exemplos:
     `modelos/nuvem/thumbs_poses.py`. Escolher a pose pela expressão que combina com o texto e variar entre vídeos.
-- Pauta (pedido do dono em 2026-11-22): 2 vídeos por dia. Um de filosofia, sociologia, cultura ou meditação
-  (guiada) e um de releitura/análise de um livro.
-- Tamanho: vídeos de 15 ou 30 minutos (ver "Tamanho dos roteiros"). Meta: 1.000 inscritos; 1 a 2 vídeos por dia.
+- Pauta (pedido do dono em 2026-11-22; 3-4/dia desde 2026-12-01): metade de filosofia, sociologia, cultura ou meditação
+  (guiada) e metade de releitura/análise de um livro.
+- Tamanho: vídeos de 15 ou 30 minutos (ver "Tamanho dos roteiros"). Meta: 1.000 inscritos; 3 a 4 vídeos por dia.
 
 ### Impérios Caídos (@imperioscaidosofficial, ID UCZpm9Q4UMAOhZQ0erHwrWug)
 - Tema: ascensão e queda de impérios e civilizações, guerras, mistérios da história, documentários cinematográficos
@@ -59,9 +60,9 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   (substitui o Clipchamp desde 2026-11-19; aprovada pelo dono). Música de fundo baixa no clima "tenso" (pedido do
   dono em 2026-11-20; até então era sem música); o vídeo da URSS ficou como está.
 - Formato: Prompt Mestre completo (4 capítulos, 3 CTAs).
-- Tamanho: vídeos de 15 ou 30 minutos (ver "Tamanho dos roteiros"). Meta: 1.000 inscritos; 1 a 2 vídeos por dia.
-- Pauta (pedido do dono em 2026-11-22): 2 vídeos por dia. Um de tema antigo/atemporal (história, mito ou lenda
-  antiga, o nosso planeta, um herói, o universo) e um de tema ATUAL (ex.: guerra na Ucrânia, um grande ataque
+- Tamanho: vídeos de 15 ou 30 minutos (ver "Tamanho dos roteiros"). Meta: 1.000 inscritos; 3 a 4 vídeos por dia.
+- Pauta (pedido do dono em 2026-11-22; 3-4/dia desde 2026-12-01): metade de tema antigo/atemporal (história, mito ou lenda
+  antiga, o nosso planeta, um herói, o universo) e metade de tema ATUAL (ex.: guerra na Ucrânia, um grande ataque
   hacker). O atual não precisa ser do dia: começa explicando por que aquilo acontece, o que ocorreu até agora e por
   que continua; pode passar de 15 min se precisar. Fatos recentes: pesquisar na web na hora (WebSearch) e citar a
   data ("hasta noviembre de 2026"); nunca confiar só na memória do modelo, que tem data de corte.
