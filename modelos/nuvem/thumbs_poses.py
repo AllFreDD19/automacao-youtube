@@ -27,6 +27,22 @@ LISTA = [
  ('projetos/disciple-petit-prince/thumb_disciple_1.jpg', 'grade3_05', "~L'ESSENTIEL EST\nINVISIBLE", 'SAINT-EXUPÉRY', None, 'fundo_3', 'imperial'),
  ('projetos/disciple-petit-prince/thumb_disciple_2.jpg', 'grade2_08', 'QUI EST\nTA ROSE ?', 'LE PETIT PRINCE', None, 'agora_2', 'sangue'),
  ('projetos/disciple-petit-prince/thumb_disciple_3.jpg', 'grade4_11', '~TU AS\nOUBLIÉ', 'LE PETIT PRINCE', None, 'fundo_1', 'gelo'),
+
+ ('projetos/disciple-socrate/thumb_disciple_1.jpg', 'grade1_12', "~JE NE SAIS\nRIEN", 'SOCRATE', None, 'agora_1', 'imperial'),
+ ('projetos/disciple-socrate/thumb_disciple_2.jpg', 'grade2_06', 'CONNAIS-\nTOI', 'SOCRATE', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-socrate/thumb_disciple_3.jpg', 'grade3_01', "~UNE VIE\nSANS EXAMEN", 'SOCRATE', None, 'fundo_3', 'gelo'),
+
+ ('projetos/disciple-camus/thumb_disciple_1.jpg', 'grade3_02', "~SISYPHE\nHEUREUX ?", 'CAMUS', None, 'fundo_1', 'imperial'),
+ ('projetos/disciple-camus/thumb_disciple_2.jpg', 'grade1_05', "~LE SILENCE\nDU MONDE", 'CAMUS', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-camus/thumb_disciple_3.jpg', 'grade4_12', "L'ABSURDE", 'CAMUS', None, 'fundo_3', 'sangue'),
+
+ ('projetos/disciple-candide/thumb_disciple_1.jpg', 'grade2_05', "~LE MEILLEUR\nDES MONDES ?", 'VOLTAIRE', None, 'fundo_1', 'imperial'),
+ ('projetos/disciple-candide/thumb_disciple_2.jpg', 'grade2_10', "~CULTIVEZ\nVOTRE JARDIN", 'CANDIDE', None, 'agora_2', 'bronze'),
+ ('projetos/disciple-candide/thumb_disciple_3.jpg', 'grade4_07', "~TOUT EST\nAU MIEUX ?", 'VOLTAIRE', None, 'fundo_2', 'gelo'),
+
+ ('projetos/disciple-walden/thumb_disciple_1.jpg', 'grade4_04', "~VIVRE\nDÉLIBÉRÉMENT", 'THOREAU', None, 'rio_1', 'imperial'),
+ ('projetos/disciple-walden/thumb_disciple_2.jpg', 'grade3_11', 'SIMPLI-\nFIEZ', 'THOREAU', None, 'rio_2', 'gelo'),
+ ('projetos/disciple-walden/thumb_disciple_3.jpg', 'grade4_09', "~LE VRAI PRIX\nDES CHOSES", 'WALDEN', None, 'fundo_3', 'bronze'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):
