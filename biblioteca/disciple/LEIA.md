@@ -24,3 +24,5 @@ máquina nova basta rodar o script de novo) e gravou em `referencias/poses.json`
 para o texto. Folha numerada: `referencias/poses_folha.jpg`. Uso: `thumb_impacto.disciple_pose(destino, pose,
 "PALAVRA", "AUTOR", None, fundo, estilo=...)` (None = lado automático). Exemplos em `modelos/nuvem/thumbs_poses.py`.
 Já usadas: Nietzsche 1_02, 1_04, 3_09; Sun Tzu 2_01, 3_03, 1_06; Lao Tseu 3_12, 2_12, 1_10; Rilke 1_07, 2_02, 1_11.
+
+Poses usadas em 2026-12-01: Socrate 1_12, 2_06, 3_01; Camus 3_02, 1_05, 4_12; Candide 2_05, 2_10, 4_07; Walden 4_04, 3_11, 4_09.

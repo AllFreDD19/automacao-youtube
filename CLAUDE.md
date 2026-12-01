@@ -318,3 +318,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   depois de entregar: `retomar.py --entregue projetos/<pasta>` e apagar `cenas/`, mp4 e `visuais/*_vivo_*.mp4`.
 - Urso Popô: nem Pollinations nem AI Horde repetem o personagem (saiu outro bicho): poses novas só pelo Flow/ChatGPT
   com a ficha fixa e a referência anexada.
+- Lote de 8 (2026-12-01, Mali, Myanmar, Otomano, Troia, Sócrates, Camus, Candide, Walden; ~9 h no total, 2 reinícios
+  da máquina): o gerador local (`--local`) junto com o `editar` deixou a máquina com carga 16 e a edição 3x mais lenta:
+  usar o local só antes da primeira edição. Commons com 429 deu 0 fotos o dia todo; o Openverse acabou cedo: Flickr
+  do Openverse primeiro, logo depois dos roteiros. A fila de animações às vezes pula cenas que falharam: depois de
+  `registrar`, preencher as que faltam com COPIAR de cenas boas. Pollinations/Horde seguem pondo pagodes, arranha-céus,
+  caracteres chineses e chapéus de caubói em cenas antigas/africanas: revisar todas as folhas (num vídeo do Myanmar,
+  pagode é certo). Shorts antigos: `fazer_shorts.py` funciona com áudio e visuais guardados (30 shorts em ~20 min).
