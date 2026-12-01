@@ -256,6 +256,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   28 s e as seguintes quase sem áudio): conferir a duração das 3 primeiras cenas depois do `alinhar`. Animações de troca
   não podem se chamar `cena_XXX_b.jpg` (é o nome do segundo visual das falas longas). O Wikimedia de novo trouxe
   Wernher von Braun para "busto"/"Türkheim" e uma estação meteorológica: abrir sempre a folha, inclusive os segundos visuais.
+- Pacote (pedido do dono em 2026-12-01): entregar cada vídeo como UM arquivo `.zip` (vídeo, `<título>.txt` com título,
+  alternativos e descrição, 3 thumbs, roteiro e, no Le Disciple, entregaveis.md): `python3 modelos/nuvem/pacote.py
+  projetos/<pasta>` e mandar só o zip. Pendente do dono: chave `sk_` do Pollinations (enter.pollinations.ai) em
+  Network secrets (host gen.pollinations.ai, Authorization Bearer); lembrete agendado para 2026-12-02.
 - Entrega (pedido do dono em 2026-11-27): o `editar` renomeia o vídeo para o título (`<título>.mp4`) e grava `<título>.txt` com
   título, 3 alternativos (`titulos_alternativos` no roteiro.json) e a descrição completa. Le Disciple: o Disciple NÃO entra nas
   cenas do vídeo, só nas thumbs (pedido do dono em 2026-11-28).

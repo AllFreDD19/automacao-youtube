@@ -1,0 +1,42 @@
+"""pacote.py <pasta do projeto>: junta num só arquivo .zip tudo o que o dono precisa para publicar um vídeo
+(pedido do dono em 2026-12-01: "um arquivo com o vídeo, thumb, descrição e título junto").
+
+Conteúdo: <título>.mp4, <título>.txt (título, 3 alternativos e descrição com fontes e créditos), as 3 thumbs
+(sem as versões _celular/_cena de conferência), roteiro_completo.txt e, no Le Disciple, entregaveis.md.
+O mp4 vai sem recompressão (ZIP_STORED: vídeo já é comprimido; só junta). Saída: <pasta>/<título>.zip.
+Entregar com SendUserFile e depois limpar o disco (retomar.py --entregue; apagar cenas/, mp4, zip e _vivo_).
+"""
+import sys
+import zipfile
+from pathlib import Path
+
+FIXOS = {"para_gravar.txt", "roteiro_completo.txt", "descricao_youtube.txt", "entregue.txt"}
+
+
+def montar(pasta):
+    pasta = Path(pasta)
+    videos = [f for f in pasta.glob("*.mp4") if f.name not in ("montado.mp4", "video_final.mp4")]
+    if len(videos) != 1:
+        raise SystemExit(f"{pasta}: esperava 1 vídeo final, achei {[v.name for v in videos]}")
+    video = videos[0]
+    titulo = video.stem
+    txt = pasta / f"{titulo}.txt"
+    thumbs = sorted(f for f in pasta.glob("thumb_*.jpg") if not f.stem.endswith(("_cena", "_celular")))
+    extras = [f for f in (pasta / "roteiro_completo.txt", pasta / "entregaveis.md") if f.exists()]
+    if not txt.exists() or not thumbs:
+        raise SystemExit(f"{pasta}: falta {'o .txt do título' if not txt.exists() else 'thumbs'}")
+    destino = pasta / f"{titulo}.zip"
+    with zipfile.ZipFile(destino, "w") as z:
+        z.write(video, video.name, compress_type=zipfile.ZIP_STORED)
+        z.write(txt, txt.name, compress_type=zipfile.ZIP_DEFLATED)
+        for i, t in enumerate(thumbs, 1):
+            z.write(t, f"thumb_{i}.jpg", compress_type=zipfile.ZIP_STORED)
+        for f in extras:
+            z.write(f, f.name, compress_type=zipfile.ZIP_DEFLATED)
+    print(destino, f"({destino.stat().st_size / 1e6:.0f} MB, {len(thumbs)} thumbs)")
+    return destino
+
+
+if __name__ == "__main__":
+    for p in sys.argv[1:]:
+        montar(p)
