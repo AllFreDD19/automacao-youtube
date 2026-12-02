@@ -199,6 +199,14 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
     natureza (verde: temas agradáveis, calma), misterio (índigo/roxo), melancolia (azul-acinzentado: perda, fim de
     era), epico (dourado e preto: impérios, poder, guerra; padrão do Impérios). Um mapa de cores aplicado por cima
     deixa todas as cenas no mesmo tom, mesmo quando a IA varia.
+- Imagens (dono, 2026-12-02): imagens REAIS deixam o vídeo mais original. Se as fontes travarem, PAUSAR a produção
+  daquele vídeo até conseguir as imagens (não completar tudo com animação). Animações continuam, de propósito: quando o
+  narrador explica ou mostra uma ideia, e entre imagens reais para dar movimento. Vídeo real: falta fonte grátis aqui
+  (Pexels com chave inválida no ambiente; Pixabay só no Windows); Internet Archive/NASA só servem para século XX/espaço.
+  Fontes de reserva sem chave em `automacao/museus.py` (desde 2026-12-02 também Art Institute of Chicago, que exige o
+  cabeçalho AIC-User-Agent, e SMK da Dinamarca); preferir o modo `museus acervo` (folha com vários candidatos) ao 1o
+  resultado. Testados e sem uso: Europeana (chave), Getty/NGA/Yale (sem API simples); Rijksmuseum responde (Linked Art,
+  várias chamadas por obra), ainda não integrado.
 - Música de fundo (`automacao/musica.py`, `rodar musica baixar`): pasta `musicas/<clima>/` (tenso, melancolico,
   sereno, misterio), faixas de Kevin MacLeod (CC BY 4.0, vale fora do YouTube), normalizadas; volume baixo e ainda
   abaixado sob a voz. Clima: `"tom_musica"` no roteiro.json, senão o do canal (`config.MUSICA_CANAIS`);
@@ -264,6 +272,9 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   para o vídeo completo) ANTES do pacote. Funciona também em vídeos antigos (usa áudio e imagens guardados).
   Pendente do dono: chave `sk_` do Pollinations (enter.pollinations.ai) em
   Network secrets (host gen.pollinations.ai, Authorization Bearer); lembrete agendado para 2026-12-02.
+- Zips (2026-12-02): o dono não conseguia extrair ("acesso negado") os zips com nomes acentuados/apóstrofos e pastas
+  cortadas terminando em espaço: `pacote.py` agora usa nomes só ASCII (`simples()`). Se ainda falhar: salvar em
+  Downloads, Propriedades > Desbloquear, Extrair tudo; ou entregar os arquivos soltos, sem zip.
 - Entrega (pedido do dono em 2026-11-27): o `editar` renomeia o vídeo para o título (`<título>.mp4`) e grava `<título>.txt` com
   título, 3 alternativos (`titulos_alternativos` no roteiro.json) e a descrição completa. Le Disciple: o Disciple NÃO entra nas
   cenas do vídeo, só nas thumbs (pedido do dono em 2026-11-28).

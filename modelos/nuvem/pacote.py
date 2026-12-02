@@ -7,11 +7,21 @@ shorts/ (short_N.mp4 + short_N.txt com título e descrição; ver fazer_shorts.p
 O mp4 vai sem recompressão (ZIP_STORED: vídeo já é comprimido; só junta). Saída: <pasta>/<título>.zip.
 Entregar com SendUserFile e depois limpar o disco (retomar.py --entregue; apagar cenas/, mp4, zip e _vivo_).
 """
+import re
 import sys
+import unicodedata
 import zipfile
 from pathlib import Path
 
 FIXOS = {"para_gravar.txt", "roteiro_completo.txt", "descricao_youtube.txt", "entregue.txt"}
+
+
+def simples(nome, maximo=60):
+    """Nome seguro para qualquer extrator (Windows, celular): sem acento, só letras/números/hífen/_ e sem espaço no
+    fim. Em 2026-12-02 o dono não conseguiu extrair os zips com nomes acentuados, com apóstrofo e cortados."""
+    n = unicodedata.normalize("NFKD", nome).encode("ascii", "ignore").decode()
+    n = re.sub(r"[^A-Za-z0-9]+", "_", n).strip("_")
+    return n[:maximo].strip("_") or "video"
 
 
 def montar(pasta):
@@ -26,10 +36,11 @@ def montar(pasta):
     extras = [f for f in (pasta / "roteiro_completo.txt", pasta / "entregaveis.md") if f.exists()]
     if not txt.exists() or not thumbs:
         raise SystemExit(f"{pasta}: falta {'o .txt do título' if not txt.exists() else 'thumbs'}")
-    destino = pasta / f"{titulo}.zip"
+    nome = simples(titulo)
+    destino = pasta / f"{nome}.zip"
     with zipfile.ZipFile(destino, "w") as z:
-        z.write(video, video.name, compress_type=zipfile.ZIP_STORED)
-        z.write(txt, txt.name, compress_type=zipfile.ZIP_DEFLATED)
+        z.write(video, f"{nome}.mp4", compress_type=zipfile.ZIP_STORED)
+        z.write(txt, "titulo_e_descricao.txt", compress_type=zipfile.ZIP_DEFLATED)
         for i, t in enumerate(thumbs, 1):
             z.write(t, f"thumb_{i}.jpg", compress_type=zipfile.ZIP_STORED)
         for f in extras:
