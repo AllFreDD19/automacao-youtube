@@ -30,6 +30,7 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-01 | ATUAL | Mianmar: guerra civil, Min Aung Hlaing presidente e a sentença da CIJ (até nov. de 2026) | projetos/imperios-myanmar |
 | 2026-12-01 | antigo | Queda do Império Otomano (1918-1922, fim do sultanato) | projetos/imperios-otomano |
 | 2026-12-01 | antigo | Troia: Schliemann, Wilusa e o mito | projetos/imperios-troya |
+| 2026-12-02 | antigo | Babilônia: Nabucodonosor, Nabonido e a queda diante de Ciro (539 a.C.) | projetos/imperios-babilonia |
 
 ## Le Disciple du Savoir (francês)
 | Data | Tipo | Tema | Pasta |
@@ -54,3 +55,4 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-01 | filosofia | Camus e o mito de Sísifo (o absurdo) | projetos/disciple-camus |
 | 2026-12-01 | livro | Voltaire, "Candide" | projetos/disciple-candide |
 | 2026-12-01 | livro | Thoreau, "Walden" | projetos/disciple-walden |
+| 2026-12-02 | livro | Montaigne, "Les Essais" | projetos/disciple-montaigne |

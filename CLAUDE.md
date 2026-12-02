@@ -272,6 +272,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   para o vídeo completo) ANTES do pacote. Funciona também em vídeos antigos (usa áudio e imagens guardados).
   Pendente do dono: chave `sk_` do Pollinations (enter.pollinations.ai) em
   Network secrets (host gen.pollinations.ai, Authorization Bearer); lembrete agendado para 2026-12-02.
+- ENTREGA SEM ZIP (dono, 2026-12-02: "mande uma pasta normal sem ser zip"): `python3 modelos/nuvem/pacote.py --soltos
+  projetos/<pasta>` copia para `entregas/<pasta>/` (vídeo com nome ASCII, titulo_e_descricao.txt, thumb_1..3, roteiro,
+  entregaveis.md, short_N.mp4/.txt) e manda os arquivos soltos com SendUserFile. Não apagar o mp4 de `entregas/` antes
+  de o dono confirmar que recebeu (em 2026-12-01 os 8 vídeos tiveram de ser renderizados de novo).
 - Zips (2026-12-02): o dono não conseguia extrair ("acesso negado") os zips com nomes acentuados/apóstrofos e pastas
   cortadas terminando em espaço: `pacote.py` agora usa nomes só ASCII (`simples()`). Se ainda falhar: salvar em
   Downloads, Propriedades > Desbloquear, Extrair tudo; ou entregar os arquivos soltos, sem zip.
@@ -336,3 +340,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   `registrar`, preencher as que faltam com COPIAR de cenas boas. Pollinations/Horde seguem pondo pagodes, arranha-céus,
   caracteres chineses e chapéus de caubói em cenas antigas/africanas: revisar todas as folhas (num vídeo do Myanmar,
   pagode é certo). Shorts antigos: `fazer_shorts.py` funciona com áudio e visuais guardados (30 shorts em ~20 min).
+- 2026-12-02 (Babilônia, Montaigne): `museus acervo` rendeu muito (Babilônia: 62 obras, Montaigne: 79; AIC e SMK
+  acrescentaram gravuras e pinturas antigas). O Commons liberou só 3 fotos em ~4 h, mesmo com `commons_paciente.py`
+  (rodízio entre arquivos, miniatura de 960 px): arquivos vindos do Flickr ("(2689...)" no nome) ficaram em 429 sem fim.
+  Pausar o vídeo à espera das fotos vale até onde já há imagens reais suficientes; as cenas que esperavam foto
+  receberam imagens reais já baixadas do próprio vídeo. O AI Horde também devolve aviso como imagem ("This prompt
+  generated NSFW at a SFW worker"): olhar a folha, o `conferir_avisos.py` só pega o aviso do Pollinations.
+

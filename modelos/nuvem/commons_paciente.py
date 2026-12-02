@@ -53,8 +53,9 @@ while fila and time.time() < fim:
     if r.status_code == 429:
         espera = int(r.headers.get("Retry-After") or 600)
         tentativas[it["titulo"]] = tentativas.get(it["titulo"], 0) + 1
-        if tentativas[it["titulo"]] == 2 and it["preview"] != it["url"]:
-            it["preview"] = it["url"]  # a miniatura de 1280 pode não existir: tenta a de 1920
+        if tentativas[it["titulo"]] >= 1 and "/1280px-" in it["preview"]:
+            # a miniatura de 1280 pode nunca ter sido gerada (429 sem fim): 960 é tamanho padrão, já pronto
+            it["preview"] = it["preview"].replace("/1280px-", "/960px-")
         print(f"  {it['titulo'][:50]}: servidor pediu {espera} s; esperando e passando ao próximo", flush=True)
         fila.append(it); time.sleep(espera + 5); continue
     if r.status_code == 404 and it["preview"] != it["url"]:
