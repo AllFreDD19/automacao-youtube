@@ -51,6 +51,36 @@ def montar(pasta):
     return destino
 
 
+def soltos(pasta):
+    """Entrega SEM zip (dono, 2026-12-02: não conseguia extrair): copia para entregas/<projeto>/ os arquivos com nomes
+    simples e imprime a lista para mandar com SendUserFile."""
+    import shutil
+    pasta = Path(pasta)
+    videos = [f for f in pasta.glob("*.mp4") if f.name not in ("montado.mp4", "video_final.mp4")]
+    if len(videos) != 1:
+        raise SystemExit(f"{pasta}: esperava 1 vídeo final, achei {[v.name for v in videos]}")
+    video = videos[0]; nome = simples(video.stem)
+    dest = Path(__file__).resolve().parents[2] / "entregas" / pasta.name
+    shutil.rmtree(dest, ignore_errors=True); dest.mkdir(parents=True)
+    shutil.copy(video, dest / f"{nome}.mp4")
+    shutil.copy(pasta / f"{video.stem}.txt", dest / "titulo_e_descricao.txt")
+    thumbs = sorted(f for f in pasta.glob("thumb_*.jpg") if not f.stem.endswith(("_cena", "_celular")))
+    for i, t in enumerate(thumbs, 1):
+        shutil.copy(t, dest / f"thumb_{i}.jpg")
+    for f in (pasta / "roteiro_completo.txt", pasta / "entregaveis.md"):
+        if f.exists():
+            shutil.copy(f, dest / f.name)
+    for f in sorted((pasta / "shorts").glob("short_*.*")) if (pasta / "shorts").exists() else []:
+        shutil.copy(f, dest / f.name)
+    arquivos = sorted(str(f) for f in dest.iterdir())
+    print(dest, len(arquivos), "arquivos")
+    return arquivos
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "--soltos":
+        for p in sys.argv[2:]:
+            soltos(p)
+        sys.exit()
     for p in sys.argv[1:]:
         montar(p)
