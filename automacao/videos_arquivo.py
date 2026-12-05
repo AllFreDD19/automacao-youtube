@@ -5,10 +5,13 @@ Fontes:
           copyright or other restrictions in the vast majority of motion pictures in these collections")
   - ia:   Internet Archive, só as coleções `prelinger` e `universal_newsreels` (nas outras a licença costuma estar errada)
   - nasa: NASA (espaço, a Terra vista de cima, foguetes), domínio público pelas regras de mídia da NASA
-Bons para o século XX (guerras, cidades, indústria, política) e para espaço/planeta; não há nada da Antiguidade.
+  - coverr: Coverr (2026-12-05), vídeos de banco REAIS e atuais em 1080p: desertos, mares, montanhas, ruínas, cidades,
+          drone, natureza, mãos, livros, velas (ótimo para o Le Disciple e para paisagens do Impérios). Precisa da
+          chave do dono em Network secrets (host api.coverr.co, Authorization Bearer); pula os gerados por IA.
+loc/ia/nasa: século XX e espaço, nada da Antiguidade. coverr: paisagens e cenas de hoje (sem época).
 
 Uso:
-  python -m automacao.videos_arquivo acervo <pasta> "loc:world war newsreel" "ia:atomic bomb" "nasa:earth from space" --max=4
+  python -m automacao.videos_arquivo acervo <pasta> "loc:world war newsreel" "ia:atomic bomb" "nasa:earth from space" "coverr:desert ruins" --max=4
       -> videos_acervo.json + videos_folha_N.jpg (3 quadros por filme, aos 20/50/80%, com a minutagem embaixo)
   python -m automacao.videos_arquivo usar <pasta> '{"12": [3, 95], "40": [7, 12.5]}'
       -> corta o filme 3 a partir do segundo 95 com a duração da cena 12 (+1 s), em 1920x1080 sem faixas pretas e sem
@@ -104,6 +107,34 @@ def _nasa(q, n):
     return out
 
 
+def _coverr(q, n):
+    """Coverr (2026-12-05): vídeos de banco reais em 1080p (paisagem, drone, natureza, cidades, pessoas), grátis para
+    uso comercial pela licença Coverr. Chave do dono em Network secrets (host api.coverr.co, Authorization Bearer): o
+    proxy troca o valor "proxy-injected". Pula vídeos verticais e os marcados como gerados por IA."""
+    try:
+        r = requests.get("https://api.coverr.co/videos", headers=dict(H, Authorization="Bearer proxy-injected"),
+                         params={"query": q, "page_size": n * 3, "urls": "true"}, timeout=60)
+        r.raise_for_status()
+        hits = r.json().get("hits", [])
+    except (requests.RequestException, ValueError) as e:
+        print("  coverr falhou:", str(e)[:80], flush=True)
+        return []
+    out = []
+    for h in hits:
+        if h.get("is_vertical") or h.get("is_ai_generated") or h.get("is_premium"):
+            continue
+        url = (h.get("urls") or {}).get("mp4")
+        if not url:
+            continue
+        out.append({"url": url, "duracao": float(h.get("duration") or 0), "fonte": "coverr", "coverr_id": h.get("id"),
+                    "credito": {"arquivo": (h.get("title") or "")[:90], "autor": "Coverr",
+                                "licenca": "Coverr License (uso comercial grátis)",
+                                "url": f"https://coverr.co/videos/{h.get('slug', '')}"}})
+        if len(out) >= n:
+            break
+    return out
+
+
 def _ffmpeg_base():
     base = ["ffmpeg", "-v", "error", "-y"]
     return base + (["-http_proxy", config.PROXY] if config.PROXY else [])
@@ -133,7 +164,7 @@ def acervo(pasta, termos, maximo=4):
     arq = pasta / "videos_acervo.json"
     itens = json.loads(arq.read_text(encoding="utf-8")) if arq.exists() else []
     vistos = {it["url"] for it in itens}
-    fontes = {"loc": _loc, "ia": _ia, "nasa": _nasa}
+    fontes = {"loc": _loc, "ia": _ia, "nasa": _nasa, "coverr": _coverr}
     for termo in termos:
         nome, _, q = termo.partition(":")
         if nome not in fontes:

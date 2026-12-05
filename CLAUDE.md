@@ -212,7 +212,9 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   Shorts, folha_todas, aplicar_plano e fotos_soltas já tratam as cenas `_v.mp4`.
   2026-12-05: o dono salvou em Network secrets Unsplash (host api.unsplash.com, valor "Client-ID <Access Key>") e
   Coverr (salvo por engano como api.coverr.com; a API é api.coverr.co, valor "Bearer <chave>"; pedi para corrigir).
-  Na sessão em que salvou, os dois ainda davam 401: numa sessão nova, testar
+  COVERR FUNCIONA (testado no mesmo dia, depois de o dono corrigir o host): `videos_arquivo acervo <pasta>
+  "coverr:desert" "coverr:candle"` (busca exige TODAS as palavras: usar 1 palavra por termo; pula os vídeos gerados por
+  IA e os verticais). O Unsplash seguia dando 401 na mesma sessão: numa sessão nova, testar
   `curl -H "Authorization: Client-ID proxy-injected" https://api.unsplash.com/search/photos?query=desert` e
   `curl -H "Authorization: Bearer proxy-injected" "https://api.coverr.co/videos?query=desert"`; se 200, ligar o
   Unsplash no `fotos_reais acervo` (termo "unsplash:...") e o Coverr no `videos_arquivo` ("coverr:...", vídeos de
