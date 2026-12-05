@@ -31,6 +31,8 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-01 | antigo | Queda do Império Otomano (1918-1922, fim do sultanato) | projetos/imperios-otomano |
 | 2026-12-01 | antigo | Troia: Schliemann, Wilusa e o mito | projetos/imperios-troya |
 | 2026-12-02 | antigo | Babilônia: Nabucodonosor, Nabonido e a queda diante de Ciro (539 a.C.) | projetos/imperios-babilonia |
+| 2026-12-05 | ATUAL | A nova corrida nuclear: fim do New START e cúpula de Shenzhen (até dez. de 2026) | projetos/imperios-nuclear |
+| 2026-12-05 | antigo | Os vikings: de Lindisfarne (793) a Stamford Bridge e Hastings (1066) | projetos/imperios-vikingos |
 
 ## Le Disciple du Savoir (francês)
 | Data | Tipo | Tema | Pasta |
@@ -56,3 +58,5 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-01 | livro | Voltaire, "Candide" | projetos/disciple-candide |
 | 2026-12-01 | livro | Thoreau, "Walden" | projetos/disciple-walden |
 | 2026-12-02 | livro | Montaigne, "Les Essais" | projetos/disciple-montaigne |
+| 2026-12-05 | filosofia | Epicteto: o que depende de nós (Manual, Diálogos, Stockdale) | projetos/disciple-epictete |
+| 2026-12-05 | livro | Boécio, "La Consolation de Philosophie" | projetos/disciple-boece |

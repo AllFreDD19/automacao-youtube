@@ -46,6 +46,12 @@ LISTA = [
  ('projetos/disciple-montaigne/thumb_disciple_1.jpg', 'grade1_03', "QUE\nSAIS-JE ?", 'MONTAIGNE', None, 'fundo_1', 'imperial'),
  ('projetos/disciple-montaigne/thumb_disciple_2.jpg', 'grade4_02', "~QUAND JE DANSE,\nJE DANSE", 'MONTAIGNE', None, 'fundo_2', 'bronze'),
  ('projetos/disciple-montaigne/thumb_disciple_3.jpg', 'grade3_06', "~VIVRE\nÀ PROPOS", 'LES ESSAIS', None, 'agora_1', 'gelo'),
+ ('projetos/disciple-epictete/thumb_disciple_1.jpg', 'grade1_09', "~CE QUI DÉPEND\nDE NOUS", 'ÉPICTÈTE', None, 'fundo_1', 'imperial'),
+ ('projetos/disciple-epictete/thumb_disciple_2.jpg', 'grade4_08', "LIBRE", 'ÉPICTÈTE', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-epictete/thumb_disciple_3.jpg', 'grade2_07', "~LA LAMPE\nVOLÉE", 'LE MANUEL', None, 'fundo_3', 'gelo'),
+ ('projetos/disciple-boece/thumb_disciple_1.jpg', 'grade2_09', "~LA ROUE DE\nLA FORTUNE", 'BOÈCE', None, 'fundo_3', 'imperial'),
+ ('projetos/disciple-boece/thumb_disciple_2.jpg', 'grade3_07', "~TOUT PERDRE\nSAUF SOI", 'BOÈCE', None, 'fundo_1', 'gelo'),
+ ('projetos/disciple-boece/thumb_disciple_3.jpg', 'grade4_06', "CONSOLATION", 'BOÈCE', None, 'agora_2', 'bronze'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):
