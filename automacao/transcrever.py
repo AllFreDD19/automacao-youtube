@@ -44,6 +44,7 @@ def transcrever(audio, saida, idioma):
     else:
         modelo = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
     print(f"transcrevendo na {'placa de vídeo' if placa else 'CPU (sem placa de vídeo)'}", flush=True)
+    base = modelo
     modelo = BatchedInferencePipeline(modelo)
     # sem condition_on_previous_text: com ele o Whisper perde a pontuação e repete frases em áudios longos
     segmentos, _ = modelo.transcribe(som, language=idioma, word_timestamps=True, batch_size=8,
@@ -53,6 +54,26 @@ def transcrever(audio, saida, idioma):
         palavras += [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for w in seg.words or []]
         if len(palavras) % 500 < len(seg.words or []):
             print(f"   {seg.end / 60:.1f} min transcritos", flush=True)
+    # 2026-12-05: o modo em lote corta o áudio por detecção de voz e às vezes DESCARTA trechos inteiros (no vídeo
+    # nuclear sumiram 9 trechos de 3 a 23 s, com o áudio perfeito). Narração de TTS não tem silêncios longos: todo
+    # buraco > 2,5 s é transcrito de novo, sozinho e sem lote, e as palavras entram no lugar.
+    buracos, ant = [], 0.0
+    for w in palavras + [{"s": len(som) / 16000, "e": len(som) / 16000}]:
+        if w["s"] - ant > 2.5:
+            buracos.append((max(0.0, ant - 0.3), w["s"] + 0.3))
+        ant = max(ant, w["e"])
+    if buracos:
+        print(f"{len(buracos)} trecho(s) sem transcrição: refazendo cada um", flush=True)
+    for ini, fim in buracos:
+        trecho = som[int(ini * 16000):int(fim * 16000)]
+        segs, _ = base.transcribe(trecho, language=idioma, word_timestamps=True, vad_filter=False,
+                                  condition_on_previous_text=False)
+        novas = [{"w": w.word.strip(), "s": round(w.start + ini, 3), "e": round(w.end + ini, 3)}
+                 for seg in segs for w in seg.words or []]
+        novas = [w for w in novas if not any(abs(w["s"] - x["s"]) < 0.05 for x in palavras)]
+        palavras += novas
+        print(f"   {ini / 60:.1f} min: +{len(novas)} palavras", flush=True)
+    palavras.sort(key=lambda w: w["s"])
     Path(saida).write_text(json.dumps(palavras, ensure_ascii=False), encoding="utf-8")
     print(f"{len(palavras)} palavras em {(time.time() - t0) / 60:.1f} min", flush=True)
 

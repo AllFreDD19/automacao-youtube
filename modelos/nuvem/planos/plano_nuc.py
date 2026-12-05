@@ -1,0 +1,35 @@
+E='poeira'; S='estrelas'; B='brasas'; C='chuva'; N='neve'; X='nenhum'
+A=lambda p,e=E,t=None: ('a',p,e,t) if t else ('a',p,e)
+L={1:"a clock striking midnight over a dark world map",2:"an empty diplomatic hall at night with no ceremony",3:"the earth at night seen from space",
+4:"a missile launching into the night sky",5:"inspectors walking away from a closed military base gate",6:"a treaty document with two seals on a table",
+7:"the last candle burning out on a long table",8:"three empty chairs around a round table under a spotlight",9:"a question mark glowing over a conference table",
+10:"rows of warheads in a dark hangar",11:"a mountain of missiles shrinking to a small pile",12:"a shadowy eye looking at a satellite",13:"a door with light behind it",
+14:"lanterns",15:"a desert at dawn with mountains in New Mexico",16:"a mushroom cloud rising over a desert at dawn",17:"a destroyed city with a single dome standing",
+18:"a calm sea at dawn",19:"scientists drawing equations on a blackboard",20:"a mushroom cloud over the steppe in 1949",21:"a starting line of a race with two runners",
+22:"two giant superpowers facing each other on a chessboard",23:"bombers, submarines and missiles in silhouette",24:"two scorpions in a bottle",25:"two hands each holding a red button",
+26:"ships blockading an island at sea, 1962",27:"two men facing each other at the edge of a cliff",28:"missiles being removed from launchers on trucks",29:"a red telephone on a desk",
+30:"a chain of documents and signatures",31:"many flags of nations at a long table signing a treaty",32:"two pens signing a treaty",33:"a glowing tablet",34:"an enormous number of warheads stacked like a city",
+35:"cities lit up at night across a whole planet",36:"a single man in a control room",37:"a Soviet bunker with screens showing incoming missiles, 1983",38:"an officer staring at a red alarm screen",
+39:"five dots on a radar screen",40:"a man lifting his hand from a telephone, deciding",41:"sunlight reflecting on clouds seen from a satellite",42:"a quiet sunrise over a sleeping city",
+43:"military exercises with tanks and planes in the night",44:"a dark storm over two continents",45:"a door opening in a cold landscape",46:"two leaders talking by a fireplace in a white house by the sea",
+47:"missiles being cut apart by workers",48:"a missile cut in half",49:"inspectors with clipboards watching missiles destroyed",50:"stacks of warheads being reduced",51:"two leaders signing in an old European castle hall",
+52:"a counter showing 1550 on a screen",53:"inspectors arriving at a missile base by airplane",54:"a giant pile of warheads shrinking",55:"a forgotten medal on a table",
+56:"lanterns",57:"many hands raised",58:"documents falling one after another like dominoes",59:"a radar dome on a hill",60:"a missile on a truck in a forest",
+61:"a fortress with red walls and towers at dusk",62:"two pens signing an extension",63:"tanks crossing a border in winter",64:"an empty inspection room with masks on a table",
+65:"a podium in a grand hall with a red flag",66:"a man pointing at a map with nuclear symbols",67:"missile launchers hidden in a forest",68:"a book of rules being rewritten",
+69:"a world map changing colors",70:"a dragon shadow over a desert",71:"hundreds of missile silos in a desert seen from above",72:"a huge military parade with missiles on trucks",
+73:"a missile flying over the ocean and a torpedo under the sea",74:"a man at a desk signing an order, seen from behind",75:"a desert with an old test crater",
+76:"a hand offering an olive branch across a table",77:"a hand refusing",78:"a new treaty on a table with three empty chairs",79:"a candle going out",
+80:"a glowing counter",81:"a library of global security reports",82:"warheads stored in a bunker",83:"missiles standing on launch pads",84:"two large and one smaller nuclear symbols",
+85:"a dragon growing",86:"many flags of nuclear powers",87:"an arrow going up on a chart",88:"factories building missiles",89:"a stealth bomber flying at night",
+90:"a large missile in a silo",91:"submarines in a harbor at night",92:"satellites, robots and a hypersonic glider in space",93:"a red warning light",94:"an empty conference hall with a long table",
+95:"a clock showing November",96:"a missile launching at night from the coast",97:"a calendar page from years ago",98:"three leaders' shadows around a round table in a modern city",
+99:"a hand reducing a pile of weapons",100:"a hand breaking a nuclear missile",101:"three handshakes in silhouette",102:"an empty treaty paper",103:"a glowing question",
+104:"an eye closing over the earth",105:"inspectors counting missiles",106:"a precise map with markers",107:"satellites over a dark planet",108:"a dragon outside the circle of a treaty",
+109:"a fearful city at night",110:"two runners at a starting line",111:"three runners at a starting line",112:"a dove flying over a ruined missile",113:"warheads being dismantled",
+114:"two enemies shaking hands",115:"a single candle",116:"an hourglass with sand running out",117:"an empty table",118:"lanterns",119:"sunrise over the earth"}
+T={1:["5 de febrero de 2026","EL FIN DEL NUEVO START"],16:["16 de julio de 1945","TRINITY"],26:["octubre de 1962","CRISIS DE LOS MISILES"],
+34:["años ochenta","70.000 ARMAS"],37:["26 de septiembre de 1983","STANISLAV PETROV"],46:["1986","REIKIAVIK"],51:["2010","NUEVO START"],
+65:["febrero de 2023","RUSIA SUSPENDE"],72:["septiembre de 2025","PEKÍN"],81:["enero de 2026","12.187 OJIVAS"],98:["19 de noviembre de 2026","SHENZHEN"]}
+EF={16:B,17:B,20:B,24:B,31:X,14:S,56:S,118:S,3:S,35:S,107:S,63:N,26:C}
+P={k:A(v,EF.get(k,E),T.get(k)) for k,v in L.items()}

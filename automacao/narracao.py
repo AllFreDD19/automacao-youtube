@@ -189,6 +189,19 @@ def narrar_texto(texto, destino, voz, velocidade="+0%", tom="+0Hz", eq=None):
     print(f"  {len(blocos)} bloco(s), {len(texto):,} caracteres, voz {voz} ({velocidade}, tom {tom}, eq {eq or '-'})")
     if faltam:
         asyncio.run(_narrar_todas(faltam, voz, velocidade, 4, tom))
+    # 2026-12-05: a voz online às vezes devolve um bloco CORTADO (status ok, áudio curto): o vídeo nuclear perdeu dois
+    # parágrafos e metade de um CTA. Fala normal tem 15-18 caracteres por segundo; acima de 26 o bloco está incompleto.
+    for tentativa in range(3):
+        ruins = []
+        for b, d in tarefas:
+            dur = duracao_audio(d) if d.exists() and d.stat().st_size else 0
+            if not dur or len(b) / dur > 26:
+                ruins.append((b, d))
+                d.unlink(missing_ok=True)
+        if not ruins:
+            break
+        print(f"  {len(ruins)} bloco(s) cortado(s) ou vazio(s): narrando de novo (tentativa {tentativa + 1})")
+        asyncio.run(_narrar_todas(ruins, voz, velocidade, 2, tom))
     pausa = pasta / "pausa.mp3"
     if not pausa.exists():
         subprocess.run([config.ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i",
