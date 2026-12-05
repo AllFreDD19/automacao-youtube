@@ -3,6 +3,7 @@ Cleveland Museum of Art e Metropolitan Museum (CC0: pinturas, esculturas, objeto
 (domínio público/CC BY: gravuras, mapas, história, medicina, arte) e Library of Congress (fotos e gravuras históricas;
 só itens com "No known restrictions").
 
+2026-12-05: + Rijksmuseum (Linked Art, sem chave).
 2026-12-02: + Art Institute of Chicago (CC0, cabeçalho AIC-User-Agent) e SMK, Statens Museum for Kunst (domínio público).
 Modo ACERVO (preferir: o 1o resultado erra muito): junta vários candidatos de TODAS as fontes numa folha numerada,
 e depois se escolhe pelo número, como no fotos_reais:
@@ -116,9 +117,41 @@ def _smk(q, n=4):
     return out
 
 
+def _rijks(q, n=4):
+    """Rijksmuseum (2026-12-05): API Linked Art sem chave. A busca devolve ids; cada obra é outro pedido (JSON-LD),
+    com a imagem num servidor IIIF (micr.io). Obras com imagem disponível são de domínio público (dados abertos CC0)."""
+    r = requests.get("https://data.rijksmuseum.nl/search/collection", headers=H, timeout=60,
+                     params={"description": q, "imageAvailable": "true"})
+    if not r.json().get("orderedItems"):
+        r = requests.get("https://data.rijksmuseum.nl/search/collection", headers=H, timeout=60,
+                         params={"title": q, "imageAvailable": "true"})
+    out = []
+    for item in r.json().get("orderedItems", [])[:n * 2]:
+        try:
+            o = requests.get(item["id"], headers=dict(H, Accept="application/ld+json"), timeout=60).json()
+        except (requests.RequestException, ValueError):
+            continue
+        img = None
+        for s_ in o.get("subject_of", []) or []:
+            for d in s_.get("digitally_carried_by", []) or []:
+                for a in d.get("access_point", []) or []:
+                    if "iiif" in a.get("id", ""):
+                        img = a["id"].replace("/full/max/", "/full/1600,/")
+        if not img:
+            continue
+        nomes = [i.get("content", "") for i in o.get("identified_by", []) if i.get("type") == "Name"]
+        titulo = next((x for x in nomes if x), "Rijksmuseum")
+        out.append((img, {"arquivo": titulo[:90], "autor": "Rijksmuseum", "licenca": "Public Domain (Rijksmuseum, CC0)",
+                          "url": item["id"]}))
+        if len(out) >= n:
+            break
+        time.sleep(0.3)
+    return out
+
+
 def _lista(fonte, q, n):
     """Adapta as fontes antigas (devolvem 1) e as novas (devolvem lista)."""
-    if fonte in (_aic, _smk):
+    if fonte in (_aic, _smk, _rijks):
         return fonte(q, n)
     url, cred = fonte(q)
     return [(url, cred)] if url else []
@@ -144,9 +177,9 @@ def acervo(pasta, termos, maximo=4):
     vistos = {it["img"] for it in itens}
     for q in termos:
         achados = 0
-        for nome, fonte in (("cma", _cma_varios), ("aic", _aic), ("smk", _smk), ("met", _met), ("wellcome", _wellcome), ("loc", _loc)):
+        for nome, fonte in (("cma", _cma_varios), ("aic", _aic), ("smk", _smk), ("rijks", _rijks), ("met", _met), ("wellcome", _wellcome), ("loc", _loc)):
             try:
-                cands = fonte(q, maximo) if fonte in (_cma_varios, _aic, _smk) else _lista(fonte, q, 1)
+                cands = fonte(q, maximo) if fonte in (_cma_varios, _aic, _smk, _rijks) else _lista(fonte, q, 1)
             except (requests.RequestException, ValueError, KeyError) as e:
                 print(f"  {nome}: falhou ({str(e)[:60]})", flush=True)
                 continue

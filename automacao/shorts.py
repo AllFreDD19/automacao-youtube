@@ -76,8 +76,16 @@ def gerar(pasta, de, ate, gancho, nome=None):
                   f"[b]scale=-2:{ALT_FRENTE*2},zoompan=z='{zoom}':d={q}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s={ALT_FRENTE*16//9}x{ALT_FRENTE}:fps={FPS},crop={L}:{ALT_FRENTE}[frente];"
                   f"[fundo]loop=loop=-1:size=1,fps={FPS},trim=duration={dur:.3f}[f2];"
                   f"[f2][frente]overlay=0:(H-h)/2-150:shortest=1,format=yuv420p[v]")
+        entrada = ["-loop", "1", "-i", str(img)]
+        if img.suffix == ".mp4":  # cena de vídeo real (videos_arquivo.py): o próprio movimento, sem zoom
+            entrada = ["-stream_loop", "-1", "-i", str(img)]
+            filtro = (f"[0:v]split[a][b];"
+                      f"[a]scale={L}:{A}:force_original_aspect_ratio=increase,crop={L}:{A},boxblur=30:3,eq=brightness=-0.12,fps={FPS}[fundo];"
+                      f"[b]scale=-2:{ALT_FRENTE},crop={L}:{ALT_FRENTE},fps={FPS}[frente];"
+                      f"[fundo]trim=duration={dur:.3f}[f2];"
+                      f"[f2][frente]overlay=0:(H-h)/2-150:shortest=1,format=yuv420p[v]")
         parte = tmp / f"p{i:03d}.mp4"
-        _ff(["-loop", "1", "-i", str(img), "-i", str(wav), "-filter_complex", filtro, "-map", "[v]", "-map", "1:a",
+        _ff(entrada + ["-i", str(wav), "-filter_complex", filtro, "-map", "[v]", "-map", "1:a",
              "-t", f"{dur:.3f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-c:a", "aac", "-b:a", "160k",
              "-ar", "44100", str(parte)])
         partes.append(parte)

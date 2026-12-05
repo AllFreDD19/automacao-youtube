@@ -7,7 +7,7 @@ import re
 for c in r['cenas']:
     p = m.P[c['id']]
     # cena que já tem foto real (usar/museus/Commons) fica com a foto: antes o plano a apagava (Nietzsche, 2026-11-29)
-    if re.search(r'_[rmwd]\.jpg$', c.get('visual_arquivo', '')):
+    if re.search(r'(_[rmwd]\.jpg|_v\.mp4)$', c.get('visual_arquivo', '')):
         if p[0] == 'a' and len(p) > 3:
             c['texto_tela'] = p[3]
         continue

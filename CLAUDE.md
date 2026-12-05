@@ -203,12 +203,21 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   daquele vídeo até conseguir as imagens (não completar tudo com animação). Animações continuam, de propósito: quando o
   narrador explica ou mostra uma ideia, e entre imagens reais para dar movimento. Vídeo real: falta fonte grátis aqui
   (2026-12-05: o Pexels pausou a emissão de chaves e NÃO há chave do Pexels salva no ambiente, só a da NVIDIA;
-  Pixabay só no Windows; opções: Pixabay com o computador do dono conectado, ou movimento 3D nas fotos reais com a
-  IA de profundidade, a confirmar com o dono); Internet Archive/NASA só servem para século XX/espaço.
+  Pixabay só no Windows). VÍDEO REAL SEM CHAVE (2026-12-05): `python -m automacao.videos_arquivo acervo <pasta>
+  "loc:termo" "ia:termo" "nasa:termo" --max=4` (filmes da Biblioteca do Congresso, Internet Archive Prelinger/
+  Universal Newsreels e NASA) monta `videos_folha_N.jpg` com 3 quadros por filme e a minutagem; depois `usar <pasta>
+  '{"cena": [n, segundo_inicial]}'` corta só o trecho direto da internet (~4 s por cena) em `cena_XXX_v.mp4`.
+  Serve para século XX (guerras, cidades, política) e espaço; nada da Antiguidade. A busca da Biblioteca do Congresso
+  também traz palestras modernas e o Internet Archive pode trazer cenas fortes (feridos): olhar a folha.
+  Shorts, folha_todas, aplicar_plano e fotos_soltas já tratam as cenas `_v.mp4`.
+  Fontes que pedem cadastro grátis do dono (chave em Network secrets, nunca no chat): Unsplash (dono já tem chave no
+  .env; cabeçalho Authorization com prefixo Client-ID, salvar direto nas configurações), api.data.gov (Smithsonian +
+  Arquivo Nacional dos EUA, com filmes de guerra em domínio público), Europeana, Coverr (vídeos de banco). Ainda a
+  confirmar com o dono: movimento 3D nas fotos reais com a IA de profundidade (em 2026-11-28 ele pediu fotos paradas); Internet Archive/NASA só servem para século XX/espaço.
   Fontes de reserva sem chave em `automacao/museus.py` (desde 2026-12-02 também Art Institute of Chicago, que exige o
   cabeçalho AIC-User-Agent, e SMK da Dinamarca); preferir o modo `museus acervo` (folha com vários candidatos) ao 1o
-  resultado. Testados e sem uso: Europeana (chave), Getty/NGA/Yale (sem API simples); Rijksmuseum responde (Linked Art,
-  várias chamadas por obra), ainda não integrado.
+  resultado. Testados e sem uso: Europeana (chave), Getty/NGA/Yale (sem API simples); Rijksmuseum integrado em 2026-12-05
+  (Linked Art, imagem IIIF em micr.io; entra no `museus acervo`).
 - Música de fundo (`automacao/musica.py`, `rodar musica baixar`): pasta `musicas/<clima>/` (tenso, melancolico,
   sereno, misterio), faixas de Kevin MacLeod (CC BY 4.0, vale fora do YouTube), normalizadas; volume baixo e ainda
   abaixado sob a voz. Clima: `"tom_musica"` no roteiro.json, senão o do canal (`config.MUSICA_CANAIS`);
