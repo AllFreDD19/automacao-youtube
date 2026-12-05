@@ -214,7 +214,11 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   Coverr (salvo por engano como api.coverr.com; a API é api.coverr.co, valor "Bearer <chave>"; pedi para corrigir).
   COVERR FUNCIONA (testado no mesmo dia, depois de o dono corrigir o host): `videos_arquivo acervo <pasta>
   "coverr:desert" "coverr:candle"` (busca exige TODAS as palavras: usar 1 palavra por termo; pula os vídeos gerados por
-  IA e os verticais). O Unsplash seguia dando 401 na mesma sessão: numa sessão nova, testar
+  IA e os verticais). O Unsplash seguiu em 401 ("access token is invalid") mesmo depois de o dono refazer o segredo duas vezes
+  (o proxy pega mudanças na hora: o Coverr passou a funcionar sem sessão nova). Suspeita: a tela de Network secrets
+  só aceita prefixos como Bearer e o Unsplash exige "Client-ID". Se o teste no navegador do dono
+  (api.unsplash.com/photos/random?client_id=CHAVE) der certo, deixar o Unsplash só no Windows e não insistir.
+  Para referência, os testes eram
   `curl -H "Authorization: Client-ID proxy-injected" https://api.unsplash.com/search/photos?query=desert` e
   `curl -H "Authorization: Bearer proxy-injected" "https://api.coverr.co/videos?query=desert"`; se 200, ligar o
   Unsplash no `fotos_reais acervo` (termo "unsplash:...") e o Coverr no `videos_arquivo` ("coverr:...", vídeos de
