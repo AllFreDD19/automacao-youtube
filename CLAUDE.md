@@ -202,7 +202,9 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
 - Imagens (dono, 2026-12-02): imagens REAIS deixam o vídeo mais original. Se as fontes travarem, PAUSAR a produção
   daquele vídeo até conseguir as imagens (não completar tudo com animação). Animações continuam, de propósito: quando o
   narrador explica ou mostra uma ideia, e entre imagens reais para dar movimento. Vídeo real: falta fonte grátis aqui
-  (Pexels com chave inválida no ambiente; Pixabay só no Windows); Internet Archive/NASA só servem para século XX/espaço.
+  (2026-12-05: o Pexels pausou a emissão de chaves e NÃO há chave do Pexels salva no ambiente, só a da NVIDIA;
+  Pixabay só no Windows; opções: Pixabay com o computador do dono conectado, ou movimento 3D nas fotos reais com a
+  IA de profundidade, a confirmar com o dono); Internet Archive/NASA só servem para século XX/espaço.
   Fontes de reserva sem chave em `automacao/museus.py` (desde 2026-12-02 também Art Institute of Chicago, que exige o
   cabeçalho AIC-User-Agent, e SMK da Dinamarca); preferir o modo `museus acervo` (folha com vários candidatos) ao 1o
   resultado. Testados e sem uso: Europeana (chave), Getty/NGA/Yale (sem API simples); Rijksmuseum responde (Linked Art,
