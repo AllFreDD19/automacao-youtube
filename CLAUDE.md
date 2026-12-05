@@ -210,6 +210,13 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   Serve para século XX (guerras, cidades, política) e espaço; nada da Antiguidade. A busca da Biblioteca do Congresso
   também traz palestras modernas e o Internet Archive pode trazer cenas fortes (feridos): olhar a folha.
   Shorts, folha_todas, aplicar_plano e fotos_soltas já tratam as cenas `_v.mp4`.
+  2026-12-05: o dono salvou em Network secrets Unsplash (host api.unsplash.com, valor "Client-ID <Access Key>") e
+  Coverr (salvo por engano como api.coverr.com; a API é api.coverr.co, valor "Bearer <chave>"; pedi para corrigir).
+  Na sessão em que salvou, os dois ainda davam 401: numa sessão nova, testar
+  `curl -H "Authorization: Client-ID proxy-injected" https://api.unsplash.com/search/photos?query=desert` e
+  `curl -H "Authorization: Bearer proxy-injected" "https://api.coverr.co/videos?query=desert"`; se 200, ligar o
+  Unsplash no `fotos_reais acervo` (termo "unsplash:...") e o Coverr no `videos_arquivo` ("coverr:...", vídeos de
+  paisagem/drone, licença Coverr grátis para uso comercial; guardar o crédito).
   Fontes que pedem cadastro grátis do dono (chave em Network secrets, nunca no chat): Unsplash (dono já tem chave no
   .env; cabeçalho Authorization com prefixo Client-ID, salvar direto nas configurações), api.data.gov (Smithsonian +
   Arquivo Nacional dos EUA, com filmes de guerra em domínio público), Europeana, Coverr (vídeos de banco). Ainda a
