@@ -243,7 +243,9 @@ def capitulos(roteiro):
 
 def _assinatura(cena, cauda, faixas):
     """O que, além dos arquivos, muda o clipe da cena: se mudar, a cena é refeita."""
-    return json.dumps([cauda, cena.get("texto_tela"), cena.get("efeito"), faixas], ensure_ascii=False)
+    # o arquivo do visual entra também: trocar por cópia de uma imagem mais antiga não muda a data e passava batido
+    return json.dumps([cauda, cena.get("texto_tela"), cena.get("efeito"), faixas,
+                       cena.get("visual_arquivo"), cena.get("visual_extra")], ensure_ascii=False)
 
 
 def _faixas_cinema(roteiro):
