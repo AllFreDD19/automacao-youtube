@@ -49,6 +49,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
     amplia 4x com IA (`automacao/ampliar.py`, Real-ESRGAN, BSD-3; cache em `modelos_ia/poses_4x/`), põe o
     personagem do lado oposto ao texto e funde com um fundo de biblioteca. Lista e exemplos:
     `modelos/nuvem/thumbs_poses.py`. Escolher a pose pela expressão que combina com o texto e variar entre vídeos.
+    Desde 2026-12-09 (dono: "dá para ficar mais real"): `base_pose` usa a versão `_real` da pose (mistura com
+    ampliação simples + rosto restaurado pelo GFPGAN 1.4 em `automacao/rosto.py`, modelos em `modelos_ia/rosto/`:
+    gfpgan_1.4.onnx do HF facefusion/models-3.0.0 e yunet.onnx do opencv_zoo) + grão leve. Melhor ainda: pedir ao dono
+    as poses originais em alta (a grade tem 414x310 por pose).
 - Pauta (pedido do dono em 2026-11-22; 3-4/dia desde 2026-12-01): metade de filosofia, sociologia, cultura ou meditação
   (guiada) e metade de releitura/análise de um livro.
 - Tamanho: vídeos de 15 ou 30 minutos (ver "Tamanho dos roteiros"). Meta: 1.000 inscritos; 3 a 4 vídeos por dia.

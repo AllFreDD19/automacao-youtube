@@ -661,7 +661,21 @@ def disciple(destino, personagem, palavra, autor=None, lado_texto="esquerda", fu
     return _salvar(tela, destino)
 
 
-def base_pose(pose, lado_texto="esquerda", fundo=None, centro=0.68, destino=None):
+def _versao_real(original, ampliada):
+    """Deixa a pose ampliada com cara de foto: mistura a ampliação da IA com a ampliação simples suavizada (cabelo
+    e roupa sem o aspecto de "arame" do Real-ESRGAN), restaura o rosto com o GFPGAN (automacao.rosto), tira um
+    pouco da saturação e põe grão de filme leve."""
+    import numpy as np
+    from automacao.rosto import restaurar
+    simples = original.convert("RGB").resize(ampliada.size, Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.5))
+    im = restaurar(Image.blend(ampliada.convert("RGB"), simples, 0.45), 0.8)
+    im = ImageEnhance.Color(im).enhance(0.9)
+    a = np.asarray(im).astype(np.float32)
+    a += np.random.default_rng(3).normal(0, 4.0, a.shape[:2])[..., None]
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+def base_pose(pose, lado_texto="esquerda", fundo=None, centro=0.68, destino=None, realista=True):
     """Monta a imagem 16:9 do Disciple a partir de uma POSE nova (as poses das grades do dono são 4:3 e pequenas,
     414x310): amplia 4x com IA (automacao.ampliar, Real-ESRGAN), põe o personagem do lado oposto ao texto e funde
     com o fundo (biblioteca) do lado do texto. Devolve o caminho da imagem pronta para usar em disciple()."""
@@ -672,6 +686,11 @@ def base_pose(pose, lado_texto="esquerda", fundo=None, centro=0.68, destino=None
     p = Image.open(cache) if cache.exists() else ampliar(Image.open(pose))
     if not cache.exists():
         p.save(cache)
+    if realista:  # dono, 2026-12-09: "mais real" -> rosto restaurado (GFPGAN) e menos textura de pintura
+        real = pasta / (Path(pose).stem + "_real.png")
+        if not real.exists():
+            _versao_real(Image.open(pose), p).save(real)
+        p = Image.open(real)
     p = p.resize((round(p.width * A / p.height), A), Image.LANCZOS)
     info = Path(__file__).resolve().parents[1] / "biblioteca/disciple/referencias/poses.json"
     rx = json.loads(info.read_text()).get(Path(pose).stem, {}).get("rosto_x") if info.exists() else None
