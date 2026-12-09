@@ -35,6 +35,7 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-05 | antigo | Os vikings: de Lindisfarne (793) a Stamford Bridge e Hastings (1066) | projetos/imperios-vikingos |
 | 2026-12-09 | antigo | Alexandre, o Grande: o império que morreu com ele (diádocos, tumba perdida) | projetos/imperios-alejandro |
 | 2026-12-09 | ATUAL | Cuba às escuras: bloqueio do petróleo e apagões de 2026 (até dez. de 2026) | projetos/imperios-cuba |
+| 2026-12-09 | planeta/ATUAL | Camada de ozônio: o buraco de 2026 se fecha (Montreal, Midgley, recuperação) | projetos/imperios-ozono |
 
 ## Le Disciple du Savoir (francês)
 | Data | Tipo | Tema | Pasta |
