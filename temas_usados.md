@@ -33,6 +33,8 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-02 | antigo | Babilônia: Nabucodonosor, Nabonido e a queda diante de Ciro (539 a.C.) | projetos/imperios-babilonia |
 | 2026-12-05 | ATUAL | A nova corrida nuclear: fim do New START e cúpula de Shenzhen (até dez. de 2026) | projetos/imperios-nuclear |
 | 2026-12-05 | antigo | Os vikings: de Lindisfarne (793) a Stamford Bridge e Hastings (1066) | projetos/imperios-vikingos |
+| 2026-12-09 | antigo | Alexandre, o Grande: o império que morreu com ele (diádocos, tumba perdida) | projetos/imperios-alejandro |
+| 2026-12-09 | ATUAL | Cuba às escuras: bloqueio do petróleo e apagões de 2026 (até dez. de 2026) | projetos/imperios-cuba |
 
 ## Le Disciple du Savoir (francês)
 | Data | Tipo | Tema | Pasta |
@@ -60,3 +62,5 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-02 | livro | Montaigne, "Les Essais" | projetos/disciple-montaigne |
 | 2026-12-05 | filosofia | Epicteto: o que depende de nós (Manual, Diálogos, Stockdale) | projetos/disciple-epictete |
 | 2026-12-05 | livro | Boécio, "La Consolation de Philosophie" | projetos/disciple-boece |
+| 2026-12-09 | filosofia | Spinoza: a alegria e a liberdade (Ética) | projetos/disciple-spinoza |
+| 2026-12-09 | livro | Platão, "La République": a alegoria da caverna | projetos/disciple-caverne |

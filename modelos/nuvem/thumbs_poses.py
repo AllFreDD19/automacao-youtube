@@ -52,6 +52,12 @@ LISTA = [
  ('projetos/disciple-boece/thumb_disciple_1.jpg', 'grade2_09', "~LA ROUE DE\nLA FORTUNE", 'BOÈCE', None, 'fundo_3', 'imperial'),
  ('projetos/disciple-boece/thumb_disciple_2.jpg', 'grade3_07', "~TOUT PERDRE\nSAUF SOI", 'BOÈCE', None, 'fundo_1', 'gelo'),
  ('projetos/disciple-boece/thumb_disciple_3.jpg', 'grade4_06', "CONSOLATION", 'BOÈCE', None, 'agora_2', 'bronze'),
+ ('projetos/disciple-spinoza/thumb_disciple_1.jpg', 'grade4_05', "LA JOIE", 'SPINOZA', None, 'fundo_1', 'imperial'),
+ ('projetos/disciple-spinoza/thumb_disciple_2.jpg', 'grade4_01', "~ÊTES-VOUS\nVRAIMENT LIBRE ?", 'SPINOZA', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-spinoza/thumb_disciple_3.jpg', 'grade2_04', "~DIEU OU\nLA NATURE", "L'ÉTHIQUE", None, 'fundo_3', 'bronze'),
+ ('projetos/disciple-caverne/thumb_disciple_1.jpg', 'grade2_03', "~SORTIR DE\nLA CAVERNE", 'PLATON', None, 'agora_1', 'imperial'),
+ ('projetos/disciple-caverne/thumb_disciple_2.jpg', 'grade2_11', "~ILS NOUS\nRESSEMBLENT", 'PLATON', None, 'fundo_2', 'sangue'),
+ ('projetos/disciple-caverne/thumb_disciple_3.jpg', 'grade1_01', "LES OMBRES", 'LA RÉPUBLIQUE', None, 'agora_2', 'gelo'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):
