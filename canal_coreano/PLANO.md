@@ -128,3 +128,10 @@ Lições:
   copiadas do piloto e recoloridas para a paleta do vídeo (colorize + blend 0,75): 14 imagens a menos neste lote.
 - Os vídeos do acervo Coverr cobrem bem chuva, névoa, lua, velas, chá, cidade à noite, mar: 20-30 cenas por vídeo.
 - Conferir a folha: vídeo com a palavra "LOVE" escrita, céu diurno no fecho noturno, avião na fala da ouvinte.
+- O estilo de tinta (`tinta_*`) funcionou muito bem no Pollinations/Horde, mas puxa para a estética JAPONESA: samurais
+  com espada, máscara oni, quimono. Nos prompts, evitar "warrior", "figure with" em cenas de conflito; revisar a folha e
+  trocar espadas/samurais (média de 10 trocas por vídeo). Vídeos do Coverr com palmeiras, avião ou céu azul de dia não
+  servem para os fechos noturnos: o fim de cada vídeo deve ter lua/noite.
+- Ordem que rendeu: roteiro → voz → `alinhar_blocos` → plano → obras (`museus usar --de`) e vídeos (`videos_arquivo usar
+  --de`) → cópia das cenas recorrentes → fila de animações → thumbs (sem a fila local) → folhas → `aplicar_trocas` →
+  `editar` em cadeia (um por vez) → Shorts → pacote.
