@@ -1,0 +1,24 @@
+E='poeira'; S='estrelas'; B='brasas'; C='chuva'; N='neve'; X='nenhum'
+A=lambda p,e=E,t=None: ('a',p,e,t) if t else ('a',p,e)
+L={1:"an empty Korean royal throne in a palace hall with a large folding screen behind it",2:"a Korean folding screen with a red sun, white moon and five blue mountain peaks",3:"a red sun, a white moon, five peaks, waterfalls and pine trees in Korean folk painting",
+4:"servants carrying a large folding screen through a palace courtyard",5:"a throne between heaven and earth",6:"a lone king seated before a huge painted screen",7:"a figure carrying a heavy mountain on his back",8:"a young woman listening by lamplight",
+9:"a hand writing secretly by candlelight",10:"an ancient Roman city with temples and columns",11:"a lone figure stepping into a quiet inner garden",12:"three lanterns on a dark path",13:"a sunrise over a Roman military camp",
+14:"a shadow looming over a person",15:"a moon over a tent at night",16:"a lantern glowing by a window",17:"a single mountain peak above the clouds",18:"a Roman emperor's laurel wreath on a marble table",19:"a map of a vast ancient empire",
+20:"a Roman emperor on horseback before his legions",21:"dark clouds over an ancient city",22:"soldiers marching through a snowy forest and sick people in a city",23:"Roman military tents by a cold river in winter",24:"a tent at night with candlelight inside",
+25:"a closed notebook on a camp table",26:"a man writing alone in a tent by an oil lamp",27:"a young woman holding a diary",28:"an old book titled with Greek letters",29:"Greek handwriting on old parchment",
+30:"a crown set aside next to an open notebook",31:"a man taking a deep breath to calm his anger",32:"a man scolding himself in a mirror",33:"purple dye dripping into water",34:"a man in a toga holding onto a pillar in the wind",
+35:"Greek stoic philosophers talking under a painted porch",36:"columns of an ancient porch",37:"two baskets, one full of stones one with a small flame",38:"hands cupping a small flame",39:"dawn light entering a Roman tent",40:"a man waking up at dawn",
+41:"silhouettes of rude, proud and ungrateful people in a crowd",42:"a young woman frowning thoughtfully",43:"an open notebook with a pen",44:"a man reading his own writing",45:"many different people walking in a market",46:"a man standing calm while others shout",
+47:"a person opening an umbrella before the rain",48:"a person walking calmly in the rain",49:"a person upset that the world does not obey",50:"a person standing firm while rude words pass by",51:"a man turning away calmly from an angry crowd",
+52:"a lantern glowing on a doorstep",53:"lanterns floating to many houses at dawn",54:"a tangled thread",55:"rain falling on a window and a person's worried reflection",56:"a hand erasing chalk writing",57:"a tired woman sitting on stairs",
+58:"a battlefield in the mist",59:"small graves under a tree, a grieving father",60:"a person carrying pain with dignity",61:"one stone and many words written around it",62:"rain on a window, a person sighing",63:"words floating away from the rain",
+64:"an office desk and a short message",65:"a dark thought cloud over a person's head",66:"a Korean folding screen of sun, moon and five peaks in moonlight",67:"the sun and moon circling above five peaks",68:"mountain peaks rising inside a person's chest",
+69:"weather changing over a calm mountain",70:"a countryside, a seaside and a mountain retreat",71:"a quiet garden inside a person's heart",72:"a man looking at the stars from a tent",73:"footprints fading in the sand",74:"a young woman looking sad",
+75:"a bird released from a cage",76:"statues of forgotten generals and kings covered in moss",77:"names fading on old stone",78:"words dissolving into dust",79:"a person holding a cup of tea gently in the morning",80:"hands doing one simple task carefully",
+81:"a person sitting cross-legged with eyes closed",82:"a storm inside a glass",83:"two piles, one of facts and one of stories",84:"a pile of tangled stories",85:"leaves floating on a river",86:"a calm river carrying leaves away",
+87:"five mountain peaks in the night",88:"the moon rising over five peaks",89:"a calm heart glowing in the dark",90:"eyes opening at dawn",91:"a person waking up at sunrise",92:"a person standing on a mountain at dawn",
+93:"a lonely hedgehog in the snow",94:"an hourglass with sand running",95:"a hand helping another person up",96:"a moonlit palace roof",97:"a full moon over five mountain peaks"}
+T={2:["조선 왕실","일월오봉도"],10:["121–180","마르쿠스 아우렐리우스"],18:["서기 161년","로마 황제 즉위"],23:["","도나우강 전선"],28:["그리스어 원제 ‘자기 자신에게’","명상록"],
+35:["","스토아 철학"],39:["첫 번째 비밀","아침의 다짐"],54:["두 번째 비밀","판단"],72:["세 번째 비밀","모든 것은 지나간다"]}
+EF={15:S,23:N,22:N,24:X,26:X,47:C,48:C,55:C,62:C,72:S,87:S,88:S,96:S,97:S,81:X,93:N}
+P={k:A(v,EF.get(k,E),T.get(k)) for k,v in L.items()}
