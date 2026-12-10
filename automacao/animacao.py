@@ -251,6 +251,10 @@ def texto_png(linhas, destino, faixas=True):
     im = Image.new("RGBA", (LARGURA, ALTURA))
     d = ImageDraw.Draw(im)
     f1, f2 = config.fonte_texto(28, True), config.fonte_texto(70, True)
+    if any("\uac00" <= ch <= "\ud7a3" for ch in f"{pequena}{grande}"):  # coreano: fontes com hangul (OFL)
+        from PIL import ImageFont
+        f1 = ImageFont.truetype(str(config.PASTA_FONTES / "NanumGothic-ExtraBold.ttf"), 30)
+        f2 = ImageFont.truetype(str(config.PASTA_FONTES / "NanumMyeongjo-ExtraBold.ttf"), 74)
     base_y = ALTURA - (FAIXA_CINEMA + 60 if faixas else 290)  # sem faixas: acima da legenda (que ocupa ~840-1035)
     x = 96
     if grande:

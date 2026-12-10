@@ -298,7 +298,7 @@ def cmd_voz(a):
     destino = Path(a.saida) if a.saida else origem.with_name("narracao_usuario.mp3")
     narracao.narrar_texto(origem.read_text(encoding="utf-8-sig"), destino, a.voz or perfil["voz"],
                           a.velocidade or perfil["velocidade"], a.tom or perfil.get("tom", "+0Hz"),
-                          a.eq or perfil.get("eq"))
+                          a.eq or perfil.get("eq"), perfil.get("papeis"))
 
 
 def cmd_musica(a):

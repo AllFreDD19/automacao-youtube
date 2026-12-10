@@ -196,10 +196,33 @@ def _tempo_srt(seg):
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
+# Gradações de cor do vídeo inteiro (campo "grade" do roteiro.json). Pensadas para a psicologia das cores e, no
+# canal coreano, para as 5 cores tradicionais (오방색): azul/청 (calma, começo, primavera), vermelho/적 (paixão,
+# urgência), amarelo/황 (centro, sabedoria, outono), branco/백 (pureza, luto, clareza), preto/흑 (mistério, noite).
+GRADES = {
+    "noite_azul": "colorbalance=rs=-0.06:gs=-0.01:bs=0.08:rm=-0.04:bm=0.05:rh=-0.02:bh=0.03,eq=saturation=0.85:contrast=1.05",
+    "teal_laranja": "colorbalance=rs=-0.08:gs=0.02:bs=0.10:rh=0.08:gh=0.02:bh=-0.07,eq=saturation=1.05:contrast=1.06",
+    "ouro_outono": "colorbalance=rs=0.06:gs=0.03:bs=-0.07:rm=0.05:gm=0.02:bm=-0.05,eq=saturation=0.95:gamma=0.98",
+    "jade": "colorbalance=rs=-0.05:gs=0.05:bs=0.01:gm=0.04:bm=0.02,eq=saturation=0.9:contrast=1.03",
+    "carmim": "colorbalance=rs=0.08:gs=-0.03:bs=-0.03:rm=0.06:gm=-0.02,eq=saturation=1.05:contrast=1.08",
+    "tinta": "hue=s=0.25,colorbalance=rs=0.03:gs=0.02:bs=-0.03,eq=contrast=1.1:gamma=0.97",
+    "branco_luto": "eq=saturation=0.6:brightness=0.03:contrast=0.95,colorbalance=bs=0.03:bh=0.02",
+}
+
+
 def gerar_legendas(roteiro, destino, palavras_por_bloco=6):
-    """Divide a narração em blocos curtos e distribui o tempo pelo tamanho de cada bloco."""
+    """Divide a narração em blocos curtos e distribui o tempo pelo tamanho de cada bloco.
+
+    roteiro["legenda"]: "tudo" (padrão) ou "intro_fim" (canal coreano, pedido do dono em 2026-12-10: legenda só na
+    abertura e no encerramento, mais as cenas com "legenda": true, ex.: quando aparece um termo pouco conhecido)."""
+    modo = roteiro.get("legenda", "tudo")
+    total = sum(c["duracao"] + PAUSA for c in roteiro["cenas"])
+    abre, fecha = roteiro.get("legenda_abertura", 45), roteiro.get("legenda_encerramento", 40)
     blocos, inicio_cena = [], 0.0
     for cena in roteiro["cenas"]:
+        if modo == "intro_fim" and not cena.get("legenda") and abre <= inicio_cena <= total - fecha - cena["duracao"]:
+            inicio_cena += cena["duracao"] + PAUSA
+            continue
         palavras = cena["narracao"].split()
         tempos = cena.get("tempos")
         if tempos and len(tempos) == len(palavras):
@@ -325,9 +348,12 @@ def editar(roteiro, pasta_projeto, nome_saida="video_final.mp4"):
         # Faixas pretas em cima e embaixo; a legenda passa a ficar dentro da faixa de baixo, como no cinema
         filtros_v.append(f"drawbox=x=0:y=0:w=iw:h={animacao.FAIXA_CINEMA}:color=black:t=fill,"
                          f"drawbox=x=0:y=ih-{animacao.FAIXA_CINEMA}:w=iw:h={animacao.FAIXA_CINEMA}:color=black:t=fill")
-    if config.LEGENDAS:
+    if roteiro.get("grade") in GRADES:  # gradação de cor do vídeo (psicologia das cores; canal coreano: 오방색)
+        filtros_v.insert(0, GRADES[roteiro["grade"]])
+    if config.LEGENDAS and roteiro.get("legenda") != "nenhuma":
         margem, tamanho = (10, 17) if faixas else (45, 20)
-        estilo = (f"FontName=Arial,FontSize={tamanho},Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
+        fonte = roteiro.get("fonte_legenda") or ("NanumGothic" if roteiro.get("idioma_codigo") == "ko" else "Arial")
+        estilo = (f"FontName={fonte},FontSize={tamanho},Bold=1,PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
                   f"BorderStyle=1,Outline=2,Shadow=1,MarginV={margem}")
         filtros_v.append(f"subtitles=legendas.srt:force_style='{estilo}'")
     if filtros_v:
@@ -339,7 +365,8 @@ def editar(roteiro, pasta_projeto, nome_saida="video_final.mp4"):
         print(f"  música de fundo: {', '.join(f.stem for f in dict.fromkeys(faixas_musica))}")
         for f in faixas_musica:
             entradas += ["-i", str(f)]
-        filtros.append(musica.filtro_mistura(len(faixas_musica), 1, duracao))
+        filtros.append(musica.filtro_mistura(len(faixas_musica), 1, duracao, roteiro.get("canal"),
+                                             roteiro.get("arco_musica")))
         mapa_audio = "[a]"
 
     print("  renderizando vídeo final (legendas + música)...")

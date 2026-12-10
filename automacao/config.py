@@ -98,6 +98,12 @@ VOZES_CANAIS = {
     "imperios": {"voz": "fr-FR-RemyMultilingualNeural", "velocidade": "-9%"},
     # provisória até o dono escolher a voz grave do canal
     "jogos": {"voz": "pt-BR-AntonioNeural", "velocidade": "+0%"},
+    # Canal coreano de filosofia (2026-12-10, o dono gostou da ideia de duas vozes): narrador grave e lento +
+    # a ouvinte que pergunta ([청취자]) + a voz do filósofo lendo as citações ([철학자]), como os depoimentos do
+    # vídeo de referência (teaser T1 x JDG). Marcadores no início do parágrafo; "[쉼 4]" = 4 s só de música.
+    "coreano": {"voz": "ko-KR-InJoonNeural", "velocidade": "-8%", "tom": "-2Hz",
+                "papeis": {"청취자": {"voz": "ko-KR-SunHiNeural", "velocidade": "+0%", "tom": "+0Hz"},
+                           "철학자": {"voz": "ko-KR-HyunsuMultilingualNeural", "velocidade": "+0%", "tom": "+0Hz"}}},
 }
 VOZ_VELOCIDADE = _env("VOZ_VELOCIDADE", "+5%")
 
@@ -116,7 +122,11 @@ USER_AGENT = "AutomacaoYoutube/1.1 (https://github.com/AllFreDD19/automacao-yout
 # Música de fundo baixa (0,10 ≈ -20 dB) e ainda abaixada sob a voz (ducking): só preenche os silêncios.
 MUSICA_VOLUME = float(_env("MUSICA_VOLUME", "0.10"))
 # Clima da música padrão de cada canal (pasta musicas/<clima>/); o roteiro.json pode trocar com "tom_musica"
-MUSICA_CANAIS = {"imperios": "tenso", "le-disciple": "sereno"}
+MUSICA_CANAIS = {"imperios": "tenso", "le-disciple": "sereno", "coreano": "piano"}
+# Mistura música x voz por canal. Padrão: música de fundo baixa (0,10) e abaixada sob a voz (ducking forte).
+# Canal coreano (referência do dono, 2026-12-10): música PRESENTE, só ~4-8 dB abaixo da voz, ducking leve, e um
+# arco que cresce até a revelação e cai no fim; a voz "respira" junto com ela (parágrafos [쉼 N]).
+MISTURA_CANAIS = {"coreano": {"volume": 0.32, "ratio": 2.2, "threshold": 0.05, "release": 1400, "alvo_lufs": -15}}
 # Canais com faixas pretas de cinema (2,39:1) e texto no canto (estilo motion design aprovado em 2026-11-20)
 CINEMA_CANAIS = set()  # dono, 2026-11-28: tela cheia 16:9 padrão do YouTube, sem faixas pretas
 LEGENDAS = _env("LEGENDAS", "sim").lower() in ("sim", "s", "true", "1")

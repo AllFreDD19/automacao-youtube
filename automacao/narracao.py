@@ -169,39 +169,72 @@ def listar_vozes():
     return [v for v in vozes if v["Locale"].startswith("pt-")]
 
 
-def narrar_texto(texto, destino, voz, velocidade="+0%", tom="+0Hz", eq=None):
+def narrar_texto(texto, destino, voz, velocidade="+0%", tom="+0Hz", eq=None, papeis=None):
     """Narra um texto inteiro num arquivo só (substitui o Clipchamp). Parágrafos separados por linha em branco viram
-    blocos narrados um a um (se um falhar, só ele é refeito) e são juntados com uma pausa curta, como no Clipchamp."""
+    blocos narrados um a um (se um falhar, só ele é refeito) e são juntados com uma pausa curta, como no Clipchamp.
+
+    Várias vozes (canal coreano, 2026-12-10): um parágrafo que começa com "[papel]" é narrado pela voz desse papel
+    em `papeis` ({"청취자": {"voz": ..., "velocidade": ..., "tom": ...}}); sem marcador, a voz principal.
+    Respiro só de música: um parágrafo "[쉼 4]" (ou "[pausa 4]") vira 4 s de silêncio na narração."""
     from pathlib import Path
     destino = Path(destino)
+    papeis = papeis or {}
     blocos = [b.strip() for b in re.split(r"\n\s*\n", texto) if b.strip()]
     pasta = destino.parent / f"_{destino.stem}_blocos"
     pasta.mkdir(parents=True, exist_ok=True)
-    # o nome leva um hash do texto e da voz: blocos de uma rodada interrompida só são reaproveitados se o texto for
-    # o mesmo (em 2026-11-29 o roteiro ampliado reaproveitou blocos velhos pelo número e o áudio perdeu parágrafos)
     import hashlib
-    chave = lambda b: hashlib.sha1(f"{voz}|{velocidade}|{tom}|{b}".encode()).hexdigest()[:10]
-    tarefas = [(b, pasta / f"bloco_{i:03d}_{chave(b)}.mp3") for i, b in enumerate(blocos, 1)]
+    itens = []  # (tipo, texto ou segundos, destino, voz, velocidade, tom)
+    for i, b in enumerate(blocos, 1):
+        m = re.match(r"^\[([^\]]+)\]\s*", b)
+        marcador = m.group(1).strip() if m else None
+        if marcador and re.match(r"^(쉼|pausa)\s*[\d.]+$", marcador):
+            seg = float(re.findall(r"[\d.]+", marcador)[0])
+            itens.append(("pausa", seg, pasta / f"silencio_{seg:.2f}.mp3", None, None, None))
+            continue
+        perfil = papeis.get(marcador, {}) if marcador else {}
+        corpo = b[m.end():].strip() if m else b
+        v, vel, t = perfil.get("voz", voz), perfil.get("velocidade", velocidade), perfil.get("tom", tom)
+        chave = hashlib.sha1(f"{v}|{vel}|{t}|{corpo}".encode()).hexdigest()[:10]
+        itens.append(("fala", corpo, pasta / f"bloco_{i:03d}_{chave}.mp3", v, vel, t))
+    validos = {d for tipo, _, d, *_ in itens}
     for velho in pasta.glob("bloco_*.mp3"):
-        if velho not in {d for _, d in tarefas}:
+        if velho not in validos:
             velho.unlink()
-    faltam = [(b, d) for b, d in tarefas if not d.exists() or d.stat().st_size == 0]
-    print(f"  {len(blocos)} bloco(s), {len(texto):,} caracteres, voz {voz} ({velocidade}, tom {tom}, eq {eq or '-'})")
+    falas = [x for x in itens if x[0] == "fala"]
+    nvozes = sorted({x[3] for x in falas})
+    print(f"  {len(blocos)} bloco(s), {len(texto):,} caracteres, voz {', '.join(nvozes)} ({velocidade}, tom {tom}, eq {eq or '-'})")
+
+    def narrar(lista, paralelo):
+        grupos = {}
+        for _, corpo, d, v, vel, t in lista:
+            grupos.setdefault((v, vel, t), []).append((corpo, d))
+        for (v, vel, t), tarefas in grupos.items():
+            asyncio.run(_narrar_todas(tarefas, v, vel, paralelo, t))
+
+    faltam = [x for x in falas if not x[2].exists() or x[2].stat().st_size == 0]
     if faltam:
-        asyncio.run(_narrar_todas(faltam, voz, velocidade, 4, tom))
+        narrar(faltam, 4)
     # 2026-12-05: a voz online às vezes devolve um bloco CORTADO (status ok, áudio curto): o vídeo nuclear perdeu dois
     # parágrafos e metade de um CTA. Fala normal tem 15-18 caracteres por segundo; acima de 26 o bloco está incompleto.
+    # (coreano: ~6-8 sílabas por segundo; o limite de 26 também pega bloco vazio)
     for tentativa in range(3):
         ruins = []
-        for b, d in tarefas:
+        for x in falas:
+            d = x[2]
             dur = duracao_audio(d) if d.exists() and d.stat().st_size else 0
-            if not dur or len(b) / dur > 26:
-                ruins.append((b, d))
+            if not dur or len(x[1]) / dur > 26:
+                ruins.append(x)
                 d.unlink(missing_ok=True)
         if not ruins:
             break
         print(f"  {len(ruins)} bloco(s) cortado(s) ou vazio(s): narrando de novo (tentativa {tentativa + 1})")
-        asyncio.run(_narrar_todas(ruins, voz, velocidade, 2, tom))
+        narrar(ruins, 2)
+    for tipo, seg, d, *_ in itens:
+        if tipo == "pausa" and not d.exists():
+            subprocess.run([config.ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+                            "anullsrc=r=24000:cl=mono", "-t", f"{seg:.2f}", "-b:a", "48k", str(d)], check=True)
+    tarefas = [(None, d) for _, _, d, *_ in itens]
+    sequencia = list(itens)
     pausa = pasta / "pausa.mp3"
     if not pausa.exists():
         subprocess.run([config.ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i",
@@ -214,6 +247,16 @@ def narrar_texto(texto, destino, voz, velocidade="+0%", tom="+0Hz", eq=None):
     filtro = ["-af", EQ_VOZ[eq]] if eq in EQ_VOZ else []
     subprocess.run([config.ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lista),
                     *filtro, "-ar", "48000", "-ac", "2", "-b:a", "192k", str(destino)], check=True)
+    # mapa de tempos dos blocos (canal coreano: as cenas saem daqui, sem Whisper; ver modelos/nuvem/alinhar_blocos.py)
+    import json
+    t, mapa = 0.0, []
+    for k, (tipo, corpo, d, *_) in enumerate(sequencia, 1):
+        dur = duracao_audio(d)
+        mapa.append({"bloco": k, "tipo": tipo, "texto": corpo if tipo == "fala" else None,
+                     "ini": round(t, 3), "fim": round(t + dur, 3)})
+        t += dur + (0.45 if k < len(sequencia) else 0)
+    destino.with_name(destino.stem + "_blocos.json").write_text(json.dumps(mapa, ensure_ascii=False, indent=1),
+                                                                encoding="utf-8")
     for x in pasta.iterdir():
         x.unlink()
     pasta.rmdir()
