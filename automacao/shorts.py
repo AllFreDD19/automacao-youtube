@@ -110,10 +110,12 @@ def gerar(pasta, de, ate, gancho, nome=None):
     junto = tmp / "junto.mp4"
     _ff(["-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(junto)])
 
-    srt = tmp / "leg.srt"
-    srt.write_text("".join(f"{n}\n{_srt_tempo(a)} --> {_srt_tempo(b)}\n{t.upper()}\n\n"
-                           for n, (a, b, t) in enumerate(legendas, 1)), encoding="utf-8")
     ko = canal == "coreano"  # canal coreano: fontes com hangul (Black Han Sans no gancho, NanumGothic na legenda)
+    # coreano: o libass quebra a linha entre sílabas (쇼펜하우/어는); quebrar à mão só nos espaços
+    srt = tmp / "leg.srt"
+    srt.write_text("".join(f"{n}\n{_srt_tempo(a)} --> {_srt_tempo(b)}\n"
+                           f"{chr(10).join(_quebra(t, 8)) if ko else t.upper()}\n\n"
+                           for n, (a, b, t) in enumerate(legendas, 1)), encoding="utf-8")
     fonte = str(config.PASTA_FONTES / "BlackHanSans-Regular.ttf") if ko else FONTE
     largura = 9 if ko else 16
     estilo = (f"FontName={'NanumGothic' if ko else 'Anton'},FontSize=26,PrimaryColour=&H0000FFFF,OutlineColour=&H00000000,"
