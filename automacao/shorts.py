@@ -18,7 +18,8 @@ from automacao import config
 L, A, FPS = 1080, 1920, 30
 ALT_FRENTE = 810  # imagem do centro em 4:3 (recorte do meio da cena 16:9): maior na tela do celular
 FONTE = str(config.PASTA_FONTES / "Anton-Regular.ttf")
-CTA = {"le-disciple": "VIDÉO COMPLÈTE SUR LA CHAÎNE", "imperios": "VIDEO COMPLETO EN EL CANAL"}
+CTA = {"le-disciple": "VIDÉO COMPLÈTE SUR LA CHAÎNE", "imperios": "VIDEO COMPLETO EN EL CANAL",
+       "coreano": "전체 영상은 채널에서"}
 
 
 def _dur(f):
@@ -112,15 +113,18 @@ def gerar(pasta, de, ate, gancho, nome=None):
     srt = tmp / "leg.srt"
     srt.write_text("".join(f"{n}\n{_srt_tempo(a)} --> {_srt_tempo(b)}\n{t.upper()}\n\n"
                            for n, (a, b, t) in enumerate(legendas, 1)), encoding="utf-8")
-    estilo = ("FontName=Anton,FontSize=26,PrimaryColour=&H0000FFFF,OutlineColour=&H00000000,BorderStyle=1,"
-              "Outline=3,Shadow=1,Alignment=2,MarginV=78")
+    ko = canal == "coreano"  # canal coreano: fontes com hangul (Black Han Sans no gancho, NanumGothic na legenda)
+    fonte = str(config.PASTA_FONTES / "BlackHanSans-Regular.ttf") if ko else FONTE
+    largura = 9 if ko else 16
+    estilo = (f"FontName={'NanumGothic' if ko else 'Anton'},FontSize=26,PrimaryColour=&H0000FFFF,OutlineColour=&H00000000,"
+              "BorderStyle=1,Outline=3,Shadow=1,Alignment=2,MarginV=78")
     total = t0
     txt = []
-    for j, linha in enumerate(_quebra(gancho.upper(), 16)):
-        txt.append(f"drawtext=fontfile='{FONTE}':text='{_esc(linha)}':fontsize=96:fontcolor=white:borderw=8:"
+    for j, linha in enumerate(_quebra(gancho.upper(), largura)):
+        txt.append(f"drawtext=fontfile='{fonte}':text='{_esc(linha)}':fontsize=96:fontcolor=white:borderw=8:"
                    f"bordercolor=black:x=(w-text_w)/2:y={170 + j * 120}:enable='lt(t,3.5)'")
-    for j, linha in enumerate(_quebra(CTA.get(canal, CTA["imperios"]), 16)):
-        txt.append(f"drawtext=fontfile='{FONTE}':text='{_esc(linha)}':fontsize=84:fontcolor=yellow:borderw=7:"
+    for j, linha in enumerate(_quebra(CTA.get(canal, CTA["imperios"]), largura)):
+        txt.append(f"drawtext=fontfile='{fonte}':text='{_esc(linha)}':fontsize=84:fontcolor=yellow:borderw=7:"
                    f"bordercolor=black:x=(w-text_w)/2:y={230 + j * 110}:enable='gt(t,{total - 2.5:.2f})'")
     vf = f"subtitles={srt.name}:fontsdir={config.PASTA_FONTES}:force_style='{estilo}'," + ",".join(txt)
 

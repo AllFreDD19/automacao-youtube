@@ -16,6 +16,7 @@ inteira sobre um fundo desfocado dela mesma). saida.json = {cena: crédito}. Rev
 """
 import io
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -178,6 +179,8 @@ def acervo(pasta, termos, maximo=4):
     for q in termos:
         achados = 0
         for nome, fonte in (("cma", _cma_varios), ("aic", _aic), ("smk", _smk), ("rijks", _rijks), ("met", _met), ("wellcome", _wellcome), ("loc", _loc)):
+            if nome in os.environ.get("MUSEUS_SEM", "").split(","):  # fonte fora do ar (ex.: MUSEUS_SEM=smk)
+                continue
             try:
                 cands = fonte(q, maximo) if fonte in (_cma_varios, _aic, _smk, _rijks) else _lista(fonte, q, 1)
             except (requests.RequestException, ValueError, KeyError) as e:
@@ -218,9 +221,10 @@ def _folha(pasta, itens, por=24):
         destino = pasta / f"museus_folha_{k // por + 1}.jpg"; folha.save(destino, quality=88); print("folha:", destino)
 
 
-def usar(pasta, escolhas):
+def usar(pasta, escolhas, de=None):
+    """de: outra pasta com o acervo (ex.: projetos/coreano-acervo-arte, os acervos fixos do canal coreano)."""
     pasta = Path(pasta)
-    itens = {it["n"]: it for it in json.loads((pasta / "museus_acervo.json").read_text(encoding="utf-8"))}
+    itens = {it["n"]: it for it in json.loads((Path(de or pasta) / "museus_acervo.json").read_text(encoding="utf-8"))}
     rot = json.loads((pasta / "roteiro.json").read_text(encoding="utf-8"))
     cenas = {str(c["id"]): c for c in rot["cenas"]}
     (pasta / "visuais").mkdir(exist_ok=True)
@@ -282,7 +286,7 @@ if __name__ == "__main__":
         acervo(sys.argv[2], termos, next((int(t[6:]) for t in sys.argv[3:] if t.startswith("--max=")), 4))
         sys.exit()
     if sys.argv[1] == "usar":
-        usar(sys.argv[2], json.loads(sys.argv[3])); sys.exit()
+        usar(sys.argv[2], json.loads(sys.argv[3]), next((a[5:] for a in sys.argv[4:] if a.startswith("--de=")), None)); sys.exit()
     pasta, pedidos, saida = sys.argv[1], json.loads(sys.argv[2]), sys.argv[3]
     json.dump(buscar(pasta, pedidos), open(saida, "w"), ensure_ascii=False)
     print("FIM")

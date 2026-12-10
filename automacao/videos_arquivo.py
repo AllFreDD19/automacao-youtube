@@ -220,9 +220,10 @@ def _folhas(pasta, itens, por=8):
         print("folha:", destino)
 
 
-def usar(pasta, escolhas):
+def usar(pasta, escolhas, de=None):
+    """de: outra pasta com o acervo (ex.: projetos/coreano-acervo-arte, os acervos fixos do canal coreano)."""
     pasta = Path(pasta)
-    itens = {it["n"]: it for it in json.loads((pasta / "videos_acervo.json").read_text(encoding="utf-8"))}
+    itens = {it["n"]: it for it in json.loads((Path(de or pasta) / "videos_acervo.json").read_text(encoding="utf-8"))}
     rot = json.loads((pasta / "roteiro.json").read_text(encoding="utf-8"))
     cenas = {str(c["id"]): c for c in rot["cenas"]}
     (pasta / "visuais").mkdir(exist_ok=True)
@@ -252,7 +253,7 @@ if __name__ == "__main__":
     if len(sys.argv) >= 4 and sys.argv[1] == "acervo":
         termos = [t for t in sys.argv[3:] if not t.startswith("--max=")]
         acervo(sys.argv[2], termos, next((int(t[6:]) for t in sys.argv[3:] if t.startswith("--max=")), 4))
-    elif len(sys.argv) == 4 and sys.argv[1] == "usar":
-        usar(sys.argv[2], json.loads(sys.argv[3]))
+    elif len(sys.argv) >= 4 and sys.argv[1] == "usar":
+        usar(sys.argv[2], json.loads(sys.argv[3]), next((a[5:] for a in sys.argv[4:] if a.startswith("--de=")), None))
     else:
         print(__doc__)

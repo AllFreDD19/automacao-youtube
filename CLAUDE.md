@@ -129,6 +129,31 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   das do canal (urso grande de um lado, título colorido com contorno branco do outro), título + 3 alternativas, descrição.
 - Meta: 1.000 inscritos.
 
+### 밤의 철학자 — canal coreano de filosofia (nome provisório; @handle e ID: [preencher]; ainda não criado)
+- Pedido do dono (2026-12-10): canal em coreano, filosofia para adultos (30-50 anos), com DUAS ou mais vozes e
+  "harmonia entre música e voz" como no vídeo de referência (teaser da Riot T1 x JDG, Worlds 2023: narrador +
+  depoimentos, frases curtas, respiros só de música, música presente em arco, cortes rápidos no clímax).
+  Plano completo (nomes, descrição, cores, série e ordem de postagem): `canal_coreano/PLANO.md`.
+- Idioma: coreano. Vozes (`config.VOZES_CANAIS["coreano"]`): narrador InJoon -8%; `[청취자]` ouvinte SunHi (perguntas
+  curtas); `[철학자]` Hyunsu (citações). `[쉼 N]` = N s só de música. Velocidade: ~230 sílabas/min (15 min ≈ 3.100
+  sílabas + ~40 s de respiros).
+- Formato: 5 partes (## 1..5) com abertura por METÁFORA da cultura coreana (달항아리, 일월오봉도, 산수화...), 3 a 5
+  perguntas da ouvinte, 4 a 6 citações, 3 revelações, 3 CTAs naturais, pequena meditação no fim. Sem personagem
+  visual (o dono preferiu as duas vozes); thumbs com retrato real do filósofo ou o objeto da metáfora.
+- Ferramenta: `modelos/nuvem/prep_ko.py <pasta> <titulo> <secoes|...> [grade] [paleta] [climas]` → `rodar voz coreano
+  para_gravar.txt` → `modelos/nuvem/alinhar_blocos.py <pasta>` (SEM Whisper, ~10 s) → plano visual → `editar`.
+  Música: `config.MISTURA_CANAIS["coreano"]` (presente, ducking leve, arco, -15 LUFS) e `climas_musica` por partes
+  (oriente, piano, ascensao, noite). Legenda: `"legenda": "intro_fim"` (+ `"legenda": true` nas cenas de termos).
+  Cor: `"grade"` (noite_azul, jade, ouro_outono, carmim, branco_luto, tinta, teal_laranja) pelo 오방색.
+  Animações em pintura a tinta coreana: paletas `tinta_noite|tinta_jade|tinta_ouro|tinta_carmim|tinta_branco`.
+  Thumbs: `canal_coreano/thumb_ko.py` (Black Han Sans, selo vermelho 낙관, cor por vídeo). Identidade:
+  `canal_coreano/identidade.py` (selo, perfil com o 달항아리, banner com biombo coreano).
+- Acervos prontos (não depender de Commons/Openverse no dia): `projetos/coreano-acervo-arte` (arte coreana, chinesa,
+  japonesa), `coreano-acervo-filosofos`, `coreano-acervo-videos` (108 vídeos Coverr); usar com
+  `museus usar <pasta> '{...}' --de=projetos/coreano-acervo-arte` e `videos_arquivo usar ... --de=...`.
+- Revisão por nativo recomendada nos primeiros vídeos e nos títulos (o dono não lê coreano).
+- Meta: 1.000 inscritos; 1 vídeo longo por dia + 2 Shorts.
+
 ### Modelo para canal novo
 ```
 ### <Nome> (<@handle>, ID <UC...>)

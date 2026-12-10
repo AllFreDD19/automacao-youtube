@@ -59,9 +59,30 @@ PALETAS = {
     "epico": {"cores": "burnished gold, bronze and deep black", "sombra": (8, 6, 4), "meio": (120, 82, 30),
               "luz": (255, 222, 150), "efeito": "brasas"},
 }
+# Canal coreano (2026-12-10): pintura a tinta coreana (수묵화) sobre papel 한지, uma paleta por vídeo pelas 5 cores
+# tradicionais (오방색) + psicologia das cores. Mapa de cores mais leve (a tinta já é quase monocromática).
+ESTILO_TINTA = (", traditional Korean ink wash painting (sumukhwa), expressive brush strokes on textured hanji paper, "
+                "generous empty space, soft misty layers, minimal, {cores}, no text, no letters, no signature")
+PALETAS.update({
+    # 흑/청: noite, introspecção, mistério calmo
+    "tinta_noite": {"cores": "black ink with deep indigo blue washes and pale moonlight", "sombra": (8, 12, 24),
+                    "meio": (52, 70, 104), "luz": (232, 226, 210), "efeito": "estrelas", "estilo": ESTILO_TINTA},
+    # 녹: natureza, harmonia, Tao
+    "tinta_jade": {"cores": "black ink with soft jade green washes", "sombra": (14, 22, 18), "meio": (72, 112, 92),
+                   "luz": (236, 234, 220), "efeito": "poeira", "estilo": ESTILO_TINTA},
+    # 황: centro, sabedoria, outono, nostalgia
+    "tinta_ouro": {"cores": "black ink with warm ochre and gold washes on aged paper", "sombra": (26, 20, 12),
+                   "meio": (140, 108, 60), "luz": (244, 232, 204), "efeito": "poeira", "estilo": ESTILO_TINTA},
+    # 적: paixão, coragem, conflito (Nietzsche)
+    "tinta_carmim": {"cores": "black ink with vermilion red accents", "sombra": (20, 10, 10), "meio": (130, 50, 40),
+                     "luz": (240, 226, 210), "efeito": "brasas", "estilo": ESTILO_TINTA},
+    # 백: luto, despedida, pureza
+    "tinta_branco": {"cores": "pale grey ink on white hanji, very light washes", "sombra": (40, 40, 42),
+                     "meio": (150, 150, 148), "luz": (246, 244, 238), "efeito": "neve", "estilo": ESTILO_TINTA},
+})
 PREFIXO = ("Minimalist flat 2D vector illustration, paper-cut silhouette art: dark flat foreground silhouettes "
            "against a softly glowing gradient background, backlit, no realistic details: ")
-PALETAS_CANAIS = {"imperios": "epico", "le-disciple": "reflexao"}  # quando o roteiro não escolhe
+PALETAS_CANAIS = {"imperios": "epico", "le-disciple": "reflexao", "coreano": "tinta_noite"}  # quando o roteiro não escolhe
 # Estilo CURTO e DEPOIS do assunto (teste de 2026-11-29): com o PREFIXO longo na frente, os geradores perdiam o
 # assunto (AI Horde devolvia fundos vazios e até óculos escuros; o Pollinations, formas abstratas). Com o assunto
 # primeiro, os dois desenharam a cena pedida no mesmo estilo de silhueta recortada contra a luz.
@@ -70,7 +91,8 @@ ESTILO_CURTO = (", paper-cut silhouette art, flat dark silhouettes backlit again
 
 
 def texto_prompt(prompt, paleta):
-    return prompt.rstrip(". ") + ESTILO_CURTO.format(cores=PALETAS[paleta]["cores"])
+    p = PALETAS[paleta]
+    return prompt.rstrip(". ") + p.get("estilo", ESTILO_CURTO).format(cores=p["cores"])
 MISTURA_PALETA = 0.55
 
 

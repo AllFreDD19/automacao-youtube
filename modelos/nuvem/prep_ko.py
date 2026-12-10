@@ -11,7 +11,7 @@ paleta = sys.argv[5] if len(sys.argv) > 5 else "reflexao"
 climas = sys.argv[6].split(",") if len(sys.argv) > 6 else ["oriente", "piano", "piano", "ascensao", "piano"]
 t = open(f'{P}/roteiro_completo.txt', encoding='utf-8').read()
 caps = [c.strip() for c in re.split(r'^## \d+\s*$', t, flags=re.M)[1:]]
-SPM = 330  # sílabas (hangul + outros caracteres) por minuto, a confirmar
+SPM = 230  # sílabas por minuto da voz InJoon -8% (medido em 2026-12-10, com as pausas curtas)
 limpo = lambda x: re.sub(r'^\[[^\]]+\]\s*', '', x)
 pausas = sum(float(n) for n in re.findall(r'^\[(?:쉼|pausa)\s*([\d.]+)\]\s*$', t, flags=re.M))
 sil = sum(len(re.sub(r'\s', '', limpo(p))) for c in caps for p in c.split('\n\n') if not re.match(r'^\[(쉼|pausa)', p))
