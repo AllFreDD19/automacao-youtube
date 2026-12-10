@@ -106,3 +106,25 @@ Gargalos medidos e como ficam:
 Total: ~8-9 h de máquina para 8 vídeos, com as filas em paralelo. Acervos prontos do canal coreano:
 `projetos/coreano-acervo-arte` (arte coreana, chinesa e japonesa), `coreano-acervo-filosofos` (retratos e bustos),
 `coreano-acervo-videos` (108 vídeos de natureza, chuva, lua, névoa, cidade à noite, chá, velas).
+
+## 8. Produção (2026-12-10)
+Seis primeiros vídeos da série com roteiro, 3 vozes, plano visual, fotos/vídeos reais, meta (título, 3 alternativos,
+descrição com 6 hashtags, tags, fontes, 2 Shorts) e 3 thumbs cada:
+| Dia | Pasta | Duração | Cor (grade / paleta) | Abertura |
+|---|---|---|---|---|
+| 1 | `projetos/coreano-schopenhauer-1` | 13:04 | noite_azul / tinta_noite | 달항아리 |
+| 2 | `projetos/coreano-laozi` | 11:08 | jade / tinta_jade | 낙숫물 (처마) |
+| 3 | `projetos/coreano-schopenhauer-2` | 11:12 | branco_luto / tinta_branco | 하회탈 (máscara Joseon real, Cleveland) |
+| 4 | `projetos/coreano-marco` | 10:33 | ouro_outono / tinta_ouro | 일월오봉도 |
+| 5 | `projetos/coreano-schopenhauer-3` | 10:43 | noite_azul / tinta_noite | 세한도 (foto real do Commons) |
+| 6 | `projetos/coreano-zhuangzi` | 10:34 | jade / tinta_jade | 화접도 (borboletas) |
+Planos visuais: `modelos/nuvem/planos/plano_ko1..ko6.py`. Cerca de 35-45% das cenas são obras/vídeos reais dos acervos.
+
+Lições:
+- Animações são o gargalo (~300 para 5 vídeos). A Pollinations caiu para ~1 imagem a cada 5 min e o AI Horde ficou
+  horas sem entregar: o gerador local (`--local`, ~130/h) é o que resolve, mas não junto com `editar` nem com rembg
+  (o rembg das thumbs morreu por falta de memória com o local rodando: fazer thumbs ANTES ou DEPOIS da fila local).
+- Cenas que se repetem em todo vídeo (lanternas das CTAs, "abrir os olhos", mão no ombro, meditação) podem ser
+  copiadas do piloto e recoloridas para a paleta do vídeo (colorize + blend 0,75): 14 imagens a menos neste lote.
+- Os vídeos do acervo Coverr cobrem bem chuva, névoa, lua, velas, chá, cidade à noite, mar: 20-30 cenas por vídeo.
+- Conferir a folha: vídeo com a palavra "LOVE" escrita, céu diurno no fecho noturno, avião na fala da ouvinte.

@@ -1,0 +1,22 @@
+E='poeira'; S='estrelas'; B='brasas'; C='chuva'; N='neve'; X='nenhum'
+A=lambda p,e=E,t=None: ('a',p,e,t) if t else ('a',p,e)
+L={1:"a Korean painting of butterflies and peonies",2:"two butterflies above blooming flowers",3:"a butterfly resting on a flower petal",4:"butterflies flying freely in the sunlight",5:"an ancient Chinese sage napping under a tree in the afternoon",
+6:"a butterfly flying among flowers in a dream",7:"a joyful butterfly dancing in the wind",8:"an old sage waking up under a tree, surprised",9:"a sleeping man and a butterfly facing each other",10:"a young woman smiling skeptically",
+11:"a gentle teacher nodding",12:"a knot of rope slowly untying",13:"an ancient Chinese sage in simple robes in the mountains",14:"three lanterns on a garden path",15:"a butterfly and a huge old tree",16:"a man beating a clay pot and singing",
+17:"a lantern glowing by a window",18:"a scroll and a butterfly",19:"an old sage on an ox and a younger sage walking behind",20:"water flowing in a valley",21:"ancient armies fighting under banners",22:"scholars bowing before a king in a palace",
+23:"two royal envoys on horses arriving at a river",24:"an old man fishing quietly at a riverbank",25:"a fisherman holding a fishing rod without turning around",26:"an ancient sacred tortoise shell",27:"a tortoise shell wrapped in silk on a temple altar",
+28:"a living turtle dragging its tail in the mud",29:"two envoys looking at each other",30:"envoys leaving on horseback",31:"a turtle walking happily in a muddy pond",32:"a young woman surprised",33:"a free bird flying over mountains",
+34:"a sage telling stories to children",35:"old bamboo strips with ancient writing",36:"a butterfly flying out of a dream cloud",37:"a man and a butterfly reflected in water",38:"a thin line dissolving between two worlds",39:"name tags hanging on a person",
+40:"a person chained to an office chair",41:"many labels stuck on a silhouette",42:"a person crumbling as labels fall",43:"an office worker staring at a changed name plate",44:"a butterfly playing in flowers",45:"a hand gently loosening its grip",
+46:"a butterfly becoming a man and a man becoming a butterfly",47:"a lantern glowing on a doorstep",48:"lanterns floating to many houses",49:"a gigantic old twisted tree",50:"a carpenter and his apprentices on a road",51:"a huge tree shading a thousand oxen",
+52:"a carpenter walking past without looking",53:"a young woman asking a question",54:"a carpenter shaking his head",55:"a sinking boat, a rotting coffin and a worm-eaten pillar",56:"an ancient tree surviving alone in a field",57:"a carpenter dreaming of a talking tree",
+58:"an old tree with a wise face in its bark",59:"fruit trees with broken branches",60:"a vast tree with a wide shade",61:"people running endlessly on a treadmill",62:"stacks of papers, trophies and certificates",63:"a tired person bent like a broken branch",
+64:"an old sage under a tree",65:"people resting in the shade of a big tree",66:"a person daydreaming under a tree",67:"a lantern in the dark",68:"a friend in mourning clothes arriving at a house",69:"an old man sitting with legs stretched, drumming on a clay basin and singing",
+70:"an angry friend pointing",71:"a family grave and mourning cloth",72:"a young woman frowning",73:"an old man with tears and a gentle smile",74:"empty space before life",75:"mist gathering into a shape of life",76:"mist returning to the sky",
+77:"the four seasons turning on one tree",78:"a man weeping and then calm",79:"a great river flowing through spring, summer, autumn and winter",80:"a butterfly flying from a sleeping man",81:"a person sitting cross-legged with eyes closed",82:"name tags on a desk",
+83:"an office badge, a family photo and a name card",84:"hands putting down name tags one by one",85:"a person breathing calmly",86:"a butterfly among flowers in the moonlight",87:"a butterfly flying lightly into the sky",88:"eyes opening at dawn",
+89:"a person sitting under a tree looking at the sky",90:"a person lying on grass watching clouds",91:"the shade of a big tree",92:"a candle and a bell at night",93:"an old sage smiling",94:"a moonlit village",95:"a butterfly under the full moon"}
+T={2:["","화접도"],13:["기원전 4세기","장자"],26:["『장자』 「추수」","신령한 거북"],36:["첫 번째 비밀","호접지몽"],49:["두 번째 비밀","무용지용 — 쓸모없음의 쓸모"],
+67:["세 번째 비밀","고분이가 — 질그릇 노래"]}
+EF={81:X,88:X,86:S,94:S,95:S,92:S}
+P={k:A(v,EF.get(k,E),T.get(k)) for k,v in L.items()}

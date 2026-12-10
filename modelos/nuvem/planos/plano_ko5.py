@@ -1,0 +1,23 @@
+E='poeira'; S='estrelas'; B='brasas'; C='chuva'; N='neve'; X='nenhum'
+A=lambda p,e=E,t=None: ('a',p,e,t) if t else ('a',p,e)
+L={1:"a lonely ink painting of a small house in an empty winter field",2:"a small hut beside old pine trees in a bare winter field",3:"an old pine and a small house painted in dry ink on paper",4:"a lonely thatched house on a windy volcanic island coast with black stone walls",
+5:"an empty road and fallen leaves in winter",6:"a young scholar carrying books on a ship",7:"a ship crossing a stormy sea with a bundle of books",8:"a brush writing Chinese characters beside a painting",9:"an old pine tree in snow",
+10:"a young woman sitting alone in a dark room",11:"a woman hugging her knees by a window",12:"an old philosopher by a window at night",13:"an old German philosopher with white hair",14:"a young man learning to sit alone quietly",
+15:"three lanterns on a snowy path",16:"two doors, one dark and one glowing",17:"a small gift box glowing in the snow",18:"a lit window in a snowy night",19:"the last page of a book",20:"an old German city on a river in the 1850s",
+21:"an old man alone in a quiet apartment",22:"an old man walking with a small poodle",23:"a clock on a wall and an orderly desk",24:"a man playing a flute by a window at dawn",25:"an old man and a poodle walking on a riverside path in the afternoon",
+26:"neighbors whispering behind curtains",27:"an old man smiling calmly with a book",28:"a young woman looking curious",29:"two words written in ink",30:"two paths, one dark and one with soft light",31:"an empty chair in an empty room",
+32:"a person sitting peacefully alone under a tree",33:"one person locked in a dark room, another walking in a garden",34:"a bird flying out of an open cage",35:"a person alone on a hill under the stars",36:"a person shrinking in a crowd",
+37:"masks and polite smiles",38:"a man returning home and closing the door with relief",39:"a person anxious in silence",40:"a sharp quill pen",41:"a full treasure chest inside a glowing silhouette",42:"a person surrounded by noise and screens",
+43:"a person facing an empty mirror",44:"a person afraid in a silent room",45:"a woman holding an empty cup",46:"three small lamps",47:"a thinker, a book and a flower",48:"a person sitting with eyes closed",49:"a quiet room with no sound",
+50:"a soft voice like a ripple inside a person",51:"an old book read slowly by lamplight",52:"two scholars talking quietly in a garden",53:"moonlight through bamboo",54:"a flute on a windowsill at dawn",55:"an old Korean scholar in exile",
+56:"books and a brush on a low desk",57:"bold calligraphy brush strokes",58:"a bamboo grove in mist",59:"a lantern glowing on a doorstep",60:"lanterns floating to many houses",61:"people walking together in a village",
+62:"a cold figure turning away from others",63:"an old philosopher raising a gentle hand",64:"hedgehogs resting at a small distance in the snow",65:"two people sitting at a comfortable distance",66:"a gift box opening with light",67:"two friends drinking tea calmly",
+68:"a person clinging to another person's sleeve",69:"a person pouring water into a cracked jar",70:"two tired people with tangled threads",71:"a calm person standing alone in a field",72:"two friends meeting with smiles",73:"two people walking side by side lightly",
+74:"a painting scroll unrolling",75:"an evergreen pine standing in snow while other trees are bare",76:"a green pine in a winter forest",77:"an old pine and cypress in snow",78:"a candle burning low",79:"people in a 19th century bookshop reading",
+80:"an old man alone with his books",81:"an old man smiling at the sunset",82:"a young woman with hopeful eyes",83:"a gentle hand on a shoulder",84:"a person sitting cross-legged with eyes closed",85:"a quiet room at night",
+86:"an empty bowl",87:"a snowy field with a small house and one pine tree",88:"a pine tree in cold wind",89:"a single green pine in a snowy night",90:"eyes opening at dawn",91:"a person holding a phone, then putting it down",
+92:"a person walking alone with a tea cup",93:"morning light on a quiet face",94:"three books closed together",95:"a butterfly in moonlight",96:"an old philosopher alone under the stars",97:"a moonlit snowy village",98:"a full moon over pine trees"}
+T={3:["1844년","세한도 — 추사 김정희"],13:["1788–1860","쇼펜하우어"],20:["1833–1860","프랑크푸르트"],30:["첫 번째 비밀","외로움과 고독"],46:["두 번째 비밀","혼자를 채우는 세 가지"],
+57:["","추사체"],66:["세 번째 비밀","혼자일 줄 아는 사람의 관계"],77:["『논어』","세한연후지송백지후조"]}
+EF={1:N,2:N,3:N,9:N,15:N,18:N,64:N,75:N,76:N,77:N,87:N,88:N,89:N,97:N,98:S,96:S,35:S,84:X,90:X}
+P={k:A(v,EF.get(k,E),T.get(k)) for k,v in L.items()}
