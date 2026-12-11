@@ -323,6 +323,12 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   vídeo: lista no meta.json (`"shorts": [{de, ate, gancho, titulo, descricao}]`), `modelos/nuvem/fazer_shorts.py
   <pasta>` (usa `automacao/shorts.py`: imagem 4:3 no centro, fundo desfocado, legenda 3 palavras, gancho e chamada
   para o vídeo completo) ANTES do pacote. Funciona também em vídeos antigos (usa áudio e imagens guardados).
+  SHORTS AVULSOS (dono, 2026-12-11): os shorts NÃO precisam ser trecho do vídeo. Le Disciple e canal coreano: um
+  personagem (filósofo, figura histórica) ou uma reflexão do dia; Impérios: um fato curioso que caiba em 30-60 s.
+  Como fazer: mini projeto (`projetos/short-<canal>-<tema>/`) com roteiro de ~6-8 cenas (FR ~550-1.000 caracteres,
+  ES ~500-900, KO ~120-220 sílabas), `voz <canal>`, alinhar, visuais e `editar` normais; depois `fazer_shorts.py`
+  com o trecho inteiro (de=1, ate=última cena) para virar vertical. Gancho na 1a frase, fato verificado, final
+  chamando para o canal (não para "o vídeo completo"). Pode misturar: 1 trecho do vídeo + 1 avulso.
   Pendente do dono: chave `sk_` do Pollinations (enter.pollinations.ai) em
   Network secrets (host gen.pollinations.ai, Authorization Bearer); lembrete agendado para 2026-12-02.
 - ENTREGA SEM ZIP (dono, 2026-12-02: "mande uma pasta normal sem ser zip"): `python3 modelos/nuvem/pacote.py --soltos
