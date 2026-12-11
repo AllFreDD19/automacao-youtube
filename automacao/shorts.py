@@ -20,6 +20,9 @@ ALT_FRENTE = 810  # imagem do centro em 4:3 (recorte do meio da cena 16:9): maio
 FONTE = str(config.PASTA_FONTES / "Anton-Regular.ttf")
 CTA = {"le-disciple": "VIDÉO COMPLÈTE SUR LA CHAÎNE", "imperios": "VIDEO COMPLETO EN EL CANAL",
        "coreano": "전체 영상은 채널에서"}
+# short avulso (personagem, reflexão, fato curioso: não é trecho de um vídeo)
+CTA_AVULSO = {"le-disciple": "ABONNEZ-VOUS POUR PLUS", "imperios": "SÍGUENOS PARA MÁS HISTORIA",
+              "coreano": "구독하고 매일 밤 함께해요"}
 
 
 def _dur(f):
@@ -55,7 +58,7 @@ def _srt_tempo(s):
     return f"{int(h):02d}:{int(m):02d}:{s:06.3f}".replace(".", ",")
 
 
-def gerar(pasta, de, ate, gancho, nome=None):
+def gerar(pasta, de, ate, gancho, nome=None, avulso=False):
     pasta = Path(pasta)
     r = json.loads((pasta / "roteiro.json").read_text(encoding="utf-8"))
     canal = r.get("canal", "imperios")
@@ -125,7 +128,7 @@ def gerar(pasta, de, ate, gancho, nome=None):
     for j, linha in enumerate(_quebra(gancho.upper(), largura)):
         txt.append(f"drawtext=fontfile='{fonte}':text='{_esc(linha)}':fontsize=96:fontcolor=white:borderw=8:"
                    f"bordercolor=black:x=(w-text_w)/2:y={170 + j * 120}:enable='lt(t,3.5)'")
-    for j, linha in enumerate(_quebra(CTA.get(canal, CTA["imperios"]), largura)):
+    for j, linha in enumerate(_quebra((CTA_AVULSO if avulso else CTA).get(canal, CTA["imperios"]), largura)):
         txt.append(f"drawtext=fontfile='{fonte}':text='{_esc(linha)}':fontsize=84:fontcolor=yellow:borderw=7:"
                    f"bordercolor=black:x=(w-text_w)/2:y={230 + j * 110}:enable='gt(t,{total - 2.5:.2f})'")
     vf = f"subtitles={srt.name}:fontsdir={config.PASTA_FONTES}:force_style='{estilo}'," + ",".join(txt)
