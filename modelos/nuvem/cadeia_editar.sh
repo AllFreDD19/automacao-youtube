@@ -1,0 +1,15 @@
+# cadeia_editar.sh <projeto>[:<projeto-do-short-avulso>] ... — um por vez: meta, editar, shorts, pacote --soltos;
+# o short avulso (mini projeto) é gerado e copiado para entregas/<projeto>/short_1.mp4/.txt
+cd "$(dirname "$0")/../.."
+for item in "$@"; do
+  p=${item%%:*}; s=${item#*:}; [ "$s" = "$item" ] && s=""
+  python3 modelos/nuvem/aplicar_meta.py projetos/$p
+  python3 modelos/doc_voz.py projetos/$p editar
+  python3 modelos/nuvem/fazer_shorts.py projetos/$p
+  python3 modelos/nuvem/pacote.py --soltos projetos/$p
+  if [ -n "$s" ]; then
+    [ -f projetos/$s/shorts/short_1.mp4 ] || python3 modelos/nuvem/fazer_shorts.py projetos/$s
+    cp projetos/$s/shorts/short_1.mp4 entregas/$p/short_1.mp4; cp projetos/$s/shorts/short_1.txt entregas/$p/short_1.txt
+  fi
+  echo "PRONTO $p"
+done
