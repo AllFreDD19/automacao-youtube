@@ -65,3 +65,5 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-05 | livro | Boécio, "La Consolation de Philosophie" | projetos/disciple-boece |
 | 2026-12-09 | filosofia | Spinoza: a alegria e a liberdade (Ética) | projetos/disciple-spinoza |
 | 2026-12-09 | livro | Platão, "La République": a alegoria da caverna | projetos/disciple-caverne |
+| 2026-12-11 | antigo | 1177 a.C.: colapso da Idade do Bronce (hititas, Ugarit, Povos do Mar, seca) | projetos/imperios-1177 |
+| 2026-12-11 | filosofia | Schopenhauer: a arte de ser feliz (pêndulo, três tesouros, três portas) | projetos/disciple-schopenhauer |
