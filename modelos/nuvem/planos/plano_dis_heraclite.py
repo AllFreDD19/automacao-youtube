@@ -53,4 +53,4 @@ T={1:["Éphèse","vers 500 av. J.-C."],8:["Héraclite","l'Obscur"],20:["vers 540
 102:["le temple d'Artémis","une seule colonne"],120:["fragment 52","«le temps est un enfant qui joue»"]}
 EF={9:C,52:B,53:S,54:B,55:X,56:X,57:X,69:X,74:C,95:C,127:S,128:S,129:S,24:S}
 P={k:A(L[k],EF.get(k,E),T.get(k)) for k in range(1,130)}
-M={}; M_DE='proprio'
+M={7:2,8:12,9:8,20:24,26:20,42:36,43:42,44:37,46:73,55:99,65:74,67:75,93:68,94:51,95:47,96:3,97:15,99:46,105:44}; M_DE='proprio'
