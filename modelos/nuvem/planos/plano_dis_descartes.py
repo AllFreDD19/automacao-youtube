@@ -1,0 +1,53 @@
+# Le Disciple — Discours de la méthode (reflexao). Descartes (pessoa real) só em gravuras/pinturas reais (M, acervo próprio).
+E='poeira'; S='estrelas'; X='nenhum'; N='neve'
+A=lambda p,e=E,t=None: ('a',p,e,t) if t else ('a',p,e)
+L={1:"a snowy German village at night in 1619 with one lit window",2:"a small wooden room heated by a tiled stove, a candle and an empty chair",
+3:"a sword leaning against a wall beside an open notebook",4:"three dreams floating above a sleeping room: a whirlwind, thunder and a book",
+5:"a quill and an inkwell on a 17th century desk by candlelight",6:"a small printed book in French beside heavy Latin volumes",7:"an old book titled with ornate letters on a reading stand",
+8:"a scale perfectly balanced with glowing light on both sides",9:"a crowd of people each holding a small lantern",10:"a key lying beside a locked door",
+11:"an old book opening with light coming out of its pages",12:"geometry instruments, a compass and a ruler, on an open book",13:"masks hanging on a wall with question marks",
+14:"a lone rock in a stormy sea",15:"three lanterns on a road at night",16:"an old library being emptied, books carried out one by one",
+17:"a traveler's silhouette in a dark forest seen from behind",18:"a single candle shining in complete darkness",19:"a sealed letter with a wax seal",
+20:"a lantern on a doorstep at night",21:"the Loire valley in spring with a small 16th century village",22:"a small stone village in Touraine with a church tower",
+23:"an empty cradle by a window",24:"an old woman's hands holding a small child's hand, seen from behind",25:"a 17th century Jesuit college courtyard with arcades",
+26:"a classroom with Latin and Greek books and a globe",27:"a young student's silhouette leaving a college gate, seen from behind",28:"an open book with handwritten confessions",
+29:"towers of books piled high",30:"a maze of books with no exit",31:"two philosophers' shadows arguing over a scroll",32:"a geometric diagram glowing with clear light",
+33:"a closed book left on a bench",34:"an open world map and a traveling bag",35:"a 17th century army camp with tents and flags",
+36:"a royal court, soldiers and peasants in a market square",37:"different costumes from many countries hanging side by side",38:"a globe with many different flags",
+39:"a stove glowing in a dark winter room",40:"a candle flame growing brighter",41:"a house of old opinions being taken apart brick by brick",
+42:"a jeweler examining stones one by one under a lens",43:"an architect's plan on a drawing table",44:"a medieval town with crooked narrow streets",
+45:"an ideal city with straight streets drawn on a plain",46:"a crown and a city left untouched",47:"a house being rebuilt on solid rock",
+48:"a person standing before a tall mirror",49:"inherited books and family portraits stacked in an attic",50:"a lantern held up in a dark cave",
+51:"a compass and a map on a desk",52:"a heavy book of laws gathering dust",53:"four stone steps leading up to a door of light",
+54:"a magnifying glass over a page, only one word in focus",55:"a horse being held back from running too fast",56:"a large rock broken into small pieces",
+57:"a staircase rising from simple blocks to a tower",58:"a long scroll being checked line by line",59:"four keys on a ring",
+60:"a crossroads at dusk",61:"a tangled knot being untied",62:"a checklist on parchment with a quill",63:"mountains turning into gentle hills",
+64:"a house being rebuilt with a small tent beside it",65:"a farmer still working his field under a cloudy sky",66:"a temporary wooden shelter in a field",
+67:"a few maxims written on a parchment",68:"a town square with a church and a town hall",69:"a forest at dusk with a narrow path",
+70:"a steady hand holding a walking stick",71:"a traveler lost in a vast dark forest seen from behind",72:"footprints turning in circles in a forest",
+73:"a straight path cut through a forest with light at the end",74:"a traveler stepping out of a forest into a sunny valley",75:"a crossroads in a dark forest",
+76:"a person standing still between two forest paths",77:"a candle and a sword crossed",78:"a book and a walking stick side by side",
+79:"an ancient Roman column and a lantern",80:"a sailor adjusting the sails in the wind",81:"a glowing mind inside a quiet room",
+82:"a lantern on a doorstep at night",83:"a door half open with warm light",84:"a 17th century Dutch canal town with windmills",
+85:"a modest house by a Dutch canal with a lamp in the window",86:"a prism splitting light into colors on a desk",87:"a telescope pointed at the sky beside a closed manuscript",
+88:"a manuscript locked in a wooden chest",89:"a 17th century printing press in Leiden",90:"curves and equations drawn on a graph paper",
+91:"an old book open on a page glowing with light",92:"a candle burning down to the last inch",93:"a straight stick looking bent in water",
+94:"a geometry proof crossed out on a slate",95:"a dreamer asleep with a dream world floating above",96:"a world dissolving into dust and darkness",
+97:"an empty void with a single spark",98:"a tiny flame appearing in total darkness",99:"a question mark turning into a flame",
+100:"a single bright point of light in an empty universe",101:"a rock standing firm while waves crash",102:"a foundation stone with light coming from it",
+103:"a candle that no wind can blow out",104:"old photographs fading, a crowd's shadows, a mirror fogging",105:"a person's silhouette listening in a quiet room, seen from behind",
+106:"a single rock rising from the sea at dawn",107:"a candle and a small child's shoe on a table",108:"a cradle in a Dutch house with a window",
+109:"a small empty chair and a wilting flower",110:"a candle burning low in a dark room",111:"letters with wax seals exchanged across a table",
+112:"a 17th century Stockholm palace in winter snow",113:"a dark winter morning, a palace window lit at five o'clock",114:"an empty bed with a candle in a cold room",
+115:"snow falling on a cemetery in Stockholm",116:"three lanterns on a path",117:"a hand holding a stone up to the light",118:"a straight path through a forest at dawn",
+119:"a single candle in the dark",120:"a lighthouse standing in a storm",121:"an open book with no words, only light",122:"a lantern guiding a path",
+123:"a quill resting on a finished manuscript",124:"a lantern on a doorstep at night",125:"a sunset over a calm sea"}
+T={1:["10 novembre 1619","Allemagne"],6:["1637","le Discours de la méthode"],8:["« le bon sens »","la chose du monde la mieux partagée"],
+22:["31 mars 1596","La Haye, en Touraine"],25:["La Flèche","collège jésuite"],40:["première révélation","tout remettre en question"],
+53:["quatre règles","évidence · division · ordre · dénombrement"],66:["la morale","par provision"],69:["deuxième révélation","le voyageur dans la forêt"],
+84:["1629","la Hollande"],87:["1633","Galilée condamné"],89:["Leyde, 1637","sans nom d'auteur"],97:["dernière révélation","ce qui résiste au doute"],
+100:["« Je pense,","donc je suis »"],108:["1635","Francine"],112:["1649","Stockholm"],115:["11 février 1650","Stockholm"]}
+EF={1:N,112:N,113:N,115:N,18:X,97:X,98:X,100:S,14:X,101:X,120:X}
+P={k:A(L[k],EF.get(k,E),T.get(k)) for k in range(1,126)}
+M={}
+M_DE='proprio'
