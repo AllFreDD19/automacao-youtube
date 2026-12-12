@@ -67,3 +67,5 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-09 | livro | Platão, "La République": a alegoria da caverna | projetos/disciple-caverne |
 | 2026-12-11 | antigo | 1177 a.C.: colapso da Idade do Bronce (hititas, Ugarit, Povos do Mar, seca) | projetos/imperios-1177 |
 | 2026-12-11 | filosofia | Schopenhauer: a arte de ser feliz (pêndulo, três tesouros, três portas) | projetos/disciple-schopenhauer |
+| 2026-12-12 | ATUAL | Nova corrida à Lua: de Apolo a Artemis II e a China (até dez. de 2026) | projetos/imperios-artemis |
+| 2026-12-12 | livro | Pascal, "Pensées" (divertimento, caniço pensante, Memorial) | projetos/disciple-pascal |
