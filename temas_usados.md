@@ -69,3 +69,5 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-11 | filosofia | Schopenhauer: a arte de ser feliz (pêndulo, três tesouros, três portas) | projetos/disciple-schopenhauer |
 | 2026-12-12 | ATUAL | Nova corrida à Lua: de Apolo a Artemis II e a China (até dez. de 2026) | projetos/imperios-artemis |
 | 2026-12-12 | livro | Pascal, "Pensées" (divertimento, caniço pensante, Memorial) | projetos/disciple-pascal |
+| 2026-12-12 | antigo | Qin Shi Huang e o exército de terracota (imortalidade, mercúrio, tumba fechada) | projetos/imperios-qin |
+| 2026-12-12 | filosofia | Sêneca e a raiva (De ira: três movimentos, o adiamento, o exame da noite) | projetos/disciple-colere |

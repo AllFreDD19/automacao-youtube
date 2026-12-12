@@ -19,5 +19,6 @@ T={1:["Rome, Ier siècle","Védius Pollion et Auguste"],4:["vers 4 av. J.-C. –
 17:["","De la colère"],20:["premier secret","les trois mouvements"],34:["deuxième secret","le délai"],50:["troisième secret","l'examen du soir"],
 57:["65","la mort de Sénèque"]}
 EF={5:B,20:B,47:B,49:S,55:S,64:S,8:S}
+M_DE='proprio'
 M={1:90,2:111,3:119,4:7,6:89,9:11,13:124,14:23,17:14,18:79,19:78,32:50,36:67,37:59,41:73,43:141,50:10,57:9,59:40,60:114,63:16}
 P={k:A(L.get(k,"an old Roman scroll in lamplight"),EF.get(k,E),T.get(k)) for k in range(1,65)}
