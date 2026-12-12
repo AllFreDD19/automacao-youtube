@@ -61,6 +61,9 @@ LISTA = [
  ('projetos/disciple-schopenhauer/thumb_disciple_1.jpg', 'grade3_04', "~SOUFFRANCE\nOU ENNUI ?", 'SCHOPENHAUER', None, 'fundo_1', 'imperial'),
  ('projetos/disciple-schopenhauer/thumb_disciple_2.jpg', 'grade3_08', "~CE QUE\nVOUS ÊTES", 'SCHOPENHAUER', None, 'fundo_2', 'bronze'),
  ('projetos/disciple-schopenhauer/thumb_disciple_3.jpg', 'grade4_10', "~LE PENDULE\nDU BONHEUR", 'SCHOPENHAUER', None, 'fundo_3', 'gelo'),
+ ('projetos/disciple-pascal/thumb_disciple_1.jpg', 'grade1_03', "~RESTEZ DANS\nVOTRE CHAMBRE", 'PASCAL', None, 'fundo_1', 'imperial'),
+ ('projetos/disciple-pascal/thumb_disciple_2.jpg', 'grade2_09', "~UN ROSEAU\nPENSANT", 'PASCAL', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-pascal/thumb_disciple_3.jpg', 'grade4_08', "~LE CŒUR A\nSES RAISONS", 'PASCAL', None, 'fundo_3', 'sangue'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):
