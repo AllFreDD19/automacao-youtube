@@ -44,4 +44,4 @@ T={1:["Aristote","«une hirondelle ne fait pas le printemps»"],20:["384 av. J.-
 74:["deuxième secret","le juste milieu"],81:["Milon de Crotone","le lutteur"],96:["troisième secret","trois amitiés"],109:["Aristote","«un autre soi-même»"],115:["322 av. J.-C.","Chalcis"]}
 EF={29:S,133:S,12:X,31:X,47:X,62:X,66:X,82:X,93:X,117:X,118:X,119:X,124:X}
 P={k:A(L[k],EF.get(k,E),T.get(k)) for k in range(1,136)}
-M={}; M_DE='proprio'
+M={1:44,7:9,8:13,23:29,24:8,25:10,26:30,36:28,40:46,56:41,67:62,80:35,81:34,83:31,113:14,128:42,130:39}; M_DE='proprio'
