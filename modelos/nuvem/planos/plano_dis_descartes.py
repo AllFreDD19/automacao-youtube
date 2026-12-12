@@ -49,5 +49,5 @@ T={1:["10 novembre 1619","Allemagne"],6:["1637","le Discours de la méthode"],8:
 100:["« Je pense,","donc je suis »"],108:["1635","Francine"],112:["1649","Stockholm"],115:["11 février 1650","Stockholm"]}
 EF={1:N,112:N,113:N,115:N,18:X,97:X,98:X,100:S,14:X,101:X,120:X}
 P={k:A(L[k],EF.get(k,E),T.get(k)) for k in range(1,126)}
-M={}
+M={1:61,5:7,22:6,27:10,35:56,36:58,39:62,71:75,73:76,74:81,84:59,85:66,87:28,89:44,91:11,100:9,112:84,113:12,117:8,123:10}
 M_DE='proprio'

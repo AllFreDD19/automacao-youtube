@@ -56,4 +56,5 @@ T={1:["10 de diciembre de 2026","la Knéset vota"],4:["58 a favor","50 en contra
 101:["segunda revelación","el 7 de octubre"],109:["última revelación","¿el final?"]}
 EF={8:C,44:C,46:C,39:C,30:X,26:X,59:X,55:B,56:B,57:B,61:B,75:B,112:B,24:S,18:S,1:X,4:X}
 P={k:A(L[k],EF.get(k,E),T.get(k)) for k in range(1,120)}
-FOTOS={}
+FOTOS={2:4,3:5,5:19,6:20,8:18,9:21,29:24,38:3,99:6,111:20,116:19}  # fotos_reais usar (acervo próprio)
+VIDEOS={19:[15,15],36:[11,500],115:[10,377]}  # videos_arquivo usar
