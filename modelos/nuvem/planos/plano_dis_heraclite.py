@@ -1,0 +1,56 @@
+# Le Disciple — Héraclite (natureza: rio, fogo, mudança). Héraclite (pessoa real) só em obras de arte reais (M, acervo próprio).
+E='poeira'; S='estrelas'; X='nenhum'; C='chuva'; B='brasas'
+A=lambda p,e=E,t=None: ('a',p,e,t) if t else ('a',p,e)
+T_="the great ancient Greek temple of Artemis at Ephesus with a forest of marble columns"
+RIV="a river flowing between green hills"
+L={1:"an ancient Greek port city of Ephesus by the Aegean sea at sunset",2:T_+", children playing in the courtyard",3:"small knucklebones scattered on stone tiles, children's hands reaching for them",
+4:"citizens in tunics pointing and laughing in a temple courtyard",5:"a royal crown left on a stone step beside children's toys",6:"a man's silhouette seated among children, looking up calmly",
+7:"an old scroll half unrolled with a few Greek letters in lamplight",8:"a riddle carved in stone half covered by shadow",9:"a single tear falling into a river",
+10:RIV+", sunlight on the moving water",11:"a road with sudden turns through changing seasons",12:"an empty office desk, a closed door and an old family photo",
+13:"hands gripping a rope tightly against a strong current",14:"three lanterns on a stone path by a river",15:"a river at dawn with mist",
+16:"three small Greek letters glowing on a scroll",17:"the courtyard of an ancient temple at dusk",18:"an open old book with light coming from its pages",
+19:"the coast of ancient Ionia with sailing ships and olive trees",20:"an ancient Ionian city by the Aegean sea in the 6th century BC",21:"a noble ancient Greek house with columns and a garden",
+22:"a simple royal staff and purple cloak resting on a chair",23:"a hand passing a royal staff to another hand",24:"a man looking at the night sky full of stars, ancient Greece",
+25:"an empty stone bench in an ancient garden",26:"a scroll being placed on an altar inside a temple",27:"ashes of burnt papyrus blowing in the wind",
+28:"many torn fragments of papyrus scattered on a table",29:"a gemstone turning in a ray of light",30:"a lone man walking against a crowd in an ancient street",
+31:"a crowd at an ancient theatre, one man turning his back",32:"a pile of books and an empty head silhouette, contrasted with a single glowing idea",33:"a man leaving an ancient city gate into exile",
+34:"a lone figure on a cliff above the sea, thinking",35:"golden threads connecting all things in a dark sky",36:"an invisible pattern of light behind trees, rivers and stars",
+37:"a crowd of people each inside their own bubble",38:"sleepers each in a separate dream bubble, and awake people sharing one sunrise",39:"a river seen from above winding through a valley",
+40:"an old scroll with a fragment of Greek text",41:"a person stepping into a clear river, water flowing around the legs",42:RIV+", a wooden sign with a name on the bank",
+43:"close view of water flowing over stones",44:"a river running strong through a canyon",45:"a stagnant swamp with still dark water",
+46:"an ancient Athenian academy garden with a philosopher teaching",47:"autumn leaves floating away on a stream",48:"a seedling growing out of fallen leaves",
+49:"a person's silhouette made of flowing water",50:"a child, an adult and an old person in a row, the same silhouette",51:"a river reflecting a person standing on the bank",
+52:"a bright flame rising in darkness",53:"the night sky with galaxies and a glowing fire at the center of the universe",54:"an eternal fire burning in a stone brazier, flaring and dimming",
+55:"a candle flame in a dark room",56:"a candle melting, its smoke rising",57:"a candle snuffed out, a thin line of smoke",
+58:"a boat resting while floating with the current",59:"a person floating peacefully on a calm river",60:"day and night meeting on a horizon",
+61:"a sick person recovering in sunlight by a window",62:"a bowl of bread after a long walk, a bed after work",63:"the moon and the sun on two sides of the sky",
+64:"a mountain road going up and down the same slope",65:"an ancient Greek lyre and a curved bow side by side",66:"a bow string pulled tight, an arrow ready",
+67:"two hands pulling on the same string in perfect balance",68:"a hidden harmony of light lines connecting stars",69:"two waves crashing into each other at sea",
+70:"a broken sword buried in flowers",71:"two opposite winds shaping a tree",72:"a seed cracking open and a green sprout emerging",
+73:"a butterfly leaving its cocoon",74:"a storm passing over a field, then light",75:"a field after a fire with new green shoots",
+76:"a stone in a river, worn smooth by water",77:"a group of people walking together along a river at sunset",78:"two people talking on a bench by a river",
+79:"a single small scroll glowing with three words",80:"three Greek words carved in marble",81:"a crossroads with many paths at dawn",
+82:"a divine light descending on a person from the sky",83:"a person turning away from the sky and looking at their own hands",84:"footprints repeated every day on the same path",
+85:RIV+" seen from a bridge",86:"a signpost pointing in many directions by a river",87:"a single drop of water falling into a river",
+88:"a river carving its bed through the rock over time",89:"a person digging a channel to guide a stream",90:"a man looking at his reflection in a still pool",
+91:"endless roads crossing a vast landscape under the stars",92:"a river disappearing into the horizon",93:"a stoic school's portico with columns",
+94:"an emperor's silhouette writing in a tent by lamplight",95:"a violent mountain torrent carrying branches",96:"a man weeping at a city gate watching people pass",
+97:"two philosophers, one weeping and one laughing, silhouettes",98:"a mountain path disappearing into mist",99:"a hermit's simple hut in the mountains with herbs drying",
+100:"a legend scroll fading into smoke",101:"the ruins of an ancient Greek city in the evening",102:"a single ancient column standing alone in a marshy field",
+103:"an ancient harbor filled with silt and reeds, the sea far away",104:"a coastline that has moved, old docks in a field",105:RIV+" at dawn, a person sitting on the bank",
+106:"a person holding on to a branch over a river",107:"a hand letting water run through the fingers",108:"two people holding hands while the seasons change around them",
+109:"a person writing in a notebook in the evening by a lamp",110:"a lesson written in a notebook, a cup of tea",111:"a resting person by a fireplace after a long day",
+112:"a single drop on a leaf",113:"a small plant on a windowsill being watered",114:"a book, a cup, walking shoes on a table at morning",
+115:"water drops slowly forming a river",116:T_+" at dusk",117:"citizens mocking a man playing with children in a temple courtyard",
+118:"a man seated among children looking up and answering",119:"a city council in session in an ancient building",120:"a child moving pieces on an ancient game board",
+121:"a small crown made of flowers on a child's game board",122:"a child building a sand castle by a river and starting again",123:"a child fully absorbed in play under a tree",
+124:"a person laughing while dancing in a river",125:"game pieces moved by an invisible hand on a board by a river",126:RIV+" at sunrise, a person stepping in",
+127:"a lantern lit on a riverbank",128:"many lanterns floating down a river at night",129:"a river at night under the stars"}
+T={1:["Éphèse","vers 500 av. J.-C."],8:["Héraclite","l'Obscur"],20:["vers 540 av. J.-C.","Éphèse"],41:["fragment 12","«des eaux toujours autres»"],
+46:["Platon","«tout s'écoule»"],54:["fragment 30","«un feu toujours vivant»"],58:["fragment 84","«en changeant, il se repose»"],
+64:["fragment 60","«le chemin qui monte et qui descend»"],69:["fragment 53","«la guerre est le père de toutes choses»"],
+80:["èthos anthrôpôi daimôn","«le caractère est le destin»"],90:["fragment 101","«je me suis cherché moi-même»"],
+102:["le temple d'Artémis","une seule colonne"],120:["fragment 52","«le temps est un enfant qui joue»"]}
+EF={9:C,52:B,53:S,54:B,55:X,56:X,57:X,69:X,74:C,95:C,127:S,128:S,129:S,24:S}
+P={k:A(L[k],EF.get(k,E),T.get(k)) for k in range(1,130)}
+M={}; M_DE='proprio'

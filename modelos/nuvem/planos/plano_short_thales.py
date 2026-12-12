@@ -12,4 +12,5 @@ P={1:A("an ancient Greek harbor city of Miletus with white temples by the sea at
 10:A("a scale with gold coins on one side and a small book on the other"),
 11:A("a person on a hilltop looking at the stars, a clear path at his feet, seen from behind",'estrelas'),
 12:A("a lantern on a doorstep at night",'estrelas')}
-M={}
+M={1:1,2:17,6:12,7:14,8:10,9:22,10:6}
+M_DE="proprio"
