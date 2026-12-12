@@ -49,4 +49,4 @@ T={1:["480 a. C.","Termópilas"],22:["Tucídides","«nadie creería que fue tan 
 98:["siglo IV a. C.","menos de 1.000"],100:["","oliganthropía"],106:["222 a. C.","Selasia"]}
 EF={6:B,31:B,57:B,61:B,66:B,70:B,83:B,84:B,104:B,34:S,41:S,58:S,111:S,14:S,27:B,12:X,48:X,50:X,80:X,92:X}
 P={k:A(L[k],EF.get(k,E),T.get(k)) for k in range(1,115)}
-M={}; M_DE='proprio'
+M={3:34,4:17,7:18,29:20,35:22,36:59,37:61,43:2,45:85,46:83,47:48,48:50,57:29,60:84,65:28,66:45,70:79,71:32,85:53,104:13,109:88}; M_DE='proprio'
