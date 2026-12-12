@@ -9,3 +9,4 @@ P={1:A("a gigantic stone fortress shaped like a ship's prow on top of a green mo
 7:A("a mountaintop fortress above the clouds at sunrise",'poeira',["UNESCO","Patrimonio de la Humanidad"]),
 8:A("a golden laurel wreath on a stone pedestal",'brasas')}
 M={}; M_DE='proprio'
+FOTOS={1:6,2:8,6:7}  # acervo copiado de imperios-haiti, fotos_reais usar
