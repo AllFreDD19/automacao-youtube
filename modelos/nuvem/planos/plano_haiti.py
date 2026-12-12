@@ -36,3 +36,4 @@ T={1:["2 de diciembre de 2026","Carrefour, Puerto Príncipe"],27:["1 de enero de
 EF={21:B,22:B,23:B,63:B,80:B,5:B,43:E,44:E,11:S,53:S,49:S,88:S,99:X,1:X,9:X,29:X,31:X,32:X,36:X,37:X,58:X,66:X,67:X}
 P={k:A(L[k],EF.get(k,E),T.get(k)) for k in range(1,100)}
 M={}; M_DE='proprio'
+FOTOS={2:1,28:6,43:4,44:9,45:11,46:5,70:16,90:3,94:10}  # fotos_reais usar
