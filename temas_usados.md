@@ -71,3 +71,9 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-12 | livro | Pascal, "Pensées" (divertimento, caniço pensante, Memorial) | projetos/disciple-pascal |
 | 2026-12-12 | antigo | Qin Shi Huang e o exército de terracota (imortalidade, mercúrio, tumba fechada) | projetos/imperios-qin |
 | 2026-12-12 | filosofia | Sêneca e a raiva (De ira: três movimentos, o adiamento, o exame da noite) | projetos/disciple-colere |
+| 2026-12-12 | ATUAL | O fim da era Netanyahu: eleições de out/2026, governo Eisenkot (até dez. de 2026) | projetos/imperios-netanyahu |
+| 2026-12-12 | livro | Descartes, "Discours de la méthode" | projetos/disciple-descartes |
+| 2026-12-12 | antigo | Esparta: Termópilas, ilotas, agogé, Leuctra e a oliganthropía | projetos/imperios-esparta |
+| 2026-12-12 | filosofia | Heráclito: tudo flui (rio, fogo, contrários, caráter é destino) | projetos/disciple-heraclite |
+| 2026-12-12 | livro | Aristóteles, "Éthique à Nicomaque" (felicidade, justo meio, amizade) | projetos/disciple-aristote |
+| 2026-12-12 | ATUAL | Haiti: da revolução de 1804 às gangues e à Força de Supressão (até dez. de 2026) | projetos/imperios-haiti |
