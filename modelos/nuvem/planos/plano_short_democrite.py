@@ -11,4 +11,4 @@ P={1:A("an ancient Greek city street full of people arguing and hurrying"),
 9:A("a calm smiling face reflected in a still pond"),
 10:A("a person smiling in a busy street while everyone else rushes"),
 11:A("a lantern lit on a doorstep at sunset",'estrelas')}
-M={}; M_DE='proprio'
+M={2:(2,'projetos/disciple-heraclite'),3:(7,'projetos/disciple-heraclite'),4:(15,'projetos/disciple-heraclite')}
