@@ -21,6 +21,7 @@ import random
 import subprocess
 import time
 import urllib.parse
+from pathlib import Path
 
 import requests
 from PIL import Image, ImageDraw, ImageFilter
@@ -267,6 +268,36 @@ def _renderizar_vivo(imagem, destino, duracao, efeito, semente, cor_luz, rnd):
     return destino
 
 
+def _hanja(ch):
+    return "一" <= ch <= "鿿" or "㐀" <= ch <= "䶿" or "豈" <= ch <= "﫿"
+
+
+_FONTE_HANJA = "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc"  # WenQuanYi Zen Hei (GPL com exceção de fonte)
+
+
+def _texto_misto(draw, xy, texto, fonte, cor):
+    """Desenha o texto trocando para uma fonte com hanja nos ideogramas: a NanumMyeongjo/Gothic não tem os caracteres
+    chineses e eles saíam em branco ("범종 ( )", achado em 2026-12-12)."""
+    if not any(_hanja(c) for c in texto) or not Path(_FONTE_HANJA).exists():
+        draw.text(xy, texto, font=fonte, fill=cor)
+        return
+    from PIL import ImageFont
+    fh = ImageFont.truetype(_FONTE_HANJA, int(getattr(fonte, "size", 60) * 0.92))
+    x, y = xy
+    trechos, atual, tipo = [], "", None
+    for c in texto:
+        t = _hanja(c)
+        if tipo is not None and t != tipo:
+            trechos.append((atual, tipo)); atual = ""
+        atual += c; tipo = t
+    trechos.append((atual, tipo))
+    for s, eh in trechos:
+        f = fh if eh else fonte
+        dy = int(fonte.size * 0.06) if eh else 0
+        draw.text((x, y + dy), s, font=f, fill=cor)
+        x += draw.textlength(s, font=f)
+
+
 def texto_png(linhas, destino, faixas=True):
     """PNG transparente 1920x1080 com o texto da cena no canto inferior esquerdo, acima da faixa de cinema."""
     pequena, grande = (list(linhas) + [""])[:2] if isinstance(linhas, (list, tuple)) else ("", str(linhas))
@@ -289,9 +320,9 @@ def texto_png(linhas, destino, faixas=True):
     for alvo, cor in ((ds, (0, 0, 0, 170)), (d, (255, 255, 255, 255))):
         dx = 3 if alvo is ds else 0
         if pequena:
-            alvo.text((x + dx, y2 - 44 + dx), pequena.upper(), font=f1, fill=cor[:3] + (int(cor[3] * 0.85),))
+            _texto_misto(alvo, (x + dx, y2 - 44 + dx), pequena.upper(), f1, cor[:3] + (int(cor[3] * 0.85),))
         if grande:
-            alvo.text((x + dx, y2 - caixa[1] + dx), grande.upper(), font=f2, fill=cor)
+            _texto_misto(alvo, (x + dx, y2 - caixa[1] + dx), grande.upper(), f2, cor)
     sombra = sombra.filter(ImageFilter.GaussianBlur(4))
     Image.alpha_composite(sombra, im).save(destino)
     return destino
