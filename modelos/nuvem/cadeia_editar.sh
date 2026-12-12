@@ -8,6 +8,7 @@ for item in "$@"; do
   python3 modelos/nuvem/fazer_shorts.py projetos/$p
   python3 modelos/nuvem/pacote.py --soltos projetos/$p
   if [ -n "$s" ]; then
+    python3 modelos/nuvem/registrar.py projetos/$s
     [ -f projetos/$s/shorts/short_1.mp4 ] || python3 modelos/nuvem/fazer_shorts.py projetos/$s
     cp projetos/$s/shorts/short_1.mp4 entregas/$p/short_1.mp4; cp projetos/$s/shorts/short_1.txt entregas/$p/short_1.txt
   fi
