@@ -3,6 +3,8 @@
 cd "$(dirname "$0")/../.."
 for item in "$@"; do
   p=${item%%:*}; s=${item#*:}; [ "$s" = "$item" ] && s=""
+  if [ ! -f projetos/$p/meta.json ] || ! grep -q descricao_youtube projetos/$p/meta.json; then
+    echo "ERRO $p: falta meta.json com descricao_youtube (o vídeo sairia sem descrição); pulando"; continue; fi
   python3 modelos/nuvem/aplicar_meta.py projetos/$p
   python3 modelos/doc_voz.py projetos/$p editar
   python3 modelos/nuvem/fazer_shorts.py projetos/$p
