@@ -26,4 +26,4 @@ T={1:["Athènes","416 av. J.-C."],8:["Platon","Le Banquet"],19:["Agathon","vainq
 59:["Diotime de Mantinée","la leçon sur l'amour"],65:["","l'échelle de l'amour"],79:["Alcibiade","«Socrate, un Silène»"],92:["à l'aube","la dernière image"]}
 EF={1:S,16:S,83:S,105:S,3:X,8:X,22:X,47:X,84:X,94:X,98:X}
 P={k:A(L.get(k,BQ),EF.get(k,E),T.get(k)) for k in range(1,107)}
-M={}; M_DE='proprio'
+M={2:24,3:39,8:14,10:6,22:82,24:20,25:41,29:21,32:80,53:16,54:38,62:63,63:62,71:70,76:26,77:35,79:46,80:31,93:23,97:9}; M_DE='proprio'
