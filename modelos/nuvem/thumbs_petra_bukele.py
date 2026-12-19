@@ -11,5 +11,5 @@ if len(sys.argv) < 2 or 'petra' in sys.argv:
 if len(sys.argv) < 2 or 'bukele' in sys.argv:
     t.epico(B + '/thumb_epica_1.jpg', '', '93.000 PRESOS...', ['¿EL PRECIO DE', 'LA SEGURIDAD?'], imagem=Image.open(f'{B}/acervo/008.jpg'), estilo='sangue')
     t.epico(B + '/thumb_epica_2.jpg', '', 'DEL PAÍS MÁS VIOLENTO...', ['A LA MAYOR', 'CÁRCEL'], imagem=Image.open(f'{B}/acervo/009.jpg'), estilo='manchete')
-    t.epico(B + '/thumb_epica_3.jpg', '', 'EL SALVADOR 2026', ['EXPLICADO'], imagem=Image.open(f'{B}/acervo/005.jpg'), estilo='imperial')
+    t.epico(B + '/thumb_epica_3.jpg', '', 'EL SALVADOR 2026', ['EXPLICADO'], imagem=Image.open(f'{B}/visuais/cena_054.jpg'), estilo='imperial')
 print('ok')
