@@ -28,3 +28,4 @@ EF={6:B,44:S,45:S,30:S,1:X,2:X,4:X,10:X,31:X,40:X,50:X,51:X,56:X,62:X,70:X,75:X}
 P={k:A(L.get(k,SS),EF.get(k,E),T.get(k)) for k in range(1,81)}
 M={}; M_DE='proprio'
 FOTOS={7:8,14:9,32:11,24:5,63:1,37:4}  # fotos_reais usar (Commons/NASA)
+VIDEOS={18:[7,217],17:[10,114]}  # videos_arquivo usar (Los Angeles, 1988 e anos 60)
