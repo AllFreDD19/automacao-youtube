@@ -77,3 +77,4 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-12 | filosofia | Heráclito: tudo flui (rio, fogo, contrários, caráter é destino) | projetos/disciple-heraclite |
 | 2026-12-12 | livro | Aristóteles, "Éthique à Nicomaque" (felicidade, justo meio, amizade) | projetos/disciple-aristote |
 | 2026-12-12 | ATUAL | Haiti: da revolução de 1804 às gangues e à Força de Supressão (até dez. de 2026) | projetos/imperios-haiti |
+| 2026-12-19 | antigo | Petra e os nabateus (rota do incenso, o Tesouro, Burckhardt) | projetos/imperios-petra |
