@@ -79,3 +79,4 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-12 | ATUAL | Haiti: da revolução de 1804 às gangues e à Força de Supressão (até dez. de 2026) | projetos/imperios-haiti |
 | 2026-12-19 | antigo | Petra e os nabateus (rota do incenso, o Tesouro, Burckhardt) | projetos/imperios-petra |
 | 2026-12-19 | ATUAL | El Salvador de Bukele: maras, régimen de excepción, CECOT (até dez. de 2026) | projetos/imperios-bukele |
+| 2026-12-19 | livro | Platão, "Le Banquet" (âme sœur, Diotime, l'échelle de l'amour) | projetos/disciple-banquet |
