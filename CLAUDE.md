@@ -21,6 +21,10 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
   vídeo do próprio canal do mesmo assunto ("próximo vídeo", ver `temas_usados.md`) e a descrição cita esse vídeo;
   1a linha da descrição = gancho com a palavra-chave da busca; capítulos com palavras de busca. Não inventar métricas.
   No YouTube Studio, marcar "conteúdo alterado" só se alguma cena parecer real sem ser (animações estilizadas não).
+  Conferência automática: `modelos/nuvem/checar_embalagem.py projetos/<pasta>` (roda sozinho no `cadeia_editar.sh`)
+  mede abertura x título, maior trecho sem re-gancho (≤ 90 s), CTA final, 1a linha da descrição, alternativos e
+  capítulos. Para corrigir sem mudar o nº de cenas: trocar frases (mesmo nº de frases), regravar só os blocos
+  mudados, realinhar e `mesclar_visuais.py <pasta> <roteiro_antigo.json>` devolve as imagens às cenas.
 
 ## Tamanho dos roteiros
 - Os vídeos têm 15 ou 30 minutos. Perguntar qual, se o pedido não disser.
