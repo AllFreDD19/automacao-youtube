@@ -35,4 +35,4 @@ T={1:["Chine","Ve siècle av. J.-C."],7:["Kong Fuzi","Confucius"],17:["551 av. J
 EF={2:'brasas',103:'brasas',38:'chuva',89:S,111:S,5:X,40:X,42:X,44:X,53:X,73:X,81:X,92:X,93:X,112:X}
 P={k:A(L.get(k,"misty mountains of ancient China"),EF.get(k,E),T.get(k)) for k in range(1,114)}
 F='projetos/coreano-acervo-filosofos'
-M={}; M_DE='proprio'
+M={7:10,28:28,33:1,58:8,62:20,3:30,106:34,21:15,88:16,26:50,65:33}; M_DE='proprio'
