@@ -76,6 +76,12 @@ LISTA = [
  ('projetos/disciple-aristote/thumb_disciple_1.jpg', 'grade2_07', "~LE JUSTE\nMILIEU", 'ARISTOTE', None, 'fundo_1', 'imperial'),
  ('projetos/disciple-aristote/thumb_disciple_2.jpg', 'grade4_12', "~UNE HIRONDELLE\nNE SUFFIT PAS", 'ARISTOTE', None, 'fundo_2', 'gelo'),
  ('projetos/disciple-aristote/thumb_disciple_3.jpg', 'grade1_05', "~3 SORTES\nD'AMIS", 'ARISTOTE', None, 'fundo_3', 'bronze'),
+    ('projetos/disciple-confucius/thumb_disciple_1.jpg', 'grade3_05', "~LA RÈGLE\nD'OR", 'CONFUCIUS', None, 'fundo_1', 'imperial'),
+ ('projetos/disciple-confucius/thumb_disciple_2.jpg', 'grade2_01', "~QUELQU'UN\nEST BLESSÉ ?", 'CONFUCIUS', None, 'fundo_2', 'fogo'),
+ ('projetos/disciple-confucius/thumb_disciple_3.jpg', 'grade4_09', "~L'HOMME\nDE BIEN", 'CONFUCIUS', None, 'fundo_3', 'bronze'),
+ ('projetos/disciple-banquet/thumb_disciple_1.jpg', 'grade1_08', "~L'ÂME\nSŒUR ?", 'PLATON', None, 'fundo_1', 'sangue'),
+ ('projetos/disciple-banquet/thumb_disciple_2.jpg', 'grade3_10', "~COUPÉS\nEN DEUX", 'LE BANQUET', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-banquet/thumb_disciple_3.jpg', 'grade2_06', "~L'AMOUR\nPLATONIQUE", 'PLATON', None, 'fundo_3', 'imperial'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):
