@@ -23,5 +23,4 @@ T={1:["agosto de 1812","Jordania"],5:["Johann Ludwig Burckhardt","«el jeque Ibr
 81:["UNESCO, 1985","nueva maravilla, 2007"]}
 EF={72:E,90:S,10:S,53:B,25:S,54:B,26:X,29:X,48:X,49:X,60:X,61:X,79:X}
 P={k:A(L.get(k,"red sandstone cliffs at sunset"),EF.get(k,E),T.get(k)) for k in range(1,91)}
-M={2:19,5:31,7:1,8:11,9:3,17:20,28:22,32:25,34:5,35:33,37:4,59:2,64:39,65:44,66:46}; M_DE='proprio'
-FOTOS={45:1,38:3,58:4,57:5,56:7,78:8,80:9}  # fotos_reais usar
+M={}; M_DE='proprio'
