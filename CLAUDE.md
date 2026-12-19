@@ -15,6 +15,13 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
 - Custo zero: só serviços gratuitos (Nemotron e FLUX com créditos NVIDIA, Clipchamp, Edge TTS, Kokoro e Piper locais,
   Pixabay, Pexels, Wikimedia, NASA, Openverse, Unsplash, FFmpeg, CLIP e Whisper locais).
 
+- Melhorias de embalagem e retenção (2026-12-19, plugin youtube-long-form, valem para Impérios e Le Disciple):
+  título + thumb decididos ANTES do roteiro (a 1a frase confirma os dois; thumb com 2-4 palavras que não repetem o
+  título); um re-gancho a cada ~60-90 s (pergunta/promessa do próximo trecho), sem enchimento; a CTA final aponta um
+  vídeo do próprio canal do mesmo assunto ("próximo vídeo", ver `temas_usados.md`) e a descrição cita esse vídeo;
+  1a linha da descrição = gancho com a palavra-chave da busca; capítulos com palavras de busca. Não inventar métricas.
+  No YouTube Studio, marcar "conteúdo alterado" só se alguma cena parecer real sem ser (animações estilizadas não).
+
 ## Tamanho dos roteiros
 - Os vídeos têm 15 ou 30 minutos. Perguntar qual, se o pedido não disser.
 - Velocidade real medida nas narrações dos canais (2026-11-19), que a voz Remy reproduz:

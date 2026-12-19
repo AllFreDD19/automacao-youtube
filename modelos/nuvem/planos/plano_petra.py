@@ -17,11 +17,11 @@ L={1:"a desert of southern Jordan at dawn in 1812, a lone traveler on a camel",3
 67:"a colonnaded street with a Roman arch in a desert city",68:"caravan routes on a map fading away",69:"ancient merchant ships on the Red Sea",70:"the colonnades of Palmyra in the Syrian desert",71:"an empty caravan road covered with sand",
 72:"an earthquake shaking an ancient rock-cut city, columns falling",73:"a Byzantine church with mosaics among ancient ruins",74:"ruins slowly covered with sand over centuries",75:"Bedouin tents in front of ancient carved tombs",76:"a legend scroll fading into desert mist",
 79:"a printed book of travels open on a desk in a 19th century library",81:"tourists walking in a narrow red canyon",82:"crowds of visitors in front of a carved facade",83:"archaeologists with brushes uncovering stones",84:"a desert sunset over red cliffs",
-85:"nomads on camels standing proud on a dune",86:"merchant ships sailing away while a caravan stops",87:"an empty ancient city in the desert at dusk",88:"a golden laurel wreath on a stone pedestal",89:"a desert night sky over carved tombs"}
+85:"nomads on camels standing proud on a dune",86:"merchant ships sailing away while a caravan stops",87:"an empty ancient city in the desert at dusk",88:"the walls and hanging gardens of ancient Babylon at sunset",89:"a golden laurel wreath on a stone pedestal",90:"a desert night sky over carved tombs"}
 T={1:["agosto de 1812","Jordania"],5:["Johann Ludwig Burckhardt","«el jeque Ibrahim»"],23:["312 a. C.","Antígono"],35:["Raqmu","Petra, «la roca»"],
 36:["el Siq","más de 1 km"],45:["al-Khazneh","el Tesoro"],60:["","alfabeto nabateo"],64:["106 d. C.","Trajano"],72:["363 d. C.","el terremoto"],
 81:["UNESCO, 1985","nueva maravilla, 2007"]}
-EF={72:E,89:S,10:S,53:B,25:S,54:B,26:X,29:X,48:X,49:X,60:X,61:X,79:X}
-P={k:A(L.get(k,"red sandstone cliffs at sunset"),EF.get(k,E),T.get(k)) for k in range(1,90)}
+EF={72:E,90:S,10:S,53:B,25:S,54:B,26:X,29:X,48:X,49:X,60:X,61:X,79:X}
+P={k:A(L.get(k,"red sandstone cliffs at sunset"),EF.get(k,E),T.get(k)) for k in range(1,91)}
 M={2:19,5:31,7:1,8:11,9:3,17:20,28:22,32:25,34:5,35:33,37:4,59:2,64:39,65:44,66:46}; M_DE='proprio'
 FOTOS={45:1,38:3,58:4,57:5,56:7,78:8,80:9}  # fotos_reais usar
