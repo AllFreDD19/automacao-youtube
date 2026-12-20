@@ -83,3 +83,5 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-19 | filosofia | Confúcio: a regra de ouro, o homem de bem, os estábulos | projetos/disciple-confucius |
 | 2026-12-20 | antigo | Os fenícios: alfabeto, púrpura de Tiro, Cartago, a volta à África de Necao | projetos/imperios-fenicios |
 | 2026-12-20 | filosofia | Hypatie de Alexandria: o saber, a biblioteca (mito) e a força do boato | projetos/disciple-hypatie |
+| 2026-12-20 | antigo | Cleópatra: os Ptolomeus, César, Antônio, Actium e o mistério da morte | projetos/imperios-cleopatra |
+| 2026-12-20 | livro | Maquiavel, "Le Prince" (craint ou aimé, le renard et le lion, la fortune) | projetos/disciple-prince |
