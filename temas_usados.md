@@ -85,3 +85,5 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-20 | filosofia | Hypatie de Alexandria: o saber, a biblioteca (mito) e a força do boato | projetos/disciple-hypatie |
 | 2026-12-20 | antigo | Cleópatra: os Ptolomeus, César, Antônio, Actium e o mistério da morte | projetos/imperios-cleopatra |
 | 2026-12-20 | livro | Maquiavel, "Le Prince" (craint ou aimé, le renard et le lion, la fortune) | projetos/disciple-prince |
+| 2026-12-20 | antigo | Vercingetórix e a Gália: Gergóvia, Alésia e as duas muralhas de César | projetos/imperios-vercingetorix |
+| 2026-12-20 | livro | Homero, "L'Odyssée" (Ciclope, Sereias, Calipso, Penélope, Ítaca) | projetos/disciple-odyssee |
