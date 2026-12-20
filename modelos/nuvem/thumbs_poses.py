@@ -85,6 +85,12 @@ LISTA = [
     ('projetos/disciple-hypatie/thumb_disciple_1.jpg', 'grade1_04', "~TUÉE POUR\nSES IDÉES ?", 'HYPATIE', None, 'fundo_1', 'sangue'),
  ('projetos/disciple-hypatie/thumb_disciple_2.jpg', 'grade3_07', "~LA FORCE\nD'UNE RUMEUR", 'HYPATIE', None, 'fundo_2', 'gelo'),
  ('projetos/disciple-hypatie/thumb_disciple_3.jpg', 'grade4_02', "~LA LÉGENDE\nET LA VÉRITÉ", 'ALEXANDRIE', None, 'fundo_3', 'bronze'),
+ ('projetos/disciple-prince/thumb_disciple_1.jpg', 'grade2_09', "~CRAINT\nOU AIMÉ ?", 'MACHIAVEL', None, 'fundo_1', 'sangue'),
+ ('projetos/disciple-prince/thumb_disciple_2.jpg', 'grade1_01', "~LE RENARD\nET LE LION", 'MACHIAVEL', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-prince/thumb_disciple_3.jpg', 'grade1_03', "~LE LIVRE\nINTERDIT", 'LE PRINCE', None, 'fundo_3', 'gelo'),
+ ('projetos/disciple-kierkegaard/thumb_disciple_1.jpg', 'grade4_12', "~L'ANGOISSE\nUN VERTIGE ?", 'KIERKEGAARD', None, 'fundo_1', 'gelo'),
+ ('projetos/disciple-kierkegaard/thumb_disciple_2.jpg', 'grade3_08', "~OSEZ\nCHOISIR", 'KIERKEGAARD', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-kierkegaard/thumb_disciple_3.jpg', 'grade1_10', "~POURQUOI\nIL L'A QUITTÉE ?", 'REGINE OLSEN', None, 'fundo_3', 'sangue'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):
