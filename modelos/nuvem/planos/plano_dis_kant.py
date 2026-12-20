@@ -17,4 +17,4 @@ L={1:"an open book glowing with light on a wooden desk, a quill beside it",2:KB+
 T={1:["Kant","« Sapere aude »"],13:["Königsberg","1724"],27:["1781","Critique de la raison pure"],33:["1784","Qu'est-ce que les Lumières ?"],41:["l'impératif","catégorique"],50:["1795","Projet de paix perpétuelle"],54:["1788","le ciel étoilé et la loi morale"]}
 EF={10:S,54:S,55:S,56:S,65:S,68:S,4:X,5:X,6:X,7:X,9:X,11:X,21:X,24:X,27:X,28:X,34:X,37:X,41:X,46:X,48:X,53:X,60:X,63:X,67:X}
 P={k:A(L.get(k,KB),EF.get(k,E),T.get(k)) for k in range(1,69)}
-M={}; M_DE='proprio'
+M={1:6,18:5,20:53,23:59,16:68,22:76,26:75,30:69,54:27,55:88,58:6,60:5}; M_DE='proprio'

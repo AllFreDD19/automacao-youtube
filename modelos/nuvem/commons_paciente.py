@@ -36,7 +36,10 @@ while not infos and time.time() < fim:
     except Exception as e:  # noqa: BLE001
         print("API do Commons falhou, esperando 120 s:", str(e)[:80], flush=True)
         time.sleep(120)
-print(len(infos), "de", len(titulos), "arquivos com licença livre", flush=True)
+print(len(infos), "de", len(titulos), "arquivos com licença livre e largura mínima", flush=True)
+for t_ in titulos:  # avisa quais ficaram de fora (licença ou largura < COMMONS_MIN_LARGURA, padrão 700 px)
+    if t_.removeprefix("File:") not in {it["titulo"] for it in infos}:
+        print("  fora:", t_, flush=True)
 
 # Rodízio (2026-12-02): um arquivo cuja miniatura não está pronta pode dar 429 para sempre; depois de cada espera
 # tenta o PRÓXIMO da lista, na ordem pedida (o mais importante primeiro).

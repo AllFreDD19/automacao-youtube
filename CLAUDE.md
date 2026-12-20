@@ -415,6 +415,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   derruba a conexão daqui (ws_closed_mid_exchange): `modelos/nuvem/musica_arquivo.py` baixa faixas de Kevin MacLeod
   (CC BY 4.0) dos álbuns dele no Internet Archive em segundos (tenso e sereno; o Commons também tem, mas 600 s/arquivo). Vídeo já entregue sem música: `modelos/nuvem/por_musica.py
   entregas/<pasta> <canal>` mistura a trilha sem re-renderizar a imagem e põe os créditos na descrição.
+- 2026-12-20: `commons_paciente` descartava em silêncio arquivos com menos de 700 px de largura (os recortes "(cropped)" de
+  retratos, ex.: Burhan, Hemedti, "Kierkegaard.jpg") como se fossem "sem licença livre": horas esperando foto que nunca vinha.
+  Agora ele lista os que ficaram "fora"; escolher a versão grande do arquivo ou rodar com `COMMONS_MIN_LARGURA=600`.
+  Museus: o SMK (Dinamarca) e o Met derrubam a conexão e atrasam cada termo; `MUSEUS_SEM=smk,met python -m automacao.museus acervo ...`.
 - 2026-12-02 (Babilônia, Montaigne): `museus acervo` rendeu muito (Babilônia: 62 obras, Montaigne: 79; AIC e SMK
   acrescentaram gravuras e pinturas antigas). O Commons liberou só 3 fotos em ~4 h, mesmo com `commons_paciente.py`
   (rodízio entre arquivos, miniatura de 960 px): arquivos vindos do Flickr ("(2689...)" no nome) ficaram em 429 sem fim.

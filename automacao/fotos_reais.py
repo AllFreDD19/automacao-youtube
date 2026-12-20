@@ -24,6 +24,7 @@ Sempre abrir as folhas antes de escolher: pessoa real só em foto real dela, e n
 """
 import io
 import json
+import os
 import re
 import sys
 import time
@@ -68,7 +69,9 @@ def _infos_commons(titulos):
             info = (p.get("imageinfo") or [{}])[0]
             meta = info.get("extmetadata", {})
             licenca = _limpa(meta.get("LicenseShortName", {}).get("value"))
-            if info.get("width", 0) < 700 or not visuais.WIKI_LICENCAS.search(licenca):
+            # largura mínima: 700 px; COMMONS_MIN_LARGURA baixa o limite para um retrato que só existe pequeno
+            # (Hemedti tem 656 px; antes era descartado em silêncio como "sem licença livre")
+            if info.get("width", 0) < int(os.environ.get("COMMONS_MIN_LARGURA", 700)) or not visuais.WIKI_LICENCAS.search(licenca):
                 continue
             url = info.get("thumburl") or info.get("url")
             # Na nuvem o upload.wikimedia.org libera uma rajada de fotos e depois bloqueia 600 s: em vez de baixar
