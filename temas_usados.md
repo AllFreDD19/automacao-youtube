@@ -88,3 +88,4 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-20 | antigo | Vercingetórix e a Gália: Gergóvia, Alésia e as duas muralhas de César | projetos/imperios-vercingetorix |
 | 2026-12-20 | livro | Homero, "L'Odyssée" (Ciclope, Sereias, Calipso, Penélope, Ítaca) | projetos/disciple-odyssee |
 | 2026-12-20 | ATUAL | O Nilo em disputa: Egito x a represa GERD da Etiópia (até dez. de 2026) | projetos/imperios-nilo |
+| 2026-12-20 | filosofia | Kant: sapere aude, imperativo categórico, o céu estrelado | projetos/disciple-kant |
