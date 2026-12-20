@@ -81,3 +81,5 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-19 | ATUAL | El Salvador de Bukele: maras, régimen de excepción, CECOT (até dez. de 2026) | projetos/imperios-bukele |
 | 2026-12-19 | livro | Platão, "Le Banquet" (âme sœur, Diotime, l'échelle de l'amour) | projetos/disciple-banquet |
 | 2026-12-19 | filosofia | Confúcio: a regra de ouro, o homem de bem, os estábulos | projetos/disciple-confucius |
+| 2026-12-20 | antigo | Os fenícios: alfabeto, púrpura de Tiro, Cartago, a volta à África de Necao | projetos/imperios-fenicios |
+| 2026-12-20 | filosofia | Hypatie de Alexandria: o saber, a biblioteca (mito) e a força do boato | projetos/disciple-hypatie |

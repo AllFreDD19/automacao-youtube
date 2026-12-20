@@ -24,4 +24,4 @@ T={1:["Le Concept d'angoisse","1844"],14:["Copenhague","1813"],17:["les landes d
 50:["le stade","esthétique"],53:["le stade","éthique"],55:["le stade","religieux"],61:["« la foule est","la non-vérité »"],70:["1846","Le Corsaire"]}
 EF={69:C,10:C,61:C,13:E,26:S,83:S,5:X,6:X,9:X,12:X,21:X,22:X,25:X,27:X,36:X,37:X,45:X,47:X,65:X,66:X,82:X}
 P={k:A(L.get(k,CPH),EF.get(k,E),T.get(k)) for k in range(1,84)}
-M={}; M_DE='proprio'
+M={13:8,15:65,16:60,17:25,18:21,19:24,26:29,31:55,35:7,39:43,41:33,42:36,55:6,60:75,61:76,70:85,72:96,79:94}; M_DE='proprio'

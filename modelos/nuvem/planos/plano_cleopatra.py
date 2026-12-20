@@ -26,4 +26,4 @@ T={2:["Cleopatra","más cerca de la Luna que de las pirámides"],13:["323 a. C."
 43:["15 de marzo del 44 a. C.","los idus de marzo"],48:["41 a. C.","Tarso"],58:["2 de septiembre del 31 a. C.","batalla de Actium"],66:["agosto del 30 a. C.","muere Cleopatra"],73:["27 a. C.","Augusto"]}
 EF={60:B,43:X,2:S,9:X,14:X,26:X,34:X,50:X,57:X,61:X,67:X,68:X,70:X,11:X,39:X,78:X}
 P={k:A(L.get(k,AX),EF.get(k,E),T.get(k)) for k in range(1,80)}
-M={}; M_DE='proprio'
+M={1:6,2:166,5:34,13:30,14:22,15:25,16:40,17:113,18:88,23:97,30:41,35:46,36:105,41:5,43:47,46:57,49:10,51:72,52:61,53:62,54:153,58:7,66:9,72:119,79:106}; M_DE='proprio'
