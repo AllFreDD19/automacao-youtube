@@ -27,4 +27,4 @@ T={1:["hacia el 600 a. C.","el faraón Necao II"],17:["Biblos · Sidón · Tiro"
 47:["hacia el 1050 a. C.","22 letras"],55:["alef","«buey»"],69:["332 a. C.","el asedio de Tiro"],78:["Heródoto, IV, 42","«el sol a la derecha»"]}
 EF={71:B,62:B,9:S,89:X,8:X,21:X,47:X,48:X,54:X,55:X}
 P={k:A(L.get(k,SHIP),EF.get(k,E),T.get(k)) for k in range(1,90)}
-M={}; M_DE='proprio'
+M={6:63,17:16,18:7,22:59,23:51,24:55,29:6,37:40,38:5,39:2,64:25,65:26,67:18,69:34,72:17,73:22,74:47,87:44}; M_DE='proprio'
