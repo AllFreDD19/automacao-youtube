@@ -14,6 +14,6 @@ pip install -q --root-user-action=ignore --only-binary=:all: spandrel  # ampliar
 pip install -q --root-user-action=ignore --only-binary=:all: diffusers "transformers==4.57.1" peft accelerate
 mkdir -p projetos musicas
 python3 -c "import automacao.config, faster_whisper, edge_tts; print('ferramenta OK (nuvem)')"
-# música de fundo (sem ela o editar faz vídeo sem trilha): incompetech primeiro; se cair, Commons em segundo plano (lento)
+# música de fundo (sem ela o editar faz vídeo sem trilha): incompetech primeiro; se cair, Internet Archive
 ls musicas/tenso/*.mp3 >/dev/null 2>&1 || python3 main.py musica baixar >/dev/null 2>&1 || \
-  { nohup python3 modelos/nuvem/musica_commons.py > musicas/baixando.log 2>&1 & echo "baixando músicas do Commons (musicas/baixando.log)"; }
+  python3 modelos/nuvem/musica_arquivo.py

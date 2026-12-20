@@ -412,8 +412,8 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   pagode é certo). Shorts antigos: `fazer_shorts.py` funciona com áudio e visuais guardados (30 shorts em ~20 min).
 - 2026-12-20: container novo veio SEM `musicas/` e 4 vídeos (Petra, El Salvador, Banquet, Confúcio) saíram sem trilha
   (o `editar` só avisa "sem músicas em musicas/tenso"). Sessão nova: `ls musicas/*/` antes de editar. O incompetech.com
-  derruba a conexão daqui (ws_closed_mid_exchange): `modelos/nuvem/musica_commons.py` baixa as mesmas faixas de Kevin
-  MacLeod (CC BY 4.0) do Commons (lento: 600 s por arquivo). Vídeo já entregue sem música: `modelos/nuvem/por_musica.py
+  derruba a conexão daqui (ws_closed_mid_exchange): `modelos/nuvem/musica_arquivo.py` baixa faixas de Kevin MacLeod
+  (CC BY 4.0) dos álbuns dele no Internet Archive em segundos (tenso e sereno; o Commons também tem, mas 600 s/arquivo). Vídeo já entregue sem música: `modelos/nuvem/por_musica.py
   entregas/<pasta> <canal>` mistura a trilha sem re-renderizar a imagem e põe os créditos na descrição.
 - 2026-12-02 (Babilônia, Montaigne): `museus acervo` rendeu muito (Babilônia: 62 obras, Montaigne: 79; AIC e SMK
   acrescentaram gravuras e pinturas antigas). O Commons liberou só 3 fotos em ~4 h, mesmo com `commons_paciente.py`
