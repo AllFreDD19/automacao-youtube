@@ -25,4 +25,4 @@ T={1:["Alexandrie","mars 415"],21:["le Musée d'Alexandrie","Euclide · Ératost
 46:["le mythe","de la bibliothèque"],49:["391","le Sérapéum"],55:["412","l'évêque Cyrille"],63:["Socrate le Scolastique","Histoire ecclésiastique"]}
 EF={1:E,87:S,9:X,26:X,27:X,51:X,52:X,75:X,76:X,77:X}
 P={k:A(L.get(k,ALX),EF.get(k,E),T.get(k)) for k in range(1,89)}
-M={}; M_DE='proprio'
+M={3:23,18:21,19:10,20:14,22:31,24:43,28:42,40:30,49:44,58:6,64:5}; M_DE='proprio'
