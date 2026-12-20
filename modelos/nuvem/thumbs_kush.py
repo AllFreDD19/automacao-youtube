@@ -11,7 +11,7 @@ def calmo(im, x0=0.5):
     c = int(w * x0)
     lado = im.crop((c, 0, w, h)).filter(ImageFilter.GaussianBlur(14))
     lado = ImageEnhance.Brightness(lado).enhance(0.45); im.paste(lado, (c, 0)); return im
-t.epico(P + '/thumb_epica_1.jpg', '', 'LOS FARAONES NEGROS', ['DE KUSH'], imagem=calmo(m(12)), estilo='bronze')
+t.epico(P + '/thumb_epica_1.jpg', '', 'LOS FARAONES NEGROS', ['DE KUSH'], imagem=calmo(Image.open(P + '/visuais/cena_020.jpg'), 0.55), estilo='bronze')
 mer = P + '/visuais/cena_002.jpg'
 if os.path.exists(mer):
     t.epico(P + '/thumb_epica_2.jpg', '', '¿MÁS PIRÁMIDES...', ['QUE EGIPTO?'], imagem=calmo(Image.open(mer), 0.55), estilo='fogo')
