@@ -82,6 +82,9 @@ LISTA = [
  ('projetos/disciple-banquet/thumb_disciple_1.jpg', 'grade1_08', "~L'ÂME\nSŒUR ?", 'PLATON', None, 'fundo_1', 'sangue'),
  ('projetos/disciple-banquet/thumb_disciple_2.jpg', 'grade3_10', "~COUPÉS\nEN DEUX", 'LE BANQUET', None, 'fundo_2', 'gelo'),
  ('projetos/disciple-banquet/thumb_disciple_3.jpg', 'grade2_06', "~L'AMOUR\nPLATONIQUE", 'PLATON', None, 'fundo_3', 'imperial'),
+    ('projetos/disciple-hypatie/thumb_disciple_1.jpg', 'grade1_04', "~TUÉE POUR\nSES IDÉES ?", 'HYPATIE', None, 'fundo_1', 'sangue'),
+ ('projetos/disciple-hypatie/thumb_disciple_2.jpg', 'grade3_07', "~LA FORCE\nD'UNE RUMEUR", 'HYPATIE', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-hypatie/thumb_disciple_3.jpg', 'grade4_02', "~LA LÉGENDE\nET LA VÉRITÉ", 'ALEXANDRIE', None, 'fundo_3', 'bronze'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):
