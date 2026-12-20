@@ -97,6 +97,9 @@ LISTA = [
  ('projetos/disciple-kant/thumb_disciple_1.jpg', 'grade4_08', "~OSE\nPENSER !", 'KANT', None, 'fundo_1', 'bronze'),
  ('projetos/disciple-kant/thumb_disciple_2.jpg', 'grade1_05', "~LE CIEL\nÉTOILÉ", 'KANT', None, 'fundo_2', 'gelo'),
  ('projetos/disciple-kant/thumb_disciple_3.jpg', 'grade4_05', "~RESTEZ-VOUS\nMINEUR ?", 'SAPERE AUDE', None, 'fundo_3', 'sangue'),
+ ('projetos/disciple-boetie/thumb_disciple_1.jpg', 'grade2_10', "~POURQUOI\nOBÉISSONS-NOUS ?", 'LA BOÉTIE', None, 'fundo_1', 'sangue'),
+ ('projetos/disciple-boetie/thumb_disciple_2.jpg', 'grade4_04', "~NE SERVEZ\nPLUS", 'LA BOÉTIE', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-boetie/thumb_disciple_3.jpg', 'grade2_12', "~IL AVAIT\n18 ANS", 'SERVITUDE VOLONTAIRE', None, 'fundo_3', 'gelo'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):

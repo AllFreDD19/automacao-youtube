@@ -1,0 +1,19 @@
+# Le Disciple — La Boétie (reflexao). La Boétie, Montaigne, Mithridate, Tolstoï: pessoas reais, NUNCA em animação, só obra real (M).
+# Animações SEM pessoas: objetos (correntes, coroa, gaiola, colosso), paisagens do Périgord, animais.
+E='poeira'; S='estrelas'; X='nenhum'
+A=lambda p,e=E,t=None: ('a',p,e,t) if t else ('a',p,e)
+PER="a medieval stone town in the Périgord with towers and golden stone houses, river and hills, no people"
+L={1:"an empty royal throne casting a giant shadow",2:"an old sixteenth-century manuscript with a quill and a candle",3:"a young man's writing desk with ink, quill and Greek books",4:"a single crown above an endless sea of tiny lanterns",5:"broken chains on a stone floor with light falling on them",
+6:"a manuscript hidden inside a wooden chest",7:"a spark flying from a candle into the darkness",8:"two wine glasses on a table by a window in candlelight",9:"three lanterns on a path",10:"a key of light in a dark keyhole",11:"a golden laurel wreath on a stone pedestal",
+12:PER+" at dawn",13:PER,14:"an old library with leather books and a globe",15:"Greek and Latin books and a law book on a table",16:"the parliament building of Bordeaux in the sixteenth century, river and ships",17:"two quills crossed on an open book",18:"two candles burning side by side",
+19:"one of two candles extinguished",20:"a deathbed candle and a closed book",21:"a chest of books and papers",22:"a handwritten manuscript tied with a ribbon",23:"a question mark of light",24:"a king's crown on a table in shadow",
+25:"an astonished face of a stone statue",26:"a vast crowd of tiny figures bowing before a single throne, seen from far",27:"a crown and a scepter on an empty throne",28:"many eyes painted on dark walls",29:"an open cage door with a bird flying free",30:"wild animals running free across a plain",
+31:"a horse rearing against its bridle in a field",32:"birds beating their wings against cage bars",33:"a dove flying over a city at dawn",34:"three lanterns on a path",35:"an iron yoke lying in a field",36:"a well-worn path in the grass",37:"a small cup and a vial of poison on a royal table",
+38:"a man's footprints in a circle in the dust",39:"a lavish banquet table with wine and fruit, no people",40:"an empty theater stage with masks and curtains",41:"a pyramid of steps with chains linking each level",42:"a pyramid of golden coins",43:"a staircase with each step chained to the next",44:"a web of chains across a city",
+45:"a golden laurel wreath on a stone pedestal",46:"swords lying on the ground",47:"a door half open with light behind it",48:"a simple open hand releasing a rope",49:"a broken chain and the sunrise",50:"a hand withdrawing from under a heavy pillar",51:"a giant stone colossus crumbling from its broken base",
+52:"a crown held up by many small hands",53:"hands letting go of a crown",54:"an old printing press producing pages",55:"a snowy Russian estate with a writing desk by the window",56:"a mirror reflecting a cage",57:"a comfortable armchair with chains around it",58:"three lanterns on a path",
+59:"a path leading out of a dark forest",60:"a screen glowing next to a closed book",61:"a plant growing out of a broken pot",62:"a fire left without wood, fading",63:"an old book of essays on a desk",64:"a golden laurel wreath on a stone pedestal",65:PER+" at sunset"}
+T={2:["La Boétie","Discours de la servitude volontaire"],13:["Sarlat","1530"],18:["Montaigne","« parce que c'était lui, parce que c'était moi »"],34:["1","l'habitude"],38:["2","les divertissements"],41:["3","la chaîne des complices"],49:["« Soyez résolus","de ne servir plus »"]}
+EF={29:S,33:S,1:X,4:X,5:X,9:X,10:X,11:X,23:X,24:X,25:X,27:X,28:X,34:X,37:X,45:X,47:X,52:X,53:X,58:X,60:X,64:X}
+P={k:A(L.get(k,PER),EF.get(k,E),T.get(k)) for k in range(1,66)}
+M={16:17,18:7,63:9,24:52,26:55,37:84,39:21,40:89,50:74,51:80}; M_DE='proprio'
