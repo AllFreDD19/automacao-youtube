@@ -25,4 +25,4 @@ T={2:["Alesia","52 a. C."],3:["César","más de 15 km de muralla"],12:["58 a. C.
 26:["Cenabum (Orleans)","52 a. C."],34:["Avárico (Bourges)","40.000 → 800"],37:["Gergovia","César derrotado"],49:["segunda muralla","más de 20 km"],62:["46 a. C.","el triunfo de César"],68:["Napoleón III","excavaciones de Alesia"]}
 EF={23:B,26:B,33:B,55:B,25:C,13:S,45:S,1:X,6:X,10:X,12:X,15:X,16:X,19:X,20:X,39:X,61:X,63:X,65:X,70:X,71:X}
 P={k:A(L.get(k,HILL),EF.get(k,E),T.get(k)) for k in range(1,73)}
-M={}; M_DE='proprio'
+M={13:88,14:45,12:49,15:6,16:11,17:10,18:38,19:14,24:1,28:43,30:42,6:24,56:105,58:101,62:8,63:27,64:29,68:5}; M_DE='proprio'

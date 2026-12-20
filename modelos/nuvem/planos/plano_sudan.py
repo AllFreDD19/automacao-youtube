@@ -31,5 +31,5 @@ T={2:["10 de diciembre de 2026","investigación de AP"],6:["según la ONU","más
 EF={18:B,49:B,50:B,81:B,80:S,83:B,11:B,2:X,7:X,9:X,12:X,13:X,20:X,28:X,37:X,43:X,51:X,64:X,65:X,66:X,71:X,72:X,89:X,94:X}
 P={k:A(L.get(k,DS),EF.get(k,E),T.get(k)) for k in range(1,96)}
 M={}; M_DE='proprio'
-FOTOS={}  # fotos_reais usar (Commons/NASA) — preencher depois de ver a folha
+FOTOS={1:19,3:20,6:16,14:13,16:14,29:15,30:18,36:18,47:6,50:22,61:21,62:17,65:3,66:12,82:7}  # fotos_reais usar (Commons/NASA); Burhan e Hemedti quando chegarem
 VIDEOS={}

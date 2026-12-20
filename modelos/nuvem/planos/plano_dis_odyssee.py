@@ -19,4 +19,4 @@ L={1:"a rocky Greek island with olive trees seen from the sea at dawn, no people
 T={4:["Homère","24 chants · 12 000 vers"],13:["Troie","le cheval de bois"],21:["Polyphème","le Cyclope"],32:["les Lotophages","l'oubli"],37:["les Sirènes","chant XII"],49:["Calypso","sept ans"],59:["Pénélope","la toile"],62:["Argos","vingt ans d'attente"],68:["Cavafy","« Ithaque »"]}
 EF={6:C,29:C,42:C,12:'brasas',36:S,60:S,2:X,3:X,4:X,7:X,11:X,16:X,30:X,40:X,44:X,46:X,48:X,54:X,55:X,73:X,74:X}
 P={k:A(L.get(k,SEA),EF.get(k,E),T.get(k)) for k in range(1,76)}
-M={}; M_DE='proprio'
+M={4:92,5:88,12:79,13:76,17:84,24:34,28:29,31:19,35:3,36:8,37:36,38:40,39:42,42:26,43:94,49:16,51:2,57:74,58:18,59:65,61:7,64:23,66:59,67:62}; M_DE='proprio'
