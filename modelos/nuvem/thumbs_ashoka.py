@@ -18,6 +18,6 @@ def encaixar(im, x=0.05):
 m = lambda n: Image.open(sorted(__import__('glob').glob(f'{P}/museus_acervo/{n:03d}*'))[0])
 v = lambda n: Image.open(f'{P}/visuais/cena_{n:03d}.jpg')
 t.epico(P + '/thumb_epica_1.jpg', '', 'GANÓ LA GUERRA...', ['Y SE ARREPINTIÓ'], imagem=calmo(a(1), 0.6), estilo='imperial')
-t.epico(P + '/thumb_epica_2.jpg', '', '100.000 MUERTOS...', ['Y UN EDICTO'], imagem=calmo(a(2), 0.6), estilo='sangue')
-t.epico(P + '/thumb_epica_3.jpg', '', 'NADIE PODÍA...', ['LEERLO'], imagem=calmo(a(5), 0.6), estilo='bronze')
+t.epico(P + '/thumb_epica_2.jpg', '', '100.000 MUERTOS...', ['Y UN EDICTO'], imagem=calmo(v(14), 0.6), estilo='sangue')
+t.epico(P + '/thumb_epica_3.jpg', '', 'NADIE PODÍA...', ['LEERLO'], imagem=calmo(v(26), 0.6), estilo='bronze')
 print('ok')
