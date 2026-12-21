@@ -10,5 +10,5 @@ L={1:"a man standing alone at a crossroads of many paths, silhouette",2:"a crack
 T={1:["Jean-Paul Sartre","« condamné à être libre »"],10:["29 octobre 1945","Paris"],23:["L'Être et le Néant","1943"],30:["Huis clos","1944"]}
 EF={21:S,1:X,2:X,4:X,8:X,12:X,16:X,19:X,28:X,30:X,31:X,39:X,40:X}
 P={k:A(L.get(k,PA),EF.get(k,E),T.get(k)) for k in range(1,43)}
-M={}; M_DE='proprio'
+M={9:12,33:4,23:11,32:24}; M_DE='proprio'
 FOTOS={}

@@ -10,5 +10,5 @@ L={1:"a lone samurai with two swords on a hill at sunset, silhouette",2:"the mou
 T={3:["Miyamoto Musashi","~1584 – 1645"],13:["1612","Sasaki Kojirô"],16:["Reigandô",""],18:["Terre · Eau · Feu","Vent · Vide"],26:["« ne rien faire","d'inutile »"]}
 EF={2:X,4:X,5:X,6:X,7:X,17:S,18:X,21:X,25:X,26:X,28:X,29:X,30:X,32:X,34:X,36:X,24:'chuva'}
 P={k:A(L.get(k,JP),EF.get(k,E),T.get(k)) for k in range(1,39)}
-M={}; M_DE='proprio'
-FOTOS={}
+M={11:9,23:30,26:36,10:35,13:3,9:28,17:13}; M_DE='proprio'
+FOTOS={32:1,16:2,2:3,3:4}
