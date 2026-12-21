@@ -124,6 +124,12 @@ LISTA = [
  ('projetos/disciple-vieil-homme/thumb_disciple_1.jpg', 'grade3_05', "~PAS\nVAINCU", 'HEMINGWAY', None, 'fundo_1', 'fogo'),
  ('projetos/disciple-vieil-homme/thumb_disciple_2.jpg', 'grade2_09', "~84 JOURS\nSANS RIEN", 'HEMINGWAY', None, 'fundo_2', 'gelo'),
  ('projetos/disciple-vieil-homme/thumb_disciple_3.jpg', 'grade4_10', "~GARDEZ\nVOS LIONS", 'LE VIEIL HOMME ET LA MER', None, 'fundo_3', 'bronze'),
+ ('projetos/disciple-zenon/thumb_disciple_1.jpg', 'grade1_03', "~RUINÉ\nPUIS SAGE", 'ZÉNON', None, 'fundo_1', 'bronze'),
+ ('projetos/disciple-zenon/thumb_disciple_2.jpg', 'grade3_08', "~L'ÉCHEC\nQUI SAUVE", 'STOÏCISME', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-zenon/thumb_disciple_3.jpg', 'grade2_11', "~LE PREMIER\nSTOÏCIEN", 'ZÉNON', None, 'fundo_3', 'sangue'),
+ ('projetos/disciple-alain/thumb_disciple_1.jpg', 'grade4_03', "~CHERCHEZ\nL'ÉPINGLE", 'ALAIN', None, 'fundo_1', 'fogo'),
+ ('projetos/disciple-alain/thumb_disciple_2.jpg', 'grade1_10', "~SOYEZ\nHEUREUX", 'ALAIN', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-alain/thumb_disciple_3.jpg', 'grade3_10', "~UN\nDEVOIR ?", 'PROPOS SUR LE BONHEUR', None, 'fundo_3', 'bronze'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):

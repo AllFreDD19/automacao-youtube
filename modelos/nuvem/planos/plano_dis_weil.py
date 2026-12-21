@@ -11,4 +11,4 @@ L={1:"a single candle lighting a face-less listening figure leaning toward anoth
 T={1:["Simone Weil","l'attention"],12:["1909","Paris"],16:["1934","l'usine"],24:["« le malheur »",""],32:["Londres","1943"],38:["« quel est","ton tourment ? »"]}
 EF={22:C,32:C,1:X,2:X,3:X,5:X,6:X,7:X,9:X,10:X,13:X,20:X,27:X,28:X,29:X,33:X,35:X,36:X,42:X,43:X,46:X,47:X,51:X,52:X}
 P={k:A(L.get(k,PAR),EF.get(k,E),T.get(k)) for k in range(1,54)}
-M={}; M_DE='proprio'
+M={16:17,21:20,18:18}; M_DE='proprio'

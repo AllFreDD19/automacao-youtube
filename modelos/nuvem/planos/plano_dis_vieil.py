@@ -12,4 +12,4 @@ L={1:"an old wooden skiff alone on a huge ocean at dawn",2:"an old book on a des
 T={1:["Hemingway","Le Vieil Homme et la mer"],14:["1952","le triomphe"],18:["84 jours","sans poisson"],25:["le marlin",""],37:["« détruit,","mais pas vaincu »"],48:["les lions",""]}
 EF={24:S,29:S,1:X,4:X,5:X,9:X,12:X,15:X,28:X,30:X,39:X,45:X,49:X,53:X,54:X}
 P={k:A(L.get(k,SEA),EF.get(k,E),T.get(k)) for k in range(1,56)}
-M={}; M_DE='proprio'
+M={16:4,10:20,13:25,37:35,34:29,27:15}; M_DE='proprio'

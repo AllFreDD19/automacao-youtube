@@ -12,3 +12,4 @@ T={3:["Léon Tolstoï","1886"],15:["Confession","« à quoi bon ? »"],19:["Ivan
 EF={11:N,12:N,17:N,52:N,58:N,7:N,1:X,2:X,4:X,5:X,6:X,10:X,15:X,16:X,19:X,21:X,24:X,29:X,32:X,34:X,38:X,50:X,51:X,55:X,56:X,57:X}
 P={k:A(L.get(k,RUS),EF.get(k,E),T.get(k)) for k in range(1,59)}
 M={12:1,28:14,33:17,17:19,34:16,1:40,27:7,11:9}; M_DE='proprio'
+FOTOS={3:1}  # Commons

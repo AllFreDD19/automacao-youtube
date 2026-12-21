@@ -12,5 +12,5 @@ L={1:"giant cannon smoke over medieval city walls at dawn, 1453",2:"a medieval c
 T={1:["29 de mayo de 1453","cae Constantinopla"],12:["año 330","la nueva Roma"],18:["Santa Sofía",""],21:["1204","la cuarta cruzada"],27:["1451","Mehmed II"],39:["barcos por tierra","el Cuerno de Oro"],44:["la Kerkoporta",""]}
 EF={1:B,3:B,7:B,21:B,37:B,41:B,9:X,5:X,6:X,10:X,15:X,25:X,33:X,34:X,47:X,52:X,53:X,54:X,55:X}
 P={k:A(L.get(k,CON),EF.get(k,E),T.get(k)) for k in range(1,57)}
-M={}; M_DE='proprio'
+M={2:44,6:4,19:10,15:7,17:22,18:47,14:1,20:35,22:2,49:42,50:46,53:61,51:3,54:63}; M_DE='proprio'
 FOTOS={}
