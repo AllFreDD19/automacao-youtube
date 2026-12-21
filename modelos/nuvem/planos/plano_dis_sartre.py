@@ -11,4 +11,4 @@ T={1:["Jean-Paul Sartre","« condamné à être libre »"],10:["29 octobre 1945"
 EF={21:S,1:X,2:X,4:X,8:X,12:X,16:X,19:X,28:X,30:X,31:X,39:X,40:X}
 P={k:A(L.get(k,PA),EF.get(k,E),T.get(k)) for k in range(1,43)}
 M={9:12,33:4,23:11,32:24}; M_DE='proprio'
-FOTOS={}
+FOTOS={2:1,11:2}
