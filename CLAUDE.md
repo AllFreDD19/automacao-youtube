@@ -410,6 +410,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   `registrar`, preencher as que faltam com COPIAR de cenas boas. Pollinations/Horde seguem pondo pagodes, arranha-céus,
   caracteres chineses e chapéus de caubói em cenas antigas/africanas: revisar todas as folhas (num vídeo do Myanmar,
   pagode é certo). Shorts antigos: `fazer_shorts.py` funciona com áudio e visuais guardados (30 shorts em ~20 min).
+- 2026-12-21: no Windows a ferramenta travava o Claude e os outros programas (Whisper e gerador local em TODOS os
+  núcleos, 4 ffmpeg de uma vez, prioridade normal). `config.py` agora, só no Windows: prioridade "abaixo do normal"
+  (os ffmpeg herdam), `NUCLEOS_LIVRES` (padrão 2) e `CENAS_EM_PARALELO` (padrão 2) no `.env`. Usar `config.NUCLEOS`
+  em todo código novo que abra threads (Whisper, torch, onnxruntime via `config.opcoes_onnx`).
 - 2026-12-20: container novo veio SEM `musicas/` e 4 vídeos (Petra, El Salvador, Banquet, Confúcio) saíram sem trilha
   (o `editar` só avisa "sem músicas em musicas/tenso"). Sessão nova: `ls musicas/*/` antes de editar. O incompetech.com
   derruba a conexão daqui (ws_closed_mid_exchange): `modelos/nuvem/musica_arquivo.py` baixa faixas de Kevin MacLeod

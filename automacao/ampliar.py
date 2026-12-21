@@ -10,6 +10,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from . import config
+
 RAIZ = Path(__file__).resolve().parents[1]
 _modelo = None
 
@@ -24,7 +26,7 @@ def _carregar():
         sd = torch.load(arq, map_location="cpu")
         sd = sd.get("params_ema", sd.get("params", sd))
         _modelo = ModelLoader().load_from_state_dict(sd).eval()
-        torch.set_num_threads(4)
+        torch.set_num_threads(min(4, config.NUCLEOS))
     return _modelo
 
 

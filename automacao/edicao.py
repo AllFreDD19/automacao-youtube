@@ -16,7 +16,7 @@ PAUSA = 0.35  # respiro entre cenas, em segundos
 # Só a imagem faz a transição; a narração segue intacta, então legendas e capítulos não mudam.
 TRANSICAO = (0.4, "fade")
 TRANSICOES_SECAO = [(0.6, "zoomin"), (0.6, "fadewhite")]
-CENAS_EM_PARALELO = 4
+CENAS_EM_PARALELO = config.CENAS_EM_PARALELO
 CODEC_X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20"]
 CODEC_NVENC = ["-c:v", "h264_nvenc", "-preset", "p4", "-rc", "vbr", "-cq", "21", "-b:v", "0"]
 CODEC_AUDIO = ["-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2"]

@@ -20,7 +20,7 @@ for w in palavras + [{"s": len(som) / 16000, "e": len(som) / 16000}]:
         buracos.append((max(0.0, ant - 0.3), w["s"] + 0.3))
     ant = max(ant, w["e"])
 print(len(buracos), "buracos")
-modelo = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
+modelo = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=max(1, (os.cpu_count() or 4) - int(os.environ.get("NUCLEOS_LIVRES", "2" if os.name == "nt" else "0"))))
 for ini, fim in buracos:
     segs, _ = modelo.transcribe(som[int(ini * 16000):int(fim * 16000)], language=idioma, word_timestamps=True,
                                 vad_filter=False, condition_on_previous_text=False)

@@ -29,7 +29,8 @@ def _modelo():
             import requests
             MODELO.parent.mkdir(exist_ok=True)
             MODELO.write_bytes(requests.get(URL, timeout=300).content)
-        _sessao[0] = ort.InferenceSession(str(MODELO), providers=["CPUExecutionProvider"])
+        _sessao[0] = ort.InferenceSession(str(MODELO), providers=["CPUExecutionProvider"],
+                                       sess_options=config.opcoes_onnx(ort))
     return _sessao[0]
 
 

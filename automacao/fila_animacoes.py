@@ -25,7 +25,7 @@ import requests
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from automacao import animacao, thumb_impacto  # noqa: E402
+from automacao import animacao, config, thumb_impacto  # noqa: E402
 
 LOTE_HORDE = 8
 NEG_ANIM = ("photo, photorealistic, text, letters, watermark, logo, signature, deformed, empty scene, blank, "
@@ -179,7 +179,7 @@ def _pipe_local():
         os.environ.setdefault("HF_HOME", str(Path(__file__).resolve().parents[1] / "modelos_ia" / "hf"))
         import torch
         from diffusers import LCMScheduler, StableDiffusionPipeline, UNet2DConditionModel
-        torch.set_num_threads(os.cpu_count() or 4)
+        torch.set_num_threads(config.NUCLEOS)
         unet = UNet2DConditionModel.from_pretrained("Lykon/dreamshaper-8", subfolder="unet", variant="fp16",
                                                     torch_dtype=torch.float32)
         _PIPE = StableDiffusionPipeline.from_pretrained("stable-diffusion-v1-5/stable-diffusion-v1-5", unet=unet,

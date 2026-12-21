@@ -16,6 +16,8 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from automacao import config
+
 PASTA = Path(__file__).resolve().parents[1] / "modelos_ia" / "rosto"
 # pontos do rosto (olho dir., olho esq., nariz, boca dir., boca esq.) no recorte 512x512 que o GFPGAN espera
 MODELO_512 = np.array([[192.98, 239.94], [318.90, 240.19], [256.63, 314.02], [201.26, 371.41], [313.09, 371.15]],
@@ -27,7 +29,8 @@ def _gfpgan():
     global _sessao
     if _sessao is None:
         import onnxruntime as ort
-        _sessao = ort.InferenceSession(str(PASTA / "gfpgan_1.4.onnx"), providers=["CPUExecutionProvider"])
+        _sessao = ort.InferenceSession(str(PASTA / "gfpgan_1.4.onnx"), providers=["CPUExecutionProvider"],
+                                       sess_options=config.opcoes_onnx(ort))
     return _sessao
 
 

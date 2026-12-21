@@ -25,6 +25,31 @@ FONTE_TITULO_ESCALA = 1.0 if FONTE_TITULO_NOME == "Impact" else 1.3
 # Na nuvem a internet passa por um proxy; o Edge TTS (aiohttp) não lê HTTPS_PROXY sozinho
 PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
 
+# 2026-12-21: no notebook do dono a ferramenta travava o Claude e os outros programas: Whisper e gerador local
+# usavam TODOS os núcleos e a edição abria 4 ffmpeg de uma vez, tudo em prioridade normal. No Windows agora:
+# deixa núcleos livres e roda em prioridade "abaixo do normal" (os ffmpeg filhos herdam). Na nuvem nada muda.
+# Ajustes no .env: NUCLEOS_LIVRES (padrão 2 no Windows) e CENAS_EM_PARALELO (padrão 2 no Windows, 4 no Linux).
+NUCLEOS_LIVRES = int(os.environ.get("NUCLEOS_LIVRES", "2" if NO_WINDOWS else "0"))
+NUCLEOS = max(1, (os.cpu_count() or 4) - NUCLEOS_LIVRES)
+CENAS_EM_PARALELO = max(1, int(os.environ.get("CENAS_EM_PARALELO", "2" if NO_WINDOWS else "4")))
+os.environ.setdefault("OMP_NUM_THREADS", str(NUCLEOS))  # PyTorch/onnxruntime/ctranslate2 sem limite próprio
+
+
+def _prioridade_baixa():
+    if os.environ.get("PRIORIDADE_NORMAL") == "1":
+        return
+    try:
+        if NO_WINDOWS:
+            import ctypes
+            BELOW_NORMAL_PRIORITY_CLASS = 0x4000
+            ctypes.windll.kernel32.SetPriorityClass(ctypes.windll.kernel32.GetCurrentProcess(),
+                                                    BELOW_NORMAL_PRIORITY_CLASS)
+    except Exception:  # noqa: BLE001  sem permissão: segue na prioridade normal
+        pass
+
+
+_prioridade_baixa()
+
 
 def fonte_texto(tamanho, negrito=False):
     """Fonte comum (Arial no Windows; Liberation Sans ou DejaVu no Linux) para folhas de contato e rótulos."""
@@ -153,3 +178,11 @@ def ffmpeg():
 
 def ffprobe():
     return _env("FFPROBE_PATH") or _achar_binario("ffprobe")
+
+
+def opcoes_onnx(ort):
+    """Opções do onnxruntime com o limite de núcleos (sem isso ele ocupa todos)."""
+    o = ort.SessionOptions()
+    o.intra_op_num_threads = NUCLEOS
+    o.inter_op_num_threads = 1
+    return o

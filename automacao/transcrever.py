@@ -42,7 +42,7 @@ def transcrever(audio, saida, idioma):
     if placa:
         modelo = WhisperModel("large-v3-turbo", device="cuda", compute_type="int8_float16")
     else:
-        modelo = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
+        modelo = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8", cpu_threads=config.NUCLEOS)
     print(f"transcrevendo na {'placa de vídeo' if placa else 'CPU (sem placa de vídeo)'}", flush=True)
     base = modelo
     modelo = BatchedInferencePipeline(modelo)
