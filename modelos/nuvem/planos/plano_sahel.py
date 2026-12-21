@@ -10,5 +10,5 @@ L={1:"a fuel tanker truck escorted by military pickup trucks on a dusty road, si
 T={2:["Bamako","2026"],12:["2017","JNIM"],16:["2020 · 2021","golpes de Estado"],22:["enero de 2025","Alianza de Estados del Sahel"],24:["septiembre de 2025","bloqueo del combustible"],29:["25 de abril de 2026",""],31:["28 de abril de 2026","bloqueo de Bamako"]}
 EF={1:X,4:X,6:X,7:X,14:X,17:X,18:X,22:X,27:X,30:X,32:X,37:X,41:X,26:'brasas',29:'brasas',31:'brasas',34:'brasas',8:S,12:S,35:S}
 P={k:A(L.get(k,SA),EF.get(k,E),T.get(k)) for k in range(1,42)}
-M={}; M_DE='proprio'
+M={9:19,39:20,38:17}; M_DE='proprio'
 FOTOS={2:2}

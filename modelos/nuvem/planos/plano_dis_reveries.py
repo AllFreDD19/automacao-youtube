@@ -10,5 +10,5 @@ L={1:"a lone walker on a country path at dusk, silhouette",2:"an old book open o
 T={14:["24 octobre 1776","Ménilmontant"],18:["1765","l'île de Saint-Pierre"],22:["« le sentiment","de l'existence »"],30:["1778","Ermenonville"]}
 EF={16:S,2:X,5:X,6:X,9:'brasas',10:X,11:X,13:X,22:X,24:X,25:X,26:X,28:X,31:X,32:X}
 P={k:A(L.get(k,LK),EF.get(k,E),T.get(k)) for k in range(1,37)}
-M={}; M_DE='proprio'
+M={2:17,8:22,32:25,30:41,11:33,24:48,19:46,20:4,21:44,23:10}; M_DE='proprio'
 FOTOS={}
