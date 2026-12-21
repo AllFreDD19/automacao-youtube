@@ -130,6 +130,12 @@ LISTA = [
  ('projetos/disciple-alain/thumb_disciple_1.jpg', 'grade4_03', "~CHERCHEZ\nL'ÉPINGLE", 'ALAIN', None, 'fundo_1', 'fogo'),
  ('projetos/disciple-alain/thumb_disciple_2.jpg', 'grade1_10', "~SOYEZ\nHEUREUX", 'ALAIN', None, 'fundo_2', 'gelo'),
  ('projetos/disciple-alain/thumb_disciple_3.jpg', 'grade3_10', "~UN\nDEVOIR ?", 'PROPOS SUR LE BONHEUR', None, 'fundo_3', 'bronze'),
+ ('projetos/disciple-pyrrhon/thumb_disciple_1.jpg', 'grade2_02', "~ET SI VOUS\nDOUTIEZ ?", 'PYRRHON', None, 'fundo_1', 'gelo'),
+ ('projetos/disciple-pyrrhon/thumb_disciple_2.jpg', 'grade4_06', "~QUE\nSAIS-JE ?", 'SCEPTICISME', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-pyrrhon/thumb_disciple_3.jpg', 'grade1_06', "~LA PAIX\nDU DOUTE", 'PYRRHON', None, 'fundo_3', 'sangue'),
+ ('projetos/disciple-erasme/thumb_disciple_1.jpg', 'grade3_03', "~RIEZ\nDE VOUS", 'ÉRASME', None, 'fundo_1', 'fogo'),
+ ('projetos/disciple-erasme/thumb_disciple_2.jpg', 'grade2_05', "~SAGE\nOU FOU ?", 'ÉLOGE DE LA FOLIE', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-erasme/thumb_disciple_3.jpg', 'grade4_12', "~LA FOLIE\nPARLE", 'ÉRASME', None, 'fundo_3', 'bronze'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):
