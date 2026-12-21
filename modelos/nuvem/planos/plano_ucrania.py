@@ -14,4 +14,4 @@ T={13:["diciembre de 1991","fin de la URSS"],18:["2013-2014","Maidán"],21:["201
 EF={1:N,2:N,3:N,13:N,18:N,19:B,51:N,30:B,45:X,5:X,6:X,7:X,8:X,9:X,10:X,11:X,15:X,16:X,17:X,28:X,31:X,32:X,36:X,38:X,39:X,40:X,41:X,43:X,44:X,47:X,50:X,52:X,54:X}
 P={k:A(L.get(k,DON),EF.get(k,E),T.get(k)) for k in range(1,56)}
 M={}; M_DE='proprio'
-FOTOS={}
+FOTOS={18:7,19:9,17:8,21:6}  # Commons + NASA

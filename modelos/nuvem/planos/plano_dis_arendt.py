@@ -15,3 +15,4 @@ T={1:["Hannah Arendt","la banalité du mal"],13:["1906","Hanovre"],20:["18 ans",
 EF={10:S,45:S,24:C,1:X,3:X,4:X,5:X,6:X,7:X,11:X,20:X,22:X,23:X,26:X,28:X,30:X,31:X,32:X,34:X,35:X,36:X,37:X,39:X,42:X,50:X,51:X,52:X,55:X}
 P={k:A(L.get(k,BER),EF.get(k,E),T.get(k)) for k in range(1,57)}
 M={8:17,20:18,17:38,44:40,25:13,23:11}; M_DE='proprio'
+FOTOS={2:2,27:1}  # Commons

@@ -419,6 +419,13 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   retratos, ex.: Burhan, Hemedti, "Kierkegaard.jpg") como se fossem "sem licença livre": horas esperando foto que nunca vinha.
   Agora ele lista os que ficaram "fora"; escolher a versão grande do arquivo ou rodar com `COMMONS_MIN_LARGURA=600`.
   Museus: o SMK (Dinamarca) e o Met derrubam a conexão e atrasam cada termo; `MUSEUS_SEM=smk,met python -m automacao.museus acervo ...`.
+- Lote de 16 (2026-12-21): Pollinations em 402 e AI Horde morto o dia todo: só o gerador local anima. Ele faz ~2-3
+  imagens/min sozinho, mas cai para ~0,3/min com `editar` + Whisper + thumbs juntos (4 núcleos). Para render: copiar
+  as cenas repetidas (louros dos CTAs, lamparinas) de vídeo já pronto da mesma paleta (recolorir para outra paleta),
+  pôr mais obras de museu (M) e fotos do Commons, e revisar a grade de cada vídeo (navios-galeão, arranha-céus, igreja
+  com torre e luminária moderna em cena romana; soldado moderno em cena de 1965). De madrugada o Commons entregou
+  rápido (Orwell, Arendt, Kafka, Assad, Maidan, Atlas catalão em minutos). Thumb: nunca pôr pessoa real anônima
+  (combatente) sob texto acusatório; trocar por retrato da figura pública certa.
 - 2026-12-02 (Babilônia, Montaigne): `museus acervo` rendeu muito (Babilônia: 62 obras, Montaigne: 79; AIC e SMK
   acrescentaram gravuras e pinturas antigas). O Commons liberou só 3 fotos em ~4 h, mesmo com `commons_paciente.py`
   (rodízio entre arquivos, miniatura de 960 px): arquivos vindos do Flickr ("(2689...)" no nome) ficaram em 429 sem fim.

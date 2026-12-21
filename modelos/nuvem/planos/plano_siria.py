@@ -15,4 +15,4 @@ T={2:["8 de diciembre de 2026","dos años sin Asad"],12:["1970","Hafez al Asad"]
 EF={2:S,40:B,22:B,26:B,15:B,44:B,45:B,1:X,6:X,7:X,8:X,9:X,10:X,14:X,17:X,18:X,23:X,30:X,31:X,33:X,36:X,46:X,48:X,51:X,54:X,56:X,57:X}
 P={k:A(L.get(k,DAM),EF.get(k,E),T.get(k)) for k in range(1,59)}
 M={11:6,58:9}; M_DE='proprio'
-FOTOS={}
+FOTOS={1:1,12:2,17:3,38:4,40:1}  # Commons

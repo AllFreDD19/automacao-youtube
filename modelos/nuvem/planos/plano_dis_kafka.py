@@ -16,3 +16,4 @@ T={2:["Franz Kafka","La Métamorphose"],12:["1883","Prague"],19:["1915","La Mét
 EF={42:S,11:E,24:C,1:X,2:X,3:X,4:X,5:X,6:X,9:X,10:X,14:X,20:X,21:X,22:X,30:X,35:X,36:X,37:X,41:X,45:X,47:X,48:X,53:X,54:X,58:X}
 P={k:A(L.get(k,PRA),EF.get(k,E),T.get(k)) for k in range(1,60)}
 M={1:35,11:10,12:24,35:46}; M_DE='proprio'
+FOTOS={12:1,50:1}  # Commons
