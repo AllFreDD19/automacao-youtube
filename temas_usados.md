@@ -130,3 +130,6 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-21 | ATUAL | Sahel: Mali, o JNIM, as juntas, Wagner/Africa Corps e o cerco de Bamako (até dez. de 2026) | projetos/imperios-sahel |
 | 2026-12-21 | filosofia | Santo Agostinho: o que é o tempo? (pêras, "toma e lê", os três presentes) | projetos/disciple-augustin |
 | 2026-12-21 | livro | Rousseau, "Les Rêveries du promeneur solitaire" (Ménilmontant, ilha de Saint-Pierre) | projetos/disciple-reveries |
+| 2026-12-21 | antigo | Ashoka e o Império Maurya: Kalinga, o édito XIII, o dhamma, Prinsep e os leões de Sarnath | projetos/imperios-ashoka |
+| 2026-12-21 | filosofia | Demócrito: o filósofo que ria (átomos, eutimia, Hipócrates em Abdera) | projetos/disciple-democrite |
+| 2026-12-21 | livro | Bertrand Russell, "La Conquête du bonheur" | projetos/disciple-russell |
