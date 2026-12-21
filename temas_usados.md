@@ -139,3 +139,6 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-21 | antigo | Átila e os hunos: Honória, Campos Cataláunicos, Aquileia, papa Leão e a tumba perdida | projetos/imperios-atila |
 | 2026-12-21 | filosofia | Bergson: a duração, o riso e o açúcar que derrete | projetos/disciple-bergson |
 | 2026-12-21 | livro | Dumas, "Le Comte de Monte-Cristo" (esperar e ter esperança) | projetos/disciple-montecristo |
+| 2026-12-22 | antigo | Justiniano e Teodora: revolta de Nika, Santa Sofia, Belisário e a peste de 541 | projetos/imperios-justiniano |
+| 2026-12-22 | filosofia | Avicena: o homem voador (Boukhara, Canon, al-Farabi) | projetos/disciple-avicenne |
+| 2026-12-22 | livro | Victor Hugo, "Les Misérables" (os candelabros do bispo, Javert) | projetos/disciple-miserables |

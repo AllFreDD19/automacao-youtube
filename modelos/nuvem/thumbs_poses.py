@@ -178,6 +178,12 @@ LISTA = [
  ('projetos/disciple-montecristo/thumb_disciple_1.jpg', 'grade4_07', "~ATTENDRE\nET ESPÉRER", 'MONTE-CRISTO', None, 'fundo_1', 'bronze'),
  ('projetos/disciple-montecristo/thumb_disciple_2.jpg', 'grade1_06', "~14 ANS\nAU CACHOT", 'MONTE-CRISTO', None, 'fundo_2', 'sangue'),
  ('projetos/disciple-montecristo/thumb_disciple_3.jpg', 'grade3_08', "~SE VENGER\nOU GUÉRIR ?", 'ALEXANDRE DUMAS', None, 'fundo_3', 'gelo'),
+ ('projetos/disciple-avicenne/thumb_disciple_1.jpg', 'grade2_07', "~SAVEZ-VOUS\nQUE VOUS ÊTES ?", 'AVICENNE', None, 'fundo_1', 'gelo'),
+ ('projetos/disciple-avicenne/thumb_disciple_2.jpg', 'grade4_04', "~L'HOMME\nVOLANT", 'AVICENNE', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-avicenne/thumb_disciple_3.jpg', 'grade1_08', "~LU 40 FOIS\nSANS COMPRENDRE", 'IBN SINA', None, 'fundo_3', 'fogo'),
+ ('projetos/disciple-miserables/thumb_disciple_1.jpg', 'grade3_03', "~DEUX\nCHANDELIERS", 'LES MISÉRABLES', None, 'fundo_1', 'bronze'),
+ ('projetos/disciple-miserables/thumb_disciple_2.jpg', 'grade2_01', "~UNE SECONDE\nCHANCE", 'VICTOR HUGO', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-miserables/thumb_disciple_3.jpg', 'grade4_12', "~JAVERT\nAVAIT TORT", 'LES MISÉRABLES', None, 'fundo_3', 'sangue'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):
