@@ -11,4 +11,4 @@ L={1:"a right triangle with squares on its sides drawn in golden light",2:"a cha
 T={1:["Pythagore","bien plus qu'un théorème"],11:["Samos","vers 570 av. J.-C."],16:["Crotone","la communauté"],24:["« tout","est nombre »"],28:["2 : 1","l'octave"],37:["Babylone","1 000 ans avant"],46:["les Vers d'or","l'examen du soir"]}
 EF={24:S,32:S,33:S,38:S,45:S,44:'brasas',25:'brasas',1:X,2:X,4:X,5:X,7:X,9:X,12:X,20:X,26:X,27:X,28:X,29:X,30:X,31:X,34:X,35:X,36:X,37:X,40:X,41:X,46:X,48:X,53:X}
 P={k:A(L.get(k,SAM),EF.get(k,E),T.get(k)) for k in range(1,55)}
-M={}; M_DE='proprio'
+M={3:1,25:7,13:10,27:24,31:23,2:5,41:6,17:45}; M_DE='proprio'

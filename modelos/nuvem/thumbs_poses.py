@@ -118,6 +118,12 @@ LISTA = [
  ('projetos/disciple-ivan-ilitch/thumb_disciple_1.jpg', 'grade4_07', "~AVEZ-VOUS\nMAL VÉCU ?", 'TOLSTOÏ', None, 'fundo_1', 'sangue'),
  ('projetos/disciple-ivan-ilitch/thumb_disciple_2.jpg', 'grade1_04', "~LA DERNIÈRE\nHEURE", 'IVAN ILITCH', None, 'fundo_2', 'gelo'),
  ('projetos/disciple-ivan-ilitch/thumb_disciple_3.jpg', 'grade3_12', "~TROP\nTARD ?", 'TOLSTOÏ', None, 'fundo_3', 'bronze'),
+ ('projetos/disciple-weil/thumb_disciple_1.jpg', 'grade2_04', "~FAITES\nATTENTION", 'SIMONE WEIL', None, 'fundo_1', 'bronze'),
+ ('projetos/disciple-weil/thumb_disciple_2.jpg', 'grade4_09', "~LE PLUS\nRARE DES DONS", 'SIMONE WEIL', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-weil/thumb_disciple_3.jpg', 'grade1_08', "~ELLE A\nTOUT QUITTÉ", 'SIMONE WEIL', None, 'fundo_3', 'sangue'),
+ ('projetos/disciple-vieil-homme/thumb_disciple_1.jpg', 'grade3_05', "~PAS\nVAINCU", 'HEMINGWAY', None, 'fundo_1', 'fogo'),
+ ('projetos/disciple-vieil-homme/thumb_disciple_2.jpg', 'grade2_09', "~84 JOURS\nSANS RIEN", 'HEMINGWAY', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-vieil-homme/thumb_disciple_3.jpg', 'grade4_10', "~GARDEZ\nVOS LIONS", 'LE VIEIL HOMME ET LA MER', None, 'fundo_3', 'bronze'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):
