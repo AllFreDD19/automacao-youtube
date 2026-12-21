@@ -172,6 +172,12 @@ LISTA = [
  ('projetos/disciple-bruyere/thumb_disciple_1.jpg', 'grade3_10', "~RICHE\nOU PAUVRE ?", 'LA BRUYÈRE', None, 'fundo_1', 'bronze'),
  ('projetos/disciple-bruyere/thumb_disciple_2.jpg', 'grade2_09', "~VOUS ÊTES\nDANS CE LIVRE", 'LES CARACTÈRES', None, 'fundo_2', 'fogo'),
  ('projetos/disciple-bruyere/thumb_disciple_3.jpg', 'grade4_10', "~TOUT\nEST DIT", 'LA BRUYÈRE', None, 'fundo_3', 'gelo'),
+ ('projetos/disciple-bergson/thumb_disciple_1.jpg', 'grade1_04', "~LE SUCRE\nQUI FOND", 'BERGSON', None, 'fundo_1', 'gelo'),
+ ('projetos/disciple-bergson/thumb_disciple_2.jpg', 'grade3_05', "~LE TEMPS\nVÉCU", 'BERGSON', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-bergson/thumb_disciple_3.jpg', 'grade2_03', "~CESSEZ DE\nVOUS PRESSER", 'HENRI BERGSON', None, 'fundo_3', 'fogo'),
+ ('projetos/disciple-montecristo/thumb_disciple_1.jpg', 'grade4_07', "~ATTENDRE\nET ESPÉRER", 'MONTE-CRISTO', None, 'fundo_1', 'bronze'),
+ ('projetos/disciple-montecristo/thumb_disciple_2.jpg', 'grade1_06', "~14 ANS\nAU CACHOT", 'MONTE-CRISTO', None, 'fundo_2', 'sangue'),
+ ('projetos/disciple-montecristo/thumb_disciple_3.jpg', 'grade3_08', "~SE VENGER\nOU GUÉRIR ?", 'ALEXANDRE DUMAS', None, 'fundo_3', 'gelo'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):

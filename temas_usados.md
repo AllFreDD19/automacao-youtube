@@ -136,3 +136,6 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-21 | ATUAL | Os houthis do Iêmen: de Sanaa ao mar Vermelho e aos ataques à Arábia Saudita (até 19/12/2026) | projetos/imperios-hutis |
 | 2026-12-21 | filosofia | Lucrécio: a morte não é nada para nós (manuscrito de 1417, clinamen) | projetos/disciple-lucrece |
 | 2026-12-21 | livro | La Bruyère, "Les Caractères" (Giton e Fédon, Menalque) | projetos/disciple-bruyere |
+| 2026-12-21 | antigo | Átila e os hunos: Honória, Campos Cataláunicos, Aquileia, papa Leão e a tumba perdida | projetos/imperios-atila |
+| 2026-12-21 | filosofia | Bergson: a duração, o riso e o açúcar que derrete | projetos/disciple-bergson |
+| 2026-12-21 | livro | Dumas, "Le Comte de Monte-Cristo" (esperar e ter esperança) | projetos/disciple-montecristo |
