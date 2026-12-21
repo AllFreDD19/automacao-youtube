@@ -10,4 +10,4 @@ L={1:"a sunrise breaking through clouds over a green valley",2:"a teacher's desk
 T={1:["Alain","« l'optimisme est de volonté »"],12:["Émile Chartier","1868"],20:["1925","Propos sur le bonheur"],22:["Bucéphale",""],29:["« cherchez","l'épingle »"],38:["le bonheur","est un devoir"]}
 EF={1:X,2:X,3:X,4:X,5:X,6:X,9:X,10:X,16:X,17:X,20:X,26:X,29:X,30:X,32:X,33:X,35:X,41:X,44:X,45:X,47:X,48:X,49:X}
 P={k:A(L.get(k,NOR),EF.get(k,E),T.get(k)) for k in range(1,51)}
-M={}; M_DE='proprio'
+M={22:1,24:8,23:7,33:21}; M_DE='proprio'

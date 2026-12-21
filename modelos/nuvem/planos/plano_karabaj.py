@@ -13,4 +13,4 @@ T={2:["8 de agosto de 2025","Casa Blanca"],5:["septiembre de 2023","más de 100.
 EF={11:N,24:N,23:N,19:'brasas',35:'brasas',1:X,3:X,6:X,7:X,8:X,9:X,10:X,15:X,17:X,27:X,34:X,40:X,45:X,46:X,47:X,48:X,51:X,52:X,54:X,55:X}
 P={k:A(L.get(k,CAU),EF.get(k,E),T.get(k)) for k in range(1,57)}
 M={14:21,13:13,31:39,12:30,26:31}; M_DE='proprio'
-FOTOS={}
+FOTOS={2:1,41:1}  # Commons (Casa Branca, 8/8/2025)

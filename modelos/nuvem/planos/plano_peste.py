@@ -10,5 +10,5 @@ L={1:"a medieval city at dusk with smoke rising from many chimneys and empty str
 T={1:["1347-1351","la peste negra"],10:["Caffa","1346"],18:["octubre de 1347","Mesina"],24:["Boccaccio","Florencia"],34:["1377","Ragusa"],36:["quaranta giorni","cuarentena"],41:["2022","el origen"]}
 EF={14:B,28:S,1:X,5:X,6:X,7:X,8:X,15:X,16:X,25:X,26:X,32:X,36:X,39:X,40:X,41:X,43:X,44:X,47:X}
 P={k:A(L.get(k,MED),EF.get(k,E),T.get(k)) for k in range(1,49)}
-M={}; M_DE='proprio'
-FOTOS={}
+M={1:46,20:41,23:7,3:21,19:22,22:14,27:15,25:47,32:9,30:37,21:40}; M_DE='proprio'
+FOTOS={2:1,24:2}  # Commons

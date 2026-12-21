@@ -14,4 +14,4 @@ T={3:["Mesopotamia","hace 5.000 años"],17:["hacia 3200 a. C.","nace la escritur
 EF={43:B,30:B,26:E,31:S,32:S,1:X,7:X,8:X,16:X,18:X,19:X,20:X,21:X,24:X,29:X,39:X,45:X,56:X,57:X,58:X}
 P={k:A(L.get(k,MES),EF.get(k,E),T.get(k)) for k in range(1,60)}
 M={18:27,12:1,14:40,22:5,42:13,16:41,17:42,28:2,50:65}; M_DE='proprio'
-FOTOS={}
+FOTOS={41:2,37:1}  # Commons

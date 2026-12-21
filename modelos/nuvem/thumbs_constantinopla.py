@@ -16,7 +16,7 @@ def encaixar(im, x=0.05):
     fundo = ImageEnhance.Brightness(im.resize((W, int(W * im.height / im.width))).crop((0, 0, W, H)).filter(ImageFilter.GaussianBlur(30))).enhance(0.35)
     fg = im.resize((int(im.width * H / im.height), H)); fundo.paste(fg, (int(W * x), 0)); return fundo
 m = lambda n: Image.open(sorted(__import__('glob').glob(f'{P}/museus_acervo/{n:03d}*'))[0])
-t.epico(P + '/thumb_epica_1.jpg', '', '53 DÍAS...', ['Y CAYÓ'], imagem=calmo(m(47), 0.55), estilo='fogo')
+t.epico(P + '/thumb_epica_1.jpg', '', '53 DÍAS...', ['Y CAYÓ'], imagem=calmo(a(2), 0.6), estilo='fogo')
 t.epico(P + '/thumb_epica_2.jpg', '', 'LA NUEVA ROMA...', ['CAYÓ'], imagem=calmo(m(10), 0.6), estilo='imperial')
-t.epico(P + '/thumb_epica_3.jpg', '', 'MIL AÑOS...', ['DE MURALLAS'], imagem=calmo(m(44), 0.55), estilo='bronze')
+t.epico(P + '/thumb_epica_3.jpg', '', 'MIL AÑOS...', ['DE MURALLAS'], imagem=calmo(Image.open(P + '/visuais/cena_012.jpg'), 0.55), estilo='bronze')
 print('ok')

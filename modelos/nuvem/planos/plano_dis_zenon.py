@@ -10,4 +10,4 @@ L={1:"a wrecked ancient merchant ship on rocks at dawn, calm sea",2:"an ancient 
 T={1:["Zénon de Citium","le naufrage"],11:["Citium","Chypre"],16:["Athènes","la librairie"],23:["la Stoa Poikilè","le portique peint"],33:["deux oreilles","une bouche"],35:["la couronne d'or",""]}
 EF={13:'chuva',1:X,2:X,3:X,4:X,5:X,9:X,12:X,14:X,17:X,26:X,28:X,29:X,32:X,33:X,34:X,35:X,36:X,41:X,44:X,45:X,47:X,48:X,49:X}
 P={k:A(L.get(k,ATH),EF.get(k,E),T.get(k)) for k in range(1,51)}
-M={}; M_DE='proprio'
+M={41:13,12:23,35:24}; M_DE='proprio'
