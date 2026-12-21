@@ -142,6 +142,18 @@ LISTA = [
  ('projetos/disciple-lucilius/thumb_disciple_1.jpg', 'grade4_01', "~CHANGEZ\nD'ÂME", 'SÉNÈQUE', None, 'fundo_1', 'bronze'),
  ('projetos/disciple-lucilius/thumb_disciple_2.jpg', 'grade1_01', "~VOTRE\nTEMPS", 'SÉNÈQUE', None, 'fundo_2', 'gelo'),
  ('projetos/disciple-lucilius/thumb_disciple_3.jpg', 'grade3_01', "~124\nLETTRES", 'LETTRES À LUCILIUS', None, 'fundo_3', 'fogo'),
+ ('projetos/disciple-rumi/thumb_disciple_1.jpg', 'grade2_04', "~ÉCOUTE\nLE ROSEAU", 'RUMI', None, 'fundo_1', 'bronze'),
+ ('projetos/disciple-rumi/thumb_disciple_2.jpg', 'grade4_08', "~VOTRE\nMANQUE", 'RUMI', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-rumi/thumb_disciple_3.jpg', 'grade1_05', "~LE VIDE\nQUI CHANTE", 'RUMI', None, 'fundo_3', 'fogo'),
+ ('projetos/disciple-fontaine/thumb_disciple_1.jpg', 'grade3_07', "~PAS POUR\nLES ENFANTS", 'LA FONTAINE', None, 'fundo_1', 'sangue'),
+ ('projetos/disciple-fontaine/thumb_disciple_2.jpg', 'grade2_10', "~LE LOUP\nGAGNE ?", 'LA FONTAINE', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-fontaine/thumb_disciple_3.jpg', 'grade4_05', "~PLIEZ\nSANS ROMPRE", 'FABLES', None, 'fundo_3', 'gelo'),
+ ('projetos/disciple-sartre/thumb_disciple_1.jpg', 'grade1_09', "~CONDAMNÉS\nÀ ÊTRE LIBRES", 'SARTRE', None, 'fundo_1', 'gelo'),
+ ('projetos/disciple-sartre/thumb_disciple_2.jpg', 'grade3_04', "~L'ENFER\nC'EST...", 'SARTRE', None, 'fundo_2', 'sangue'),
+ ('projetos/disciple-sartre/thumb_disciple_3.jpg', 'grade2_06', "~MAUVAISE\nFOI", 'SARTRE', None, 'fundo_3', 'bronze'),
+ ('projetos/disciple-musashi/thumb_disciple_1.jpg', 'grade4_02', "~60 DUELS\n0 DÉFAITE", 'MUSASHI', None, 'fundo_1', 'fogo'),
+ ('projetos/disciple-musashi/thumb_disciple_2.jpg', 'grade1_11', "~RIEN\nD'INUTILE", 'MUSASHI', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-musashi/thumb_disciple_3.jpg', 'grade3_09', "~CALME\nCOMME L'EAU", 'LES CINQ ANNEAUX', None, 'fundo_3', 'gelo'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):

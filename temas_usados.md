@@ -121,3 +121,9 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-21 | antigo | Os etruscos: tumbas pintadas, os Tarquínios, Veios e o Liber Linteus | projetos/imperios-etruscos |
 | 2026-12-21 | livro | La Rochefoucauld, "Maximes" (o amor-próprio) | projetos/disciple-rochefoucauld |
 | 2026-12-21 | livro | Sêneca, "Lettres à Lucilius" (o tempo, a leitura, mudar de alma) | projetos/disciple-lucilius |
+| 2026-12-21 | antigo | Aksum: Adulis, moedas de ouro, estelas, Ezana e a lenda da Arca | projetos/imperios-aksum |
+| 2026-12-21 | filosofia | Rumi: o canto do junco (Shams, Masnavi, dervixes) | projetos/disciple-rumi |
+| 2026-12-21 | livro | La Fontaine, "Fables" (Fouquet, o lobo e o cordeiro, o carvalho e o junco) | projetos/disciple-fontaine |
+| 2026-12-21 | antigo | Os minoicos: Cnossos, Thera/Akrotiri, lineal A e B, o labirinto | projetos/imperios-minoicos |
+| 2026-12-21 | filosofia | Sartre: condenados a ser livres (má-fé, garçom, Huis clos) | projetos/disciple-sartre |
+| 2026-12-21 | livro | Musashi, "Le Livre des cinq anneaux" (Ganryû, cinco rolos, Dokkôdô) | projetos/disciple-musashi |

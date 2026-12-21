@@ -1,0 +1,14 @@
+# Impérios — Minoicos (epico, antigo). Evans, Ventris: só foto real. Animações: palácio de Cnossos, mar Egeu, barcos minoicos (NÃO galeões), Thera.
+E='poeira'; S='estrelas'; X='nenhum'
+A=lambda p,e=E,t=None: ('a',p,e,t) if t else ('a',p,e)
+KN="a vast Bronze Age palace with red columns and terraces on a hill in Crete, olive trees, golden hour, no people"
+LR="a golden laurel wreath on a stone pedestal"
+L={1:KN,2:"a dark stone labyrinth seen from above",3:"small ancient wooden sailing ships with one square sail on the blue Aegean sea",4:"clay tablets with unknown signs",5:"a volcano erupting on an island in the sea",6:"a doorway of a palace opening onto light",7:LR,8:"the coast of Crete with mountains at dawn",
+9:"an archaeologist with a hat directing workers digging a hill, 1900, silhouettes",10:"palace ruins emerging from earth",11:"a bronze age king on a throne, silhouette",12:"a question mark of light over ruins",13:KN,14:"workshops and storerooms inside a palace, silhouettes of workers",15:"rows of huge clay storage jars taller than a man in a stone storeroom",16:"a palace by the sea with no walls, waves",17:"small ancient sailing ships carrying clay jars across the sea",18:"a throne room with a stone throne and painted walls",19:"a young acrobat leaping over a charging bull, silhouette",20:LR,21:"a volcano smoking on the horizon over the sea",
+22:"a crescent-shaped volcanic island in the Aegean sea",23:"a gigantic volcanic eruption column over the sea",24:"ash falling over a town of stone houses",25:"two and three storey ancient stone houses buried in ash",26:"people fleeing by boat from an island at night, silhouettes",27:"a giant wave approaching a coast",28:"a palace still standing with people walking, silhouettes",29:"a cracked clay jar",30:"warriors with boar tusk helmets and tall shields on a ship, silhouettes",
+31:"a palace burning at night",32:"a palace with new warrior lords at its gate, silhouettes",33:"clay tablets with unknown signs",34:"a scribe writing on a clay tablet, silhouette",35:"an architect at a drawing table at night with papers, silhouette",36:"a dark stone labyrinth seen from above",37:"corridors, courtyards and staircases of a palace",38:"a bronze double axe on a wall",39:"a double axe of light over a labyrinth",40:"a bull-headed giant in a labyrinth, silhouette",41:"palace ruins at sunset",42:"the sea and an erupting volcano far away",43:"an ancient Greek storyteller by a fire with listeners, silhouettes",44:"columns of a fallen Bronze Age city at sunset",45:LR}
+T={9:["1900","Arthur Evans"],13:["~1900 a.C.","los palacios"],23:["~1600 a.C.","Thera"],31:["~1450 a.C.","los micénicos"],35:["1952","Michael Ventris"]}
+EF={21:S,26:S,2:X,4:X,6:X,7:X,12:X,15:X,20:X,29:X,33:X,36:X,38:X,39:X,45:X,24:'brasas',31:'brasas',23:'brasas'}
+P={k:A(L.get(k,KN),EF.get(k,E),T.get(k)) for k in range(1,46)}
+M={14:2,18:1,39:12,17:33,30:34}; M_DE='proprio'
+FOTOS={}
