@@ -1,0 +1,12 @@
+# Le Disciple — La Rochefoucauld (reflexao). La Rochefoucauld, Richelieu: NUNCA em animação; só obra real (M).
+E='poeira'; S='estrelas'; X='nenhum'
+A=lambda p,e=E,t=None: ('a',p,e,t) if t else ('a',p,e)
+PAR="seventeenth-century Paris with the Louvre and the Seine at dusk, no people"
+L={1:"an ornate seventeenth-century mirror reflecting a masked face",2:"a quill and a small book by candlelight",3:"a small old book titled Maximes",4:"a question mark of light over a mirror",5:"three oil lamps on a stone path",6:"a peacock looking at its reflection",7:"an old mirror in candlelight",8:"a golden laurel wreath on a stone pedestal",9:PAR,10:"a grand Parisian mansion in 1613",
+11:"a young nobleman's sword and plumed hat on a table",12:"conspirators whispering in a dark palace corridor, silhouettes",13:"barricades and smoke in a Paris street in 1652, a wounded horseman, silhouettes",14:"a broken sword on the ground",15:"an elegant salon with ladies and gentlemen talking, silhouettes",16:"a small printed book, 1665",17:"a question mark of light",18:"a mask on a table with a hidden face behind",19:"a crowd applauding a man on a pedestal, silhouettes",20:"a flatterer whispering in an ear, silhouettes",21:"a medal of honor on a velvet cushion",22:"a theater mask smiling",
+23:"a golden laurel wreath on a stone pedestal",24:"a quill writing short lines",25:"a person consoling another while looking away, silhouettes",26:"a hand eagerly offering advice, silhouettes",27:"a blazing sun and a skull in shadow",28:"a dark book closed",29:"a candle in darkness",30:"a curtain being pulled back",31:"two friends in a garden, silhouettes",32:"a door opening onto light",33:"a mirror facing the viewer",34:"a reader recognizing himself in a mirror, silhouette",35:"a reflection softening in a mirror",36:"a chain breaking",37:"a humble smile in candlelight, silhouette",38:"morning light through a window",
+39:"a notebook with one maxim a day",40:"a closed mouth and an open ear",41:"a medal turned face down",42:"an old book on a desk",43:"a golden laurel wreath on a stone pedestal",44:PAR+", sunset"}
+T={1:["La Rochefoucauld","« des vices déguisés »"],13:["1652","la Fronde"],16:["1665","les Maximes"],20:["l'amour-propre","« le plus grand des flatteurs »"]}
+EF={1:X,2:X,3:X,4:X,5:X,7:X,8:X,14:X,16:X,17:X,21:X,22:X,23:X,24:X,27:X,28:X,29:X,30:X,32:X,33:X,36:X,39:X,40:X,41:X,42:X,43:X}
+P={k:A(L.get(k,PAR),EF.get(k,E),T.get(k)) for k in range(1,45)}
+M={2:1,31:1,34:6,14:17,15:24,9:20}; M_DE='proprio'

@@ -136,6 +136,12 @@ LISTA = [
  ('projetos/disciple-erasme/thumb_disciple_1.jpg', 'grade3_03', "~RIEZ\nDE VOUS", 'ÉRASME', None, 'fundo_1', 'fogo'),
  ('projetos/disciple-erasme/thumb_disciple_2.jpg', 'grade2_05', "~SAGE\nOU FOU ?", 'ÉLOGE DE LA FOLIE', None, 'fundo_2', 'gelo'),
  ('projetos/disciple-erasme/thumb_disciple_3.jpg', 'grade4_12', "~LA FOLIE\nPARLE", 'ÉRASME', None, 'fundo_3', 'bronze'),
+ ('projetos/disciple-rochefoucauld/thumb_disciple_1.jpg', 'grade1_12', "~VICES\nDÉGUISÉS ?", 'LA ROCHEFOUCAULD', None, 'fundo_1', 'sangue'),
+ ('projetos/disciple-rochefoucauld/thumb_disciple_2.jpg', 'grade3_06', "~VOTRE\nPIRE FLATTEUR", 'LA ROCHEFOUCAULD', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-rochefoucauld/thumb_disciple_3.jpg', 'grade2_07', "~LE MIROIR\nCRUEL", 'MAXIMES', None, 'fundo_3', 'gelo'),
+ ('projetos/disciple-lucilius/thumb_disciple_1.jpg', 'grade4_01', "~CHANGEZ\nD'ÂME", 'SÉNÈQUE', None, 'fundo_1', 'bronze'),
+ ('projetos/disciple-lucilius/thumb_disciple_2.jpg', 'grade1_01', "~VOTRE\nTEMPS", 'SÉNÈQUE', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-lucilius/thumb_disciple_3.jpg', 'grade3_01', "~124\nLETTRES", 'LETTRES À LUCILIUS', None, 'fundo_3', 'fogo'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):

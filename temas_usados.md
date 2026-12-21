@@ -118,3 +118,6 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-21 | antigo | O Grande Zimbábue: ouro, Kilwa, as aves de esteatita e a mentira colonial | projetos/imperios-zimbabue |
 | 2026-12-21 | filosofia | Pirro e o ceticismo: a epoché e a ataraxia | projetos/disciple-pyrrhon |
 | 2026-12-21 | livro | Erasmo, "Éloge de la folie" | projetos/disciple-erasme |
+| 2026-12-21 | antigo | Os etruscos: tumbas pintadas, os Tarquínios, Veios e o Liber Linteus | projetos/imperios-etruscos |
+| 2026-12-21 | livro | La Rochefoucauld, "Maximes" (o amor-próprio) | projetos/disciple-rochefoucauld |
+| 2026-12-21 | livro | Sêneca, "Lettres à Lucilius" (o tempo, a leitura, mudar de alma) | projetos/disciple-lucilius |

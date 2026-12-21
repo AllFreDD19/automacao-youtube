@@ -425,7 +425,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   pôr mais obras de museu (M) e fotos do Commons, e revisar a grade de cada vídeo (navios-galeão, arranha-céus, igreja
   com torre e luminária moderna em cena romana; soldado moderno em cena de 1965). De madrugada o Commons entregou
   rápido (Orwell, Arendt, Kafka, Assad, Maidan, Atlas catalão em minutos). Thumb: nunca pôr pessoa real anônima
-  (combatente) sob texto acusatório; trocar por retrato da figura pública certa.
+  (combatente) sob texto acusatório; trocar por retrato da figura pública certa. Rodar a fila SEMPRE com
+  `--sem-pollinations` enquanto ele der 402: senão o trabalhador do Pollinations pega cenas, falha 4 vezes e desiste,
+  e elas ficam sem imagem (Pitágoras perdeu 10). Gerador local de imagem sem nada para copiar (norias de Hama)
+  desenhou pontes: short com objeto específico só com foto real.
 - 2026-12-02 (Babilônia, Montaigne): `museus acervo` rendeu muito (Babilônia: 62 obras, Montaigne: 79; AIC e SMK
   acrescentaram gravuras e pinturas antigas). O Commons liberou só 3 fotos em ~4 h, mesmo com `commons_paciente.py`
   (rodízio entre arquivos, miniatura de 960 px): arquivos vindos do Flickr ("(2689...)" no nome) ficaram em 429 sem fim.

@@ -1,0 +1,12 @@
+# Le Disciple — Sénèque, Lettres à Lucilius (reflexao). Sêneca, Nero: NUNCA em animação; só obra real (M).
+E='poeira'; S='estrelas'; X='nenhum'
+A=lambda p,e=E,t=None: ('a',p,e,t) if t else ('a',p,e)
+ROM="ancient Rome with temples, the Palatine hill and umbrella pines at dusk, no people"
+L={1:"an ancient letter on wax tablets with a stylus by an oil lamp",2:"a scroll tied with a ribbon on a marble table",3:"124 small scrolls on shelves",4:"a question mark of light",5:"three oil lamps on a stone path",6:"a quill and wax tablets",7:"an hourglass, a scroll and a crowd in shadow",8:"a traveller with a bag on a road",9:"a golden laurel wreath on a stone pedestal",10:ROM,
+11:"a grand Roman villa interior with columns",12:"an ancient philosopher's study with scrolls",13:"an empty imperial throne in a dark palace",14:"a Roman road leaving the city at dawn",15:"a quiet countryside villa with olive trees",16:"a ship sailing toward Sicily",17:"a Roman reading a letter in a garden, silhouette",18:"an hourglass with sand running",19:"an hourglass held in a hand",20:"sand slipping through fingers",21:"a small shelf with only a few chosen scrolls",22:"many open roads splitting in all directions",
+23:"a golden laurel wreath on a stone pedestal",24:"a roaring crowd in an arena, silhouettes",25:"a man leaving an arena alone at dusk, silhouette",26:"a crowd moving like a wave",27:"two friends walking in a garden, silhouettes",28:"a small gift box with a scroll inside",29:"a light shared between two lamps",30:"a door opening onto light",31:"a traveller carrying his own shadow on a long road",32:"a man looking at a new landscape, his shadow following him",33:"a seed growing in a pot",34:"hands working patiently on clay",35:"a Roman house at night with friends around a bed, silhouettes",36:"a calm face looking at the sea",
+37:"three oil lamps on a stone path",38:"a diary with hours written down",39:"a single book being reread",40:"a mirror reflecting a calm face",41:"an old book on a desk",42:"a golden laurel wreath on a stone pedestal",43:ROM+", sunset"}
+T={1:["Sénèque","Lettres à Lucilius"],14:["an 62","loin de Néron"],19:["« seul le temps","nous appartient »"],32:["« c'est d'âme","qu'il faut changer »"],35:["an 65","la mort de Sénèque"]}
+EF={1:X,2:X,3:X,4:X,5:X,6:X,7:X,9:X,18:X,19:X,20:X,21:X,23:X,28:X,29:X,30:X,33:X,34:X,37:X,38:X,39:X,40:X,41:X,42:X}
+P={k:A(L.get(k,ROM),EF.get(k,E),T.get(k)) for k in range(1,44)}
+M={11:7,2:8,35:9,13:23,12:12,17:21,36:13}; M_DE='proprio'
