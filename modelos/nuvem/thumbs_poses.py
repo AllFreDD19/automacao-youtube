@@ -166,6 +166,12 @@ LISTA = [
  ('projetos/disciple-russell/thumb_disciple_1.jpg', 'grade4_09', "~IL HAÏSSAIT\nLA VIE", 'BERTRAND RUSSELL', None, 'fundo_1', 'sangue'),
  ('projetos/disciple-russell/thumb_disciple_2.jpg', 'grade1_02', "~OUVREZ\nLES FENÊTRES", 'RUSSELL', None, 'fundo_2', 'gelo'),
  ('projetos/disciple-russell/thumb_disciple_3.jpg', 'grade3_06', "~UNE\nCONQUÊTE", 'LE BONHEUR', None, 'fundo_3', 'bronze'),
+ ('projetos/disciple-lucrece/thumb_disciple_1.jpg', 'grade2_05', "~LA MORT\nN'EST RIEN", 'LUCRÈCE', None, 'fundo_1', 'gelo'),
+ ('projetos/disciple-lucrece/thumb_disciple_2.jpg', 'grade4_03', "~N'AYEZ\nPLUS PEUR", 'LUCRÈCE', None, 'fundo_2', 'sangue'),
+ ('projetos/disciple-lucrece/thumb_disciple_3.jpg', 'grade1_10', "~LE POÈME\nPERDU", 'DE LA NATURE DES CHOSES', None, 'fundo_3', 'bronze'),
+ ('projetos/disciple-bruyere/thumb_disciple_1.jpg', 'grade3_10', "~RICHE\nOU PAUVRE ?", 'LA BRUYÈRE', None, 'fundo_1', 'bronze'),
+ ('projetos/disciple-bruyere/thumb_disciple_2.jpg', 'grade2_09', "~VOUS ÊTES\nDANS CE LIVRE", 'LES CARACTÈRES', None, 'fundo_2', 'fogo'),
+ ('projetos/disciple-bruyere/thumb_disciple_3.jpg', 'grade4_10', "~TOUT\nEST DIT", 'LA BRUYÈRE', None, 'fundo_3', 'gelo'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):

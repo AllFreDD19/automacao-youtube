@@ -133,3 +133,6 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-21 | antigo | Ashoka e o Império Maurya: Kalinga, o édito XIII, o dhamma, Prinsep e os leões de Sarnath | projetos/imperios-ashoka |
 | 2026-12-21 | filosofia | Demócrito: o filósofo que ria (átomos, eutimia, Hipócrates em Abdera) | projetos/disciple-democrite |
 | 2026-12-21 | livro | Bertrand Russell, "La Conquête du bonheur" | projetos/disciple-russell |
+| 2026-12-21 | ATUAL | Os houthis do Iêmen: de Sanaa ao mar Vermelho e aos ataques à Arábia Saudita (até 19/12/2026) | projetos/imperios-hutis |
+| 2026-12-21 | filosofia | Lucrécio: a morte não é nada para nós (manuscrito de 1417, clinamen) | projetos/disciple-lucrece |
+| 2026-12-21 | livro | La Bruyère, "Les Caractères" (Giton e Fédon, Menalque) | projetos/disciple-bruyere |
