@@ -11,4 +11,4 @@ T={11:["2014","Sanaa"],16:["noviembre de 2023","Galaxy Leader"],18:["Bab el Mand
 EF={6:X,7:X,10:X,14:X,15:X,24:X,32:X,33:X,38:X,1:S,4:S,19:S,22:S,27:S,28:S,23:'brasas',30:'brasas',31:'brasas',35:'brasas'}
 P={k:A(L.get(k,YE),EF.get(k,E),T.get(k)) for k in range(1,39)}
 M={}; M_DE='proprio'
-FOTOS={11:1,36:2,18:3,19:4,22:5}
+FOTOS={11:1,36:2,18:3,19:4,22:5,29:6,37:7}
