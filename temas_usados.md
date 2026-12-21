@@ -93,3 +93,15 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-20 | ATUAL | Sudão: Burhan x Hemedti, El Fasher, guerra de drones (até dez. de 2026) | projetos/imperios-sudan |
 | 2026-12-20 | antigo | Kush, os faraós negros: Piye, Taharqa, Meroe e a cabeça de Augusto | projetos/imperios-kush |
 | 2026-12-20 | livro | La Boétie, "Discours de la servitude volontaire" (hábito, jogos, cadeia de cúmplices) | projetos/disciple-boetie |
+| 2026-12-21 | ATUAL | Congo e o M23: de Leopoldo II a Goma, cobalto e os acordos de paz (até dez. de 2026) | projetos/imperios-congo |
+| 2026-12-21 | antigo | Mansa Musa e o Império do Mali: a caravana de 1324, o Atlas catalão e os manuscritos de Tombuctu | projetos/imperios-mansa |
+| 2026-12-21 | ATUAL | Ucrânia 2026: por que a guerra não termina (de 1991 às tréguas de dezembro) | projetos/imperios-ucrania |
+| 2026-12-21 | antigo | Pompeia: o Vesúvio, os Plínios, os moldes de Fiorelli e os papiros de Herculano | projetos/imperios-pompeya |
+| 2026-12-21 | ATUAL | Síria depois de Assad: Hama 1982, guerra civil, os 11 dias e Al Sharaa (até dez. de 2026) | projetos/imperios-siria |
+| 2026-12-21 | antigo | Suméria: Uruk, a escrita, Gilgamesh, Sargão e a salinização | projetos/imperios-sumeria |
+| 2026-12-21 | filosofia | Buda: as quatro nobres verdades e a flecha envenenada | projetos/disciple-bouddha |
+| 2026-12-21 | livro | Orwell, "1984" (passado, novilíngua, duplipensar, 2 + 2 = 5) | projetos/disciple-1984 |
+| 2026-12-21 | filosofia | Hannah Arendt: a banalidade do mal (Eichmann, pensar, natalidade) | projetos/disciple-arendt |
+| 2026-12-21 | livro | Kafka, "La Métamorphose" (amado só se útil) | projetos/disciple-kafka |
+| 2026-12-21 | filosofia | Pitágoras: tudo é número, a comunidade de Crotona, os Versos de Ouro | projetos/disciple-pythagore |
+| 2026-12-21 | livro | Tolstói, "La Mort d'Ivan Ilitch" (Guerássim, a última hora) | projetos/disciple-ivan-ilitch |

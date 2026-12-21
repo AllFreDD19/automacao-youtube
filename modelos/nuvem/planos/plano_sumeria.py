@@ -13,5 +13,5 @@ L={1:"a clay tablet with cuneiform signs and an ancient sundial",2:"sand dunes c
 T={3:["Mesopotamia","hace 5.000 años"],17:["hacia 3200 a. C.","nace la escritura"],20:["base 60","60 minutos"],23:["Gilgamesh","rey de Uruk"],38:["hacia 2334 a. C.","Sargón de Acad"],43:["hacia 2004 a. C.","cae Ur"],54:["1872","George Smith"]}
 EF={43:B,30:B,26:E,31:S,32:S,1:X,7:X,8:X,16:X,18:X,19:X,20:X,21:X,24:X,29:X,39:X,45:X,56:X,57:X,58:X}
 P={k:A(L.get(k,MES),EF.get(k,E),T.get(k)) for k in range(1,60)}
-M={}; M_DE='proprio'
+M={18:27,12:1,14:40,22:5,42:13,16:41,17:42,28:2,50:65}; M_DE='proprio'
 FOTOS={}
