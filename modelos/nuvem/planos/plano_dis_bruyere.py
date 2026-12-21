@@ -11,4 +11,4 @@ T={9:["1684","Chantilly"],12:["1688","Les Caractères"],15:["Giton et Phédon","
 EF={1:X,2:X,4:X,5:X,6:X,11:X,12:X,14:X,20:X,21:X,23:X,24:X,25:X,26:X,27:X,28:X,33:X}
 P={k:A(L.get(k,SAL),EF.get(k,E),T.get(k)) for k in range(1,35)}
 M={7:73,3:92,13:86}; M_DE='proprio'
-FOTOS={}
+FOTOS={2:1,8:1,12:2}
