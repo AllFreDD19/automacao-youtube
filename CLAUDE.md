@@ -427,7 +427,8 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   rápido (Orwell, Arendt, Kafka, Assad, Maidan, Atlas catalão em minutos). Thumb: nunca pôr pessoa real anônima
   (combatente) sob texto acusatório; trocar por retrato da figura pública certa. Rodar a fila SEMPRE com
   `--sem-pollinations` enquanto ele der 402: senão o trabalhador do Pollinations pega cenas, falha 4 vezes e desiste,
-  e elas ficam sem imagem (Pitágoras perdeu 10). Gerador local de imagem sem nada para copiar (norias de Hama)
+  e elas ficam sem imagem (Pitágoras perdeu 10). Duas filas `--local` ao mesmo tempo + `editar` = processo morto por falta
+  de memória (2026-12-21, a fila de La Fontaine morreu em silêncio): uma fila local por vez, com as pastas em sequência. Gerador local de imagem sem nada para copiar (norias de Hama)
   desenhou pontes: short com objeto específico só com foto real.
 - 2026-12-02 (Babilônia, Montaigne): `museus acervo` rendeu muito (Babilônia: 62 obras, Montaigne: 79; AIC e SMK
   acrescentaram gravuras e pinturas antigas). O Commons liberou só 3 fotos em ~4 h, mesmo com `commons_paciente.py`
