@@ -105,3 +105,16 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-21 | livro | Kafka, "La Métamorphose" (amado só se útil) | projetos/disciple-kafka |
 | 2026-12-21 | filosofia | Pitágoras: tudo é número, a comunidade de Crotona, os Versos de Ouro | projetos/disciple-pythagore |
 | 2026-12-21 | livro | Tolstói, "La Mort d'Ivan Ilitch" (Guerássim, a última hora) | projetos/disciple-ivan-ilitch |
+| 2026-12-21 | ATUAL | Síria depois de Assad: Hama 1982, guerra civil, os 11 dias e Al Sharaa (até dez. de 2026) | projetos/imperios-siria |
+| 2026-12-21 | antigo | Constantinopla 1453: Mehmed II, o canhão de Orbán, os barcos por terra e a Kerkoporta | projetos/imperios-constantinopla |
+| 2026-12-21 | ATUAL | Armênia x Azerbaijão: Karabakh, a guerra de 44 dias, o êxodo de 2023 e o tratado não assinado (até dez. de 2026) | projetos/imperios-karabaj |
+| 2026-12-21 | filosofia | Simone Weil: a fábrica, o malheur e a atenção | projetos/disciple-weil |
+| 2026-12-21 | livro | Hemingway, "Le Vieil Homme et la mer" (destruído, mas não vencido) | projetos/disciple-vieil-homme |
+| 2026-12-21 | ATUAL | Coreia do Sul: a lei marcial de 3/12/2024, a queda de Yoon e Gwangju 1980 (até dez. de 2026) | projetos/imperios-corea |
+| 2026-12-21 | antigo | A peste negra: Caffa, Boccaccio, a quarentena e o DNA de Issyk-Kul | projetos/imperios-peste |
+| 2026-12-21 | filosofia | Zenão de Cítio: o naufrágio e o nascimento do estoicismo | projetos/disciple-zenon |
+| 2026-12-21 | livro | Alain, "Propos sur le bonheur" (Bucéfalo, o alfinete, o dever de ser feliz) | projetos/disciple-alain |
+| 2026-12-21 | ATUAL | Índia x Paquistão: partição, Caxemira, Operação Sindoor e o Tratado do Indo (até dez. de 2026) | projetos/imperios-cachemira |
+| 2026-12-21 | antigo | O Grande Zimbábue: ouro, Kilwa, as aves de esteatita e a mentira colonial | projetos/imperios-zimbabue |
+| 2026-12-21 | filosofia | Pirro e o ceticismo: a epoché e a ataraxia | projetos/disciple-pyrrhon |
+| 2026-12-21 | livro | Erasmo, "Éloge de la folie" | projetos/disciple-erasme |
