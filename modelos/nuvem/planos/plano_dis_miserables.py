@@ -10,5 +10,5 @@ L={1:"a man with a bundle walking out of a prison gate at dusk, silhouette",2:"a
 T={8:["1815",""],10:["19 ans","de bagne"],13:["monseigneur Myriel",""],23:["Javert",""]}
 EF={3:X,4:X,5:X,6:X,7:X,11:X,15:X,17:X,24:X,25:X,26:X,27:X,31:X,32:X,36:X,22:'neve',12:S,14:S,20:S,30:S}
 P={k:A(L.get(k,CH),EF.get(k,E),T.get(k)) for k in range(1,37)}
-M={}; M_DE='proprio'
+M={4:1}; M_DE='proprio'
 FOTOS={}

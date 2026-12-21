@@ -10,5 +10,5 @@ L={1:"a Byzantine city burning at night, domes and walls, no minarets",2:"an ang
 T={11:["527","Justiniano"],15:["532","la revuelta de Nika"],22:["532 – 537","Santa Sofía"],29:["541","la peste"]}
 EF={7:X,8:X,9:X,11:X,14:X,18:X,20:X,24:X,32:X,39:X,1:'brasas',17:'brasas',3:S,29:S,30:S}
 P={k:A(L.get(k,CO),EF.get(k,E),T.get(k)) for k in range(1,40)}
-M={}; M_DE='proprio'
+M={32:3,27:2,18:23,10:16}; M_DE='proprio'
 FOTOS={4:1,11:1,34:1,13:2,33:2,21:3,37:3,23:4}

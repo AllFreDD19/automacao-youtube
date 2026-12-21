@@ -10,5 +10,5 @@ L={1:FL,2:FL,3:"a question mark of light in the dark",4:"an old Persian manuscri
 T={12:["~980","Boukhara"],18:["le Canon de la médecine",""],23:["al-Farabi","3 dirhams"],29:["l'homme volant",""]}
 EF={1:S,2:S,9:S,29:S,30:S,31:S,32:S,3:X,4:X,5:X,6:X,8:X,10:X,18:X,20:X,24:X,25:X,26:X,28:X,33:X,39:X}
 P={k:A(L.get(k,FL),EF.get(k,E),T.get(k)) for k in range(1,41)}
-M={}; M_DE='proprio'
+M={18:14,14:8,4:17,15:18,13:22,24:19}; M_DE='proprio'
 FOTOS={}
