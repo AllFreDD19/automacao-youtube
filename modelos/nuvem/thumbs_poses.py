@@ -154,6 +154,12 @@ LISTA = [
  ('projetos/disciple-musashi/thumb_disciple_1.jpg', 'grade4_02', "~60 DUELS\n0 DÉFAITE", 'MUSASHI', None, 'fundo_1', 'fogo'),
  ('projetos/disciple-musashi/thumb_disciple_2.jpg', 'grade1_11', "~RIEN\nD'INUTILE", 'MUSASHI', None, 'fundo_2', 'bronze'),
  ('projetos/disciple-musashi/thumb_disciple_3.jpg', 'grade3_09', "~CALME\nCOMME L'EAU", 'LES CINQ ANNEAUX', None, 'fundo_3', 'gelo'),
+ ('projetos/disciple-augustin/thumb_disciple_1.jpg', 'grade2_02', "~LE PASSÉ\nN'EXISTE PAS", 'SAINT AUGUSTIN', None, 'fundo_1', 'gelo'),
+ ('projetos/disciple-augustin/thumb_disciple_2.jpg', 'grade4_11', "~PRENDS,\nLIS", 'SAINT AUGUSTIN', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-augustin/thumb_disciple_3.jpg', 'grade1_03', "~LE CŒUR\nINQUIET", 'CONFESSIONS', None, 'fundo_3', 'sangue'),
+ ('projetos/disciple-reveries/thumb_disciple_1.jpg', 'grade3_11', "~SEUL\nSUR LA TERRE", 'ROUSSEAU', None, 'fundo_1', 'bronze'),
+ ('projetos/disciple-reveries/thumb_disciple_2.jpg', 'grade2_08', "~LE BONHEUR\nD'EXISTER", 'ROUSSEAU', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-reveries/thumb_disciple_3.jpg', 'grade4_06', "~RIEN NE\nPEUT L'ENLEVER", 'LES RÊVERIES', None, 'fundo_3', 'fogo'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):

@@ -127,3 +127,6 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-21 | antigo | Os minoicos: Cnossos, Thera/Akrotiri, lineal A e B, o labirinto | projetos/imperios-minoicos |
 | 2026-12-21 | filosofia | Sartre: condenados a ser livres (má-fé, garçom, Huis clos) | projetos/disciple-sartre |
 | 2026-12-21 | livro | Musashi, "Le Livre des cinq anneaux" (Ganryû, cinco rolos, Dokkôdô) | projetos/disciple-musashi |
+| 2026-12-21 | ATUAL | Sahel: Mali, o JNIM, as juntas, Wagner/Africa Corps e o cerco de Bamako (até dez. de 2026) | projetos/imperios-sahel |
+| 2026-12-21 | filosofia | Santo Agostinho: o que é o tempo? (pêras, "toma e lê", os três presentes) | projetos/disciple-augustin |
+| 2026-12-21 | livro | Rousseau, "Les Rêveries du promeneur solitaire" (Ménilmontant, ilha de Saint-Pierre) | projetos/disciple-reveries |
