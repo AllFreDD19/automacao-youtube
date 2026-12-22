@@ -145,3 +145,6 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-22 | antigo | A civilização do Indo: Mohenjo-Daro, Harappa, o Grande Banho, a escrita e o clima | projetos/imperios-indo |
 | 2026-12-22 | filosofia | Ibn Khaldun: a asabiyya e a queda dos impérios (Tamerlão) | projetos/disciple-khaldoun |
 | 2026-12-22 | livro | Cervantes, "Don Quichotte" (os moinhos, Sancho) | projetos/disciple-quichotte |
+| 2026-12-22 | antigo | Os olmecas: cabeças colossais, San Lorenzo, La Venta, o povo da borracha | projetos/imperios-olmecas |
+| 2026-12-22 | filosofia | Zhuangzi: o sonho da borboleta, a tartaruga e a utilidade do inútil | projetos/disciple-zhuangzi |
+| 2026-12-22 | livro | Flaubert, "Madame Bovary" (o bovarismo) | projetos/disciple-bovary |

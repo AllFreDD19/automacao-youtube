@@ -190,6 +190,12 @@ LISTA = [
  ('projetos/disciple-quichotte/thumb_disciple_1.jpg', 'grade4_01', "~FOU\nOU SAGE ?", 'DON QUICHOTTE', None, 'fundo_1', 'bronze'),
  ('projetos/disciple-quichotte/thumb_disciple_2.jpg', 'grade1_01', "~VOS\nMOULINS", 'DON QUICHOTTE', None, 'fundo_2', 'gelo'),
  ('projetos/disciple-quichotte/thumb_disciple_3.jpg', 'grade3_07', "~GARDEZ\nVOS RÊVES", 'CERVANTÈS', None, 'fundo_3', 'fogo'),
+ ('projetos/disciple-zhuangzi/thumb_disciple_1.jpg', 'grade2_10', "~HOMME OU\nPAPILLON ?", 'TCHOUANG-TSEU', None, 'fundo_1', 'gelo'),
+ ('projetos/disciple-zhuangzi/thumb_disciple_2.jpg', 'grade4_08', "~L'UTILITÉ\nDE L'INUTILE", 'TCHOUANG-TSEU', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-zhuangzi/thumb_disciple_3.jpg', 'grade1_05', "~IL A REFUSÉ\nLE POUVOIR", 'TCHOUANG-TSEU', None, 'fundo_3', 'fogo'),
+ ('projetos/disciple-bovary/thumb_disciple_1.jpg', 'grade3_01', "~RÊVER\nUNE AUTRE VIE", 'MADAME BOVARY', None, 'fundo_1', 'sangue'),
+ ('projetos/disciple-bovary/thumb_disciple_2.jpg', 'grade2_04', "~LE\nBOVARYSME", 'FLAUBERT', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-bovary/thumb_disciple_3.jpg', 'grade4_05', "~CESSEZ DE\nCOMPARER", 'MADAME BOVARY', None, 'fundo_3', 'bronze'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):
