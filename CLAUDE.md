@@ -81,7 +81,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   hacker). O atual não precisa ser do dia: começa explicando por que aquilo acontece, o que ocorreu até agora e por
   que continua; pode passar de 15 min se precisar. Fatos recentes: pesquisar na web na hora (WebSearch) e citar a
   data ("hasta noviembre de 2026"); nunca confiar só na memória do modelo, que tem data de corte.
-- Temas já feitos: `temas_usados.md` (não repetir os dessa lista; atualizar a cada vídeo).
+- Temas já feitos: `temas_usados.md` E `temas_publicados.md` (lista pública dos vídeos dos dois canais). Antes de escolher
+  tema, procurar nos DOIS (o `temas_usados.md` não tinha os vídeos antigos: em 2026-12-21/22 saíram 25 temas repetidos,
+  ex.: Axum, olmecas, etruscos, Átila, Pyrrhon, Démocrite, Sartre). Atualizar `temas_publicados.md` com
+  `yt-dlp --flat-playlist --print "%(id)s\t%(view_count)s\t%(duration)s\t%(title)s" https://www.youtube.com/@<canal>/videos`.
 - O dono lê o roteiro antes da edição quando quiser: mandar o roteiro assim que ficar pronto.
 - Toda descrição leva a seção "Fuentes" (pedido do dono em 2026-11-22): SÓ o título do artigo/obra e quem publica
   (ex.: "Tercera guerra púnica (Wikipedia)", "Al Jazeera / Reuters, «...» (17/11/2026)"), SEM link. Fica em

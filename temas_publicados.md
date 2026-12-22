@@ -1,0 +1,396 @@
+# Vídeos já publicados nos canais (lista pública do YouTube, 2026-12-22). Conferir ANTES de escolher tema.
+
+## @imperioscaidosofficial (vídeos longos: views, minutos, título)
+- 0 | 16min | Alejandro Magno: el imperio que murió con él
+- 10 | 16min | 1177 a.C.: el año en que el mundo antiguo se derrumbó
+- 19 | 14min | Cuba a oscuras: el año en que se apagó la isla
+- 66 | 14min | Los vikingos: los guerreros del norte que nunca fueron derrotados
+- 7 | 15min | La nueva carrera a la Luna: de Apolo a Artemis II
+- 12 | 14min | La nueva carrera nuclear: el día en que se acabó el último tratado
+- 41 | 14min | Los mayas: el colapso de las ciudades de la selva
+- 1 | 14min | 6.300 Millones en 20 Minutos: el Mayor Robo de la Historia
+- 9 | 15min | Persia: el primer imperio del mundo y la noche en que ardió Persépolis
+- 233 | 14min | El agujero de ozono se cerró: la catástrofe que la humanidad sí logró detener
+- 10 | 14min | La Crisis de Groenlandia: Cómo Terminó Realmente
+- 34 | 14min | Angkor: La Ciudad Más Grande del Mundo Antiguo y el Agua Que la Destruyó
+- 210 | 13min | Venezuela: el petróleo, la caída de Maduro y lo que vino después (hasta noviembre de 2026)
+- 54 | 15min | La caída del Antiguo Egipto: tres mil años que terminaron en silencio
+- 9 | 13min | La Guerra de Irán Explicada: Del Ataque de Febrero a Noviembre de 2026
+- 132 | 16min | La caída del Imperio mongol: el imperio más grande de la historia
+- 2 | 15min | La Caída del Imperio Inca: 168 Hombres Frente a Millones
+- 18 | 14min | Sudán: La Guerra Que el Mundo Olvidó (Hasta Noviembre de 2026)
+- 90 | 16min | La Ciudad Griega Que Se Hundió de Verdad (y Pudo Inspirar la Atlántida)
+- 51 | 16min | La Isla de los Chips: Por Qué Taiwán Puede Desatar la Próxima Gran Guerra
+- 91 | 13min | Por qué la guerra en Ucrania no termina: de 1991 a hoy
+- 35 | 13min | La ciudad que el volcán congeló en el tiempo: el último día de Pompeya
+- 60 | 13min | La ciudad que Roma quiso borrar del mapa: la caída de Cartago
+- 46 | 13min | No fueron 500 españoles: la verdadera caída del Imperio Azteca
+- 11 | 14min | Mil años invencible: la última noche de Constantinopla
+- 41 | 15min | El día que cayó Roma y casi nadie se dio cuenta
+- 43 | 16min | La superpotencia que desapareció sin perder una guerra
+- 23 | 13min | El bandolero que humilló a Estados Unidos: la verdadera historia de Pancho Villa
+- 62 | 34min | Los fenicios: el pueblo que dio la vuelta a África hace 2.600 años… y casi no dejó nada escrito
+- 2 | 13min | El accidente que casi la mata… y la convirtió en una leyenda: la verdadera historia de Frida Kahlo
+- 7 | 13min | Liberó seis países y murió creyendo que había fracasado: la verdadera historia de Simón Bolívar
+- 248 | 28min | Axum: el imperio africano que Roma admiraba… y que asegura guardar el Arca de la Alianza
+- 13 | 13min | Nerón: ¿realmente incendió Roma? La verdad detrás del emperador más infame
+- 53 | 29min | Zenobia: la reina que desafió a Roma desde el desierto… y estuvo a punto de partir el imperio...
+- 41 | 30min | Escapó de la esclavitud y volvió a rescatar a decenas de personas: la historia de Harriet Tubman
+- 259 | 30min | Los olmecas: la civilización madre de América que talló cabezas gigantes…
+- 15 | 12min | Pudo escapar y eligió morir: la verdadera historia de Sócrates
+- 18 | 29min | Mohenjo-Daro: la ciudad perdida del Indo que la historia olvidó
+- 25 | 12min | Derrocó a su propio marido y gobernó Rusia 34 años: la verdadera historia de Catalina la Grande
+- 172 | 34min | Los etruscos: el pueblo que creó a Roma… y desapareció sin que nadie pueda leer su idioma
+- 109 | 13min | La frase que nunca dijo la destruyó: la verdadera historia de María Antonieta
+- 84 | 33min | ¿Y si la Armada Invencible hubiera ganado? El día que España estuvo a punto de conquistar Inglaterra
+- 60 | 14min | Vio lo que nadie debía ver y le obligaron a negarlo: la verdadera historia de Galileo Galilei
+- 125 | 28min | Soy un legionario romano y esto es lo que vi en el bosque donde Roma perdió tres legiones
+- 31 | 13min | Fue ejecutada como espía, pero ¿era culpable? La verdad sobre Mata Hari
+- 74 | 28min | La civilización del Minotauro existió: así nació, brilló y desapareció la Creta minoica
+- 22 | 14min | Criado entre humillaciones, se convirtió en el zar más temido de Rusia: la historia de Iván...
+- 25 | 23min | David Hume : Pourquoi Vos Émotions Décident Avant Votre Raison
+- 1 | 12min | Carol Dweck : Pourquoi "Tu Es Doué" Est Peut-Être le Pire Compliment
+- 118 | 22min | Shackleton: la historia real del naufragio donde murió el barco… pero no murió nadie
+- 137 | 16min | Göbekli Tepe: el templo que es más antiguo que la agricultura y que nadie puede explicar
+- 13 | 14min | La humillaron en público... y casi destruyó al Imperio Romano por completo
+- 81 | 14min | 24 años de viaje, nadie le creyó nada: la verdadera historia de Marco Polo
+- 42 | 14min | El Gran Zimbabue: la ciudad perdida que nadie quería admitir que era africana
+- 122 | 19min | El secreto de los Jardines Colgantes de Babilonia que la arqueología no puede explicar
+- 37 | 13min | Murió sin saber lo que había descubierto: la verdadera historia de Cristóbal Colón
+- 31 | 19min | Bizancio: el imperio que nadie recuerda… y que duró más que ningún otro
+- 105 | 14min | El genio que lo inventó todo… y casi nada terminó: la verdadera historia de Leonardo da Vinci
+- 208 | 33min | Esparta: el ascenso y la caída de la ciudad que crió guerreros… y se quedó sin ellos
+- 58 | 13min | El hombre que 'predijo' 500 años de historia... o el mayor truco psicológico jamás escrito
+- 299 | 13min | La Atlántida existió de verdad... pero no como te la contaron
+- 50 | 16min | No sabía leer, y convenció a un príncipe de darle un ejército — la historia real de Juana de Arco
+- 79 | 17min | Intentaron borrarlo de la historia… y lo convirtieron en el faraón más famoso del mundo
+- 46 | 10min | Shaka Zulu: el guerrero que reinventó el arte de la guerra en África
+- 12 | 12min | La secta que aterrorizó a reyes y sultanes sin librar una sola batalla
+- 21 | 17min | esclavo que derrotó a Roma una y otra vez — la historia real de Espartaco
+- 6 | 11min | La guerra de las corrientes: cuando Edison intentó destruir a Tesla
+- 11 | 14min | ¿Quién inventó las 7 maravillas del mundo? La verdad que nadie te contó
+- 2 | 12min | La ciudad que no debería existir gobernó los mares durante 1.000 años
+- 1 | 12min | Hiroshima y Nagasaki: los tres días que cambiaron la guerra para siempre
+- 14 | 11min | La noche en que un error burocrático derribó el Muro de Berlín
+- 108 | 15min | El genio que ganó la guerra en secreto… y su propio país lo destruyó — Alan Turin
+- 369 | 13min | La columna que Roma talló con 2.500 soldados... para que nunca olvides esta guerra
+- 584 | 10min | La expedición que le dio la vuelta al mundo... y mató a casi todos
+- 94 | 11min | Venecia: la ciudad imposible que gobernó los mares durante mil años
+- 33 | 11min | El Código Da Vinci: qué hay de verdad detrás de la teoría
+- 524 | 12min | La Biblioteca de Alejandría: el mayor tesoro que la humanidad perdió
+- 15 | 15min | Encontraron una computadora de hace 2.000 años en el fondo del mar
+- 348 | 16min | El genio que inventó el futuro… y murió solo y en la pobreza — Nikola Tesla
+- 257 | 12min | Los 13 días en que el mundo estuvo a un error de la guerra nuclear
+- 33 | 11min | 72 días perdidos en los Andes: la historia real que nadie creyó posible
+- 57 | 12min | Diana: la princesa que el palacio nunca logró controlar
+- 32 | 14min | La mujer que descubrió la radiactividad… y murió por su propio descubrimiento — Marie Curie
+- 215 | 12min | Tombuctú: la ciudad de oro que guardaba más libros que soldados
+- 27 | 13min | ¿Quién decidió en qué año vivimos? El origen oculto del calendario
+- 340 | 16min | Los reyes negros que conquistaron Egipto — La historia silenciada de Kush
+- 28 | 15min | La doble vida de Ted Bundy: cómo un asesino en serie podía parecer normal
+- 76 | 16min | El origen real del zodíaco que nadie te contó — Babilonia, Grecia y el cielo
+- 82 | 16min | Nadie sabe quién construyó esta ciudad — El misterio de Teotihuacan
+- 31 | 11min | La ciudad de piedra africana que Europa se negó a creer
+- 193 | 13min | Angkor: la ciudad que la selva se tragó por completo
+- 159 | 12min | Petra: la ciudad que un pueblo del desierto talló en la roca
+- 30 | 16min | 11 espanhol La ciudad más grande del mundo antiguo que la selva se tragó — Imperio Jemer
+- 149 | 19min | El pastor que conquistó la mitad del mundo conocido — Imperio Persa
+- 13 | 15min | Espartaco: el esclavo que hizo temblar a Roma
+- 363 | 13min | Los 7 Pecados Capitales: el origen real que la Biblia nunca mencionó
+- 52 | 21min | La Biblioteca que Salvó la Humanidad — La Casa de la Sabiduría de Bagdad
+- 8 | 13min | El Dorado: la ciudad de oro que nunca existió
+- 0 | 22min | Antes del Principio — La Historia del Universo desde el Big Bang hasta Hoy
+- 21 | 5min | Qué pasó en Nepal: el colapso glaciar que devastó el Himalaya
+- 3 | 16min | Área 51: el lugar que el gobierno de EE.UU. negó durante 40 años
+- 180 | 22min | Antes del Principio — La Historia del Universo desde el Big Bang hasta Hoy
+- 47 | 11min | El asesinato de JFK: el misterio que Estados Unidos nunca resolvió del todo
+- 110 | 11min | Chernóbil: la noche en que un reactor cambió la historia
+- 238 | 17min | Fui Esclavo de los Dioses — El Hombre que Construyó Karnak
+- 1100 | 12min | El Gran Incendio de Londres: cuatro días que borraron una ciudad
+- 775 | 21min | El Rey que Gobernó 68 Años y Desafió la Muerte — Pacal el Grande de Palenque
+- 88 | 19min | El Destino de la Humanidad — Por Qué Debemos Llegar a Marte Antes de que Sea Demasiado Tarde
+- 91 | 21min | La Carrera que Cambió el Mundo — Cómo la Humanidad Conquistó la Luna
+- 106 | 11min | La Familia Real Británica mil años de traiciones, guerras y coronas
+- 4 | 12min | Charles Manson: el hombre que nunca mató, pero ordenó una massacre
+- 132 | 20min | El Dios que Murió y Resucitó — La Mitología del Antiguo Egipto
+- 106 | 12min | Rasputín: el hombre que sobrevivió al veneno y las balas (según la leyenda)
+- 12 | 21min | Las Enfermedades que Destruyeron Imperios — Las Pandemias que Cambiaron la Historia
+- 53 | 18min | El Rey del Inframundo y la Diosa que lo Cambió Todo — Hades y Perséfone
+- 46 | 18min | Estuve Ahí — La Noche que los Xiongnu Atacaron la Gran Muralla
+- 146 | 12min | Los hermanos del Titanic: la historia que nadie cuenta
+- 92 | 13min | Termópilas: los 300 que retrasaron al ejército más grande del mundo antiguo
+- 67 | 21min | El Crimen que Construyó el Mundo — La Historia de la Esclavitud en las Grandes Civilizaciones
+- 251 | 13min | El Triángulo de las Bermudas: los casos que la ciencia no ha podido explicar
+- 180 | 21min | Así Vivían Realmente los Vikingos — La Vida que el Cine Nunca te Mostró
+- 37 | 14min | La caída de Constantinopla: el fin del imperio que duró mil años
+- 21 | 13min | La Odisea: el viaje de 10 años que inspiró la nueva película de Nolan
+- 25 | 19min | La Historia de Ashoka el Grande - El Conquistador que lo Tuvo Todo… y lo Abandonó Todo
+- 30 | 20min | La Guerra por el Sabor — Cómo las Especias Cambiaron el Mundo para Siempre
+- 9 | 20min | Zheng He - El Almirante que Conquistó los Mares… y Fue Borrado de la Historia
+- 2 | 16min | Los Templarios: la orden secreta que Francia destruyó en una sola noche
+- 1 | 17min | EP3 "El Legado de una Sombra"
+- 15 | 17min | EP2 "Los Sospechosos"
+- 206 | 17min | EP1 "El Otoño del Terror"
+- 131 | 17min | "Aníbal: el hombre que cruzó los Alpes para destruir Roma"
+- 20 | 22min | El Imperio que Construyó lo Imposible y Desapareció en 10 Años — Los Incas
+- 3 | 23min | Pompeya: la ciudad que el tiempo congeló para siempre
+- 45 | 16min | Pablo Escobar: el imperio que se construyó con sangre
+- 308 | 23min | El Hombre que Unificó China a Sangre y Fuego — Qin Shi Huang, el Primer Emperador
+- 21 | 17min | ¿Qué pasaría si ROMA nunca hubiera caído
+- 2 | 15min | Yo Construí las Pirámides — La Historia que Nadie Conoce
+- 6 | 17min | EP3 1898: La Guerra que la Prensa Amarilla Inventó contra España
+- 2 | 17min | EP2 Armada Invencible: El Desastre que España No Pudo Esconder
+- 3 | 15min | Nació varios años antes de Cristo: lo que sabemos históricamente sobre el nacimiento de Jesús
+- 7 | 17min | EP1 La LEYENDA NEGRA: La Verdad Oculta detrás del Imperio más Odiado de Europa
+- 9 | 19min | Morir para Vivir — La Verdad que Nadie te Contó sobre los Gladiadores de Roma
+- 16 | 19min | Los Reyes del Mar que Desafiaron a los Imperios — La Era Dorada de la Piratería
+- 4 | 20min | La Muerte que Cambió el Mundo — La Historia de la Peste Negra
+- 5 | 15min | Gutenberg: el orfebre en bancarrota que accidentalmente hizo posible el mundo moderno
+- 10 | 14min | El misterio más grande de la arqueología: los Pueblos del Mar
+- 4 | 17min | EP3 Fútbol y Sangre: Cómo una Dictadura Usó el Mundial para Esconder sus Crímenes
+- 4 | 16min | La Primera Guerra Mundial: por qué comenzó, por qué nadie la detuvo, qué dejó
+- 5 | 22min | El Día que la Humanidad Dejó de Olvidar — La Invención de la Escritura
+- 32 | 21min | El Día que el Mundo Dejó de Ser el Mismo — La Revolución Industrial
+- 2 | 15min | EP2 Robada, Fundida, Desaparecida: La Maldición del Trofeo del Mundial
+- 2 | 16min | Buscaban la inmortalidad. Encontraron el arma que cambió el mundo para siempre
+- 20 | 19min | EP1 - La COPA MALDITA: El Oscuro Nacimiento del Mundial que Nadie te Contó
+- 7 | 21min | El Hombre que Nadie Vio… Pero que Cambió la Guerra para Siempre — Sun Tzu
+- 1 | 16min | Buscaban la inmortalidad. Encontraron el arma que cambió el mundo para siempre
+- 37 | 16min | Los doce trabajos de Hércules: la versión griega que Disney no te contó
+- 24 | 27min | El Imperio que Cambió el Mundo para Siempre — El Ascenso y la Caída de la Dinastía Han
+- 26 | 19min | En la noche de Navidad del año 800, el Papa coronó al hombre que cambió Europa para siempre
+- 7 | 18min | Todos sabían que iba a hundirse. Nadie se atrevió a decírselo al rey.
+- 12 | 20min | Tenía tanto oro que destruyó la economía de Egipto solo de paso
+- 31 | 20min | 9 horas de combate que cambiaron el mundo para siempre: 1066
+- 125 | 17min | La historia real detrás de Mulan: los hunos que aterrorizaron a China y destruyeron Roma
+- 10 | 21min | Lo que el calendario maya realmente predijo (y no es lo que te dijeron en 2012)
+- 21 | 20min | El mismo animal. Dos universos morales completamente opuestos: dragones de Oriente vs Occidente
+- 24 | 21min | El Otro Mundo celta: la dimensión paralela que inspiró el Halloween
+- 15 | 22min | Antes de Noé hubo otro diluvio: la mitología que inspiró la Biblia
+- 281 | 20min | Los Citas: los verdaderos maestros de la guerra a caballo antes de los mongoles
+- 15 | 19min | La derrota que Roma nunca superó: Adrianópolis 378 d.C.
+- 248 | 23min | Movieron piedras de 25 toneladas hace 5 000 año
+- 40 | 19min | De isla olvidada a dueño de Europa Napoleó
+- 39 | 18min | 23 puñaladas. El fin de Julio César y el fin de la República Romana
+- 19 | 32min | Los dioses murieron para que el sol saliera — la mitología que nadie te contó de los aztecas
+- 53 | 17min | Átila el Huno: el Azote de Dios que nadie pudo detener… excepto un anciano sin ejército
+- 28 | 31min | La ruta que conectó el mundo — y el secreto que duró 2.000 años
+- 310 | 19min | El hombre que redujo la población mundial en un 5%… y construyó la ciudad más bella del islaml
+- 17 | 34min | Drácula era real — y lo que hizo fue peor que cualquier película
+- 4 | 32min | "Enterré a mis cinco hijos con mis propias manos" — el testimonio que sobrevivió a la Peste Negra
+- 138 | 32min | El luchador más dominante de la historia… que nunca recibió el título más alt
+- 31 | 21min | La escritura que nadie ha podido descifrar en 100 años de intentos
+- 307 | 18min | El africano que se convirtió en samurai: la historia imposible de Yasuke
+- 61 | 21min | Alesia: el asedio más extraordinario de la historia romana
+- 21 | 21min | 300 guerreros. 3 días. El fin que eligieron. Las Termópilas y Esparta
+- 381 | 33min | La Inquisición Española — lo que realmente fue (y es peor de lo que imaginas)
+- 418 | 21min | De nómadas sin tierra a dueños del mundo: el ascenso y la caída del Imperio Azteca
+- 109 | 23min | El Imperio que gobernó tres continentes… y no supo sobrevivir al mundo moderno
+- 147 | 33min | La mujer más famosa de la historia… y la más mal entendida
+- 74 | 30min | El hombre que decidió ser un dios — y casi lo logró
+- 95 | 24min | La maniobra perfecta: Cannas y el hombre que aterrorizó a Roma
+- 8 | 32min | Así era un día en Tenochtitlan — la ciudad más grande del mundo en 1450
+- 49 | 31min | El samurái que ejecutó el golpe más perfecto de la historia… y perdió
+- 6300 | 31min | El vikingo que llegó a América 500 años antes que Colón… y fue expulsado
+- 222 | 26min | El universo que terminará la mitología nórdica completa
+- 137 | 22min | Oda Nobunaga: el tonto que aterrorizó a todo un país
+- 252 | 33min | Los dioses que existieron antes de los dioses — y lo que Zeus no quiere que sepas
+- 317 | 20min | EL IMPERIO QUE HIZO TEMBLAR AL MUNDO
+- 178 | 24min | Beowulf: la leyenda que tiene 1000 años y sigue siendo verdad
+- 143 | 22min | 62 duelos. 62 victorias. Ninguna derrota. La vida de Miyamoto Musashi
+- 273 | 31min | Ben-Hur: El hombre que perdió todo y descubrió que la venganza no era suficiente
+- 255 | 31min | La guerra que todos creyeron inventada...hasta que encontraron la ciudad
+- 506 | 31min | El hombre que nadie creyó que sobreviviría… y conquistó el mundo
+- 70 | 31min | Çatalhöyük: La civilización más extraña que jamás existió
+- 143 | 34min | EL IMPERIO MÁS GRANDE QUE EL MUNDO JAMÁS CONOCIÓ — Y QUE NUNCA DEBIÓ CAER
+
+## @imperioscaidosofficial (shorts)
+- ¿Existió el caballo de Troya? #historia #shorts
+- La última fecha maya #Mayas #shorts
+- El bloqueo que apaga una capital #Mali #shorts
+- El tesoro que no era de Príamo #Troya #historia #shorts
+- La respuesta #Persia #shorts
+- La noche de persépolis #Persia #shorts
+- El día que el sultán destruyó a los jenízaros #historia #shorts
+- Cómo se sitia una capital sin murallas #Mali #Sahel #historia
+- La huida del último sultán otomano #historia #shorts
+- La sentencia de La Haya sobre Myanmar #Myanmar #shorts #Myanmar #Rohinyá #shorts
+- La revelación #AntiguoEgipto #shorts
+- ¿Adónde va el dinero? #CoreaDelNorte #shorts
+- Cleopatra y la luna #AntiguoEgipto #shorts
+- El mayor robo del año #CoreaDelNorte #shorts
+- El inventor que puso en peligro la Tierra dos veces #ciencia #shorts
+- Qué habría pasado sin el Protocolo de Montreal #ozono #shorts
+- La oferta secreta #Groenlandia #shorts
+- La isla que quisieron comprar #Groenlandia #shorts
+- Nunca fue abandonada #Angkor #shorts
+- La ciudad perdida #Angkor #shorts
+- La lección incómoda #Venezuela #shorts
+- 3 de enero, 2 de la madrugada #Venezuela #shorts #Venezuela #historia #shorts
+- La respuesta #Mayas #shorts
+- A Punto de Disparar  La Historia del Submarin #civilizaciones #historia #historiauniversal
+- Invasión vs  Bloqueo  La Decisión de Kennedy #civilizaciones #historia #historiauniversal
+- El Acuerdo Secreto entre Kennedy y la URSS  #historia #historiauniversal #crimenreal #chinaantigua
+- ¿Por Qué la URSS Puso Misiles en Cuba  La Lóg #civilizaciones #historia #historiauniversal
+- La Creación del Teléfono Rojo  Consecuencia d #civilizaciones #historia #historiauniversal
+- El Pacto Secreto que Evitó la Guerra Nuclear #civilizaciones #historia #historiauniversal
+- Descubierto  Avión Espía Revela Misiles... #civilizacionesperdidas #datoscuriosos  #documental
+
+## @LeDiscipleduSavoir (vídeos longos: views, minutos, título)
+- 40 | 14min | Le Petit Prince : ce que les grandes personnes ont oublié
+- 15 | 10min | Le Discours de la méthode de Descartes : l'art de penser par soi-même
+- 72 | 13min | Les Pensées de Pascal : pourquoi nous fuyons le silence
+- 14 | 11min | Sénèque et la colère : l'art de ne pas exploser
+- 76 | 13min | Schopenhauer : l'art d'être heureux, quand on n'y croit plu
+- 92 | 14min | Spinoza : la joie, ou l'art de devenir libre
+- 48 | 15min | Lettres à un jeune poète de Rilke : aimer les questions
+- 40 | 15min | Méditation guidée : la gratitude des sages anciens
+- 80 | 25min | Sun Tzu : Vaincre Sans Combattre, le Secret de L'Art de la Guerre
+- 34 | 25min | Le Prophète de Khalil Gibran : le livre qui murmure ce que la vie essaie de nous dire
+- 41 | 27min | Épicure : le vrai secret du bonheur que l'on vous a caché
+- 105 | 27min | Le Carnet Secret de l'Empereur : Les Pensées de Marc Aurèle
+- 62 | 23min | Nietzsche et l'éternel retour : la question qui peut changer votre vie
+- 184 | 27min | Siddhartha, Hermann Hesse : La Sagesse Ne S'Enseigne Pas
+- 238 | 27min | Pourquoi les Grands Esprits Aimaient Être Seuls
+- 89 | 23min | Diogène : L'Homme Qui Vivait Dans Une Jarre et Se Moquait d'Alexandre le Grand
+- 41 | 28min | Méditation Stoïcienne Contre l'Angoisse — Revenir à l'Instant Présent
+- 36 | 25min | Pourquoi Votre Vie Vous Semble Si Courte — La Leçon de Sénèque
+- 47 | 29min | Sénèque : La Question Qu'Il Se Posait Chaque Soir Avant de Dormir (Méditation Guidée Stoïcienne)
+- 37 | 28min | Viktor Frankl : Ce Que les Camps Lui Ont Appris Sur le Sens de la Vie
+- 94 | 7min | Pic de la Mirandole : Vous N’Êtes Pas Fini, Vous Vous Faites (Le Discours Sur la Dignité de l’Homme)
+- 22 | 8min | Bachelard : La Flamme d’une Chandelle Peut Changer Votre Manière de Vivre
+- 56 | 12min | Le Grand Inquisiteur — Pourquoi Nous Échangeons Notre Liberté Contre du Confort
+- 22 | 8min | Plotin : « Ne Cessez Jamais de Sculpter Votre Propre Statue »
+- 62 | 8min | Viktor Frankl : Ce Que Personne Ne Peut Vous Enlever, Même Au Pire Moment
+- 84 | 13min | La Mort d'Ivan Ilitch — Le Récit de Tolstoï Sur la Vie Que Vous Ne Vivez Pas
+- 29 | 7min | Maître Eckhart : Ce Qui Vous Encombre Vous Empêche de Vivre
+- 29 | 7min | Pyrrhon : Le Philosophe Qui Restait Calme Pendant la Tempête (Et Comment L’Imiter)
+- 41 | 13min | Sapiens — Pourquoi un Simple Billet de Banque Révèle le Secret de l'Humanité
+- 19 | 8min | Mencius : Et Si l’Être Humain Naissait Bon ? L’Histoire de l’Enfant au Bord du Puits
+- 121 | 12min | Le Flow — Pourquoi Vous Êtes Plus Heureux Quand Vous Vous Oubliez
+- 34 | 7min | Une nouvelle vidéo vient de sortir.
+- 31 | 14min | La Force des Discrets — Pourquoi Votre Silence Vaut Plus Qu'on Ne le Croit
+- 27 | 8min | Krishnamurti : Il a Refusé Tous Ses Disciples Pour Une Raison Bouleversante
+- 134 | 9min | Saint Augustin : Qu’est-ce Que le Temps ? La Question Que Personne Ne Sait Vraiment Expliquer
+- 13 | 13min | Brené Brown : Pourquoi Votre Armure Vous Empêche d'Être Aimé
+- 43 | 14min | Antifragile — Ce Qui Vous Rend Plus Fort Quand Tout Part en Désordre
+- 95 | 9min | Simone de Beauvoir : La Liberté N’Existe Jamais Toute Seule
+- 16 | 13min | Kahneman : Pourquoi Votre Intuition Vous Trompe Plus Souvent Que Vous Ne le Croyez
+- 164 | 9min | David Hume : Pourquoi Vos Émotions Décident Avant Votre Raison
+- 18 | 13min | Carol Dweck : Pourquoi "Tu Es Doué" Est Peut-Être le Pire Compliment
+- 134 | 9min | Démocrite : Le Philosophe Qui Riait de la Folie des Hommes (Et Avait Raison)
+- 52 | 12min | Les Quatre Accords Toltèques — Les Contrats Invisibles Que Vous Avez Signés Enfant
+- 93 | 10min | Montaigne : Que Sais-Je ? La Question Qui Peut Transformer Votre Rapport à Vous-Même
+- 40 | 12min | Eckhart Tolle : Qui, Exactement, Ne Supporte Plus de Vivre Avec Qui ?
+- 22 | 10min | Diogène de Sinope : L'Homme Qui Vivait Dans un Tonneau Et Défiait les Rois
+- 68 | 13min | Rumi : La Rencontre Qui a Transformé un Savant en Poète Mystique
+- 66 | 9min | Héraclite : On Ne Se Baigne Jamais Deux Fois Dans le Même Fleuve
+- 67 | 13min | Marx : Pourquoi Votre Travail Vous Fait Sentir Vide Le Soir
+- 53 | 12min | Cal Newport : Pourquoi Votre Attention Est Devenue Votre Plus Grande Richesse
+- 61 | 11min | Épictète : L'Esclave Qui a Découvert la Vraie Liberté
+- 40 | 13min | Ricoeur : Vous Êtes l'Auteur de Votre Propre Histoire
+- 112 | 10min | Sénèque : Ce N'est Pas la Vie Qui Est Courte, C'est Vous Qui la Gaspillez
+- 64 | 13min | Camus : La Philosophie Qui Vous Aide à Aimer Vos Journées Qui Se Répètent
+- 33 | 14min | Wittgenstein : Pourquoi Vous Ne Pourrez Jamais Définir "Jeu"
+- 201 | 14min | Nietzsche : Et Si Vous Deviez Revivre Votre Vie Pour l'Éternité ? (L'Éternel Retour)
+- 130 | 13min | Al-Ghazali : Il a Tout Quitté Quand Sa Langue Est Restée Muette
+- 47 | 13min | Hegel : Pourquoi le Maître Est Plus Prisonnier Que l'Esclave
+- 120 | 13min | Voltaire : Il Faut Cultiver Notre Jardin — La Sagesse Finale de Candide
+- 17 | 10min | Hannah Arendt : Travail, Œuvre, Action — Les Trois Vies Que Vous Confondez Sans le Savoir
+- 190 | 13min | John Locke : Qu'est-ce Qui Fait Que Vous Êtes Toujours Vous-Même ?
+- 91 | 11min | Boèce : Il a Écrit Ce Livre en Attendant Sa Propre Exécution
+- 34 | 14min | Celui Qui Se Venge Reste au Niveau de Son Ennemi — Francis Bacon
+- 169 | 10min | Les Misérables : La Scène d'Ouverture qui Résume Toute la Philosophie de Victor Hugo
+- 23 | 10min | Marx : Pourquoi Votre Travail Vous Rend Étranger à Vous-Même
+- 18 | 14min | James Clear : Pourquoi 1% Chaque Jour Change Absolument Tout
+- 15 | 14min | Alan Watts : Pourquoi Chercher la Sécurité Vous Rend Plus Anxieux
+- 3 | 6min | Méditation Guidée — Semaine 1 : Observer l'Ancien Soi
+- 66 | 11min | Le Petit Prince : Le Livre Français Le Plus Lu au Monde Cache Une Leçon Bouleversante
+- 75 | 11min | Mary Wollstonecraft : La Femme Qui a Osé Défier Rousseau en Pleine Révolution
+- 124 | 14min | Carl Rogers — Pourquoi Vous Vous Sentez en Confiance Avec Certaines Personnes
+- 170 | 11min | Rûmî : L'Érudit Qui S'est Évanoui Face à un Derviche Inconnu
+- 171 | 14min | Je Pense, Donc Je Suis — Le Raisonnement le Plus Radical de l'Histoire
+- 69 | 12min | Kant : Ce Moment Où l'Océan Vous Écrase, Puis Vous Révèle Votre Propre Grandeur
+- 16 | 14min | L'Être-Pour-la-Mort — La Philosophie Qui Vous Sort du Pilotage Automatique
+- 3 | 12min | Comment l'Afrique du Sud a Guéri Grâce à une Philosophie de l'Humanité Partagée
+- 31 | 15min | Bergson : Pourquoi le Temps de l'Horloge N'est Pas le Vrai Temps
+- 50 | 12min | Nāgārjuna : La Philosophie Qui Dissout Toutes Vos Certitudes, Une à Une
+- 123 | 15min | Pourquoi Vous Ne Connaissez Jamais Vraiment Quelqu'un — Levinas
+- 145 | 12min | Averroès : L'Homme Qui a Osé Répondre à "L'Incohérence des Philosophes"
+- 43 | 14min | Amour de Soi ou Amour-Propre — Lequel Vous Contrôle Vraiment ?
+- 63 | 13min | Ibn Khaldûn : Il a Découvert Pourquoi Toutes les Civilisations Finissent Par S'effondrer
+- 9 | 13min | L'Utilité de l'Inutile : La Sagesse Taoïste Qui Défie la Productivité
+- 35 | 15min | Confiance en Soi — L'Essai Qui a Redéfini l'Individualisme Américain
+- 117 | 13min | Al-Ghazâlî : Le Génie Qui a Perdu la Parole Face au Doute Absolu
+- 160 | 15min | Le Kybalion — Les 7 Lois Hermétiques Qui Pourraient Changer Votre Regard Sur Tout
+- 90 | 13min | Levinas : Le Visage de l'Autre Vous Ordonne Quelque Chose Avant Même Que Vous Ne Parliez
+- 50 | 14min | Wittgenstein : "Ce Sur Quoi On Ne Peut Parler, Il Faut Le Taire"
+- 117 | 15min | Kant : Pourquoi Vos Bonnes Actions Ne Sont Peut-Être Pas Morales32 franca
+- 41 | 14min | Foucault : La Prison Invisible Qui Vous Surveille Sans Même Exister
+- 16 | 15min | Confucius — La Sagesse Cachée Dans Vos Relations les Plus Ordinaires
+- 75 | 14min | Hobbes : "La Vie de l'Homme Est Solitaire, Pauvre, Méchante, Brutale et Courte"
+- 21 | 14min | La Banalité du Mal — Ce Que Hannah Arendt a Découvert Chez un Bureaucrate Ordinaire
+- 37 | 15min | Pascal : "L'Homme N'est Qu'un Roseau, Mais un Roseau Pensant"
+- 69 | 16min | Histoire de la Philosophie Épisode 8 : Philosopher au Bord de l'Abîme
+- 31 | 15min | L'Attention Selon Simone Weil — La Forme la Plus Rare de la Générosité
+- 21 | 14min | Histoire de la Philosophie Épisode 7 : Hegel, Marx, et la Révolte Contre le Système
+- 47 | 15min | Les Quatre Nobles Vérités — Ce Que le Bouddha a Compris Sur Votre Souffrance
+- 211 | 15min | Histoire de la Philosophie Épisode 6 : Le Siècle Où la Raison a Voulu Libérer l'Humanité
+- 66 | 16min | Aristote et le Juste Milieu — La Vertu Qui Se Trouve Entre Deux Excès
+- 92 | 15min | Histoire de la Philosophie Épisode 5 : "Je Pense, Donc Je Suis" — La Phrase Qui a Tout Changé
+- 105 | 10min | frança Histoire de la Philosophie Épisode 4 : Peut-on Croire ET Raisonner en Même Temps ?
+- 140 | 16min | L'Art d'Aimer — Pourquoi Erich Fromm Dit Que Vous Vous Trompez Sur l'Amour
+- 141 | 16min | Walden — Pourquoi Thoreau a Tout Quitté Pour Vivre Seul Dans les Bois
+- 37 | 7min | MÉDITATION GUIDÉE DE GRATITUDE
+- 77 | 15min | Histoire de la Philosophie Épisode 3 : Comment Survivre Quand le Monde S'effondre
+- 88 | 17min | Pascal : Pourquoi Vous Fuyez le Silence Sans Même le Savoir
+- 392 | 16min | Sartre : Vous Êtes Condamné à Être Libre, Que Vous le Vouliez ou Non
+- 341 | 16min | Histoire de la Philosophie Épisode 2 : Aristote, le Génie Qui a Tout Voulu Comprendre
+- 307 | 15min | Platon : L'Allégorie de la Caverne Qui Va Changer Votre Regard Sur le Monde
+- 2400 | 11min | Histoire de la Philosophie Épisode 1 : Comment Tout a Commencé (les présocratiques)
+- 64 | 17min | Spinoza : Excommunié à 23 Ans, Il a Redéfini la Liberté Pour Toujours
+- 93 | 16min | Marc Aurèle : L'Homme le Plus Puissant du Monde Qui Se Parlait Comme un Débutant
+- 90 | 17min | Socrate : L'Homme Qui a Bu le Poison Plutôt Que de Trahir Sa Pensée
+- 44 | 18min | Le Wu Wei — La Sagesse de Lao Tseu Pour Arrêter de Forcer Votre Vie
+- 93 | 18min | L'Ombre — Ce Que Carl Jung Nous Apprend Sur la Part de Nous Que Nous Refusons de Voir
+- 51 | 17min | Kierkegaard : Pourquoi Votre Angoisse Est le Signe le Plus Précieux de Votre Liberté
+- 27 | 17min | Machiavel  La Leçon la Plus Dérangeante sur le Pouvoir et la Nature Humaine
+- 97 | 17min | Découvrir un Sens à Sa Vie — La Leçon de Viktor Frankl Née dans les Camps
+- 86 | 17min | Camus : Pourquoi il Faut Imaginer Sisyphe Heureux
+- 39 | 20min | Devenir Surnaturel — La Méthode de Joe Dispenza Pour Reprogrammer Votre Cerveau
+- 22 | 19min | L'Allégorie de la Caverne — La Vérité de Platon Qui Va Vous Réveiller
+- 69 | 18min | Schopenhauer : Le Philosophe du "Pessimisme" Qui Enseignait la Vraie Paix Intérieure
+- 57 | 29min | Amor Fati : La Philosophie de Nietzsche Qui Transforme la Souffrance
+- 39 | 7min | Diogène: L'Homme Qui a Insulté Alexandre le Grand et N'a Jamais Rien Possédé
+- 32 | 8min | La Brièveté de la Vie — La Leçon de Sénèque Qui Change Tout
+- 48 | 7min | Épictète : Le Secret Stoïcien pour Ne Plus Jamais Souffrir Inutilement
+- 28 | 7min | Le Secret de Montaigne : Se Retirer du Monde Pour Se Retrouver Soi-Même
+
+## @LeDiscipleduSavoir (shorts)
+- La tristesse qui change #Rilke #shorts
+- Les dernières paroles de Socrate #philosophie #shorts
+- Pourquoi Socrate était le plus sage #philosophie #shorts
+- Une lettre à 19 ans #Rilke #shorts
+- Le secret du renard #LePetitPrince #shorts
+- Un avion dans le désert #LePetitPrince #shorts
+- Le cuisinier ding #LaoTseu #shorts
+- Le vieil homme à la frontière #LaoTseu #shorts
+- La vraie gratitude #Gratitude #shorts
+- L'empereur qui disait merci #Gratitude #shorts
+- Le quadruple remède #Épicure #shorts
+- Ce n'est pas ce que vous croyez #Épicure #shorts
+- Le vrai sens de « cultiver notre jardin » #philosophie #shorts
+- Le meilleur des mondes possibles ? #Voltaire #shorts
+- Pourquoi il faut imaginer Sisyphe heureux #philosophie #short
+- Vidéo complète sur la chaîne Le Disciple du Savoir.#Camus #philosophie #shorts
+- Connais la réalité #SunTzu #shorts
+- Le test du général #SunTzu #shorts
+- La phrase la plus utile #KhalilGibran #shorts
+- Vos enfants ne sont pas à vous #KhalilGibran #shorts
+- Et si tout revenait ? #Nietzsche #shorts
+- Un pourquoi #Nietzsche #shorts
+- Le Secret Moral Caché Derrière le Sublime... l #philosophie #sagesseancienne #sagessemoderne
+- La Face Sombre de Kant Le Concept du Mal...
+- La Philosophie de Kant en 3 Idées Clés
+- Kant La Différence Entre le Beau...
+- L' Élan Vital    La force créatrice qui est e #philosophie #developpementpersonnel #sagesse
