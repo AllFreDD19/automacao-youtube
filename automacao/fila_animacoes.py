@@ -62,8 +62,8 @@ def _parece_aviso(destino):
     return bin(bits ^ _AVISO_HASH).count("1") < 120
 
 
-def _texto(prompt, paleta):
-    return animacao.texto_prompt(prompt, paleta)
+def _texto(prompt, paleta, epoca=None):
+    return animacao.texto_prompt(prompt, paleta, epoca)
 
 
 def _tarefas(pastas):
@@ -77,7 +77,7 @@ def _tarefas(pastas):
             d = p / "visuais" / f"cena_{c['id']:03d}.jpg"
             if c.get("visual") == "animacao" and not d.exists():
                 fila.append({"destino": d, "prompt": c["prompt_animacao"], "semente": c["id"], "paleta": paleta,
-                             "tentativas": 0})
+                             "epoca": r.get("epoca"), "tentativas": 0})
     return fila
 
 
@@ -114,7 +114,7 @@ def trabalhador_pollinations(fila, feitos):
         espera = proximo - time.time()
         if espera > 0:
             time.sleep(espera)
-        url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(_texto(t["prompt"], t["paleta"]))
+        url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(_texto(t["prompt"], t["paleta"], t.get("epoca")))
                + f"?width=1920&height=1080&nologo=true&model=flux&seed={t['semente']}")
         try:
             r = requests.get(url, timeout=240)
@@ -153,7 +153,7 @@ def trabalhador_horde(fila, feitos):
         neg_antigo = thumb_impacto.NEGATIVO
         thumb_impacto.NEGATIVO = NEG_ANIM  # o negativo padrão (das thumbs realistas) proíbe ilustração
         try:
-            ims = thumb_impacto.ia_horde_lote([_texto(t["prompt"], t["paleta"]) for t in lote], largura=1344,
+            ims = thumb_impacto.ia_horde_lote([_texto(t["prompt"], t["paleta"], t.get("epoca")) for t in lote], largura=1344,
                                               altura=768, passos=25, limite_s=1500)
         finally:
             thumb_impacto.NEGATIVO = neg_antigo
@@ -167,6 +167,10 @@ def trabalhador_horde(fila, feitos):
 
 
 _PIPE = None
+
+
+# CFG 2,0 + prompt negativo (2026-12-22): menos galeões, torres, roupas modernas; ~50% mais lento. ANIM_CFG=1 volta ao antigo.
+CFG_LOCAL = float(os.environ.get("ANIM_CFG", "2.0"))
 
 
 def _pipe_local():
@@ -203,7 +207,8 @@ def trabalhador_local(fila, feitos):
         if t["destino"].exists():
             continue
         try:
-            im = pipe(_texto(t["prompt"], t["paleta"]), num_inference_steps=5, guidance_scale=1.0, width=768,
+            im = pipe(_texto(t["prompt"], t["paleta"], t.get("epoca")), num_inference_steps=5, guidance_scale=CFG_LOCAL,
+                      negative_prompt=animacao.texto_negativo(t.get("epoca")) if CFG_LOCAL > 1 else None, width=768,
                       height=432, generator=torch.Generator().manual_seed(t["semente"])).images[0]
         except Exception as e:  # noqa: BLE001
             print("  local falhou:", e, flush=True)

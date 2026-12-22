@@ -25,5 +25,7 @@ for c in r['cenas']:
     else:
         c.update(visual='stock', busca_wiki=p[1], busca_stock=p[2], busca_segura=p[2].split()[-1])
         if len(p) > 3: c['texto_tela'] = p[3]
+if getattr(m, 'EPOCA', None):  # época do vídeo para as animações (animacao.EPOCAS): antiga, medieval, moderna, seculo20
+    r['epoca'] = m.EPOCA
 json.dump(r, open(f'{pasta}/roteiro.json','w'), ensure_ascii=False, indent=1)
 print(pasta, sum(c['visual']=='animacao' for c in r['cenas']), 'anim', sum(c['visual']=='stock' for c in r['cenas']), 'fotos', sum('texto_tela' in c for c in r['cenas']), 'textos')

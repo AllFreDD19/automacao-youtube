@@ -91,9 +91,38 @@ ESTILO_CURTO = (", paper-cut silhouette art, flat dark silhouettes backlit again
                 "{cores}")
 
 
-def texto_prompt(prompt, paleta):
+# Época do vídeo (campo "epoca" do roteiro.json; 2026-12-22): palavras POSITIVAS de época logo depois do assunto. O gerador
+# local roda sem guidance (LCM, CFG 1.0), então "no skyscrapers" no prompt não funciona e até pode desenhar o que nega.
+# Nos lotes de 2026-12-21/22 saíam arranha-céus, galeões, torres góticas e roupas modernas em cenas antigas.
+EPOCAS = {
+    "antiga": ", in the ancient world, bronze age and classical antiquity, mud brick and stone architecture",
+    "medieval": ", in the middle ages, medieval architecture and clothing",
+    "moderna": ", in the 17th to 19th century, period clothing and architecture",
+    "seculo20": ", in the 20th century",
+}
+
+
+# Prompt NEGATIVO do gerador local (teste de 2026-12-22 com a mesma semente: CFG 1,0 sem negativo desenhava galeão de 4
+# mastros e castelo gótico para "navios" e "cidade antiga"; CFG 2,0 com este negativo deu barco de 2 mastros e cidade sem
+# torres; ~50% mais lento por imagem). Usado só pelo gerador local (Pollinations/Horde não aceitam).
+NEGATIVO_BASE = ("text, letters, watermark, signature, modern car, truck, airplane, smartphone, laptop, power lines, "
+                 "wind turbine, anime, manga face, cowboy hat, business suit, surgical mask")
+NEGATIVO_EPOCA = {
+    "antiga": "galleon, tall ship, many masts, gothic cathedral, spire, pagoda, minaret, skyscraper, modern building, "
+              "castle, eiffel tower",
+    "medieval": "galleon with many masts, skyscraper, modern building, eiffel tower, factory",
+    "moderna": "skyscraper, modern building, modern clothes",
+}
+
+
+def texto_negativo(epoca=None):
+    extra = NEGATIVO_EPOCA.get(epoca or "", "skyscraper, modern building")
+    return NEGATIVO_BASE + ", " + extra
+
+
+def texto_prompt(prompt, paleta, epoca=None):
     p = PALETAS[paleta]
-    return prompt.rstrip(". ") + p.get("estilo", ESTILO_CURTO).format(cores=p["cores"])
+    return prompt.rstrip(". ") + EPOCAS.get(epoca or "", "") + p.get("estilo", ESTILO_CURTO).format(cores=p["cores"])
 MISTURA_PALETA = 0.55
 
 

@@ -433,6 +433,22 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   e elas ficam sem imagem (Pitágoras perdeu 10). Duas filas `--local` ao mesmo tempo + `editar` = processo morto por falta
   de memória (2026-12-21, a fila de La Fontaine morreu em silêncio): uma fila local por vez, com as pastas em sequência. Gerador local de imagem sem nada para copiar (norias de Hama)
   desenhou pontes: short com objeto específico só com foto real.
+- Análise dos canais (2026-12-22, lista pública; decisões aprovadas pelo dono no mesmo dia):
+  - TÍTULOS com mistério/promessa ("El hombre que…", "…y nadie sabe por qué", reticências): mediana 108 views no Impérios
+    contra 33 dos outros; o formato "Tema: subtítulo" dos lotes recentes caiu para mediana 18. Usar esse estilo nos dois canais.
+  - DURAÇÃO no Impérios: vídeos de 25-30 min (mediana 104) contra 33 dos menores: voltar ao tamanho longo (~24-28 mil
+    caracteres). Le Disciple: duração não pesa; SÉRIES numeradas ("Histoire de la Philosophie Épisode N", média 414) são o
+    melhor formato: continuar a série e criar uma no Impérios. Meditações guiadas rendem pouco (mediana 40).
+  - "Vous/votre" no título não ajuda no Le Disciple (51 contra 63).
+  - Canal errado: "David Hume : Pourquoi Vos Émotions…" (youtu.be/7LHr7iM1mHY) e "Carol Dweck : Pourquoi « Tu Es Doué »…"
+    (youtu.be/e3uSbjkZIyg) estão no Impérios (já existem no Le Disciple). Conferir o canal antes de cada upload.
+- ANIMAÇÕES (2026-12-22, aprovado pelo dono): o gerador local agora roda com CFG 2,0 + prompt negativo (`animacao.NEGATIVO_*`,
+  `ANIM_CFG=1` volta ao antigo; ~50% mais lento) e cada plano pode ter `EPOCA = "antiga"|"medieval"|"moderna"|"seculo20"`
+  (vai para o roteiro.json e escolhe palavras de época e o negativo). Depois da fila: `modelos/nuvem/checar_anacronismos.py
+  projetos/<pasta> [--permitir=minarete,galeao] [--grade=x.jpg]` (CLIP) aponta arranha-céus, galeões, torres góticas,
+  minaretes, pagodes, samurais, anime, celular etc. É uma triagem: a grade ainda precisa ser vista. Teste com a mesma
+  semente: só trocar palavras do prompt NÃO resolve (o SD 1.5 sempre desenha galeão de 3-4 mastros e pagode para "cidade
+  antiga"); navio/cidade antigos específicos = foto real ou obra de museu.
 - 2026-12-02 (Babilônia, Montaigne): `museus acervo` rendeu muito (Babilônia: 62 obras, Montaigne: 79; AIC e SMK
   acrescentaram gravuras e pinturas antigas). O Commons liberou só 3 fotos em ~4 h, mesmo com `commons_paciente.py`
   (rodízio entre arquivos, miniatura de 960 px): arquivos vindos do Flickr ("(2689...)" no nome) ficaram em 429 sem fim.
