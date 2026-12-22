@@ -11,4 +11,4 @@ T={1:["1862","Veracruz"],10:["~1200 a.C.","San Lorenzo"],16:["17","cabezas colos
 EF={4:X,6:X,7:X,15:X,22:X,26:X,32:X,30:S}
 P={k:A(L.get(k,SE),EF.get(k,E),T.get(k)) for k in range(1,33)}
 M={22:20,19:18,18:4,23:22,4:6}; M_DE='proprio'
-FOTOS={}
+FOTOS={2:1,16:1,30:1,3:1,11:3,25:3,20:2}
