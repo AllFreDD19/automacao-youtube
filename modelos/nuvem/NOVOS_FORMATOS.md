@@ -36,3 +36,18 @@ Base: análise dos canais em 2026-12-22 (`temas_publicados.md`; ver "Análise do
 
 ## Referências úteis do dono (pedir)
 - Canais/vídeos com mapas animados e linha do tempo que ele gosta; um exemplo de "série" que ele queira imitar no ritmo.
+
+## Estilo "motion" da referência do dono (2026-12-22, vídeo "O universo é mental", 14 min, PT)
+O que o vídeo faz: tudo animação 2D plana sobre fundo azul-noite/roxo com dourado; títulos em versalete; traço fino
+que se desenha; revelações em sequência (3 arcos que acendem, 3 cartões, réguas FRIO-CALOR / MEDO-CORAGEM, ondas
+ESPÍRITO-MENTE-MATÉRIA); obras reais em moldura dourada com legenda (Ficino, Fludd 1617, Kybalion 1908); personagens
+fixos (Hermes, a "Clara" do exemplo do dia a dia, um iniciado que conduz as práticas); estrutura: gancho, mapa em 3
+partes, exemplo de uma pessoa comum, história real (1460, Cosimo e Ficino), conceito, prática no fim de cada parte,
+experimento científico prometido no início e pago no fim; legenda branca com palavras-chave em amarelo.
+Feito aqui: `automacao/motion.py` + `motion/render.js` (HTML/CSS renderizado quadro a quadro pelo Chromium, ~2 s
+de processamento por 1 s de vídeo, sem IA): `frase`, `arcos`, `quadro`, `reguas`, `cartoes`, `capitulo`, `cabeca`,
+`com_legenda`. Demo: `projetos/demo-motion/demo_estilo_motion.mp4` (Musashi, 36 s, FR).
+Falta para um vídeo inteiro: personagem fixo (o gerador não repete rosto: usar silhueta ou só objetos), mais tipos
+de cena (ondas, linha do tempo, mapa, balão de pensamento) e ligar no `editar` (cena `"visual": "motion"`).
+Encaixe: Le Disciple = estilo inteiro (filosofia é ideia; o roteiro ganha "partes + prática"); Impérios = misturado,
+motion para mapas, datas, linhas do tempo e listas, fotos reais no resto.
