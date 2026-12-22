@@ -6,8 +6,10 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
 ## Decisões do dono (valem para todos os canais)
 - Conversa no chat: sempre em português (Brasil), inclusive explicações técnicas e resumos.
 - Meta: expandir para mais canais. Cada canal novo ganha uma seção em "Canais" (copiar o modelo no fim da seção).
-- Meta de cada canal: 1.000 inscritos. Ritmo (dono, 2026-12-01): 3 a 4 vídeos por dia em cada canal de documentário
-  (Impérios e Le Disciple), metade de cada tipo da pauta do canal. Como dar conta: `modelos/nuvem/ESCALA.md`.
+- Meta de cada canal: 1.000 inscritos. RITMO NOVO (dono, 2026-12-22, substitui o de 3-4/dia): 1 vídeo longo a cada 1-2 dias,
+  feito com 100% do potencial (mais longo, mais imagens reais, animações com movimento). Duração pelo material: tema atual
+  ou livro conforme os dados verificados que houver (não esticar). ENTREGA de novo vídeo a vídeo, assim que fica pronto
+  (o "tudo junto" de 2026-12-22 ficou confuso). Tempo livre: pensar e testar formatos novos (`modelos/nuvem/NOVOS_FORMATOS.md`).
 - Roteiros seguem o Prompt Mestre em `prompts/roteiro_mestre.md` (não alterar sem pedido): abertura de retenção nos
   primeiros 30-45 s (1a frase confirma título e thumb, 2+ loops de curiosidade, revelação só no último terço) e
   regra dos 3 CTAs (depois da abertura, no meio do vídeo e no final).
