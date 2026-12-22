@@ -177,8 +177,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   -8%, tom -4Hz (suave, calma), que faz as perguntas do espectador (curtas, 1 a cada ~1-2 min) e às vezes uma reação.
   `rodar voz psicologia <texto.txt>`. O dono citou Jake Johnson e Liv Tyler só como clima: nunca imitar voz real.
   Velocidade: ~950 caracteres/min (amostra; medir na 1a narração).
-  Nomes propostos (conferir no YouTube se estão livres): Mind Mechanics, Inner Wiring, Why We Do It, The Mind Lab,
-  Behind Your Mind.
+  Nome: favorito do dono (2026-12-22) "So Why Do We?" (ele conferiu: só 1 canal parecido, sem vídeos de peso); a
+  pergunta pode virar bordão da Ava. Ele ainda quer ver outras opções antes de fechar; as da linha da Yggdrasil
+  (neurônio = árvore; corvos de Odin Huginn e Muninn = Pensamento e Memória, as duas vozes): Two Ravens, Thought
+  and Memory, Neurdrasil, Yggmind, Rootmind, Mimir's Well. Os nomes óbvios com "Mind" já existem no YouTube.
 - Formato: Prompt Mestre (abertura de retenção, re-gancho a cada 60-90 s, 3 CTAs; revelação no último terço).
   Paletas pelo tom e pelo ambiente de cada cena; personagens genéricos originais (nunca pessoa real; cientistas reais
   só pelo nome na tela ou em foto de domínio público na moldura).
