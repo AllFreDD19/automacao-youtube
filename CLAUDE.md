@@ -451,6 +451,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   minaretes, pagodes, samurais, anime, celular etc. É uma triagem: a grade ainda precisa ser vista. Teste com a mesma
   semente: só trocar palavras do prompt NÃO resolve (o SD 1.5 sempre desenha galeão de 3-4 mastros e pagode para "cidade
   antiga"); navio/cidade antigos específicos = foto real ou obra de museu.
+- MOTION (2026-12-22): cenas de motion graphics sem IA em `automacao/motion.py` (HTML renderizado quadro a quadro,
+  ~2 s por 1 s de vídeo; frase, arcos, quadro com obra real, réguas, cartões, capítulo, legenda). O vídeo que o dono mandou
+  ("O universo é mental") é só referência de que dá para fazer: NÃO copiar. Cores SEMPRE pela mensagem/tipo do vídeo,
+  com as mesmas 7 paletas das animações (`motion.TEMAS`). Ver `modelos/nuvem/NOVOS_FORMATOS.md`.
 - 2026-12-02 (Babilônia, Montaigne): `museus acervo` rendeu muito (Babilônia: 62 obras, Montaigne: 79; AIC e SMK
   acrescentaram gravuras e pinturas antigas). O Commons liberou só 3 fotos em ~4 h, mesmo com `commons_paciente.py`
   (rodízio entre arquivos, miniatura de 960 px): arquivos vindos do Flickr ("(2689...)" no nome) ficaram em 429 sem fim.

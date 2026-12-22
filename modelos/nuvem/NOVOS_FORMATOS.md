@@ -38,6 +38,8 @@ Base: análise dos canais em 2026-12-22 (`temas_publicados.md`; ver "Análise do
 - Canais/vídeos com mapas animados e linha do tempo que ele gosta; um exemplo de "série" que ele queira imitar no ritmo.
 
 ## Estilo "motion" da referência do dono (2026-12-22, vídeo "O universo é mental", 14 min, PT)
+DONO: é SÓ referência de que dá para fazer; NÃO copiar o vídeo. Cores pela mensagem de cada vídeo (as 7 paletas de
+`animacao.PALETAS`: `motion.TEMAS`, campo `paleta_motion` ou `paleta_animacao` do roteiro), não o azul/roxo dele.
 O que o vídeo faz: tudo animação 2D plana sobre fundo azul-noite/roxo com dourado; títulos em versalete; traço fino
 que se desenha; revelações em sequência (3 arcos que acendem, 3 cartões, réguas FRIO-CALOR / MEDO-CORAGEM, ondas
 ESPÍRITO-MENTE-MATÉRIA); obras reais em moldura dourada com legenda (Ficino, Fludd 1617, Kybalion 1908); personagens
