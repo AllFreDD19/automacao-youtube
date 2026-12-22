@@ -184,6 +184,12 @@ LISTA = [
  ('projetos/disciple-miserables/thumb_disciple_1.jpg', 'grade3_03', "~DEUX\nCHANDELIERS", 'LES MISÉRABLES', None, 'fundo_1', 'bronze'),
  ('projetos/disciple-miserables/thumb_disciple_2.jpg', 'grade2_01', "~UNE SECONDE\nCHANCE", 'VICTOR HUGO', None, 'fundo_2', 'gelo'),
  ('projetos/disciple-miserables/thumb_disciple_3.jpg', 'grade4_12', "~JAVERT\nAVAIT TORT", 'LES MISÉRABLES', None, 'fundo_3', 'sangue'),
+ ('projetos/disciple-khaldoun/thumb_disciple_1.jpg', 'grade1_12', "~TOUS LES\nEMPIRES TOMBENT", 'IBN KHALDOUN', None, 'fundo_1', 'sangue'),
+ ('projetos/disciple-khaldoun/thumb_disciple_2.jpg', 'grade3_12', "~LE CONFORT\nDÉTRUIT", 'IBN KHALDOUN', None, 'fundo_2', 'bronze'),
+ ('projetos/disciple-khaldoun/thumb_disciple_3.jpg', 'grade2_12', "~FACE À\nTAMERLAN", 'IBN KHALDOUN', None, 'fundo_3', 'fogo'),
+ ('projetos/disciple-quichotte/thumb_disciple_1.jpg', 'grade4_01', "~FOU\nOU SAGE ?", 'DON QUICHOTTE', None, 'fundo_1', 'bronze'),
+ ('projetos/disciple-quichotte/thumb_disciple_2.jpg', 'grade1_01', "~VOS\nMOULINS", 'DON QUICHOTTE', None, 'fundo_2', 'gelo'),
+ ('projetos/disciple-quichotte/thumb_disciple_3.jpg', 'grade3_07', "~GARDEZ\nVOS RÊVES", 'CERVANTÈS', None, 'fundo_3', 'fogo'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):

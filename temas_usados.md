@@ -142,3 +142,6 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-22 | antigo | Justiniano e Teodora: revolta de Nika, Santa Sofia, Belisário e a peste de 541 | projetos/imperios-justiniano |
 | 2026-12-22 | filosofia | Avicena: o homem voador (Boukhara, Canon, al-Farabi) | projetos/disciple-avicenne |
 | 2026-12-22 | livro | Victor Hugo, "Les Misérables" (os candelabros do bispo, Javert) | projetos/disciple-miserables |
+| 2026-12-22 | antigo | A civilização do Indo: Mohenjo-Daro, Harappa, o Grande Banho, a escrita e o clima | projetos/imperios-indo |
+| 2026-12-22 | filosofia | Ibn Khaldun: a asabiyya e a queda dos impérios (Tamerlão) | projetos/disciple-khaldoun |
+| 2026-12-22 | livro | Cervantes, "Don Quichotte" (os moinhos, Sancho) | projetos/disciple-quichotte |
