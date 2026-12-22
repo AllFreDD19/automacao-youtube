@@ -283,14 +283,24 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   animadas, fotos ficam como estão): `automacao/paralaxe.py` (IA local de profundidade, Depth Anything V2 ONNX, baixa
   sozinha para `modelos_ia/`): câmera 3D (perto anda mais que o fundo), vento ondulando as silhuetas, névoa passando
   no fundo e luz pulsando, mais as partículas. ~5 s de processamento por 7 s de cena. Sem onnx/opencv volta ao zoom.
-- Motion graphics por código (2026-12-22, referência do dono: vídeo "O Universo é Mental"): `automacao/motion/`
-  (`palco.html` = modelos de cena em HTML/SVG; `render.py` grava quadro a quadro no Chromium, ~13 quadros/s na nuvem).
-  Estilo completo no Le Disciple; no Impérios e no coreano, só nos trechos de explicação (paletas imperios/coreano).
-  Pasta: `narracao_usuario.mp3` + `palavras.json` (transcrever) + `roteiro.txt` (legenda e marcadores usam o texto do
-  roteiro, com o tempo do Whisper) + `storyboard.json` (cenas com `ate`/`ev` = trechos da fala). Modelos: cabeca, titulo,
-  cena_personagem, moldura (foto REAL em moldura dourada), portas, recusa, comparacao, lista, encerramento.
-  `python -m automacao.motion.render <pasta> --amostras` (conferir) e depois sem a opção (vídeo `motion.mp4`).
-  Protótipo: `projetos/proto-motion` (três filtros de Sócrates). Aguardando aprovação do dono.
+- Motion graphics por código (2026-12-22, referência do dono: vídeo "O Universo é Mental"; APROVADO pelo dono no mesmo dia:
+  "ficou muito bom"): `automacao/motion/` (`palco.html` = modelos de cena HTML/SVG; Chromium grava quadro a quadro).
+  Onde usar: Le Disciple BASTANTE (vídeos inteiros ou quase); nos outros canais, em TODO lugar onde antes entraria a
+  animação antiga (`animacao.py`), misturado com as imagens reais. Modelos: cabeca, titulo, cena_personagem, moldura (foto
+  REAL em moldura dourada), portas, recusa, comparacao, lista, encerramento (criar novos conforme os temas pedirem).
+  - Cores (dono): psicologia das cores pelo TOM do vídeo e pelo AMBIENTE da cena: deserto quente, debaixo d'água escuro,
+    noite escuro, dia claro. Paletas em `PALETAS` (palco.html): tons noite_dourada (padrão Le Disciple), reflexao,
+    aprendizado, misterio, melancolia, investigacao, epico (padrão Impérios), esperanca, calma; ambientes noite, dia
+    (fundo claro), deserto, mar, fundo_do_mar, floresta, fogo, gelo, espaco, templo; coreano. Uma por vídeo e troca na
+    cena quando o ambiente muda. NÃO copiar as cores do canal de referência.
+  - Vídeo todo em motion: pasta com `narracao_usuario.mp3` + `palavras.json` (transcrever) + `roteiro.txt` (legenda e
+    marcadores usam o texto do roteiro com o tempo do Whisper, que erra palavras) + `storyboard.json` (cenas com
+    `ate`/`ev` = trechos da fala, `paleta` no topo e por cena). `python -m automacao.motion.render <pasta> --amostras`
+    para conferir, depois sem a opção (`motion.mp4`, com música baixa). Protótipo aprovado: `projetos/proto-motion`.
+  - Dentro do vídeo normal: cena com `"visual": "motion", "motion": {"modelo", "params", "ev", "paleta"}` no
+    roteiro.json; depois do alinhar e antes do editar: `python -m automacao.motion.cenas <pasta>` (grava
+    `visuais/cena_XXX_m.mp4`, 3 janelas ao mesmo tempo: ~28 s de cena em ~33 s; refaz só o que mudou).
+  - Ideia do dono (2026-12-22): um canal NOVO 100% nesse estilo de animação. Falta definir tema, idioma, nome e voz.
 - Edição: transições por xfade (fusão entre cenas; zoom/flash na virada de seção), só na imagem: o áudio fica intacto.
 - Thumbnail: padrão desde 2026-11-20 é o estilo "impacto" (`automacao/thumb_impacto.py`, referências do dono:
   MrBeast e GameplayRJ): um foco gigante recortado (rembg) com contorno claro e brilho, fundo do tema saturado e
