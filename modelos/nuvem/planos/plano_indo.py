@@ -11,4 +11,4 @@ T={11:["1924","John Marshall"],12:["~2600 a.C.",""],16:["el Gran Baño",""],22:[
 EF={4:X,6:X,7:X,10:X,11:X,13:X,14:X,15:X,19:X,20:X,24:X,31:X}
 P={k:A(L.get(k,MO),EF.get(k,E),T.get(k)) for k in range(1,32)}
 M={19:1,4:3,10:4}; M_DE='proprio'
-FOTOS={}
+FOTOS={1:1,17:2,21:3,12:4,26:5,28:4}
