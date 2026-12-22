@@ -129,6 +129,9 @@ VOZES_CANAIS = {
     "coreano": {"voz": "ko-KR-InJoonNeural", "velocidade": "-8%", "tom": "-2Hz",
                 "papeis": {"청취자": {"voz": "ko-KR-SunHiNeural", "velocidade": "+0%", "tom": "+0Hz"},
                            "철학자": {"voz": "ko-KR-HyunsuMultilingualNeural", "velocidade": "+0%", "tom": "+0Hz"}}},
+    # Canal novo de psicologia em inglês, 100% motion graphics (2026-12-22): PROVISÓRIA até o dono escolher entre as
+    # amostras de canal_psicologia/amostras_voz/ (Andrew, Brian, Christopher, Ryan britânico, Ava feminina)
+    "psicologia": {"voz": "en-US-AndrewMultilingualNeural", "velocidade": "-4%"},
 }
 VOZ_VELOCIDADE = _env("VOZ_VELOCIDADE", "+5%")
 
