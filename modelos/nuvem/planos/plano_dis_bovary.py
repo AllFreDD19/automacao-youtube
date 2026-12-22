@@ -10,5 +10,5 @@ L={1:"a Paris courtroom of 1857 with judges, silhouettes",2:"an old novel on a j
 T={1:["1857","le procès"],13:["la Vaubyessard",""],28:["le bovarysme",""]}
 EF={2:X,3:X,4:X,6:X,7:X,10:X,15:X,19:X,20:X,22:X,23:X,27:X,28:X,30:X,5:'chuva',24:'chuva'}
 P={k:A(L.get(k,NO),EF.get(k,E),T.get(k)) for k in range(1,36)}
-M={}; M_DE='proprio'
+M={10:3,12:5,25:6,22:9}; M_DE='proprio'
 FOTOS={}

@@ -10,5 +10,5 @@ L={1:"a farmer digging in a field and finding a round dark stone, silhouette, 18
 T={1:["1862","Veracruz"],10:["~1200 a.C.","San Lorenzo"],16:["17","cabezas colosales"],25:["~400 a.C.","La Venta"]}
 EF={4:X,6:X,7:X,15:X,22:X,26:X,32:X,30:S}
 P={k:A(L.get(k,SE),EF.get(k,E),T.get(k)) for k in range(1,33)}
-M={}; M_DE='proprio'
+M={22:20,19:18,18:4,23:22,4:6}; M_DE='proprio'
 FOTOS={}

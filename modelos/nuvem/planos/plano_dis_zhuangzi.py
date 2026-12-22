@@ -10,5 +10,5 @@ L={1:BF,2:"a sleeper waking up under a tree, silhouette",3:"a butterfly reflecte
 T={1:["Tchouang-tseu","le rêve du papillon"],11:["IVe s. av. J.-C.","Royaumes combattants"],15:["la tortue sacrée",""],22:["« l'utilité","de l'inutile »"]}
 EF={4:X,5:X,6:X,8:X,9:X,12:X,15:X,20:X,22:X,23:X,26:X,35:'chuva'}
 P={k:A(L.get(k,BF),EF.get(k,E),T.get(k)) for k in range(1,38)}
-M={}; M_DE='proprio'
+M={2:5,10:1,33:14}; M_DE='proprio'
 FOTOS={}
