@@ -283,6 +283,14 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   animadas, fotos ficam como estão): `automacao/paralaxe.py` (IA local de profundidade, Depth Anything V2 ONNX, baixa
   sozinha para `modelos_ia/`): câmera 3D (perto anda mais que o fundo), vento ondulando as silhuetas, névoa passando
   no fundo e luz pulsando, mais as partículas. ~5 s de processamento por 7 s de cena. Sem onnx/opencv volta ao zoom.
+- Motion graphics por código (2026-12-22, referência do dono: vídeo "O Universo é Mental"): `automacao/motion/`
+  (`palco.html` = modelos de cena em HTML/SVG; `render.py` grava quadro a quadro no Chromium, ~13 quadros/s na nuvem).
+  Estilo completo no Le Disciple; no Impérios e no coreano, só nos trechos de explicação (paletas imperios/coreano).
+  Pasta: `narracao_usuario.mp3` + `palavras.json` (transcrever) + `roteiro.txt` (legenda e marcadores usam o texto do
+  roteiro, com o tempo do Whisper) + `storyboard.json` (cenas com `ate`/`ev` = trechos da fala). Modelos: cabeca, titulo,
+  cena_personagem, moldura (foto REAL em moldura dourada), portas, recusa, comparacao, lista, encerramento.
+  `python -m automacao.motion.render <pasta> --amostras` (conferir) e depois sem a opção (vídeo `motion.mp4`).
+  Protótipo: `projetos/proto-motion` (três filtros de Sócrates). Aguardando aprovação do dono.
 - Edição: transições por xfade (fusão entre cenas; zoom/flash na virada de seção), só na imagem: o áudio fica intacto.
 - Thumbnail: padrão desde 2026-11-20 é o estilo "impacto" (`automacao/thumb_impacto.py`, referências do dono:
   MrBeast e GameplayRJ): um foco gigante recortado (rembg) com contorno claro e brilho, fundo do tema saturado e
