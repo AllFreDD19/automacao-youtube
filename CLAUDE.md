@@ -172,14 +172,17 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
 - Diferencial: "o que a ciência realmente diz". Nicho C do Prompt Mestre: não inventar estudos, números nem citações;
   dizer quando um estudo famoso não se confirmou (teste do marshmallow, experimento da prisão de Stanford, "power
   posing", esgotamento do ego). Descrição com seção "Sources" (autor, ano, revista ou livro; sem link), como no Impérios.
-- Idioma: inglês. Voz: [preencher, o dono escolhe] entre as amostras de `canal_psicologia/amostras_voz/`;
-  provisória `config.VOZES_CANAIS["psicologia"]` = Andrew -4% (~970 caracteres/min nessa amostra; medir na 1a narração).
+- Idioma: inglês. DUAS vozes (escolha do dono em 2026-12-22, amostras M1 e F1 de `canal_psicologia/amostras_voz_2/`):
+  narrador Brian Multilingual -6%, tom -3Hz (tranquilo, de conversa); `[Ava]` no início do parágrafo = Ava Multilingual
+  -8%, tom -4Hz (suave, calma), que faz as perguntas do espectador (curtas, 1 a cada ~1-2 min) e às vezes uma reação.
+  `rodar voz psicologia <texto.txt>`. O dono citou Jake Johnson e Liv Tyler só como clima: nunca imitar voz real.
+  Velocidade: ~950 caracteres/min (amostra; medir na 1a narração).
   Nomes propostos (conferir no YouTube se estão livres): Mind Mechanics, Inner Wiring, Why We Do It, The Mind Lab,
   Behind Your Mind.
 - Formato: Prompt Mestre (abertura de retenção, re-gancho a cada 60-90 s, 3 CTAs; revelação no último terço).
   Paletas pelo tom e pelo ambiente de cada cena; personagens genéricos originais (nunca pessoa real; cientistas reais
   só pelo nome na tela ou em foto de domínio público na moldura).
-- Tamanho: 15 min (~14.500 caracteres na voz provisória). Meta: 1.000 inscritos. Ritmo: [preencher].
+- Tamanho: 15 min (~14.000 caracteres). Meta: 1.000 inscritos. Ritmo: [preencher].
 - Entregáveis por vídeo: vídeo, título + 3 alternativos, 3 thumbs, descrição com Sources, 2 Shorts.
 
 ### Modelo para canal novo

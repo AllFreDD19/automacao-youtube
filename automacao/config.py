@@ -129,9 +129,12 @@ VOZES_CANAIS = {
     "coreano": {"voz": "ko-KR-InJoonNeural", "velocidade": "-8%", "tom": "-2Hz",
                 "papeis": {"청취자": {"voz": "ko-KR-SunHiNeural", "velocidade": "+0%", "tom": "+0Hz"},
                            "철학자": {"voz": "ko-KR-HyunsuMultilingualNeural", "velocidade": "+0%", "tom": "+0Hz"}}},
-    # Canal novo de psicologia em inglês, 100% motion graphics (2026-12-22): PROVISÓRIA até o dono escolher entre as
-    # amostras de canal_psicologia/amostras_voz/ (Andrew, Brian, Christopher, Ryan britânico, Ava feminina)
-    "psicologia": {"voz": "en-US-AndrewMultilingualNeural", "velocidade": "-4%"},
+    # Canal novo de psicologia em inglês, 100% motion graphics. Escolhidas pelo dono em 2026-12-22 (amostras M1 e F1 de
+    # canal_psicologia/amostras_voz_2/): narrador Brian tranquilo + "[Ava]" no início do parágrafo = a voz feminina
+    # suave que faz as perguntas do espectador. Nunca imitar voz de pessoa real (o dono citou Jake Johnson e Liv
+    # Tyler só como clima: relaxado/conversado e suave/calmo).
+    "psicologia": {"voz": "en-US-BrianMultilingualNeural", "velocidade": "-6%", "tom": "-3Hz",
+                   "papeis": {"Ava": {"voz": "en-US-AvaMultilingualNeural", "velocidade": "-8%", "tom": "-4Hz"}}},
 }
 VOZ_VELOCIDADE = _env("VOZ_VELOCIDADE", "+5%")
 
