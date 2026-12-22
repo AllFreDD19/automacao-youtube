@@ -19,7 +19,7 @@ Base: análise dos canais em 2026-12-22 (`temas_publicados.md`; ver "Análise do
    história); linha do tempo animada e mapa; data "hasta …" no título só quando ajuda.
 
 ## Le Disciple du Savoir (francês)
-1. **Continuar "Histoire de la Philosophie — Épisode N"** (ep. 1 = 2.400 views; média da série 414). Temporada completa
+1. (REVISTO em ANALISE_CONCORRENTES.md: série já tem 8 episódios e só o ep. 1 foi bem; mediana ~92) "Histoire de la Philosophie". Temporada completa
    planejada: Moyen Âge, Renaissance, Lumières (já há o 6), Romantisme, XIXe, XXe, Orient. 20-30 min.
 2. **Série "Les livres qui changent une vie — N"** (livro = 20-30 min, conforme o livro).
 3. **"Un philosophe répond à…"**: um problema comum (solidão, rupture, ansiedade, trabalho sem sentido) e 3-4 filósofos
