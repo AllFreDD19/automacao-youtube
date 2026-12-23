@@ -51,7 +51,9 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
 - Abertura fixa (jingle) em todo vídeo. CTA padrão: "Rejoignez la communauté des personnes qui pensent différemment".
 - Entregáveis por vídeo: roteiro, título principal + 3 alternativas, miniatura, 25 prompts de imagens em ordem cronológica
   (alternando o Disciple da biblioteca e imagens conceituais), descrição com 6 hashtags, anúncio para a comunidade.
-- Thumbs (pedido do dono em 2026-11-23): personagem SEMPRE o Disciple exato (prompt fixo em
+- Thumbs: DESDE 2026-12-23 (dono: "pode variar") o estilo é `thumb_forte` e pode variar: o Disciple em parte das opções e,
+  nas outras, obra real do filósofo/tema (busto, retrato, gravura) ou objeto; nunca um rosto de IA que pareça outra pessoa.
+  Regra anterior (2026-11-23): personagem SEMPRE o Disciple exato (prompt fixo em
   `biblioteca/disciple/personagem.md`, referência oficial `referencias/ref_8.png`). O gerador grátis daqui NÃO repete o
   rosto (testado: só com o prompt sai outro homem; partindo da foto, o rosto muda): a thumb usa uma imagem real dele
   (`referencias/`) e troca só o lado do texto (`thumb_impacto.disciple`, ver `biblioteca/disciple/LEIA.md`): palavra
@@ -462,8 +464,8 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   grandes: texto ENORME em Anton, 2-4 palavras, amarelo/branco com contorno grosso; sujeito grande recortado com luz de
   contorno; fundo da cena tingido pela paleta da mensagem; 3 layouts lado/baixo/centro). Exemplo: `modelos/nuvem/
   thumbs_forte_teste.py`. Recorte SÓ com o modelo leve (isnet, via thumb_impacto.recortar): o padrão do rembg novo
-  (bria, 1 GB) matou a fila por falta de memória. Le Disciple: o Disciple em 2 das 3 + 1 com obra real do filósofo
-  (a regra antiga "sempre o Disciple" está em teste, confirmar com o dono). Postagem: `modelos/nuvem/PLANO_POSTAGEM.md`.
+  (bria, 1 GB) matou a fila por falta de memória. Le Disciple: variar (dono aprovou em 2026-12-23): o Disciple em parte
+  das opções + obra real do filósofo nas outras. Postagem: `modelos/nuvem/PLANO_POSTAGEM.md`.
 - MOTION (2026-12-22): cenas de motion graphics sem IA em `automacao/motion.py` (HTML renderizado quadro a quadro,
   ~2 s por 1 s de vídeo; frase, arcos, quadro com obra real, réguas, cartões, capítulo, legenda). O vídeo que o dono mandou
   ("O universo é mental") é só referência de que dá para fazer: NÃO copiar. Cores SEMPRE pela mensagem/tipo do vídeo,
