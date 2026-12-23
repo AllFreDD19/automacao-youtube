@@ -171,7 +171,7 @@ def listar_vozes():
     return [v for v in vozes if v["Locale"].startswith("pt-")]
 
 
-def narrar_texto(texto, destino, voz, velocidade="+0%", tom="+0Hz", eq=None, papeis=None):
+def narrar_texto(texto, destino, voz, velocidade="+0%", tom="+0Hz", eq=None, papeis=None, pausa=0.45):
     """Narra um texto inteiro num arquivo só (substitui o Clipchamp). Parágrafos separados por linha em branco viram
     blocos narrados um a um (se um falhar, só ele é refeito) e são juntados com uma pausa curta, como no Clipchamp.
 
@@ -246,10 +246,11 @@ def narrar_texto(texto, destino, voz, velocidade="+0%", tom="+0Hz", eq=None, pap
                         "-ar", "24000", "-ac", "1", "-b:a", "96k", str(aj)], check=True)
     tarefas = [(None, d.with_name(d.stem + "_aj.mp3") if d in ajustes else d) for _, _, d, *_ in itens]
     sequencia = list(itens)
-    pausa = pasta / "pausa.mp3"
+    pausa_seg = pausa
+    pausa = pasta / f"pausa_{pausa_seg:.2f}.mp3"
     if not pausa.exists():
         subprocess.run([config.ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i",
-                        "anullsrc=r=24000:cl=mono", "-t", "0.45", "-b:a", "48k", str(pausa)], check=True)
+                        "anullsrc=r=24000:cl=mono", "-t", f"{pausa_seg:.2f}", "-b:a", "48k", str(pausa)], check=True)
     lista = pasta / "lista.txt"
     itens = []
     for _, d in tarefas:
@@ -265,7 +266,7 @@ def narrar_texto(texto, destino, voz, velocidade="+0%", tom="+0Hz", eq=None, pap
         dur = duracao_audio(d)
         mapa.append({"bloco": k, "tipo": tipo, "texto": corpo if tipo == "fala" else None,
                      "ini": round(t, 3), "fim": round(t + dur, 3)})
-        t += dur + (0.45 if k < len(sequencia) else 0)
+        t += dur + (pausa_seg if k < len(sequencia) else 0)
     destino.with_name(destino.stem + "_blocos.json").write_text(json.dumps(mapa, ensure_ascii=False, indent=1),
                                                                 encoding="utf-8")
     for x in pasta.iterdir():

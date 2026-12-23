@@ -124,6 +124,16 @@ def montar_dados(pasta):
         else:
             _, fim_idx = _achar(palavras, c["ate"], idx)
             t1 = palavras[fim_idx]["e"] + 0.15
+            # pergunta e título SEGURAM a tela durante o silêncio seguinte ([pausa] depois da pergunta/título):
+            # o espectador tem um respiro para ler/pensar (dono, 2026-12-23: "ritmo muito rápido")
+            if (c["modelo"] in ("pergunta", "titulo") or c.get("segurar")) and fim_idx + 1 < len(palavras):
+                prox = palavras[fim_idx + 1]
+                # o Whisper às vezes estica a palavra seguinte por cima do silêncio: começo real ~ fim - 0,35 s
+                inicio = prox["e"] - 0.35 if prox["e"] - prox["s"] > 1.0 else prox["s"]
+                # ...ou põe a palavra seguinte ANTES do silêncio, solta ("The" ... 2 s ... "plan")
+                if fim_idx + 2 < len(palavras) and palavras[fim_idx + 2]["s"] - prox["e"] > 0.8:
+                    inicio = palavras[fim_idx + 2]["s"] - 0.3
+                t1 = max(t1, inicio - 0.12)
             if ultima:
                 t1 = max(t1, total + 1.2)
         ev = {}

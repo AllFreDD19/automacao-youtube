@@ -120,9 +120,11 @@ function personagem(svg,o){
     S('circle',{cx:0,cy:156,r:17,fill:c.pele},b);return b};
   const bE=braco(-1),bD=braco(1);
   const cab=S('g',{},g);
+  if(c.longo)S('path',{d:'M-60,-110 Q-70,-175 0,-170 Q70,-175 60,-110 L66,-10 Q40,8 22,-30 L-22,-30 Q-40,8 -66,-10 Z',fill:c.cabelo},cab);
   S('rect',{x:-16,y:-40,width:32,height:40,fill:c.pele},cab);
   S('ellipse',{cx:0,cy:-95,rx:52,ry:62,fill:c.pele},cab);
   S('path',{d:'M-54,-100 Q-60,-165 0,-162 Q60,-165 54,-100 Q40,-140 0,-138 Q-40,-140 -54,-100Z',fill:c.cabelo},cab);
+  if(c.longo)S('path',{d:'M-54,-104 Q-56,-160 0,-158 Q56,-160 54,-104 Q30,-128 -6,-122 Q-34,-118 -54,-104Z',fill:c.cabelo},cab);
   if(c.barba!==false)S('path',{d:'M-46,-80 Q-48,-20 0,-22 Q48,-20 46,-80 Q30,-55 0,-56 Q-30,-55 -46,-80Z',fill:c.cabelo},cab);
   else S('path',{d:'M-14,-70 Q0,-64 14,-70',stroke:c.cabelo,'stroke-width':3,fill:'none',opacity:.5},cab);
   const olhos=S('g',{},cab);
@@ -146,6 +148,8 @@ function personagem(svg,o){
     aD=mix(aD,155+Math.sin(t*14)*7,e.bracoCabeca||0);
     aD=mix(aD,-72+Math.sin(t*22)*4,e.digitar||0);
     aD=mix(aD,-150,e.bandeja||0);
+    aD=mix(aD,-145+Math.sin(t*9)*22,e.acenar||0);
+    aD=mix(aD,-98+Math.sin(t*2)*4,e.apontar||0);
     tr(bE,-74,-200+(resp-1)*-200,1,aE);tr(bD,74,-200+(resp-1)*-200,1,aD);
     if(e.bandeja&&!bandeja){bandeja=S('g',{},bD);S('ellipse',{cx:0,cy:0,rx:70,ry:12,fill:'#c9ced6',stroke:'#7d838c','stroke-width':3},bandeja);
       S('rect',{x:-40,y:-38,width:22,height:36,rx:4,fill:'#f4e2b8'},bandeja);S('path',{d:'M10,-30 h34 l-6,28 h-22 z',fill:'#8a4b2a'},bandeja)}
@@ -218,7 +222,7 @@ MODELOS.cena_personagem=(el,p,ev,dur)=>{ // personagem num cenário, com uma AÇ
   const sol=brilho(el,1450,330,420,'rgba(255,190,110,.35)');
   const cen=p.cenario||'templo';
   if(cen==='templo')colunas(svg,'#2c2350');else if(cenarios[cen])cenarios[cen](svg);
-  const per=personagem(svg,Object.assign(p.roupa?{roupa:p.roupa,faixa:p.faixa||'#2b3a5c',cabelo:p.cabelo||'#3a2a22',pele:p.pele||'#e8c39e'}:{},{barba:p.barba,oculos:p.oculos}));
+  const per=personagem(svg,Object.assign(p.roupa?{roupa:p.roupa,faixa:p.faixa||'#2b3a5c',cabelo:p.cabelo||'#3a2a22',pele:p.pele||'#e8c39e'}:{},{barba:p.barba,oculos:p.oculos,longo:p.longo}));
   if(p.cabecalho)cabecalho(el,p.cabecalho);
   const acao=p.acao||'chegar', X=p.x||880, E=p.escala||1.25, fase=p.id*1.7;
   const bal=H('div',`position:absolute;left:${X+130}px;top:260px;padding:26px 40px;border-radius:40px;background:${P.ouro2};color:#2a1d3a;
@@ -326,6 +330,36 @@ MODELOS.encerramento=(el,p,ev,dur)=>{ // assinatura do canal
   return t=>{bg(t);op(a,k(t,.1,.8));op(b,k(t,.3,1.2));b.style.letterSpacing=`${mix(.3,.1,k(t,.3,1.8,'out'))}em`;
     o.style.transform=`scaleX(${k(t,.8,1.8,'inout')})`;op(s,k(t,1.1,1.8));op(halo,.6+.4*Math.sin(t*1.4))}};
 
+
+// Vinheta do apresentador (So Why Do We?, 2026-12-23: "mini apresentação de cada um no começo, falando o nome do
+// canal", no espírito de canais com apresentador fixo). p.nome, p.look {roupa,faixa,cabelo,pele,longo,barba,oculos},
+// p.canal, p.slogan. ev.nome (quando diz o nome), ev.canal (quando diz o nome do canal), ev.slogan.
+const APRESENTADORES={
+  brian:{roupa:'#2f7f8f',faixa:'#163c46',cabelo:'#3a2a22',barba:true,pele:'#e8c39e'},
+  ava:{roupa:'#c9785b',faixa:'#5a2f24',cabelo:'#5b3622',barba:false,longo:true,pele:'#f0cfae'}};
+MODELOS.apresentacao=(el,p,ev,dur)=>{
+  const bg=fundo(el,p);const svg=S('svg',{viewBox:'0 0 1920 1080'},el);
+  const look=Object.assign({},APRESENTADORES[(p.nome||'brian').toLowerCase()]||{},p.look||{});
+  const halo=brilho(el,560,520,520,'rgba(255,194,92,.22)');
+  S('ellipse',{cx:560,cy:858,rx:260,ry:28,fill:'rgba(0,0,0,.35)'},svg);
+  const per=personagem(svg,look);
+  const tn=ev.nome!=null?ev.nome:.9, tc=ev.canal!=null?ev.canal:Math.min(dur*.45,tn+1.6), ts=ev.slogan!=null?ev.slogan:tc+1.2;
+  const oi=H('div',`position:absolute;left:990px;top:250px;font-family:var(--fonte);font-size:44px;letter-spacing:.3em;color:${P.texto};opacity:0`,'HI, I\'M',el);
+  const nm=H('div',`position:absolute;left:980px;top:300px;font-family:var(--fonte);font-weight:700;font-size:150px;color:${P.ouro};opacity:0`,(p.nome||'Brian'),el);
+  const sel=H('div',`position:absolute;left:990px;top:520px;width:120px;height:120px;border-radius:50%;border:5px solid ${P.azul||P.linha};
+    display:flex;align-items:center;justify-content:center;font-family:var(--fonte);font-weight:700;font-size:76px;color:${P.ouro};opacity:0`,'?',el);
+  const cn=H('div',`position:absolute;left:1140px;top:530px;font-family:var(--fonte);font-weight:700;font-size:78px;color:${P.ouro2};opacity:0;white-space:nowrap`,p.canal||'So Why Do We?',el);
+  const ln=H('div',`position:absolute;left:990px;top:668px;width:860px;height:3px;background:linear-gradient(90deg,${P.linha},transparent);transform-origin:0 50%;transform:scaleX(0)`,null,el);
+  const sl=H('div',`position:absolute;left:990px;top:695px;width:880px;font-family:var(--fonte);font-size:40px;line-height:1.3;color:${P.texto};opacity:0`,p.slogan||'',el);
+  return t=>{bg(t);op(halo,.7+.3*Math.sin(t*1.3));
+    const entra=k(t,0,1.1,'out');
+    per.pose(t,{andar:1-k(t,.7,1.1),acenar:k(t,.9,1.3)*(1-k(t,tc+.6,tc+1.1)),falar:.7,apontar:k(t,tc+.6,tc+1.1)*(1-k(t,dur-1.6,dur-.8)),olhar:t<tc?.3:.6,inclinar:Math.sin(t*1.1)*3,fase:2});
+    tr(per.g,mix(-150,560,entra),660,1.55);
+    op(oi,k(t,tn-.3,tn+.2));oi.style.transform=`translateX(${mix(-30,0,k(t,tn-.3,tn+.4,'out'))}px)`;
+    op(nm,k(t,tn,tn+.5));nm.style.transform=`translateY(${mix(40,0,k(t,tn,tn+.7,'back'))}px)`;
+    op(sel,k(t,tc,tc+.4));sel.style.transform=`scale(${mix(.3,1,k(t,tc,tc+.6,'back'))}) rotate(${mix(-90,0,k(t,tc,tc+.7,'out'))}deg)`;
+    op(cn,k(t,tc+.15,tc+.6));cn.style.transform=`translateX(${mix(-40,0,k(t,tc+.15,tc+.8,'out'))}px)`;
+    ln.style.transform=`scaleX(${k(t,tc+.3,tc+1.2,'inout')})`;op(sl,k(t,ts,ts+.6))}};
 
 // ===================== cenários e modelos modernos (canal de psicologia, 2026-12-23) =====================
 const cenarios={
