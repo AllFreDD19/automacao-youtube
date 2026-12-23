@@ -350,6 +350,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
 - ENTREGA VÍDEO A VÍDEO (dono, 2026-12-23): UMA mensagem por vídeo (SendUserFile) com vídeo, shorts, título/descrição e
   thumbs, legenda "NN/total · Canal · Título"; todos os arquivos com o mesmo prefixo do tema (`pacote.py --soltos` já faz).
   Nunca juntar vários vídeos numa mensagem (ficou difícil associar os arquivos baixados).
+- LIMITE DE ENVIO (2026-12-23): o SendUserFile recusou 672 MiB (limite 500) e depois 456 MiB (limite 400): o `pacote.py`
+  recomprime sozinho para 380 MiB (2 passadas, 1080p). Recomprimir SEMPRE do mp4 original do projeto, não de uma cópia já
+  recomprimida. Vídeo de 44 min fica ~1,1 Mbps (aceitável para cenas paradas/animadas).
+- MÁQUINA (2026-12-23): reiniciou 3 vezes num dia mesmo com a sessão trabalhando; usar `uptime` a cada checagem e relançar a fila.
 - ENTREGA SEM ZIP (dono, 2026-12-02: "mande uma pasta normal sem ser zip"): `python3 modelos/nuvem/pacote.py --soltos
   projetos/<pasta>` copia para `entregas/<pasta>/` (vídeo com nome ASCII, titulo_e_descricao.txt, thumb_1..3, roteiro,
   entregaveis.md, short_N.mp4/.txt) e manda os arquivos soltos com SendUserFile. Não apagar o mp4 de `entregas/` antes
