@@ -62,16 +62,18 @@ def soltos(pasta):
     video = videos[0]; nome = simples(video.stem)
     dest = Path(__file__).resolve().parents[2] / "entregas" / pasta.name
     shutil.rmtree(dest, ignore_errors=True); dest.mkdir(parents=True)
-    shutil.copy(video, dest / f"{nome}.mp4")
-    shutil.copy(pasta / f"{video.stem}.txt", dest / "titulo_e_descricao.txt")
+    # Todos os arquivos com o mesmo prefixo (tema da pasta) para o dono associar depois de baixar (dono, 2026-12-23)
+    pre = simples(pasta.name.split("-", 1)[-1])
+    shutil.copy(video, dest / f"{pre}_video.mp4")
+    shutil.copy(pasta / f"{video.stem}.txt", dest / f"{pre}_titulo_e_descricao.txt")
     thumbs = sorted(f for f in pasta.glob("thumb_*.jpg") if not f.stem.endswith(("_cena", "_celular")))
     for i, t in enumerate(thumbs, 1):
-        shutil.copy(t, dest / f"thumb_{i}.jpg")
-    for f in (pasta / "roteiro_completo.txt", pasta / "entregaveis.md"):
+        shutil.copy(t, dest / f"{pre}_thumb_{i}.jpg")
+    for f, nome_f in ((pasta / "roteiro_completo.txt", "roteiro.txt"), (pasta / "entregaveis.md", "prompts_e_anuncio.md")):
         if f.exists():
-            shutil.copy(f, dest / f.name)
+            shutil.copy(f, dest / f"{pre}_{nome_f}")
     for f in sorted((pasta / "shorts").glob("short_*.*")) if (pasta / "shorts").exists() else []:
-        shutil.copy(f, dest / f.name)
+        shutil.copy(f, dest / f"{pre}_{f.stem}{'_titulo_e_descricao' if f.suffix == '.txt' else ''}{f.suffix}")
     arquivos = sorted(str(f) for f in dest.iterdir())
     print(dest, len(arquivos), "arquivos")
     return arquivos

@@ -347,6 +347,9 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   chamando para o canal (não para "o vídeo completo"). Pode misturar: 1 trecho do vídeo + 1 avulso.
   Pendente do dono: chave `sk_` do Pollinations (enter.pollinations.ai) em
   Network secrets (host gen.pollinations.ai, Authorization Bearer); lembrete agendado para 2026-12-02.
+- ENTREGA VÍDEO A VÍDEO (dono, 2026-12-23): UMA mensagem por vídeo (SendUserFile) com vídeo, shorts, título/descrição e
+  thumbs, legenda "NN/total · Canal · Título"; todos os arquivos com o mesmo prefixo do tema (`pacote.py --soltos` já faz).
+  Nunca juntar vários vídeos numa mensagem (ficou difícil associar os arquivos baixados).
 - ENTREGA SEM ZIP (dono, 2026-12-02: "mande uma pasta normal sem ser zip"): `python3 modelos/nuvem/pacote.py --soltos
   projetos/<pasta>` copia para `entregas/<pasta>/` (vídeo com nome ASCII, titulo_e_descricao.txt, thumb_1..3, roteiro,
   entregaveis.md, short_N.mp4/.txt) e manda os arquivos soltos com SendUserFile. Não apagar o mp4 de `entregas/` antes
@@ -451,6 +454,12 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   minaretes, pagodes, samurais, anime, celular etc. É uma triagem: a grade ainda precisa ser vista. Teste com a mesma
   semente: só trocar palavras do prompt NÃO resolve (o SD 1.5 sempre desenha galeão de 3-4 mastros e pagode para "cidade
   antiga"); navio/cidade antigos específicos = foto real ou obra de museu.
+- THUMBS NOVAS (2026-12-23, dono: "estão muito parecidas"): estilo `automacao/thumb_forte.py` (comparação com os canais
+  grandes: texto ENORME em Anton, 2-4 palavras, amarelo/branco com contorno grosso; sujeito grande recortado com luz de
+  contorno; fundo da cena tingido pela paleta da mensagem; 3 layouts lado/baixo/centro). Exemplo: `modelos/nuvem/
+  thumbs_forte_teste.py`. Recorte SÓ com o modelo leve (isnet, via thumb_impacto.recortar): o padrão do rembg novo
+  (bria, 1 GB) matou a fila por falta de memória. Le Disciple: o Disciple em 2 das 3 + 1 com obra real do filósofo
+  (a regra antiga "sempre o Disciple" está em teste, confirmar com o dono). Postagem: `modelos/nuvem/PLANO_POSTAGEM.md`.
 - MOTION (2026-12-22): cenas de motion graphics sem IA em `automacao/motion.py` (HTML renderizado quadro a quadro,
   ~2 s por 1 s de vídeo; frase, arcos, quadro com obra real, réguas, cartões, capítulo, legenda). O vídeo que o dono mandou
   ("O universo é mental") é só referência de que dá para fazer: NÃO copiar. Cores SEMPRE pela mensagem/tipo do vídeo,

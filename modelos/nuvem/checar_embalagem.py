@@ -6,11 +6,11 @@ Só lê arquivos; não inventa métricas do YouTube (CTR/AVD vêm do Studio)."""
 import json, re, sys, unicodedata
 
 GANCHOS = {
-    'es': r"\?|secreto|revelaci|descubrir|sigamos|pero |aquí llega|y entonces|nadie|recuerda|la respuesta",
-    'fr': r"\?|secret|révél|découvr|voici|mais |revenons|alors|souvenez|la réponse",
+    'es': r"\?|secreto|revelaci|descubrir|sigamos|pero |aquí llega|y entonces|nadie|recuerda|la respuesta|y aun así|lo curioso|hasta que|antes de (seguir|contar)|sin embargo|imagina|¿sabías",
+    'fr': r"\?|secret|révél|découvr|voici|mais |revenons|alors|souvenez|la réponse|et pourtant|ce qui est curieux|jusqu'au jour|imagine|rejoins|tu as bien entendu",
     'ko': r"\?|비밀|첫 번째|두 번째|세 번째|그런데|하지만",
 }
-PROXIMO = {'es': r"nuestro (viaje|documental|video)|mira nuestro|te espera", 'fr': r"notre voyage|vous attend", 'ko': r"영상"}
+PROXIMO = {'es': r"nuestro (viaje|documental|v[ií]deo)|mira nuestro|te espera|lo tienes en el canal", 'fr': r"notre (voyage|vidéo)|vous attend|sur la chaîne", 'ko': r"영상"}
 VAZIAS = set("el la los las de del un una y en que a por con su sus se es le les des du et à au aux pour qui ce cette "
              "d l comment où quand".split())
 

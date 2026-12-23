@@ -14,7 +14,8 @@ for item in "$@"; do
   if [ -n "$s" ]; then
     python3 modelos/nuvem/registrar.py projetos/$s
     [ -f projetos/$s/shorts/short_1.mp4 ] || python3 modelos/nuvem/fazer_shorts.py projetos/$s
-    cp projetos/$s/shorts/short_1.mp4 entregas/$p/short_1.mp4; cp projetos/$s/shorts/short_1.txt entregas/$p/short_1.txt
+    pre=$(ls entregas/$p/*_video.mp4 | head -1 | xargs basename | sed "s/_video.mp4//"); n=$(ls entregas/$p/*_short_*.mp4 2>/dev/null | wc -l); n=$((n+1))
+    cp projetos/$s/shorts/short_1.mp4 entregas/$p/${pre}_short_$n.mp4; cp projetos/$s/shorts/short_1.txt entregas/$p/${pre}_short_${n}_titulo_e_descricao.txt
   fi
   echo "PRONTO $p"
 done
