@@ -75,7 +75,8 @@ def frase(linhas, destaque=None, dur=6, tema="reflexao", pequeno=None):
     for k, l in enumerate(linhas):
         ws = " ".join(f'<span style="color:var(--d)">{_h.escape(w)}</span>' if w.lower().strip(".,:;!?") in destaque
                       else _h.escape(w) for w in l.split())
-        html_linhas.append(f'<div class="sc" style="font-size:78px;margin:14px 0;opacity:0;'
+        tam = min(78, int(1650 / (max(len(l), 1) * 0.72)))  # linha longa encolhe para caber em 1920 px
+        html_linhas.append(f'<div class="sc" style="font-size:{tam}px;margin:14px 0;padding:0 80px;opacity:0;'
                            f'animation:surge .9s ease-out {0.4 + 0.7 * k:.1f}s forwards">{ws}</div>')
     topo = (f'<div class="sc" style="font-size:26px;color:var(--s);margin-bottom:30px;opacity:0;animation:surge .8s ease-out .1s forwards">'
             f'— {_h.escape(pequeno)} —</div>' if pequeno else "")
