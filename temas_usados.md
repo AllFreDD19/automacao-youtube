@@ -148,3 +148,5 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-22 | antigo | Os olmecas: cabeças colossais, San Lorenzo, La Venta, o povo da borracha | projetos/imperios-olmecas |
 | 2026-12-22 | filosofia | Zhuangzi: o sonho da borboleta, a tartaruga e a utilidade do inútil | projetos/disciple-zhuangzi |
 | 2026-12-22 | livro | Flaubert, "Madame Bovary" (o bovarismo) | projetos/disciple-bovary |
+| 2026-12-23 | antigo (teste formato longo) | Asiria: de Assur à queda de Nínive (612 a.C.), sequía de Kuna Ba | projetos/imperios-asiria |
+| 2026-12-23 | prático (teste) | Après 50 ans, arrête ces 7 combats (Sénèque, Épictète, Marc Aurèle) | projetos/disciple-combats |

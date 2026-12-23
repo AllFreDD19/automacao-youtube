@@ -51,6 +51,24 @@ def montar(pasta):
     return destino
 
 
+def _caber(mp4, limite_mb=480):
+    """O envio pelo chat aceita no máximo 500 MiB (Asiria, 44 min, deu 672 MiB e não foi): recomprime em 2 passadas
+    no tamanho certo, mantendo 1080p."""
+    import subprocess, tempfile
+    if mp4.stat().st_size <= limite_mb * 1024 * 1024:
+        return
+    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(mp4)],
+                               capture_output=True, text=True).stdout)
+    kbps = int(limite_mb * 8 * 1024 / dur) - 140  # 128k de áudio + folga
+    log = tempfile.mktemp()
+    tmp = mp4.with_name(mp4.stem + "_tmp.mp4")
+    base = ["ffmpeg", "-v", "error", "-y", "-i", str(mp4), "-c:v", "libx264", "-preset", "slow", "-b:v", f"{kbps}k", "-passlogfile", log]
+    subprocess.run(base + ["-pass", "1", "-an", "-f", "mp4", "/dev/null"], check=True)
+    subprocess.run(base + ["-pass", "2", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(tmp)], check=True)
+    tmp.replace(mp4)
+    print(f"  vídeo recomprimido para caber no envio ({kbps} kbps): {mp4.stat().st_size / 2**20:.0f} MiB")
+
+
 def soltos(pasta):
     """Entrega SEM zip (dono, 2026-12-02: não conseguia extrair): copia para entregas/<projeto>/ os arquivos com nomes
     simples e imprime a lista para mandar com SendUserFile."""
@@ -65,6 +83,7 @@ def soltos(pasta):
     # Todos os arquivos com o mesmo prefixo (tema da pasta) para o dono associar depois de baixar (dono, 2026-12-23)
     pre = simples(pasta.name.split("-", 1)[-1])
     shutil.copy(video, dest / f"{pre}_video.mp4")
+    _caber(dest / f"{pre}_video.mp4")
     shutil.copy(pasta / f"{video.stem}.txt", dest / f"{pre}_titulo_e_descricao.txt")
     thumbs = sorted(f for f in pasta.glob("thumb_*.jpg") if not f.stem.endswith(("_cena", "_celular")))
     for i, t in enumerate(thumbs, 1):
