@@ -196,6 +196,9 @@ LISTA = [
  ('projetos/disciple-bovary/thumb_disciple_1.jpg', 'grade3_01', "~RÊVER\nUNE AUTRE VIE", 'MADAME BOVARY', None, 'fundo_1', 'sangue'),
  ('projetos/disciple-bovary/thumb_disciple_2.jpg', 'grade2_04', "~LE\nBOVARYSME", 'FLAUBERT', None, 'fundo_2', 'gelo'),
  ('projetos/disciple-bovary/thumb_disciple_3.jpg', 'grade4_05', "~CESSEZ DE\nCOMPARER", 'MADAME BOVARY', None, 'fundo_3', 'bronze'),
+    ('projetos/disciple-combats/thumb_disciple_1.jpg', 'grade1_02', "~ILS TE VOLENT\nTA PAIX", 'STOÏCISME', 'direita', 'fundo_1', 'fogo'),
+    ('projetos/disciple-combats/thumb_disciple_2.jpg', 'grade3_07', "~LÂCHE\nPRISE", 'SÉNÈQUE · ÉPICTÈTE', None, 'fundo_2', 'imperial'),
+    ('projetos/disciple-combats/thumb_disciple_3.jpg', 'grade4_11', "~TON TEMPS\nEST COMPTÉ", 'MARC AURÈLE', None, 'fundo_3', 'gelo'),
 ]
 for dest, pose, pal, autor, lado, fundo, estilo in LISTA:
     if len(sys.argv) > 1 and not any(a in dest for a in sys.argv[1:]):

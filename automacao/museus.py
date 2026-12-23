@@ -30,18 +30,29 @@ from automacao import config  # noqa: E402
 H = {"User-Agent": config.USER_AGENT}
 HD = {"User-Agent": config.USER_AGENT, "AIC-User-Agent": config.USER_AGENT}  # download (o AIC exige o 2o)
 MET = "https://collectionapi.metmuseum.org/public/collection/v1.1"
+MET_OBJ = "https://collectionapi.metmuseum.org/public/collection/v1"
 CMA = "https://openaccess-api.clevelandart.org/api/artworks/"
 
 
+def _met_varios(q, n=4):
+    """Met: a busca saiu da v1 em 2026-10-01 (agora v1.1, paginada); os objetos continuam na v1."""
+    r = requests.get(f"{MET}/search", params={"q": q, "hasImages": "true", "limit": n * 4}, headers=H, timeout=60)
+    out = []
+    for oid in (r.json().get("objectIDs") or []):
+        o = requests.get(f"{MET_OBJ}/objects/{oid}", headers=H, timeout=60).json()
+        img = o.get("primaryImageSmall") or o.get("primaryImage")
+        if o.get("isPublicDomain") and img:
+            out.append((img, {"arquivo": o.get("title", "")[:90], "autor": o.get("artistDisplayName") or "Unknown",
+                              "licenca": "CC0 (The Metropolitan Museum of Art)", "url": o.get("objectURL", "")}))
+            if len(out) >= n:
+                break
+        time.sleep(0.3)
+    return out
+
+
 def _met(q, maximo=8):
-    r = requests.get(f"{MET}/search", params={"q": q, "hasImages": "true"}, headers=H, timeout=60)
-    for oid in (r.json().get("objectIDs") or [])[:maximo]:
-        o = requests.get(f"{MET}/objects/{oid}", headers=H, timeout=60).json()
-        if o.get("isPublicDomain") and o.get("primaryImage"):
-            return o["primaryImage"], {"arquivo": o.get("title", "")[:90], "autor": o.get("artistDisplayName") or "Unknown",
-                                       "licenca": "CC0 (The Metropolitan Museum of Art)", "url": o.get("objectURL", "")}
-        time.sleep(0.5)
-    return None, None
+    lista = _met_varios(q, 1)
+    return lista[0] if lista else (None, None)
 
 
 def _cma(q):
@@ -178,11 +189,11 @@ def acervo(pasta, termos, maximo=4):
     vistos = {it["img"] for it in itens}
     for q in termos:
         achados = 0
-        for nome, fonte in (("cma", _cma_varios), ("aic", _aic), ("smk", _smk), ("rijks", _rijks), ("met", _met), ("wellcome", _wellcome), ("loc", _loc)):
+        for nome, fonte in (("cma", _cma_varios), ("aic", _aic), ("smk", _smk), ("rijks", _rijks), ("met", _met_varios), ("wellcome", _wellcome), ("loc", _loc)):
             if nome in os.environ.get("MUSEUS_SEM", "").split(","):  # fonte fora do ar (ex.: MUSEUS_SEM=smk)
                 continue
             try:
-                cands = fonte(q, maximo) if fonte in (_cma_varios, _aic, _smk, _rijks) else _lista(fonte, q, 1)
+                cands = fonte(q, maximo) if fonte in (_cma_varios, _aic, _smk, _rijks, _met_varios) else _lista(fonte, q, 1)
             except (requests.RequestException, ValueError, KeyError) as e:
                 print(f"  {nome}: falhou ({str(e)[:60]})", flush=True)
                 continue

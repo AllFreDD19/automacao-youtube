@@ -127,3 +127,16 @@ FOTOS={}  # Commons: preencher depois de ver acervo_folha_N
 RESERVA=[3,5,20,27,51,53,54,55,56,57,58,72,73,74,75,76,140,165,166,183,184,185,187,234,248,253,255,256,258,259,260,261,301,310,353,357,358,359,361,362]
 for k in RESERVA:
     P[k]=('s','commons','reserva commons')
+# 2026-12-23: Commons e Openverse bloqueados -> obras do Met (museus_folha_4..7). Reserva desfeita.
+for k in RESERVA:
+    P[k]=A(L.get(k,CID),EF.get(k,E),T.get(k))
+L.update({140:"a colossal winged bull statue standing in a grand museum hall",253:L[6],258:"a royal lion hunt in an arena, lions and archers, silhouettes",310:"an ancient city gate with arrowheads and fallen defenders, dusk",
+ 353:"half-buried ruins of a palace on a mound, winged bull statue fragments",361:"masked vandals smashing ancient statues in a museum, silhouettes",362:"an explosion and a bulldozer at ancient ruins, dust cloud",
+ 20:"a temple and stepped tower on a high mound above a river, ancient Assur",301:"a sacred ancient city burning on a hill above a river, night"})
+for k in (140,253,258,310,353,361,362,20,301):
+    P[k]=A(L[k],EF.get(k,E),T.get(k))
+M.update({3:96,5:84,53:85,56:85,57:84,27:128,29:127,30:135,51:75,73:107,74:147,75:95,183:121,184:112,115:118,187:124,189:123,234:144,
+ 248:129,255:130,256:131,260:111,356:126,358:33,359:34,44:94,43:98,62:80,90:116,96:113,100:114,129:122,146:132,228:134,150:74,
+ 16:82,47:76,153:83,247:97,262:146,281:77,345:78})
+# Imagens reais de vídeos anteriores (com o crédito)
+R={264:('imperios-nilo',13),280:('imperios-kush',43),167:('imperios-sumeria',50),196:('imperios-sumeria',14),220:('imperios-kush',36),37:('imperios-nilo',63)}
