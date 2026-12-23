@@ -51,7 +51,7 @@ def montar(pasta):
     return destino
 
 
-def _caber(mp4, limite_mb=480):
+def _caber(mp4, limite_mb=380):  # o limite de envio variou (500 e depois 400 MiB em 2026-12-23)
     """O envio pelo chat aceita no máximo 500 MiB (Asiria, 44 min, deu 672 MiB e não foi): recomprime em 2 passadas
     no tamanho certo, mantendo 1080p."""
     import subprocess, tempfile
