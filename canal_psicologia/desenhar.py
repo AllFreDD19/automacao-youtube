@@ -1,0 +1,103 @@
+"""Identidade visual e thumbs do canal So Why Do We? desenhadas com as mesmas peças do motion (palco.html).
+Uso: python3 canal_psicologia/desenhar.py identidade|thumbs <saida_dir>"""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from automacao.motion import render
+from playwright.sync_api import sync_playwright
+
+BASE = """
+document.getElementById('leg').remove();document.getElementById('vinheta').style.display='none';
+P=pal('psicologia');for(const c in P)document.documentElement.style.setProperty('--'+c,P[c]);
+document.documentElement.style.setProperty('--fonte','Mont');
+const palco=document.getElementById('palco');palco.innerHTML='';
+const W=%d,Hh=%d;document.body.style.width=W+'px';document.body.style.height=Hh+'px';
+palco.style.width=W+'px';palco.style.height=Hh+'px';
+const fundoDiv=H('div',`position:absolute;inset:0;background:radial-gradient(ellipse at 50%% 42%%,${P.fundo1} 0%%,${P.fundo2} 100%%)`,null,palco);
+function svgN(){return S('svg',{viewBox:`0 0 ${W} ${Hh}`,style:`position:absolute;inset:0;width:${W}px;height:${Hh}px`},palco)}
+function estrelas(svg,n){for(let i=0;i<n;i++)S('circle',{cx:rnd(i)*W,cy:rnd(i+50)*Hh,r:1+rnd(i+9)*2.4,fill:P.ouro2,opacity:.15+.35*rnd(i+3)},svg)}
+function lacos(g,lista){lista.forEach(([x,y,r,cor,ab],i)=>{const c=S('circle',{cx:x,cy:y,r,fill:'none',stroke:cor,'stroke-width':r*.22,'stroke-linecap':'round'},g);
+  const L=2*Math.PI*r;c.style.strokeDasharray=L;c.style.strokeDashoffset=L*ab;c.setAttribute('transform',`rotate(${i*70-40} ${x} ${y})`)})}
+"""
+
+def tela(pg, w, h, js, destino):
+    pg.set_viewport_size({"width": w, "height": h})
+    pg.goto(render.PALCO.resolve().as_uri())
+    pg.evaluate("()=>document.fonts.ready")
+    pg.evaluate("()=>{" + (BASE % (w, h)) + js + "}")
+    pg.wait_for_timeout(300)
+    pg.screenshot(path=str(destino), type="png")
+    print(destino)
+
+CEREBRO = """
+function cerebro(svg,x,y,s,brilhoForte){const c=cerebroPath(svg,x,y,s);c.des(1);c.sul.forEach(f=>f(1));
+  c.g.querySelector('path').setAttribute('stroke-width',brilhoForte?8:6);return c}
+"""
+
+def identidade(pasta):
+    with sync_playwright() as p:
+        nav = p.chromium.launch(executable_path=render._chromium(), args=["--allow-file-access-from-files"])
+        pg = nav.new_page()
+        # foto de perfil (800x800, recorte circular no YouTube)
+        tela(pg, 800, 800, CEREBRO + """
+          const svg=svgN();estrelas(svg,30);brilho(palco,400,380,330,'rgba(255,194,92,.28)');
+          const svg2=svgN();const c=cerebro(svg2,400,395,1.25,true);
+          lacos(c.g,[[-95,-40,40,P.azul,.3],[25,-70,34,P.ouro2,.28],[105,5,30,P.azul,.33]]);
+          const q=S('text',{x:400,y:470,'text-anchor':'middle','font-family':'Mont','font-size':150,'font-weight':700,fill:P.ouro},svg2);q.textContent='?';
+        """, pasta / "perfil_800.png")
+        # banner (2560x1440; área segura no meio: 1546x423)
+        tela(pg, 2560, 1440, CEREBRO + """
+          const svg=svgN();estrelas(svg,120);brilho(palco,1280,720,700,'rgba(95,196,214,.12)');
+          const svg2=svgN();const c=cerebro(svg2,860,735,.62,true);
+          lacos(c.g,[[-95,-40,40,P.azul,.3],[25,-70,34,P.ouro2,.28],[105,5,30,P.azul,.33]]);
+          const t=H('div',`position:absolute;left:1030px;top:610px;font-family:Mont;font-size:112px;font-weight:700;color:${P.ouro2};letter-spacing:.01em;white-space:nowrap`,'So Why Do <span style="color:'+P.ouro+'">We?</span>',palco);
+          H('div',`position:absolute;left:1036px;top:752px;font-family:Mont;font-size:40px;color:${P.texto};letter-spacing:.14em;text-transform:uppercase`,'the science behind what you do',palco);
+          // laços abertos decorativos nas bordas (fora da área segura)
+          const g=S('g',{opacity:.35},svg);lacos(g,[[220,300,90,P.azul,.3],[2350,1150,120,P.ouro,.3],[2300,260,60,P.ouro2,.35],[300,1180,70,P.ouro,.3]]);
+        """, pasta / "banner_2560x1440.png")
+        # marca d'água do YouTube (150x150, fundo transparente não necessário)
+        tela(pg, 300, 300, CEREBRO + """
+          const svg2=svgN();const c=cerebro(svg2,150,150,.48,true);lacos(c.g,[[-95,-40,40,P.azul,.3],[25,-70,34,P.ouro2,.28],[105,5,30,P.azul,.33]]);
+        """, pasta / "marca_dagua_300.png")
+        nav.close()
+
+def thumbs(pasta):
+    with sync_playwright() as p:
+        nav = p.chromium.launch(executable_path=render._chromium(), args=["--allow-file-access-from-files"])
+        pg = nav.new_page()
+        texto = """function grande(txt,x,y,tam,cor,alin){return H('div',`position:absolute;left:${x}px;top:${y}px;width:${alin==='c'?W:640}px;${alin==='c'?'left:0;text-align:center;':''}
+          font-family:Mont;font-weight:700;font-size:${tam}px;line-height:.95;color:${cor};text-transform:uppercase;letter-spacing:-.01em;
+          -webkit-text-stroke:3px #050912;paint-order:stroke fill;text-shadow:0 8px 26px rgba(0,0,0,.75)`,txt,palco)}"""
+        # 1) objeto: cérebro com laços abertos brilhando
+        tela(pg, 1280, 720, CEREBRO + texto + """
+          const svg=svgN();estrelas(svg,40);brilho(palco,420,370,420,'rgba(255,194,92,.35)');
+          const s2=svgN();const c=cerebro(s2,430,380,1.35,true);c.g.querySelector('path').setAttribute('stroke-width',9);
+          lacos(c.g,[[-110,-50,46,P.azul,.3],[20,-90,40,P.ouro2,.28],[120,0,38,P.azul,.33],[-30,40,34,P.ouro2,.3]]);
+          grande('STILL<br>OPEN…',740,190,138,P.ouro);grande('in your head',748,490,52,P.ouro2);
+        """, pasta / "thumb_1_objeto.png")
+        # 2) rosto: personagem genérico acordado às 2h com balões de tarefas
+        tela(pg, 1280, 720, texto + """
+          P=pal('noite');document.documentElement.style.setProperty('--ouro',P.ouro);
+          fundoDiv.style.background=`radial-gradient(ellipse at 40% 40%,${P.fundo1} 0%,${P.fundo2} 100%)`;
+          const svg=svgN();estrelas(svg,50);S('circle',{cx:1130,cy:120,r:60,fill:'#fff3d0'},svg);S('circle',{cx:1158,cy:104,r:56,fill:P.fundo1},svg);
+          brilho(palco,360,330,330,'rgba(255,194,92,.25)');
+          const s2=svgN();const per=personagem(s2,{roupa:'#9fb4d6',faixa:'#2b3a5c'});per.pose(1,{});tr(per.g,330,880,1.75);per.g.querySelectorAll("ellipse").forEach(e=>{if(+e.getAttribute("rx")===6){e.setAttribute("rx",10);e.setAttribute("ry",12);e.setAttribute("fill","#fff");e.setAttribute("stroke","#2a1d18");e.setAttribute("stroke-width",3);S("circle",{cx:+e.getAttribute("cx"),cy:-98,r:5,fill:"#2a1d18"},e.parentNode)}});
+          ['✉️','📞','📝','⏳'].forEach((e,i)=>{const a=[[-60,-80],[620,40],[640,330],[-40,330]][i];
+            H('div',`position:absolute;left:${a[0]+40}px;top:${a[1]+130}px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.1);
+              border:4px solid ${i%2?'#5fc4d6':'#ffc25c'};display:flex;align-items:center;justify-content:center;font-size:60px`,e,palco)});
+          grande('2 AM',760,170,180,'#ffc25c');grande('brain<br>won\\'t stop',766,380,70,'#fff4dc');
+        """, pasta / "thumb_2_rosto.png")
+        # 3) antes/depois: 1927 x hoje
+        tela(pg, 1280, 720, texto + """
+          const esq=H('div',`position:absolute;left:0;top:0;width:640px;height:720px;background:radial-gradient(ellipse at 50% 45%,#3a2a1c,#120c07)`,null,palco);
+          const dir=H('div',`position:absolute;left:640px;top:0;width:640px;height:720px;background:radial-gradient(ellipse at 50% 45%,#2b1a4f,#0a0616)`,null,palco);
+          H('div',`position:absolute;left:632px;top:0;width:16px;height:720px;background:#ffc25c;box-shadow:0 0 30px #ffc25c`,null,palco);
+          grande('1927',60,120,170,'#e6b56a');H('div',`position:absolute;left:70px;top:300px;font-size:150px`,'🧠✅',palco);
+          grande('TODAY',700,120,150,'#c9a6ff');H('div',`position:absolute;left:740px;top:300px;font-size:150px`,'🧠❓',palco);
+          H('div','position:absolute;left:0;right:0;top:540px;height:150px;background:rgba(5,9,18,.78)',null,palco);grande('was it wrong?',0,565,96,'#fff4dc','c');
+        """, pasta / "thumb_3_antes_depois.png")
+        nav.close()
+
+if __name__ == "__main__":
+    pasta = Path(sys.argv[2]); pasta.mkdir(parents=True, exist_ok=True)
+    {"identidade": identidade, "thumbs": thumbs}[sys.argv[1]](pasta)

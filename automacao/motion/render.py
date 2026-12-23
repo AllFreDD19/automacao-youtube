@@ -138,7 +138,7 @@ def montar_dados(pasta):
             params["imagem"] = (pasta / params["imagem"]).resolve().as_uri()
         cenas.append({"modelo": c["modelo"], "t0": round(t0, 3), "t1": round(t1, 3), "params": params, "ev": ev})
         t0, idx = t1, fim_idx + 1
-    return {"paleta": sb.get("paleta", "disciple"), "cenas": cenas,
+    return {"paleta": sb.get("paleta", "disciple"), "fonte": sb.get("fonte"), "cenas": cenas,
             "legendas": _legendas(palavras, sb.get("destaques", [])) if sb.get("legenda", True) else []}, sb, total
 
 

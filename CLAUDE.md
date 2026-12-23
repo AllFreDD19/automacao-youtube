@@ -165,7 +165,7 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
 - Revisão por nativo recomendada nos primeiros vídeos e nos títulos (o dono não lê coreano).
 - Meta: 1.000 inscritos; 1 vídeo longo por dia + 2 Shorts.
 
-### Canal de psicologia em inglês (nome, @handle e ID: [preencher]; ainda não criado)
+### So Why Do We? — canal de psicologia em inglês (nome escolhido em 2026-12-23; @handle e ID: [preencher]; ainda não criado)
 - Escolha do dono (2026-12-22): canal NOVO 100% em motion graphics (`automacao/motion/`, o estilo aprovado no
   protótipo), sem imagens reais (não depende do Wikimedia). Tema: psicologia e comportamento humano (por que
   procrastinamos, vieses do cérebro, hábitos, emoções, memória, experimentos famosos). Público geral adulto.
@@ -186,6 +186,15 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   só pelo nome na tela ou em foto de domínio público na moldura).
 - Tamanho: 15 min (~14.000 caracteres). Meta: 1.000 inscritos. Ritmo: [preencher].
 - Entregáveis por vídeo: vídeo, título + 3 alternativos, 3 thumbs, descrição com Sources, 2 Shorts.
+- Como fazer (1o vídeo, Zeigarnik, 2026-12-23, `projetos/psico-zeigarnik`): `texto_voz.txt` (com `[Ava]`) → `rodar voz
+  psicologia texto_voz.txt` → `roteiro.txt` = o mesmo SEM os marcadores (a legenda usa) → Whisper (`transcrever ... en`,
+  ~3,5 min para 15 min) → `storyboard.json` (`"paleta": "psicologia"`, `"fonte": "Mont"`; ~110 cenas para 15 min) →
+  `motion.render --amostras`, conferir as folhas → render (~13 quadros/s: 15 min ≈ 35 min). Toda pergunta da Ava vira
+  cena `pergunta` (assinatura do canal). Paleta por parte: passado = reflexao, virada = misterio, ciência = aprendizado,
+  solução = esperanca/calma, noite/sono = noite. Modelos novos: cerebro, pergunta, ano, tarefas, barras, estudo
+  (ficha do estudo: credibilidade), abas, meta (meta-análise), icones, frase; cena_personagem com `"cenario"` (cafe,
+  quarto, escritorio, nenhum) e `"roupa"`. Thumbs e identidade: `canal_psicologia/desenhar.py thumbs|identidade <pasta>`
+  (mesmas peças do motion). Textos do canal: `canal_psicologia/descricao_canal.md`.
 
 ### Modelo para canal novo
 ```
@@ -322,7 +331,7 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   - Dentro do vídeo normal: cena com `"visual": "motion", "motion": {"modelo", "params", "ev", "paleta"}` no
     roteiro.json; depois do alinhar e antes do editar: `python -m automacao.motion.cenas <pasta>` (grava
     `visuais/cena_XXX_m.mp4`, 3 janelas ao mesmo tempo: ~28 s de cena em ~33 s; refaz só o que mudou).
-  - Ideia do dono (2026-12-22): um canal NOVO 100% nesse estilo de animação. Falta definir tema, idioma, nome e voz.
+  - Canal NOVO 100% nesse estilo: So Why Do We? (psicologia em inglês, ver a seção do canal).
 - Edição: transições por xfade (fusão entre cenas; zoom/flash na virada de seção), só na imagem: o áudio fica intacto.
 - Thumbnail: padrão desde 2026-11-20 é o estilo "impacto" (`automacao/thumb_impacto.py`, referências do dono:
   MrBeast e GameplayRJ): um foco gigante recortado (rembg) com contorno claro e brilho, fundo do tema saturado e
