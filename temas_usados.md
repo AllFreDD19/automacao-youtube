@@ -93,3 +93,6 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 | 2026-12-20 | ATUAL | Sudão: Burhan x Hemedti, El Fasher, guerra de drones (até dez. de 2026) | projetos/imperios-sudan |
 | 2026-12-20 | antigo | Kush, os faraós negros: Piye, Taharqa, Meroe e a cabeça de Augusto | projetos/imperios-kush |
 | 2026-12-20 | livro | La Boétie, "Discours de la servitude volontaire" (hábito, jogos, cadeia de cúmplices) | projetos/disciple-boetie |
+
+## So Why Do We?
+- Why Your Brain Won't Let Go of Unfinished Things (efeito Zeigarnik) — 2026-12-23
