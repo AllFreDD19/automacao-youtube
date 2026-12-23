@@ -249,9 +249,9 @@ MODELOS.cena_personagem=(el,p,ev,dur)=>{ // personagem num cenário, com uma AÇ
       per.g.setAttribute('transform',`translate(${1450+Math.sin(t*.5)*6} ${672}) rotate(-90) scale(${E*.8})`)}
     else{per.pose(t,est);tr(per.g,x,y,E)}
     op(bal,k(t,tb,tb+.3)*(acao==='sair'?1-k(t,ts,ts+.4):1));bal.style.left=(x+130)+'px';bal.style.transform=`scale(${mix(.4,1,k(t,tb,tb+.45,'back'))})`;
-    const cx=acao==='deitado'?1400:x, cy=acao==='deitado'?540:380;
-    ics.forEach((o,i)=>{const a=o.ang*Math.PI/180, r=acao==='deitado'?250:260, f=k(t,o.ti,o.ti+.5,'back');
-      op(o.b,k(t,o.ti,o.ti+.3));o.b.style.left=(cx+Math.cos(a)*r-60)+'px';o.b.style.top=(cy+Math.sin(a)*r*.6-60+Math.sin(t*1.6+i)*10)+'px';
+    const cx=acao==='deitado'?1400:X, cy=acao==='deitado'?540:310;
+    ics.forEach((o,i)=>{const a=o.ang*Math.PI/180, r=acao==='deitado'?250:330, f=k(t,o.ti,o.ti+.5,'back');
+      op(o.b,k(t,o.ti,o.ti+.3));const dt=acao==='deitado';o.b.style.left=(dt?cx+Math.cos(a)*r-60:X-560+i*165)+'px';o.b.style.top=((dt?cy+Math.sin(a)*r*.6-60:170+(i%2)*90)+Math.sin(t*1.6+i)*10)+'px';
       o.b.style.transform=`scale(${f})`})}};
 
 MODELOS.moldura=(el,p,ev,dur)=>{ // imagem REAL numa moldura dourada, zoom lento e legenda
