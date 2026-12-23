@@ -134,7 +134,8 @@ VOZES_CANAIS = {
     # suave que faz as perguntas do espectador. Nunca imitar voz de pessoa real (o dono citou Jake Johnson e Liv
     # Tyler só como clima: relaxado/conversado e suave/calmo).
     "psicologia": {"voz": "en-US-BrianMultilingualNeural", "velocidade": "-6%", "tom": "-3Hz",
-                   "papeis": {"Ava": {"voz": "en-US-AvaMultilingualNeural", "velocidade": "-8%", "tom": "-4Hz"}}},
+                   "papeis": {"Ava": {"voz": "en-US-AvaMultilingualNeural", "velocidade": "-3%", "tom": "+0Hz",
+                                      "eq": "suave", "ganho": -3}}},  # 2026-12-23: dono achou robótica e alta
 }
 VOZ_VELOCIDADE = _env("VOZ_VELOCIDADE", "+5%")
 

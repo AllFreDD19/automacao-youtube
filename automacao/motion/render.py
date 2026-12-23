@@ -136,7 +136,11 @@ def montar_dados(pasta):
         params = dict(c.get("params") or {})
         if params.get("imagem") and not str(params["imagem"]).startswith(("http", "file:")):
             params["imagem"] = (pasta / params["imagem"]).resolve().as_uri()
-        cenas.append({"modelo": c["modelo"], "t0": round(t0, 3), "t1": round(t1, 3), "params": params, "ev": ev})
+        fala = [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)}
+                for w in palavras[idx:fim_idx + 1]] if not (ultima and not c.get("ate")) else \
+               [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)} for w in palavras[idx:]]
+        cenas.append({"modelo": c["modelo"], "t0": round(t0, 3), "t1": round(t1, 3), "params": params, "ev": ev,
+                      "fala": fala})
         t0, idx = t1, fim_idx + 1
     return {"paleta": sb.get("paleta", "disciple"), "fonte": sb.get("fonte"), "cenas": cenas,
             "legendas": _legendas(palavras, sb.get("destaques", [])) if sb.get("legenda", True) else []}, sb, total

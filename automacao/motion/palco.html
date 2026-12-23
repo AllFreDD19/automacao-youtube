@@ -91,6 +91,19 @@ function cabecalho(pai,txt){ // "— TEXTO —" no alto, como capítulo
   return d}
 function tracar(path){const L=path.getTotalLength();path.style.strokeDasharray=L;return x=>path.style.strokeDashoffset=L*(1-x)}
 
+// Revela um texto palavra por palavra NO TEMPO DA FALA (pedido do dono em 2026-12-23: "a frase surge na hora que é dita").
+// fala = [{w,s,e}] da cena (tempos relativos ao relógio da cena); palavra do texto sem par na fala herda o tempo vizinho.
+function _nz(w){return (w||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9']/g,'')}
+function revelar(div,texto,fala,padrao){
+  const ws=texto.split(/\s+/).filter(Boolean);div.innerHTML='';
+  const spans=ws.map(w=>{const sp=document.createElement('span');sp.textContent=w+' ';sp.style.opacity=0;sp.style.display='inline-block';
+    sp.style.whiteSpace='pre';div.appendChild(sp);return sp});
+  const F=(fala||[]).map(f=>({n:_nz(f.w),s:f.s}));let j=0;const ts=ws.map(w=>{const n=_nz(w);if(!n)return null;
+    for(let q=j;q<Math.min(F.length,j+7);q++)if(F[q].n===n){j=q+1;return F[q].s}return null});
+  let ult=padrao!=null?padrao:.3;const achou=ts.some(x=>x!=null);
+  for(let i=0;i<ts.length;i++){if(ts[i]==null){const prox=ts.slice(i).find(x=>x!=null);ts[i]=achou?(prox!=null&&i===0?prox:ult+.12):ult+.13*i}else ult=ts[i];if(achou&&ts[i]!=null)ult=ts[i]}
+  return t=>spans.forEach((sp,i)=>{const v=k(t,ts[i]-.05,ts[i]+.25);sp.style.opacity=v;sp.style.transform=`translateY(${mix(14,0,v)}px)`})}
+
 // ===================== peças =====================
 // Personagem vetorial genérico (o mensageiro grego): peças separadas para piscar, andar e gesticular.
 function personagem(svg,o){
@@ -110,19 +123,37 @@ function personagem(svg,o){
   S('rect',{x:-16,y:-40,width:32,height:40,fill:c.pele},cab);
   S('ellipse',{cx:0,cy:-95,rx:52,ry:62,fill:c.pele},cab);
   S('path',{d:'M-54,-100 Q-60,-165 0,-162 Q60,-165 54,-100 Q40,-140 0,-138 Q-40,-140 -54,-100Z',fill:c.cabelo},cab);
-  S('path',{d:'M-46,-80 Q-48,-20 0,-22 Q48,-20 46,-80 Q30,-55 0,-56 Q-30,-55 -46,-80Z',fill:c.cabelo},cab);
+  if(c.barba!==false)S('path',{d:'M-46,-80 Q-48,-20 0,-22 Q48,-20 46,-80 Q30,-55 0,-56 Q-30,-55 -46,-80Z',fill:c.cabelo},cab);
+  else S('path',{d:'M-14,-70 Q0,-64 14,-70',stroke:c.cabelo,'stroke-width':3,fill:'none',opacity:.5},cab);
   const olhos=S('g',{},cab);
   S('ellipse',{cx:-19,cy:-100,rx:6,ry:7,fill:'#2a1d18'},olhos);S('ellipse',{cx:19,cy:-100,rx:6,ry:7,fill:'#2a1d18'},olhos);
   S('path',{d:'M-30,-116 Q-19,-122 -8,-116 M8,-116 Q19,-122 30,-116',stroke:c.cabelo,'stroke-width':4,fill:'none'},cab);
   const boca=S('ellipse',{cx:0,cy:-58,rx:10,ry:3,fill:'#7a3b32'},cab);
-  // pose(t, estado): estado = {andar:0..1, cabecaBaixa:0..1, falar:0..1, bracoUp:0..1}
+  if(c.oculos){S('circle',{cx:-19,cy:-100,r:16,fill:'none',stroke:'#1c1c22','stroke-width':4},cab);S('circle',{cx:19,cy:-100,r:16,fill:'none',stroke:'#1c1c22','stroke-width':4},cab);
+    S('line',{x1:-3,y1:-100,x2:3,y2:-100,stroke:'#1c1c22','stroke-width':4},cab)}
+  // pose(t, estado): andar, cabecaBaixa, falar, bracoUp (dir.), bracoUpE (esq.), bracoCabeca (mão na cabeça, coçar),
+  // digitar (braço dir. estendido, dedos), olhar (-1..1 olhos de lado), inclinar (graus), bandeja; sempre respira.
+  let bandeja=null;
   return {g,pose(t,e){
-    const a=e.andar||0, sw=Math.sin(t*9)*28*a;
+    const a=e.andar||0, sw=Math.sin(t*9)*28*a, fase=e.fase||0;
     tr(pernaE,-26,20,1,sw);tr(pernaD,26,20,1,-sw);
-    tr(corpo,0,Math.abs(Math.sin(t*9))*-8*a);
-    tr(bE,-74,-200,1,-sw*.8+12);tr(bD,74,-200,1,sw*.8-12-(e.bracoUp||0)*130);
-    const cb=e.cabecaBaixa||0;tr(cab,cb*10,-215+cb*22+Math.abs(Math.sin(t*9))*-8*a,1,cb*24);
-    const pisca=((t+ (e.fase||0))%3.7)<.12?.1:1;olhos.setAttribute('transform',`translate(0 ${-100*(1-pisca)}) scale(1 ${pisca})`);
+    const resp=1+.012*Math.sin(t*2.1+fase);
+    corpo.setAttribute('transform',`translate(0 ${Math.abs(Math.sin(t*9))*-8*a}) scale(1 ${resp})`);
+    const balanco=(1-a)*Math.sin(t*1.3+fase)*3;
+    let aE=-sw*.8+12+balanco, aD=sw*.8-12-balanco;
+    aD=mix(aD,-130+Math.sin(t*6)*8*(e.falar||0),e.bracoUp||0);
+    aE=mix(aE,130+Math.sin(t*5+1)*8,e.bracoUpE||0);
+    aD=mix(aD,155+Math.sin(t*14)*7,e.bracoCabeca||0);
+    aD=mix(aD,-72+Math.sin(t*22)*4,e.digitar||0);
+    aD=mix(aD,-150,e.bandeja||0);
+    tr(bE,-74,-200+(resp-1)*-200,1,aE);tr(bD,74,-200+(resp-1)*-200,1,aD);
+    if(e.bandeja&&!bandeja){bandeja=S('g',{},bD);S('ellipse',{cx:0,cy:0,rx:70,ry:12,fill:'#c9ced6',stroke:'#7d838c','stroke-width':3},bandeja);
+      S('rect',{x:-40,y:-38,width:22,height:36,rx:4,fill:'#f4e2b8'},bandeja);S('path',{d:'M10,-30 h34 l-6,28 h-22 z',fill:'#8a4b2a'},bandeja)}
+    if(bandeja){bandeja.setAttribute('transform',`translate(0 168) rotate(${150})`);bandeja.style.opacity=e.bandeja>.5?1:0}
+    const cb=e.cabecaBaixa||0, inc=e.inclinar||0;
+    tr(cab,cb*10+inc*1.5,-215+cb*22+Math.abs(Math.sin(t*9))*-8*a+(resp-1)*-215,1,cb*24+inc+Math.sin(t*1.1+fase)*1.5*(1-a));
+    const pisca=((t+fase)%3.7)<.12?.1:1;const ox=(e.olhar||0)*9;
+    olhos.setAttribute('transform',`translate(${ox} ${-100*(1-pisca)}) scale(1 ${pisca})`);
     if(cb>.5)olhos.setAttribute('transform','translate(0 -45) scale(1 .45)');
     boca.setAttribute('ry',3+(e.falar?Math.abs(Math.sin(t*18))*7*e.falar:0));
   }}
@@ -180,18 +211,48 @@ MODELOS.titulo=(el,p,ev,dur)=>{ // cartão de título com ornamento e varredura 
     l2.style.backgroundPosition=`${mix(120,-20,k(t,.9,2.6,'inout'))}% 0`;op(l3,k(t,.9,1.6));orn.style.transform=`scaleX(${k(t,.8,1.8,'inout')})`;
     op(halo,.6+.4*Math.sin(t*1.5))}};
 
-MODELOS.cena_personagem=(el,p,ev,dur)=>{ // mensageiro chega correndo diante do templo; balão na fala
+MODELOS.cena_personagem=(el,p,ev,dur)=>{ // personagem num cenário, com uma AÇÃO por cena (nunca repetir a mesma em seguida)
+  // p.acao: chegar (padrão antigo: entra andando e levanta o braço no balão), explicar, bandeja, esquecer, digitar,
+  //         sair, deitado, pensar. p.entrada: andar|lado|parado. p.icones: pensamentos (emoji) que surgem em bolhas.
   const bg=fundo(el,p);const svg=S('svg',{viewBox:'0 0 1920 1080'},el);
   const sol=brilho(el,1450,330,420,'rgba(255,190,110,.35)');
   const cen=p.cenario||'templo';
   if(cen==='templo')colunas(svg,'#2c2350');else if(cenarios[cen])cenarios[cen](svg);
-  const per=personagem(svg,p.roupa?{roupa:p.roupa,faixa:p.faixa||'#2b3a5c',cabelo:p.cabelo||'#3a2a22',pele:p.pele||'#e8c39e'}:{});
+  const per=personagem(svg,Object.assign(p.roupa?{roupa:p.roupa,faixa:p.faixa||'#2b3a5c',cabelo:p.cabelo||'#3a2a22',pele:p.pele||'#e8c39e'}:{},{barba:p.barba,oculos:p.oculos}));
   if(p.cabecalho)cabecalho(el,p.cabecalho);
-  const bal=H('div',`position:absolute;left:1010px;top:260px;padding:26px 40px;border-radius:40px;background:${P.ouro2};color:#2a1d3a;
-    font-family:var(--fonte);font-size:46px;opacity:0;transform-origin:0% 100%`,p.balao||'!',el);
-  const tc=ev.chega||1.6, tb=ev.balao||dur*.5;
-  return t=>{bg(t);const x=mix(-200,880,k(t,0,tc,'out'));per.pose(t,{andar:1-k(t,tc-.4,tc+.2),falar:k(t,tb,tb+.2),bracoUp:k(t,tb,tb+.4,'back')});
-    tr(per.g,x,640,1.25);op(bal,k(t,tb,tb+.3));bal.style.transform=`scale(${mix(.4,1,k(t,tb,tb+.45,'back'))})`}};
+  const acao=p.acao||'chegar', X=p.x||880, E=p.escala||1.25, fase=p.id*1.7;
+  const bal=H('div',`position:absolute;left:${X+130}px;top:260px;padding:26px 40px;border-radius:40px;background:${P.ouro2};color:#2a1d3a;
+    font-family:var(--fonte);font-size:46px;opacity:0;transform-origin:0% 100%;white-space:nowrap`,p.balao||'',el);
+  if(!p.balao)bal.style.display='none';
+  const ics=(p.icones||[]).map((ic,i)=>{const b=H('div',`position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1);
+      border:3px solid ${i%2?(P.azul||P.linha):P.ouro};display:flex;align-items:center;justify-content:center;font-size:62px;opacity:0`,ic,el);
+    return {b,ti:ev['icone'+i]!=null?ev['icone'+i]:1+i*.9,ang:-150+i*(120/Math.max(1,(p.icones.length-1)))}});
+  const qs=acao==='esquecer'?[0,1,2].map(i=>H('div',`position:absolute;font-family:var(--fonte);font-size:${90-i*16}px;color:${P.ouro};opacity:0`,'?',el)):[];
+  const ent=p.entrada||(acao==='chegar'||acao==='bandeja'?'andar':'parado');
+  const tc=ev.chega!=null?ev.chega:(ent==='parado'?0:1.6), tb=ev.balao!=null?ev.balao:dur*.5, ts=ev.sai!=null?ev.sai:dur*.6;
+  return t=>{bg(t);let x=X,y=640,est={fase};
+    if(ent==='andar')x=mix(-200,X,k(t,0,tc,'out'));else if(ent==='lado')x=mix(2100,X,k(t,0,tc,'out'));
+    const chegando=ent!=='parado'?1-k(t,tc-.4,tc+.2):0;est.andar=chegando;
+    if(acao==='chegar'){est.falar=k(t,tb,tb+.2);est.bracoUp=k(t,tb,tb+.4,'back')}
+    if(acao==='explicar'){const g=Math.floor((t-tc)/1.8)%3;est.falar=t>tc?.8:0;
+      est.bracoUp=t>tc&&g===0?k((t-tc)%1.8,0,.4):0;est.bracoUpE=t>tc&&g===2?k((t-tc)%1.8,0,.4)*.7:0;est.olhar=Math.sin(t*.7)*.6;est.inclinar=Math.sin(t*.9)*4}
+    if(acao==='bandeja'){est.bandeja=1;const vai=Math.sin(Math.max(0,t-tc)*.8);x=X+vai*260*k(t,tc,tc+1);est.andar=Math.max(chegando,Math.abs(Math.cos(Math.max(0,t-tc)*.8))*k(t,tc,tc+1)*.9);
+      est.olhar=vai>0?.7:-.7;est.falar=k(t,tb,tb+.2)*(1-k(t,tb+1.6,tb+1.8))}
+    if(acao==='esquecer'){est.bracoCabeca=k(t,tb,tb+.5);est.inclinar=-8*k(t,tb,tb+.6);est.olhar=Math.sin(t*1.5)*.8;
+      qs.forEach((q,i)=>{const ti=tb+.3+i*.35;op(q,k(t,ti,ti+.3));q.style.left=(x-230-i*70)+'px';q.style.top=(330-i*60-((t-ti)*12))+'px';
+        q.style.transform=`rotate(${Math.sin(t*3+i)*12}deg)`})}
+    if(acao==='digitar'){est.digitar=k(t,tc+.2,tc+.8);est.olhar=.8;est.inclinar=6*est.digitar;est.cabecaBaixa=.15*est.digitar}
+    if(acao==='pensar'){est.bracoCabeca=.75*k(t,tc,tc+.6);est.olhar=-.6;est.inclinar=-5}
+    if(acao==='sair'){const s2=k(t,ts,ts+2.2,'inout');x=X+s2*1300;est.andar=s2>0&&s2<1?1:chegando;est.olhar=s2>0?-.8:.5;
+      est.cabecaBaixa=s2>0?0:.25}
+    if(acao==='deitado'){est.olhar=Math.sin(t*.6)*.9;per.pose(t,est);
+      per.g.setAttribute('transform',`translate(${1450+Math.sin(t*.5)*6} ${672}) rotate(-90) scale(${E*.8})`)}
+    else{per.pose(t,est);tr(per.g,x,y,E)}
+    op(bal,k(t,tb,tb+.3)*(acao==='sair'?1-k(t,ts,ts+.4):1));bal.style.left=(x+130)+'px';bal.style.transform=`scale(${mix(.4,1,k(t,tb,tb+.45,'back'))})`;
+    const cx=acao==='deitado'?1400:x, cy=acao==='deitado'?540:380;
+    ics.forEach((o,i)=>{const a=o.ang*Math.PI/180, r=acao==='deitado'?250:260, f=k(t,o.ti,o.ti+.5,'back');
+      op(o.b,k(t,o.ti,o.ti+.3));o.b.style.left=(cx+Math.cos(a)*r-60)+'px';o.b.style.top=(cy+Math.sin(a)*r*.6-60+Math.sin(t*1.6+i)*10)+'px';
+      o.b.style.transform=`scale(${f})`})}};
 
 MODELOS.moldura=(el,p,ev,dur)=>{ // imagem REAL numa moldura dourada, zoom lento e legenda
   const bg=fundo(el,p);const halo=brilho(el,960,470,480,'rgba(233,183,95,.25)');
@@ -320,11 +381,12 @@ MODELOS.pergunta=(el,p,ev,dur)=>{ // a pergunta da Ava: "?" que pulsa e a frase
   const anel=H('div',`position:absolute;left:810px;top:250px;width:300px;height:300px;border-radius:50%;border:4px solid ${P.azul||P.linha};
     display:flex;align-items:center;justify-content:center;font-family:var(--fonte);font-size:180px;color:${P.ouro};opacity:0`,'?',el);
   const lab=H('div',`position:absolute;left:0;right:0;top:600px;font-size:26px;opacity:0`,p.rotulo||'',el);lab.className='rot';
-  const fr=H('div',`position:absolute;left:220px;right:220px;top:660px;font-family:var(--fonte);font-size:62px;line-height:1.2;color:${P.ouro2};text-align:center;opacity:0`,p.texto||'',el);
+  const fr=H('div',`position:absolute;left:220px;right:220px;top:660px;font-family:var(--fonte);font-size:62px;line-height:1.2;color:${P.ouro2};text-align:center;opacity:0`,'',el);
+  const rv=revelar(fr,p.texto||(p.fala||[]).map(f=>f.w).join(' '),p.fala,.4);
   const ondas=[0,1,2].map(i=>H('div',`position:absolute;left:810px;top:250px;width:300px;height:300px;border-radius:50%;border:2px solid ${P.azul||P.linha};opacity:0`,null,el));
   return t=>{bg(t);op(anel,k(t,0,.5));anel.style.transform=`scale(${mix(.5,1,k(t,0,.6,'back'))*(1+.03*Math.sin(t*4))})`;
     ondas.forEach((o,i)=>{const f=((t*.6+i/3)%1);op(o,(1-f)*.6*k(t,.4,.9));o.style.transform=`scale(${1+f*.8})`});
-    op(lab,.8*k(t,.3,.9));op(fr,k(t,.4,1.1));fr.style.transform=`translateY(${mix(20,0,k(t,.4,1.2))}px)`;op(halo,.6+.4*Math.sin(t*2))}};
+    op(lab,.8*k(t,.3,.9));op(fr,1);rv(t);op(halo,.6+.4*Math.sin(t*2))}};
 
 MODELOS.ano=(el,p,ev,dur)=>{ // número grande que conta até o valor (ano, porcentagem), com linha antes/depois
   const bg=fundo(el,p);const halo=brilho(el,960,460,420,'rgba(255,194,92,.2)');if(p.cabecalho)cabecalho(el,p.cabecalho);
@@ -433,8 +495,11 @@ MODELOS.frase=(el,p,ev,dur)=>{ // frase-chave grande; palavra em destaque acende
   let html=p.texto;if(p.destaque)html=html.replace(p.destaque,`<span class="dq">${p.destaque}</span>`);
   const f=H('div',`position:absolute;left:200px;right:200px;top:360px;font-family:var(--fonte);font-size:${p.tamanho||80}px;line-height:1.18;color:${P.ouro2};text-align:center;opacity:0`,html,el);
   const dq=f.querySelector('.dq');if(dq){dq.style.color=P.ouro;dq.style.transition='none'}
+  const rv=p.sincronizar===false?null:revelar(f,p.texto,p.fala,ev.aparece!=null?ev.aparece:.3);
+  if(rv&&p.destaque){const dws=p.destaque.split(/\s+/).map(_nz);[...f.children].forEach(sp=>{if(dws.includes(_nz(sp.textContent)))sp.classList.add('dqw')})}
   const td=ev.destaque!=null?ev.destaque:1;
-  return t=>{bg(t);op(r,.8*k(t,0,.6));op(f,k(t,.15,.9));f.style.transform=`translateY(${mix(24,0,k(t,.15,1))}px)`;
+  return t=>{bg(t);op(r,.8*k(t,0,.6));if(rv){op(f,1);rv(t);f.querySelectorAll('.dqw').forEach(sp=>{const v=k(t,td,td+.4);sp.style.color=v>.5?P.ouro:P.ouro2;
+      sp.style.textShadow=`0 0 ${30*v}px ${P.ouro}`})}else{op(f,k(t,.15,.9));f.style.transform=`translateY(${mix(24,0,k(t,.15,1))}px)`}
     if(dq){dq.style.color=k(t,td,td+.3)>.5?P.ouro:P.ouro2;dq.style.textShadow=`0 0 ${30*k(t,td,td+.5)}px ${P.ouro}`}op(halo,.6+.4*Math.sin(t*1.4))}};
 
 // ===================== montagem =====================
@@ -447,7 +512,11 @@ function iniciar(dados){
   CENAS=D.cenas.map((c,i)=>{const el=H('div','',null,palco);el.className='cena';el.style.zIndex=i;
     const pc=c.params&&c.params.paleta?pal(c.params.paleta):PAL0;P=pc;
     for(const k2 in pc)el.style.setProperty('--'+k2,pc[k2]);
-    const p=Object.assign({id:i+1},c.params);const up=MODELOS[c.modelo](el,p,c.ev||{},c.t1-c.t0);return {c,el,up,pc}});
+    // relógio da cena começa no início da fusão (2026-12-23): a entrada já acontece enquanto a cena aparece, sem o
+    // instante de "fundo vazio" entre uma cena e outra; eventos e fala andam junto
+    const off=i&&!D.sem_fusao?FUSAO:0;const ev={};for(const n in (c.ev||{}))ev[n]=c.ev[n]+off;
+    const p=Object.assign({id:i+1},c.params);if(c.fala)p.fala=c.fala.map(f=>({w:f.w,s:f.s+off,e:f.e+off}));
+    const up=MODELOS[c.modelo](el,p,ev,c.t1-c.t0+off);return {c,el,up,pc,off}});
   P=PAL0;
   // grão de filme fixo (leve)
   const g=document.getElementById('graos').getContext('2d');const im=g.createImageData(480,270);
@@ -456,10 +525,15 @@ function iniciar(dados){
 }
 const FUSAO=.5;
 function quadro(t){
-  CENAS.forEach(({c,el,up,pc},i)=>{P=pc;const ini=c.t0-(i?FUSAO:0),fim=c.t1;
+  CENAS.forEach(({c,el,up,pc,off},i)=>{P=pc;const ini=c.t0-off,fim=c.t1;
     if(t<ini-.01||t>fim+FUSAO){el.style.display='none';return}
-    el.style.display='block';const a=i&&!D.sem_fusao?k(t,ini,ini+FUSAO,'inout'):1;el.style.opacity=a;up(t-c.t0)});
-  const L=D.legendas.find(l=>t>=l.t0&&t<l.t1);const leg=document.getElementById('leg');
+    el.style.display='block';const a=off?k(t,ini,ini+FUSAO,'inout'):1;el.style.opacity=a;up(t-ini);
+    // câmera viva: aproximação/afastamento lento e leve deriva lateral, alternando por cena
+    if(!D.sem_camera){const pr=(t-ini)/Math.max(fim+FUSAO-ini,.1),m=i%4;const z=m===1?1.045-.04*pr:1+.04*pr;
+      const dx=(m===2?-1:m===3?1:0)*18*pr, dy=Math.sin(t*.35+i)*3;el.style.transform=`translate(${dx}px,${dy}px) scale(${z})`}});
+  // cena que já mostra a frase falada na tela (pergunta da Ava, sem_legenda): sem legenda embaixo, para não repetir
+  const atual=CENAS.find(({c})=>t>=c.t0&&t<c.t1);const semLeg=atual&&(atual.c.modelo==='pergunta'||(atual.c.params||{}).sem_legenda);
+  const L=semLeg?null:D.legendas.find(l=>t>=l.t0&&t<l.t1);const leg=document.getElementById('leg');
   leg.innerHTML=L?L.html:'';
 }
 </script></body></html>

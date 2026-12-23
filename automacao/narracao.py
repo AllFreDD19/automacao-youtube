@@ -45,6 +45,8 @@ async def _narrar_todas(tarefas, voz, velocidade, em_paralelo, tom="+0Hz"):
 # brilho: na comparação de 2026-11-20 deixou o centroide espectral igual ao do canal francês (~1.120 Hz).
 EQ_VOZ = {
     "leve": "bass=g=1.5:f=140,equalizer=f=3200:t=q:w=1.2:g=-2,equalizer=f=7000:t=q:w=1:g=-1.5",
+    # voz feminina mais suave: tira o "brilho metálico" (3-6 kHz), corta o chiado acima de 9 kHz e dá um pouco de corpo
+    "suave": "equalizer=f=250:t=q:w=1:g=1.5,equalizer=f=4200:t=q:w=1.4:g=-3.5,equalizer=f=6500:t=q:w=1:g=-2,lowpass=f=9500",
 }
 
 
@@ -184,6 +186,7 @@ def narrar_texto(texto, destino, voz, velocidade="+0%", tom="+0Hz", eq=None, pap
     pasta.mkdir(parents=True, exist_ok=True)
     import hashlib
     itens = []  # (tipo, texto ou segundos, destino, voz, velocidade, tom)
+    ajustes = {}  # bloco -> perfil com "ganho" (dB) e/ou "eq" próprios do papel (ex.: voz secundária mais baixa)
     for i, b in enumerate(blocos, 1):
         m = re.match(r"^\[([^\]]+)\]\s*", b)
         marcador = m.group(1).strip() if m else None
@@ -196,6 +199,8 @@ def narrar_texto(texto, destino, voz, velocidade="+0%", tom="+0Hz", eq=None, pap
         v, vel, t = perfil.get("voz", voz), perfil.get("velocidade", velocidade), perfil.get("tom", tom)
         chave = hashlib.sha1(f"{v}|{vel}|{t}|{corpo}".encode()).hexdigest()[:10]
         itens.append(("fala", corpo, pasta / f"bloco_{i:03d}_{chave}.mp3", v, vel, t))
+        if perfil.get("ganho") or perfil.get("eq"):
+            ajustes[itens[-1][2]] = perfil
     validos = {d for tipo, _, d, *_ in itens}
     for velho in pasta.glob("bloco_*.mp3"):
         if velho not in validos:
@@ -233,7 +238,13 @@ def narrar_texto(texto, destino, voz, velocidade="+0%", tom="+0Hz", eq=None, pap
         if tipo == "pausa" and not d.exists():
             subprocess.run([config.ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i",
                             "anullsrc=r=24000:cl=mono", "-t", f"{seg:.2f}", "-b:a", "48k", str(d)], check=True)
-    tarefas = [(None, d) for _, _, d, *_ in itens]
+    # papel com ganho/eq próprio (So Why Do We?, 2026-12-23: a Ava estava mais alta e áspera que o narrador)
+    for d, perfil in ajustes.items():
+        aj = d.with_name(d.stem + "_aj.mp3")
+        filtros = [f"volume={perfil.get('ganho', 0)}dB"] + ([EQ_VOZ.get(perfil["eq"], perfil["eq"])] if perfil.get("eq") else [])
+        subprocess.run([config.ffmpeg(), "-y", "-loglevel", "error", "-i", str(d), "-af", ",".join(filtros),
+                        "-ar", "24000", "-ac", "1", "-b:a", "96k", str(aj)], check=True)
+    tarefas = [(None, d.with_name(d.stem + "_aj.mp3") if d in ajustes else d) for _, _, d, *_ in itens]
     sequencia = list(itens)
     pausa = pasta / "pausa.mp3"
     if not pausa.exists():

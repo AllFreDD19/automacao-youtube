@@ -165,7 +165,7 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
 - Revisão por nativo recomendada nos primeiros vídeos e nos títulos (o dono não lê coreano).
 - Meta: 1.000 inscritos; 1 vídeo longo por dia + 2 Shorts.
 
-### So Why Do We? — canal de psicologia em inglês (nome escolhido em 2026-12-23; @handle e ID: [preencher]; ainda não criado)
+### So Why Do We? — canal de psicologia em inglês (@SoWhyDoWeChannel, garantido pelo dono em 2026-12-23; ID: [preencher])
 - Escolha do dono (2026-12-22): canal NOVO 100% em motion graphics (`automacao/motion/`, o estilo aprovado no
   protótipo), sem imagens reais (não depende do Wikimedia). Tema: psicologia e comportamento humano (por que
   procrastinamos, vieses do cérebro, hábitos, emoções, memória, experimentos famosos). Público geral adulto.
@@ -184,7 +184,14 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
 - Formato: Prompt Mestre (abertura de retenção, re-gancho a cada 60-90 s, 3 CTAs; revelação no último terço).
   Paletas pelo tom e pelo ambiente de cada cena; personagens genéricos originais (nunca pessoa real; cientistas reais
   só pelo nome na tela ou em foto de domínio público na moldura).
-- Tamanho: 15 min (~14.000 caracteres). Meta: 1.000 inscritos. Ritmo: [preencher].
+- Tamanho: 15 min (~14.000 caracteres) ou mais quando o tema pedir. Meta: 1.000 inscritos. Ritmo (dono, 2026-12-23):
+  1 vídeo a cada 1 ou 2 dias, QUALIDADE antes de quantidade: caprichar nas animações e na edição, sem pressa.
+- Revisão do dono no 1o vídeo (2026-12-23), vale para todos: (1) personagem NUNCA repete a mesma animação: cada
+  `cena_personagem` leva um `"acao"` diferente (chegar, explicar, bandeja, esquecer, digitar, pensar, sair, deitado),
+  e varia roupa/óculos/barba (`roupa`, `oculos`, `barba: false`); (2) frase falada surge na tela NO TEMPO da fala
+  (`pergunta` e `frase` revelam palavra por palavra pelo Whisper; nessas cenas a legenda de baixo some); (3) Ava
+  menos robótica e mais baixa que o Brian (papel com `"eq": "suave", "ganho": -3`, -3%); (4) mais movimento: câmera
+  viva em toda cena e a entrada da cena já acontece durante a fusão (sem instante de fundo vazio).
 - Entregáveis por vídeo: vídeo, título + 3 alternativos, 3 thumbs, descrição com Sources, 2 Shorts.
 - Como fazer (1o vídeo, Zeigarnik, 2026-12-23, `projetos/psico-zeigarnik`): `texto_voz.txt` (com `[Ava]`) → `rodar voz
   psicologia texto_voz.txt` → `roteiro.txt` = o mesmo SEM os marcadores (a legenda usa) → Whisper (`transcrever ... en`,

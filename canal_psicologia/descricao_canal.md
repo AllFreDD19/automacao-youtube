@@ -16,7 +16,7 @@ psychology, human behavior, why do we, psychology explained, cognitive biases, h
 
 ## Links e @handle
 
-- Handle sugerido: @SoWhyDoWe (alternativas: @SoWhyDoWeChannel, @SoWhyDoWeTV)
+- Handle: @SoWhyDoWeChannel (garantido pelo dono em 2026-12-23)
 - Banner: identidade/banner_2560x1440.png (o texto fica no meio, dentro da área segura de 1546x423)
 - Foto de perfil: identidade/perfil_800.png
 - Marca d'água dos vídeos: identidade/marca_dagua_300.png
