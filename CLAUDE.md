@@ -172,7 +172,7 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
 - Diferencial: "o que a ciência realmente diz". Nicho C do Prompt Mestre: não inventar estudos, números nem citações;
   dizer quando um estudo famoso não se confirmou (teste do marshmallow, experimento da prisão de Stanford, "power
   posing", esgotamento do ego). Descrição com seção "Sources" (autor, ano, revista ou livro; sem link), como no Impérios.
-- Idioma: inglês. DUAS vozes (escolha do dono em 2026-12-22, amostras M1 e F1 de `canal_psicologia/amostras_voz_2/`):
+- Idioma: inglês. Vozes (escolha do dono em 2026-12-22, amostras M1 e F1 de `canal_psicologia/amostras_voz_2/`; desde 2026-12-23 UMA por vídeo, ver abaixo):
   narrador Brian Multilingual -6%, tom -3Hz (tranquilo, de conversa); `[Ava]` no início do parágrafo = Ava Multilingual
   -8%, tom -4Hz (suave, calma), que faz as perguntas do espectador (curtas, 1 a cada ~1-2 min) e às vezes uma reação.
   `rodar voz psicologia <texto.txt>`. O dono citou Jake Johnson e Liv Tyler só como clima: nunca imitar voz real.
@@ -192,6 +192,17 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   (`pergunta` e `frase` revelam palavra por palavra pelo Whisper; nessas cenas a legenda de baixo some); (3) Ava
   menos robótica e mais baixa que o Brian (papel com `"eq": "suave", "ganho": -3`, -3%); (4) mais movimento: câmera
   viva em toda cena e a entrada da cena já acontece durante a fusão (sem instante de fundo vazio).
+- UMA voz por vídeo (dono, 2026-12-23, depois de ouvir o dueto): uns vídeos com o Brian (`rodar voz psicologia`), outros
+  com a Ava (`rodar voz psicologia-ava`: Ava -3%, eq suave); alternar. As perguntas do espectador viram perguntas do
+  próprio narrador (cena `pergunta`, rótulo "so why?"), seguidas de `[pausa 0.6]` (a cena segura a tela no silêncio).
+  Logo depois do gancho (~50 s): APRESENTAÇÃO do apresentador + nome do canal (modelo `apresentacao`, personagens
+  originais em `APRESENTADORES`: brian, ava): "Hi, I'm Brian, and this is So Why Do We? The channel where we take the
+  strange things your own mind does, and ask what the science really says. If that sounds like your kind of question,
+  subscribe, and let's find out." Vinheta da Ava pronta: `projetos/psico-intro-ava`.
+- RITMO (dono, 2026-12-23: "muito rápido, o nome do professor apareceu e já sumiu"): pausa entre parágrafos 0,75 s
+  (`"pausa"` em VOZES_CANAIS), cena >= 5 s (exceto frase que só mostra a própria fala), texto/nome/balão aparece no
+  1o segundo e meio e fica na tela; `[pausa 0.6]` depois de títulos de parte e perguntas. Conferir com
+  `modelos/nuvem/duracoes_motion.py projetos/<pasta>` antes do render (lista cenas curtas e eventos tardios).
 - Entregáveis por vídeo: vídeo, título + 3 alternativos, 3 thumbs, descrição com Sources, 2 Shorts.
 - Como fazer (1o vídeo, Zeigarnik, 2026-12-23, `projetos/psico-zeigarnik`): `texto_voz.txt` (com `[Ava]`) → `rodar voz
   psicologia texto_voz.txt` → `roteiro.txt` = o mesmo SEM os marcadores (a legenda usa) → Whisper (`transcrever ... en`,
