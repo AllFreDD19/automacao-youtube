@@ -111,7 +111,10 @@ def _duracao(arq):
 
 def montar_dados(pasta):
     sb = json.loads((pasta / "storyboard.json").read_text(encoding="utf-8"))
-    palavras = json.loads((pasta / "palavras.json").read_text(encoding="utf-8"))
+    arq = pasta / "palavras.json"
+    if not arq.exists():  # tempo exato vindo do Edge TTS (rodar voz grava narracao_usuario_palavras.json)
+        arq = pasta / "narracao_usuario_palavras.json"
+    palavras = json.loads(arq.read_text(encoding="utf-8"))
     roteiro = pasta / sb.get("roteiro", "roteiro.txt")
     if roteiro.exists():
         palavras = com_texto_do_roteiro(palavras, roteiro.read_text(encoding="utf-8"))
@@ -149,11 +152,40 @@ def montar_dados(pasta):
         fala = [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)}
                 for w in palavras[idx:fim_idx + 1]] if not (ultima and not c.get("ate")) else \
                [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)} for w in palavras[idx:]]
-        cenas.append({"modelo": c["modelo"], "t0": round(t0, 3), "t1": round(t1, 3), "params": params, "ev": ev,
-                      "fala": fala})
+        cena = {"modelo": c["modelo"], "t0": round(t0, 3), "t1": round(t1, 3), "params": params, "ev": ev, "fala": fala}
+        for chave in ("trans", "iris", "foco", "climax", "sfx"):
+            if chave in c:
+                cena[chave] = c[chave]
+        cenas.append(cena)
         t0, idx = t1, fim_idx + 1
+    escolher_transicoes(cenas, sb.get("paleta"))
     return {"paleta": sb.get("paleta", "disciple"), "fonte": sb.get("fonte"), "cenas": cenas,
             "legendas": _legendas(palavras, sb.get("destaques", [])) if sb.get("legenda", True) else []}, sb, total
+
+
+def escolher_transicoes(cenas, paleta):
+    """Transição de cada cena quando o storyboard não diz (2026-12-24, guia de ofício do HyperFrames): 3 a 5 tipos,
+    cada um com motivo; mudança de mundo (paleta) nunca é fusão; título atravessa (zoom); pergunta abre em íris a partir
+    do "?"; depois da pergunta, passada rápida; no resto, fusão na maioria, com whip e dip alternados."""
+    ciclo, n = ["fusao", "whip", "fusao", "dip", "fusao", "whip"], 0
+    for i, c in enumerate(cenas):
+        if i == 0 or c.get("trans"):
+            continue
+        ant = cenas[i - 1]
+        pal = (c["params"].get("paleta") or paleta), (ant["params"].get("paleta") or paleta)
+        if c["modelo"] in ("titulo", "apresentacao"):
+            c["trans"] = "zoom"
+        elif c["modelo"] == "pergunta":
+            c["trans"], c["iris"] = "iris", c.get("iris") or [960, 400]
+        elif ant["modelo"] == "pergunta":
+            c["trans"] = "whip"
+        elif pal[0] != pal[1]:
+            c["trans"] = "whip" if i % 2 else "dip"
+        elif c["modelo"] == "encerramento" or (c["modelo"] == ant["modelo"] == "cena_personagem"):
+            c["trans"] = "fusao"
+        else:
+            c["trans"] = ciclo[n % len(ciclo)]
+            n += 1
 
 
 def _chromium():
@@ -213,10 +245,25 @@ def renderizar(pasta, dados, sb, total, de=0.0, ate=None, fps=30):
     cmd = [config.ffmpeg(), "-y", "-v", "error", "-i", str(mudo), "-ss", str(de), "-t", str(ate - de),
            "-i", str(pasta / "narracao_usuario.mp3")]
     faixa = _musica(sb.get("musica", "sereno")) if sb.get("musica") != "nenhuma" else None
+    # efeitos sonoros nas ações da tela (2026-12-24): uma faixa só, montada por automacao/motion/sons.py
+    sfx = None
+    if sb.get("sfx", True):
+        from . import sons
+        sfx = sons.montar(dados, pasta / "sfx.wav", de, ate)
+    entradas, rotulos, filtros = 2, ["[1:a]"], []
     if faixa:
-        cmd += ["-stream_loop", "-1", "-i", faixa, "-filter_complex",
-                f"[2:a]volume={sb.get('volume_musica', 0.10)},afade=t=out:st={max(ate - de - 2, 0)}:d=2[m];"
-                "[1:a][m]amix=inputs=2:duration=first:normalize=0[a]", "-map", "0:v", "-map", "[a]"]
+        cmd += ["-stream_loop", "-1", "-i", faixa]
+        filtros.append(f"[{entradas}:a]volume={sb.get('volume_musica', 0.10)},afade=t=out:st={max(ate - de - 2, 0)}:d=2[m]")
+        rotulos.append("[m]")
+        entradas += 1
+    if sfx:
+        cmd += ["-i", str(sfx)]
+        rotulos.append(f"[{entradas}:a]")
+        entradas += 1
+    if len(rotulos) > 1:
+        filtros.append("".join(rotulos) + f"amix=inputs={len(rotulos)}:duration=first:normalize=0,"
+                       "alimiter=limit=0.89:level=false[a]")
+        cmd += ["-filter_complex", ";".join(filtros), "-map", "0:v", "-map", "[a]"]
     else:
         cmd += ["-map", "0:v", "-map", "1:a"]
     cmd += ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(destino)]

@@ -1,5 +1,7 @@
 """Etapa 5: narração de cada cena. Inglês: Kokoro local; alemão: Piper local; outros idiomas: Edge TTS (gratuitos)."""
 import asyncio
+import json
+from pathlib import Path
 import re
 import subprocess
 
@@ -28,7 +30,22 @@ async def _narrar(texto, destino, voz, velocidade, limite, tom="+0Hz"):
     async with limite:
         for tentativa in range(3):
             try:
-                await edge_tts.Communicate(texto, voz, rate=velocidade, pitch=tom, proxy=config.PROXY).save(str(destino))
+                # 2026-12-24: guarda também o tempo de cada palavra (WordBoundary do próprio Edge TTS): o
+                # palavras.json sai exato, sem Whisper (destino.json ao lado do mp3)
+                com = edge_tts.Communicate(texto, voz, rate=velocidade, pitch=tom, proxy=config.PROXY,
+                                           boundary="WordBoundary")
+                audio, palavras = bytearray(), []
+                async for parte in com.stream():
+                    if parte["type"] == "audio":
+                        audio += parte["data"]
+                    elif parte["type"] == "WordBoundary":
+                        s0 = parte["offset"] / 1e7
+                        palavras.append({"w": parte["text"], "s": round(s0, 3),
+                                         "e": round(s0 + parte["duration"] / 1e7, 3)})
+                if not audio:
+                    raise RuntimeError("sem áudio")
+                Path(destino).write_bytes(bytes(audio))
+                Path(destino).with_suffix(".json").write_text(json.dumps(palavras, ensure_ascii=False), encoding="utf-8")
                 return
             except Exception:
                 if tentativa == 2:
@@ -260,15 +277,23 @@ def narrar_texto(texto, destino, voz, velocidade="+0%", tom="+0Hz", eq=None, pap
     subprocess.run([config.ffmpeg(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lista),
                     *filtro, "-ar", "48000", "-ac", "2", "-b:a", "192k", str(destino)], check=True)
     # mapa de tempos dos blocos (canal coreano: as cenas saem daqui, sem Whisper; ver modelos/nuvem/alinhar_blocos.py)
-    import json
-    t, mapa = 0.0, []
+    t, mapa, todas = 0.0, [], []
     for k, (tipo, corpo, d, *_) in enumerate(sequencia, 1):
         dur = duracao_audio(d)
         mapa.append({"bloco": k, "tipo": tipo, "texto": corpo if tipo == "fala" else None,
                      "ini": round(t, 3), "fim": round(t + dur, 3)})
+        tempos = d.with_suffix(".json")
+        if tipo == "fala" and tempos.exists():
+            todas += [{"w": w["w"], "s": round(t + w["s"], 3), "e": round(t + w["e"], 3)}
+                      for w in json.loads(tempos.read_text(encoding="utf-8"))]
         t += dur + (pausa_seg if k < len(sequencia) else 0)
     destino.with_name(destino.stem + "_blocos.json").write_text(json.dumps(mapa, ensure_ascii=False, indent=1),
                                                                 encoding="utf-8")
+    if todas and len(todas) > 0.7 * len(re.sub(r"\[[^\]]*\]", "", texto).split()):
+        # tempo exato de cada palavra (o motion usa como palavras.json; dispensa o Whisper)
+        destino.with_name(destino.stem + "_palavras.json").write_text(json.dumps(todas, ensure_ascii=False),
+                                                                      encoding="utf-8")
+        print(f"  tempo das palavras: {destino.stem}_palavras.json ({len(todas)} palavras)")
     for x in pasta.iterdir():
         x.unlink()
     pasta.rmdir()
