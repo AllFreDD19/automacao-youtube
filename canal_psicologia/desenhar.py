@@ -98,6 +98,49 @@ def thumbs(pasta):
         """, pasta / "thumb_3_antes_depois.png")
         nav.close()
 
+TEXTO = """function grande(txt,x,y,tam,cor,alin){return H('div',`position:absolute;left:${x}px;top:${y}px;width:${alin==='c'?W:640}px;${alin==='c'?'left:0;text-align:center;':''}
+  font-family:Mont;font-weight:700;font-size:${tam}px;line-height:.95;color:${cor};text-transform:uppercase;letter-spacing:-.01em;
+  -webkit-text-stroke:3px #050912;paint-order:stroke fill;text-shadow:0 8px 26px rgba(0,0,0,.75)`,txt,palco)}"""
+
+
+def thumbs_procrastinacao(pasta):
+    """Thumbs do vídeo 2 (procrastinação, 2026-12-24): título "Why You Procrastinate (It's Not Laziness)";
+    as palavras da thumb não repetem o título."""
+    with sync_playwright() as p:
+        nav = p.chromium.launch(executable_path=render._chromium(), args=["--allow-file-access-from-files"])
+        pg = nav.new_page()
+        # 1) objeto: a tarefa com a nuvem de chuva em cima
+        tela(pg, 1280, 720, TEXTO + """
+          const svg=svgN();estrelas(svg,40);brilho(palco,400,400,420,'rgba(95,196,214,.28)');
+          const card=H('div',`position:absolute;left:190px;top:330px;width:420px;height:300px;border-radius:30px;background:rgba(255,255,255,.1);border:5px solid ${P.linha};
+            display:flex;flex-direction:column;align-items:center;justify-content:center`,null,palco);
+          H('div','font-size:130px;line-height:1','📄',card);H('div',`font-family:Mont;font-weight:700;font-size:46px;color:${P.ouro2};margin-top:12px`,'THE TASK',card);
+          const s2=svgN();const nv=S('g',{transform:'translate(400 230) scale(1.7)'},s2);
+          [[0,0,70],[-75,18,52],[80,16,58],[-30,-38,55],[38,-30,50]].forEach(([x,y,r])=>S('circle',{cx:x,cy:y,r,fill:'#4a5268'},nv));
+          for(let i=0;i<7;i++)S('line',{x1:-90+i*30,y1:70,x2:-102+i*30,y2:112,stroke:'#8fb0d6','stroke-width':6,'stroke-linecap':'round'},nv);
+          grande("IT'S A<br>MOOD",700,190,150,P.ouro);grande('not a flaw',708,500,58,P.ouro2);
+        """, pasta / "thumb_1_objeto.png")
+        # 2) rosto: personagem genérico preocupado, celular na mão, à noite
+        tela(pg, 1280, 720, TEXTO + """
+          P=pal('noite');fundoDiv.style.background=`radial-gradient(ellipse at 35% 40%,${P.fundo1} 0%,${P.fundo2} 100%)`;
+          const svg=svgN();estrelas(svg,50);brilho(palco,350,330,330,'rgba(255,194,92,.25)');
+          const s2=svgN();const per=personagem(s2,{roupa:'#9fb4d6',faixa:'#2b3a5c',barba:false});per.pose(1,{preocupado:.9,sorriso:-.6,bracoUp:.55,olhar:.6});tr(per.g,330,900,1.8);
+          H('div','position:absolute;left:660px;top:470px;font-size:120px;transform:rotate(-14deg)','📱',palco);
+          grande('LATER',760,190,150,'#fff4dc');grande('(again)',750,350,80,'#ffc25c');
+        """, pasta / "thumb_2_rosto.png")
+        # 3) antes/depois: você agora x você no futuro (um estranho)
+        tela(pg, 1280, 720, TEXTO + """
+          const dir=H('div',`position:absolute;left:640px;top:0;width:640px;height:720px;background:radial-gradient(ellipse at 50% 45%,#2b1a4f,#0a0616)`,null,palco);
+          H('div',`position:absolute;left:632px;top:0;width:16px;height:720px;background:#ffc25c;box-shadow:0 0 30px #ffc25c`,null,palco);
+          const s2=svgN();const a=personagem(s2,{roupa:'#2f7f8f',faixa:'#1d3a52'});a.pose(1,{sorriso:.7});tr(a.g,320,800,1.4);
+          const gb=S('g',{},s2);const b=personagem(gb,{roupa:'#2f7f8f',faixa:'#1d3a52',cabelo:'#a3a3a3'});b.pose(1,{sorriso:-.2});tr(b.g,960,800,1.4);
+          gb.style.filter='grayscale(1) brightness(.4)';
+          H('div',`position:absolute;left:900px;top:190px;width:120px;text-align:center;font-family:Mont;font-weight:700;font-size:150px;color:#e8e8f0`,'?',palco);
+          grande('YOU',60,60,110,P.ouro);grande('FUTURE YOU',680,70,84,'#c9a6ff');
+          H('div','position:absolute;left:0;right:0;top:560px;height:140px;background:rgba(5,9,18,.8)',null,palco);grande('a stranger?',0,578,100,'#fff4dc','c');
+        """, pasta / "thumb_3_antes_depois.png")
+        nav.close()
+
 if __name__ == "__main__":
     pasta = Path(sys.argv[2]); pasta.mkdir(parents=True, exist_ok=True)
-    {"identidade": identidade, "thumbs": thumbs}[sys.argv[1]](pasta)
+    {"identidade": identidade, "thumbs": thumbs, "thumbs-procrastinacao": thumbs_procrastinacao}[sys.argv[1]](pasta)

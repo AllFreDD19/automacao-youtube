@@ -213,6 +213,20 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   (ficha do estudo: credibilidade), abas, meta (meta-análise), icones, frase; cena_personagem com `"cenario"` (cafe,
   quarto, escritorio, nenhum) e `"roupa"`. Thumbs e identidade: `canal_psicologia/desenhar.py thumbs|identidade <pasta>`
   (mesmas peças do motion). Textos do canal: `canal_psicologia/descricao_canal.md`.
+- Melhorias aplicadas no 2o vídeo (procrastinação, Ava, 2026-12-24, `projetos/psico-procrastinacao`; pesquisa em
+  `canal_psicologia/PESQUISA_FERRAMENTAS.md`, guia de ofício do HyperFrames, Apache 2.0):
+  (1) SEM Whisper: `rodar voz` grava `narracao_usuario_palavras.json` com o tempo exato de cada palavra (WordBoundary do
+  Edge TTS, deriva corrigida); o render usa esse arquivo quando não há `palavras.json`. (2) Efeitos sonoros
+  (`automacao/motion/sons.py`, `sons/sfx/`, Pixabay, uso comercial): whoosh nas transições com movimento, pop quando
+  ícone/balão/número/pergunta pousa, riser + impacto UMA vez na cena `"climax": true` (a revelação). (3) Transições com
+  causa (`escolher_transicoes` em render.py, ou `"trans"` na cena): fusao, whip, zoom (títulos), iris (perguntas), dip,
+  corte; mundo diferente (paleta) nunca é fusão. Câmera: assenta na chegada e fica parada; aproximação de propósito com
+  `"ev": {"zoom": "trecho"}`. Palavra falada entra com desfoque (sem deslizar). Grão de filme vivo. (4) Personagem com
+  expressão (sorriso, triste, surpresa, preocupado, ergue): automática pela ação ou `"expr"`/`"expr2"` + `ev.expr`.
+  (5) Marcador à mão na `frase`: `"marcador": "sublinhar"|"circulo"|"marca"|"riscar"` sobre o `destaque`.
+  Modelos novos: `nuvem` (tarefa com nuvem de humor ruim; ev.fugir, ev.conta), `futuro` (você agora x você no futuro;
+  ev.estranho, ev.perto). Render ficou ~7 quadros/s (15 min ≈ 1 h). Thumbs do vídeo:
+  `canal_psicologia/desenhar.py thumbs-procrastinacao <pasta>` (criar uma função por vídeo).
 
 ### Modelo para canal novo
 ```

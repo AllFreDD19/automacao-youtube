@@ -289,6 +289,9 @@ def narrar_texto(texto, destino, voz, velocidade="+0%", tom="+0Hz", eq=None, pap
         t += dur + (pausa_seg if k < len(sequencia) else 0)
     destino.with_name(destino.stem + "_blocos.json").write_text(json.dumps(mapa, ensure_ascii=False, indent=1),
                                                                 encoding="utf-8")
+    if todas and t > 0:  # cada bloco mp3 soma uns ms de enchimento que o arquivo final não tem: corrige a deriva
+        fator = duracao_audio(destino) / (t + 0.0)
+        todas = [{"w": w["w"], "s": round(w["s"] * fator, 3), "e": round(w["e"] * fator, 3)} for w in todas]
     if todas and len(todas) > 0.7 * len(re.sub(r"\[[^\]]*\]", "", texto).split()):
         # tempo exato de cada palavra (o motion usa como palavras.json; dispensa o Whisper)
         destino.with_name(destino.stem + "_palavras.json").write_text(json.dumps(todas, ensure_ascii=False),

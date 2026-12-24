@@ -92,7 +92,7 @@ function cabecalho(pai,txt){ // "— TEXTO —" no alto, como capítulo
   H('div',`width:150px;height:1px;background:linear-gradient(270deg,transparent,${P.linha})`,null,d);
   return d}
 // marcador desenhado à mão (2026-12-24, ideia do vox-annotate/marker-highlight): traço tremido que se desenha sobre a
-// palavra-chave no instante em que ela é dita. tipo: sublinhar | circulo | marca (faixa de marca-texto atrás)
+// palavra-chave no instante em que ela é dita. tipo: sublinhar | circulo | marca (faixa de marca-texto atrás) | riscar
 function marcaMao(el,alvos,tipo,cor,sem){
   const svg=S('svg',{viewBox:'0 0 1920 1080',style:'position:absolute;inset:0;width:1920px;height:1080px;overflow:visible;pointer-events:none'},el);
   let path=null,draw=null;
@@ -105,6 +105,8 @@ function marcaMao(el,alvos,tipo,cor,sem){
       path=S('path',{d,fill:'none',stroke:cor,'stroke-width':7,'stroke-linecap':'round','stroke-linejoin':'round',opacity:.95},svg)}
     else if(tipo==='marca'){const y=b.y1+h*.55;d=`M${b.x1-14},${y+j(1)*8} C${b.x1+w*.3},${y-6+j(2)*8} ${b.x1+w*.7},${y+6+j(3)*8} ${b.x2+14},${y+j(4)*8}`;
       path=S('path',{d,fill:'none',stroke:cor,'stroke-width':h*.62,'stroke-linecap':'round',opacity:.32},svg);el.insertBefore(svg,el.children[1]||null)}
+    else if(tipo==='riscar'){const y=b.y1+h*.55;d=`M${b.x1-12},${y+4+j(1)*6} C${b.x1+w*.3},${y-2+j(2)*6} ${b.x1+w*.7},${y+3+j(3)*6} ${b.x2+12},${y-5+j(4)*6}`;
+      path=S('path',{d,fill:'none',stroke:P.vermelho||cor,'stroke-width':9,'stroke-linecap':'round'},svg)}
     else{const y=b.y2-h*.08;d=`M${b.x1-10},${y+j(1)*6} C${b.x1+w*.35},${y+8+j(2)*6} ${b.x1+w*.65},${y-6+j(3)*6} ${b.x2+18},${y-4+j(4)*6}`;
       path=S('path',{d,fill:'none',stroke:cor,'stroke-width':8,'stroke-linecap':'round'},svg)}
     draw=tracar(path)};
@@ -496,7 +498,7 @@ MODELOS.barras=(el,p,ev,dur)=>{ // barras que crescem (comparação de resultado
     const n=H('div',`position:absolute;left:${x-40}px;width:${W+80}px;top:${base+24}px;font-size:34px`,o.nome,el);n.className='t';
     return {b,v,h:alt*o.valor/mx,ti:ev['barra'+i]!=null?ev['barra'+i]:.5+i*.8}});
   S('svg',{viewBox:'0 0 1920 1080'},el).appendChild(S('line',{x1:x0-60,y1:base,x2:1920-x0+60,y2:base,stroke:P.linha,'stroke-width':3}));
-  const nota=H('div',`position:absolute;left:0;right:0;top:${base+90}px;font-size:24px;opacity:0`,p.nota||'',el);nota.className='rot';
+  const nota=H('div',`position:absolute;left:0;right:0;top:${base+118}px;font-size:24px;opacity:0`,p.nota||'',el);nota.className='rot';
   return t=>{bg(t);bs.forEach(o=>{const h=o.h*k(t,o.ti,o.ti+1.1,'out');o.b.style.height=h+'px';o.v.style.top=(base-h-80)+'px';op(o.v,k(t,o.ti+.8,o.ti+1.2))});
     op(nota,.8*k(t,1.5,2.2))}};
 
@@ -572,6 +574,50 @@ MODELOS.frase=(el,p,ev,dur)=>{ // frase-chave grande; palavra em destaque acende
   return t=>{bg(t);if(mk)mk(t,td+.12);op(r,.8*k(t,0,.6));if(rv){op(f,1);rv(t);f.querySelectorAll('.dqw').forEach(sp=>{const v=k(t,td,td+.4);sp.style.color=v>.5?P.ouro:P.ouro2;
       sp.style.textShadow=`0 0 ${30*v}px ${P.ouro}`})}else{op(f,k(t,.15,.9));f.style.transform=`translateY(${mix(24,0,k(t,.15,1))}px)`}
     if(dq){dq.style.color=k(t,td,td+.3)>.5?P.ouro:P.ouro2;dq.style.textShadow=`0 0 ${30*k(t,td,td+.5)}px ${P.ouro}`}op(halo,.6+.4*Math.sin(t*1.4))}};
+
+
+// ===================== procrastinação (2026-12-24) =====================
+MODELOS.nuvem=(el,p,ev,dur)=>{ // a nuvem do humor ruim em cima da tarefa; ev.fugir = troca de tarefa (nuvem some, humor sobe); ev.conta = a conta chega
+  const bg=fundo(el,p);if(p.cabecalho)cabecalho(el,p.cabecalho);
+  const card=H('div',`position:absolute;left:560px;top:470px;width:440px;height:300px;border-radius:26px;background:rgba(255,255,255,.07);border:3px solid ${P.linha};
+    display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0`,null,el);
+  H('div','font-size:110px;line-height:1',p.icone||'📄',card);H('div',`font-family:var(--fonte);font-size:44px;color:${P.ouro2};margin-top:18px`,p.tarefa||'The report',card);
+  const svg=S('svg',{viewBox:'0 0 1920 1080'},el);const nv=S('g',{},svg);
+  [[0,0,70],[-75,18,52],[80,16,58],[-30,-38,55],[38,-30,50]].forEach(([x,y,r])=>S('circle',{cx:x,cy:y,r,fill:'#3c4356'},nv));
+  const chuva=[...Array(7)].map((_,i)=>S('line',{x1:-90+i*30,y1:60,x2:-100+i*30,y2:95,stroke:'#7f8aa6','stroke-width':4,'stroke-linecap':'round'},nv));
+  const fuga=H('div',`position:absolute;left:1180px;top:500px;width:360px;text-align:center;opacity:0`,null,el);
+  H('div','font-size:120px;line-height:1',p.icone_fuga||'📱',fuga);H('div',`font-family:var(--fonte);font-size:40px;color:${P.ouro};margin-top:20px`,p.fuga||'Anything else',fuga);
+  const med=H('div',`position:absolute;left:1640px;top:300px;width:46px;height:420px;border-radius:23px;border:3px solid ${P.linha};overflow:hidden;opacity:0`,null,el);
+  const fil=H('div',`position:absolute;left:0;right:0;bottom:0;height:25%;background:linear-gradient(${P.ouro},${P.azul||P.linha})`,null,med);
+  const ml=H('div',`position:absolute;left:1560px;width:210px;top:740px;font-size:24px;opacity:0`,p.medidor||'mood',el);ml.className='rot';
+  const conta=H('div',`position:absolute;left:0;right:0;top:830px;text-align:center;font-family:Mont;font-size:40px;color:${P.vermelho||'#ff6b6b'};opacity:0`,p.conta||'',el);
+  const tf=ev.fugir!=null?ev.fugir:dur*.5, tc=ev.conta!=null?ev.conta:null;
+  return t=>{bg(t);const f=k(t,tf,tf+.7,'expo');op(card,k(t,0,.5)*(1-.65*f));card.style.transform=`translateX(${-180*f}px) scale(${mix(.94,1,k(t,0,.6,'expo'))})`;
+    const ap=k(t,.35,1,'expo');op(nv,ap*(1-k(t,tf,tf+.6)));nv.setAttribute('transform',`translate(${780+Math.sin(t*1.2)*8-180*f} ${mix(330,300,ap)-90*f}) scale(${mix(.6,1,ap)})`);
+    chuva.forEach((c,i)=>{const q=((t*1.6+i*.37)%1);c.setAttribute('transform',`translate(0 ${q*40})`);c.setAttribute('opacity',(1-q)*.9)});
+    op(fuga,k(t,tf+.1,tf+.5));fuga.style.transform=`translateY(${mix(40,0,k(t,tf+.1,tf+.7,'expo'))}px)`;
+    op(med,k(t,.6,1.1));op(ml,.8*k(t,.6,1.1));fil.style.height=mix(25,88,k(t,tf+.2,tf+1.2,'out'))*(tc!=null?1-.7*k(t,tc,tc+1):1)+'%';
+    if(tc!=null){op(conta,k(t,tc,tc+.5));conta.style.filter=`blur(${6*(1-k(t,tc,tc+.25))}px)`}}};
+
+MODELOS.futuro=(el,p,ev,dur)=>{ // você agora x você no futuro; ev.estranho = o futuro vira um estranho (cinza, rosto "?"); ev.perto = volta a ser você (ponte)
+  const bg=fundo(el,p);if(p.cabecalho)cabecalho(el,p.cabecalho);const svg=S('svg',{viewBox:'0 0 1920 1080'},el);
+  [[600,0],[1320,1]].forEach(([x])=>S('ellipse',{cx:x,cy:862,rx:180,ry:22,fill:'rgba(0,0,0,.35)'},svg));
+  const ponte=S('path',{d:'M760,560 Q960,470 1160,560',fill:'none',stroke:P.ouro,'stroke-width':6,'stroke-dasharray':'14 14','stroke-linecap':'round'},svg);const pd=tracar(ponte);
+  const a=personagem(svg,Object.assign({roupa:'#2f7f8f',faixa:'#1d3a52'},p.look||{}));
+  const gb=S('g',{},svg);const b=personagem(gb,Object.assign({roupa:'#2f7f8f',faixa:'#1d3a52',cabelo:'#9c9c9c'},p.look||{},{cabelo:'#a3a3a3'}));
+  const la=H('div',`position:absolute;left:420px;width:360px;top:900px;font-size:26px;opacity:0`,p.agora||'you · now',el);la.className='rot';
+  const lb=H('div',`position:absolute;left:1100px;width:440px;top:900px;font-size:26px;opacity:0`,p.depois||'you · 10 years later',el);lb.className='rot';
+  const lx=H('div',`position:absolute;left:1100px;width:440px;top:900px;font-size:26px;opacity:0;color:${P.vermelho||'#ff6b6b'}`,p.estranho||'a stranger?',el);lx.className='rot';
+  const q=H('div',`position:absolute;left:1270px;top:250px;width:100px;text-align:center;font-family:var(--fonte);font-size:120px;color:${P.texto};opacity:0`,'?',el);
+  const te=ev.estranho!=null?ev.estranho:null, tp=ev.perto!=null?ev.perto:null;
+  return t=>{bg(t);const ent=k(t,0,1,'expo');
+    a.pose(t,{falar:.5,sorriso:.4,olhar:.6,fase:1});tr(a.g,mix(420,600,ent),660,1.2);
+    const es=te!=null?k(t,te,te+.8)*(tp!=null?1-k(t,tp,tp+.8):1):0;
+    b.pose(t,{sorriso:mix(.3,-.2,es),olhar:-.5,fase:3,cabecaBaixa:.1*es});tr(b.g,mix(1500,1320,ent),660,1.2);
+    gb.style.filter=es>0?`grayscale(${es}) brightness(${mix(1,.45,es)})`:'';gb.style.opacity=mix(1,.75,es);
+    op(q,es);q.style.transform=`translateY(${Math.sin(t*2)*6}px)`;
+    op(la,.85*k(t,.4,1));op(lb,.85*k(t,.4,1)*(1-es));op(lx,es);
+    pd(tp!=null?k(t,tp+.2,tp+1.2,'inout'):0)}};
 
 // ===================== montagem =====================
 function iniciar(dados){

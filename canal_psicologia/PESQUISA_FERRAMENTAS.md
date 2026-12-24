@@ -49,3 +49,6 @@ o "The" que o Whisper pôs antes da pausa no Zeigarnik) e economiza ~4-6 min por
 4. Personagem mais expressivo (rosto: boca, sobrancelha, surpresa, tristeza; mãos), a partir do `mascot-rig`.
 5. Destaques desenhados à mão (marcador na palavra, círculo, seta) e grão leve de filme.
 6. (Opcional) amostra da voz Chatterbox para comparar com Brian/Ava.
+
+## Aplicado (2026-12-24)
+Itens 1 a 5 aplicados no vídeo da procrastinação (ver seção do canal no CLAUDE.md). Falta testar: Chatterbox.
