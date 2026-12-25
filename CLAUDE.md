@@ -227,6 +227,13 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   Modelos novos: `nuvem` (tarefa com nuvem de humor ruim; ev.fugir, ev.conta), `futuro` (você agora x você no futuro;
   ev.estranho, ev.perto). Render ficou ~7 quadros/s (15 min ≈ 1 h). Thumbs do vídeo:
   `canal_psicologia/desenhar.py thumbs-procrastinacao <pasta>` (criar uma função por vídeo).
+- 2026-12-25: efeitos do SFX Kit (Wyzowl, CC0, 320 sons em `sons/kit/`, dados de sincronia e nível em `sons.json`,
+  catálogo em `catalogo.md`): `sons.py` usa o ponto de sincronia de cada som (o pico cai no quadro certo) e sons por
+  modelo (contador e "pouso" no `ano`, notas que sobem nos `icones`/`lista`, barras, página no `estudo`, caneta no
+  `marcador`, teclado no `digitar`, brilho no nome do canal). Na cena: `"sfx": [{"som": "<id do kit>", "ev"|"t"}]`.
+  Regras de ofício para as próximas animações (iart-ai/motion-skills, MIT): `canal_psicologia/OFICIO_MOTION.md`.
+  Voz Chatterbox (opcional, só no Windows com a placa, ambiente separado): `modelos/voz/CHATTERBOX_WINDOWS.md`.
+  NUNCA instalar chatterbox-tts no Python principal (rebaixa o torch e quebra a ferramenta).
 
 ### Modelo para canal novo
 ```

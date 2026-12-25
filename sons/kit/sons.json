@@ -1,0 +1,7653 @@
+{
+"whoosh-fast-hard": {
+"category": "whooshes",
+"description": "A fast, crisp whip of air with a bright edge and a little push behind it.",
+"use_for": [
+"Whip pans",
+"Fast cuts between scenes",
+"Quick zooms",
+"Energetic social edits"
+],
+"avoid_for": [
+"Calm or corporate pieces",
+"Small UI details",
+"On top of speech: use a softer one"
+],
+"duration": 0.252,
+"sync": 0.092,
+"meets": "move-peak",
+"lufs": -17,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.12,
+0.44
+]
+},
+"whoosh-fast-medium": {
+"category": "whooshes",
+"description": "A quick, clean swish of air with a defined middle.",
+"use_for": [
+"Cards flicking in or out",
+"Carousel and tab swipes",
+"Menus and drawers opening",
+"Quick text slides"
+],
+"avoid_for": [
+"Very subtle micro-interactions (use soft)",
+"Slow, calm moves"
+],
+"duration": 0.252,
+"sync": 0.096,
+"meets": "move-peak",
+"lufs": -20.5,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.12,
+0.44
+]
+},
+"whoosh-fast-soft": {
+"category": "whooshes",
+"description": "A quick, gentle puff of air with a soft edge and no weight.",
+"use_for": [
+"Small icons or text sliding in",
+"A line of text changing",
+"Tooltips, chips and small UI panels moving",
+"List items arriving one after another (at a lower gain)"
+],
+"avoid_for": [
+"Heavy objects",
+"Big scene changes"
+],
+"duration": 0.25,
+"sync": 0.099,
+"meets": "move-peak",
+"lufs": -24,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.12,
+0.44
+]
+},
+"whoosh-medium-hard": {
+"category": "whooshes",
+"description": "A strong rush of air with a bright crack at its peak and weight behind it.",
+"use_for": [
+"Big transitions between sections",
+"Objects flying across the frame",
+"Bold title moves",
+"A product spinning into view"
+],
+"avoid_for": [
+"Calm or understated films",
+"Small elements",
+"On top of speech: use a softer one"
+],
+"duration": 0.55,
+"sync": 0.201,
+"meets": "move-peak",
+"lufs": -17,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.28,
+0.81
+]
+},
+"whoosh-medium-medium": {
+"category": "whooshes",
+"description": "A balanced swish of air: a clear rise, a defined peak and a smooth fade.",
+"use_for": [
+"Standard scene transitions",
+"Cards and screens sliding across",
+"A device moving into frame",
+"Titles moving into place"
+],
+"avoid_for": [
+"Tiny UI details",
+"Very slow moves"
+],
+"duration": 0.517,
+"sync": 0.209,
+"meets": "move-peak",
+"lufs": -20.5,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.28,
+0.81
+]
+},
+"whoosh-medium-soft": {
+"category": "whooshes",
+"description": "A smooth, gentle sweep of air that rises and fades without an edge.",
+"use_for": [
+"Panels sliding in",
+"Gentle card reveals",
+"Backgrounds shifting",
+"Calm transitions between explainer scenes"
+],
+"avoid_for": [
+"Snappy, quick moves",
+"Energetic edits"
+],
+"duration": 0.543,
+"sync": 0.229,
+"meets": "move-peak",
+"lufs": -24,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.28,
+0.81
+]
+},
+"whoosh-slow-hard": {
+"category": "whooshes",
+"description": "A big, slow rush of air: a deep swell, a bright peak and a long tail.",
+"use_for": [
+"Large, dramatic moves",
+"A big object passing slowly",
+"Section openers",
+"The move before a logo reveal"
+],
+"avoid_for": [
+"Small elements",
+"Calm films"
+],
+"duration": 1.016,
+"sync": 0.403,
+"meets": "move-peak",
+"lufs": -17,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.52,
+1.5
+]
+},
+"whoosh-slow-medium": {
+"category": "whooshes",
+"description": "A slow, full sweep of air with a gentle swell and a long, settled tail.",
+"use_for": [
+"Large panels or maps sliding",
+"Slow pans across a scene",
+"Deliberate reveals"
+],
+"avoid_for": [
+"Fast cuts",
+"Small UI elements"
+],
+"duration": 1.002,
+"sync": 0.438,
+"meets": "move-peak",
+"lufs": -20.5,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.52,
+1.5
+]
+},
+"whoosh-slow-soft": {
+"category": "whooshes",
+"description": "A long, soft breath of air drifting past.",
+"use_for": [
+"Slow camera drifts",
+"Large shapes moving gently",
+"Soft moves between calm scenes"
+],
+"avoid_for": [
+"Quick moves",
+"Anything that needs energy"
+],
+"duration": 1.049,
+"sync": 0.452,
+"meets": "move-peak",
+"lufs": -24,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.52,
+1.5
+]
+},
+"swish-hard": {
+"category": "swishes-and-zips",
+"description": "A fast, sharp swish: a thin rod cutting the air.",
+"use_for": [
+"Text, icons or arrows flicked into place",
+"Quick cuts, wipes and whip transitions",
+"A line or pointer sweeping across"
+],
+"avoid_for": [
+"Calm or understated films"
+],
+"duration": 0.175,
+"sync": 0.054,
+"meets": "move-peak",
+"lufs": -18,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"swish-medium": {
+"category": "swishes-and-zips",
+"description": "A quick, clean swish through the air, with a little whistle.",
+"use_for": [
+"Text, icons or arrows flicked into place",
+"Quick cuts, wipes and whip transitions",
+"A line or pointer sweeping across"
+],
+"avoid_for": [
+"Slow, calm moves (use a whoosh)"
+],
+"duration": 0.201,
+"sync": 0.076,
+"meets": "move-peak",
+"lufs": -21,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"swish-soft": {
+"category": "swishes-and-zips",
+"description": "A soft, thin swish: something light flicked past.",
+"use_for": [
+"Text, icons or arrows flicked into place",
+"Quick cuts, wipes and whip transitions",
+"A line or pointer sweeping across"
+],
+"avoid_for": [
+"Big, heavy moves (use a whoosh)"
+],
+"duration": 0.223,
+"sync": 0.085,
+"meets": "move-peak",
+"lufs": -24,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"zip-in-hard": {
+"category": "swishes-and-zips",
+"description": "A fast, bright zip that lands with a snap.",
+"use_for": [
+"Icons, labels or badges zipping in and stopping",
+"A line drawing to its end",
+"Arrows reaching a target (add a light impact)"
+],
+"avoid_for": [
+"Calm or understated films",
+"Things leaving (use zip out)"
+],
+"duration": 0.284,
+"sync": 0.188,
+"meets": "arrival",
+"lufs": -18,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.15,
+0.21
+]
+},
+"zip-in-medium": {
+"category": "swishes-and-zips",
+"description": "A quick zip in: rising to a stop.",
+"use_for": [
+"Icons, labels or badges zipping in and stopping",
+"A line drawing to its end",
+"Arrows reaching a target (add a light impact)"
+],
+"avoid_for": [
+"Slow, calm moves (use a whoosh)",
+"Things leaving (use zip out)"
+],
+"duration": 0.349,
+"sync": 0.233,
+"meets": "arrival",
+"lufs": -21,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.19,
+0.26
+]
+},
+"zip-in-soft": {
+"category": "swishes-and-zips",
+"description": "Something small zipping gently into place.",
+"use_for": [
+"Icons, labels or badges zipping in and stopping",
+"A line drawing to its end",
+"Arrows reaching a target (add a light impact)"
+],
+"avoid_for": [
+"Big, heavy moves (use a whoosh)",
+"Things leaving (use zip out)"
+],
+"duration": 0.414,
+"sync": 0.294,
+"meets": "arrival",
+"lufs": -24,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.23,
+0.32
+]
+},
+"zip-out-hard": {
+"category": "swishes-and-zips",
+"description": "A fast, bright zip launched away.",
+"use_for": [
+"Elements leaving the frame quickly",
+"Something sent flying: a message, a file",
+"Swiping an item away"
+],
+"avoid_for": [
+"Calm or understated films",
+"Things arriving (use zip in)"
+],
+"duration": 0.199,
+"sync": 0.011,
+"meets": "release",
+"lufs": -18,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.15,
+0.21
+]
+},
+"zip-out-medium": {
+"category": "swishes-and-zips",
+"description": "A quick zip out: off it goes, falling away.",
+"use_for": [
+"Elements leaving the frame quickly",
+"Something sent flying: a message, a file",
+"Swiping an item away"
+],
+"avoid_for": [
+"Slow, calm moves (use a whoosh)",
+"Things arriving (use zip in)"
+],
+"duration": 0.256,
+"sync": 0.023,
+"meets": "release",
+"lufs": -21,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.19,
+0.26
+]
+},
+"zip-out-soft": {
+"category": "swishes-and-zips",
+"description": "Something zipping softly away.",
+"use_for": [
+"Elements leaving the frame quickly",
+"Something sent flying: a message, a file",
+"Swiping an item away"
+],
+"avoid_for": [
+"Big, heavy moves (use a whoosh)",
+"Things arriving (use zip in)"
+],
+"duration": 0.307,
+"sync": 0.032,
+"meets": "release",
+"lufs": -24,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.22,
+0.3
+]
+},
+"swipe-fast-firm": {
+"category": "swipes",
+"description": "A quick, definite swipe: a fingertip pressed and flicked across glass.",
+"use_for": [
+"Swiping between screens or photos",
+"Dismissing a card or notification",
+"Flicking through a carousel"
+],
+"avoid_for": [
+"Objects flying through the air (use a whoosh or swish)",
+"Very quiet, delicate scenes"
+],
+"duration": 0.199,
+"sync": 0,
+"meets": "action-start",
+"lufs": -24.5,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.14,
+0.19
+]
+},
+"swipe-fast-soft": {
+"category": "swipes",
+"description": "A light, quick flick of a fingertip across a screen.",
+"use_for": [
+"Swiping between screens or photos",
+"Dismissing a card or notification",
+"Flicking through a carousel"
+],
+"avoid_for": [
+"Objects flying through the air (use a whoosh or swish)",
+"Moments that need to cut through music (use firm)"
+],
+"duration": 0.206,
+"sync": 0,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.14,
+0.19
+]
+},
+"swipe-medium-firm": {
+"category": "swipes",
+"description": "A clear swipe across glass, with a crisp touch.",
+"use_for": [
+"Swiping a card across in an app demo",
+"Moving between tabs or pages",
+"Swipe-to-unlock and swipe-to-confirm"
+],
+"avoid_for": [
+"Objects flying through the air (use a whoosh or swish)",
+"Very quiet, delicate scenes"
+],
+"duration": 0.279,
+"sync": 0,
+"meets": "action-start",
+"lufs": -24.5,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.2,
+0.28
+]
+},
+"swipe-medium-soft": {
+"category": "swipes",
+"description": "A soft fingertip swipe across a screen.",
+"use_for": [
+"Swiping a card across in an app demo",
+"Moving between tabs or pages",
+"Swipe-to-unlock and swipe-to-confirm"
+],
+"avoid_for": [
+"Objects flying through the air (use a whoosh or swish)",
+"Moments that need to cut through music (use firm)"
+],
+"duration": 0.293,
+"sync": 0,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.2,
+0.28
+]
+},
+"swipe-slow-firm": {
+"category": "swipes",
+"description": "A slow, pressed drag across glass.",
+"use_for": [
+"Dragging an item to a new place",
+"Scrubbing a slider or timeline",
+"Slow pans of a map or image under a finger"
+],
+"avoid_for": [
+"Objects flying through the air (use a whoosh or swish)",
+"Very quiet, delicate scenes"
+],
+"duration": 0.414,
+"sync": 0,
+"meets": "action-start",
+"lufs": -24.5,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.32,
+0.46
+]
+},
+"swipe-slow-soft": {
+"category": "swipes",
+"description": "A slow, light drag of a fingertip across a screen.",
+"use_for": [
+"Dragging an item to a new place",
+"Scrubbing a slider or timeline",
+"Slow pans of a map or image under a finger"
+],
+"avoid_for": [
+"Objects flying through the air (use a whoosh or swish)",
+"Moments that need to cut through music (use firm)"
+],
+"duration": 0.431,
+"sync": 0,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.32,
+0.46
+]
+},
+"reverse-whoosh-long-soft": {
+"category": "reverse-whooshes",
+"description": "A long soft reverse whoosh: air drawn in, building to a sudden stop.",
+"use_for": [
+"Something collapsing or shrinking into a point",
+"The build into a hard cut, a hit or a reveal",
+"An element pulled back into a button or icon",
+"A slow pull before a big moment"
+],
+"avoid_for": [
+"Moments that should land softly (it stops dead)",
+"Big, energetic moments (use strong)"
+],
+"duration": 1.353,
+"sync": 1.192,
+"meets": "arrival",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.15
+],
+"fits": [
+0.91,
+1.23
+]
+},
+"reverse-whoosh-long-strong": {
+"category": "reverse-whooshes",
+"description": "A long strong, bright reverse whoosh: air drawn in, building to a sudden stop.",
+"use_for": [
+"Something collapsing or shrinking into a point",
+"The build into a hard cut, a hit or a reveal",
+"An element pulled back into a button or icon",
+"A slow pull before a big moment"
+],
+"avoid_for": [
+"Moments that should land softly (it stops dead)",
+"Calm, understated films"
+],
+"duration": 1.358,
+"sync": 1.165,
+"meets": "arrival",
+"lufs": -20,
+"sob_voz": -5,
+"taxa": [
+0.85,
+1.15
+],
+"fits": [
+0.89,
+1.21
+]
+},
+"reverse-whoosh-medium-soft": {
+"category": "reverse-whooshes",
+"description": "A soft reverse whoosh: air drawn in, building to a sudden stop.",
+"use_for": [
+"Something collapsing or shrinking into a point",
+"The build into a hard cut, a hit or a reveal",
+"An element pulled back into a button or icon",
+"A quick suck-in transition"
+],
+"avoid_for": [
+"Moments that should land softly (it stops dead)",
+"Big, energetic moments (use strong)"
+],
+"duration": 0.861,
+"sync": 0.679,
+"meets": "arrival",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.15
+],
+"fits": [
+0.52,
+0.71
+]
+},
+"reverse-whoosh-medium-strong": {
+"category": "reverse-whooshes",
+"description": "A strong, bright reverse whoosh: air drawn in, building to a sudden stop.",
+"use_for": [
+"Something collapsing or shrinking into a point",
+"The build into a hard cut, a hit or a reveal",
+"An element pulled back into a button or icon",
+"A quick suck-in transition"
+],
+"avoid_for": [
+"Moments that should land softly (it stops dead)",
+"Calm, understated films"
+],
+"duration": 0.836,
+"sync": 0.682,
+"meets": "arrival",
+"lufs": -20,
+"sob_voz": -5,
+"taxa": [
+0.85,
+1.15
+],
+"fits": [
+0.52,
+0.7
+]
+},
+"reverse-whoosh-short-soft": {
+"category": "reverse-whooshes",
+"description": "A short soft reverse whoosh: air drawn in, building to a sudden stop.",
+"use_for": [
+"Something collapsing or shrinking into a point",
+"The build into a hard cut, a hit or a reveal",
+"An element pulled back into a button or icon",
+"A quick suck-in transition"
+],
+"avoid_for": [
+"Moments that should land softly (it stops dead)",
+"Big, energetic moments (use strong)"
+],
+"duration": 0.509,
+"sync": 0.336,
+"meets": "arrival",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.15
+],
+"fits": [
+0.25,
+0.34
+]
+},
+"reverse-whoosh-short-strong": {
+"category": "reverse-whooshes",
+"description": "A short strong, bright reverse whoosh: air drawn in, building to a sudden stop.",
+"use_for": [
+"Something collapsing or shrinking into a point",
+"The build into a hard cut, a hit or a reveal",
+"An element pulled back into a button or icon",
+"A quick suck-in transition"
+],
+"avoid_for": [
+"Moments that should land softly (it stops dead)",
+"Calm, understated films"
+],
+"duration": 0.499,
+"sync": 0.34,
+"meets": "arrival",
+"lufs": -20,
+"sob_voz": -5,
+"taxa": [
+0.85,
+1.15
+],
+"fits": [
+0.26,
+0.36
+]
+},
+"faller-1s-soft": {
+"category": "risers-and-fallers",
+"description": "A 1-second soft, airy fall from its peak, descending and settling.",
+"use_for": [
+"Something leaving, dropping or powering down",
+"The release after a reveal",
+"Transitions out of a section"
+],
+"avoid_for": [
+"Arrivals (use a rise or an impact)",
+"Big, energetic moments (use strong)"
+],
+"duration": 0.862,
+"sync": 0.01,
+"meets": "release",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+0.74,
+0.9
+]
+},
+"faller-1s-strong": {
+"category": "risers-and-fallers",
+"description": "A 1-second strong, bright fall from its peak, descending and settling.",
+"use_for": [
+"Something leaving, dropping or powering down",
+"The release after a reveal",
+"Transitions out of a section"
+],
+"avoid_for": [
+"Arrivals (use a rise or an impact)",
+"Calm, understated films"
+],
+"duration": 0.88,
+"sync": 0.015,
+"meets": "release",
+"lufs": -20,
+"sob_voz": -5,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+0.74,
+0.9
+]
+},
+"faller-2s-soft": {
+"category": "risers-and-fallers",
+"description": "A 2-second soft, airy fall from its peak, descending and settling.",
+"use_for": [
+"Something leaving, dropping or powering down",
+"The release after a reveal",
+"Transitions out of a section"
+],
+"avoid_for": [
+"Arrivals (use a rise or an impact)",
+"Big, energetic moments (use strong)"
+],
+"duration": 1.831,
+"sync": 0.011,
+"meets": "release",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+1.59,
+1.95
+]
+},
+"faller-2s-strong": {
+"category": "risers-and-fallers",
+"description": "A 2-second strong, bright fall from its peak, descending and settling.",
+"use_for": [
+"Something leaving, dropping or powering down",
+"The release after a reveal",
+"Transitions out of a section"
+],
+"avoid_for": [
+"Arrivals (use a rise or an impact)",
+"Calm, understated films"
+],
+"duration": 1.882,
+"sync": 0.034,
+"meets": "release",
+"lufs": -20,
+"sob_voz": -5,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+1.59,
+1.95
+]
+},
+"faller-4s-soft": {
+"category": "risers-and-fallers",
+"description": "A 4-second soft, airy fall from its peak, descending and settling.",
+"use_for": [
+"Something leaving, dropping or powering down",
+"The release after a reveal",
+"Transitions out of a section"
+],
+"avoid_for": [
+"Arrivals (use a rise or an impact)",
+"Big, energetic moments (use strong)"
+],
+"duration": 3.859,
+"sync": 0.07,
+"meets": "release",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+3.18,
+3.88
+]
+},
+"faller-4s-strong": {
+"category": "risers-and-fallers",
+"description": "A 4-second strong, bright fall from its peak, descending and settling.",
+"use_for": [
+"Something leaving, dropping or powering down",
+"The release after a reveal",
+"Transitions out of a section"
+],
+"avoid_for": [
+"Arrivals (use a rise or an impact)",
+"Calm, understated films"
+],
+"duration": 3.87,
+"sync": 0.01,
+"meets": "release",
+"lufs": -20,
+"sob_voz": -5,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+3.31,
+4.05
+]
+},
+"riser-1s-soft": {
+"category": "risers-and-fallers",
+"description": "A 1-second soft, airy rise that builds to its peak at the end.",
+"use_for": [
+"Building up to a reveal: a logo, a product, a big number",
+"Leading into a new section",
+"A short lift before something appears"
+],
+"avoid_for": [
+"Reveals that land before the rise ends: the peak is at its end",
+"Big, energetic moments (use strong)"
+],
+"duration": 1.19,
+"sync": 0.982,
+"meets": "arrival",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+0.82,
+1
+]
+},
+"riser-1s-strong": {
+"category": "risers-and-fallers",
+"description": "A 1-second strong, bright rise that builds to its peak at the end.",
+"use_for": [
+"Building up to a reveal: a logo, a product, a big number",
+"Leading into a new section",
+"A short lift before something appears"
+],
+"avoid_for": [
+"Reveals that land before the rise ends: the peak is at its end",
+"Calm, understated films"
+],
+"duration": 1.216,
+"sync": 0.984,
+"meets": "arrival",
+"lufs": -20,
+"sob_voz": -5,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+0.81,
+0.99
+]
+},
+"riser-2s-soft": {
+"category": "risers-and-fallers",
+"description": "A 2-second soft, airy rise that builds to its peak at the end.",
+"use_for": [
+"Building up to a reveal: a logo, a product, a big number",
+"Leading into a new section",
+"A short lift before something appears"
+],
+"avoid_for": [
+"Reveals that land before the rise ends: the peak is at its end",
+"Big, energetic moments (use strong)"
+],
+"duration": 2.189,
+"sync": 1.994,
+"meets": "arrival",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+1.68,
+2.06
+]
+},
+"riser-2s-strong": {
+"category": "risers-and-fallers",
+"description": "A 2-second strong, bright rise that builds to its peak at the end.",
+"use_for": [
+"Building up to a reveal: a logo, a product, a big number",
+"Leading into a new section",
+"A short lift before something appears"
+],
+"avoid_for": [
+"Reveals that land before the rise ends: the peak is at its end",
+"Calm, understated films"
+],
+"duration": 2.195,
+"sync": 1.978,
+"meets": "arrival",
+"lufs": -20,
+"sob_voz": -5,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+1.65,
+2.01
+]
+},
+"riser-4s-soft": {
+"category": "risers-and-fallers",
+"description": "A 4-second soft, airy rise that builds to its peak at the end.",
+"use_for": [
+"Building up to a reveal: a logo, a product, a big number",
+"Leading into a new section",
+"A long build under a title sequence"
+],
+"avoid_for": [
+"Reveals that land before the rise ends: the peak is at its end",
+"Big, energetic moments (use strong)"
+],
+"duration": 4.184,
+"sync": 3.945,
+"meets": "arrival",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+3.3,
+4.04
+]
+},
+"riser-4s-strong": {
+"category": "risers-and-fallers",
+"description": "A 4-second strong, bright rise that builds to its peak at the end.",
+"use_for": [
+"Building up to a reveal: a logo, a product, a big number",
+"Leading into a new section",
+"A long build under a title sequence"
+],
+"avoid_for": [
+"Reveals that land before the rise ends: the peak is at its end",
+"Calm, understated films"
+],
+"duration": 4.191,
+"sync": 3.977,
+"meets": "arrival",
+"lufs": -20,
+"sob_voz": -5,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+3.27,
+4
+]
+},
+"move-bounce": {
+"category": "bounce-spin-zoom",
+"description": "A rubber ball bouncing to rest: bonk, bonk, bonk-bonk-bonk.",
+"use_for": [
+"Elements bouncing into place",
+"Playful, springy animation",
+"A ball, a dot or a character bouncing"
+],
+"avoid_for": [
+"Serious or corporate scenes"
+],
+"duration": 0.926,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"move-spin": {
+"category": "bounce-spin-zoom",
+"description": "Something spinning fast, whirring up and winding down.",
+"use_for": [
+"A logo, icon or wheel spinning",
+"Loading and refreshing",
+"A coin or a globe turning"
+],
+"avoid_for": [
+"Small, subtle moves (use a soft whoosh)"
+],
+"duration": 1.138,
+"sync": 0.007,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.92,
+1.3
+]
+},
+"move-spring": {
+"category": "bounce-spin-zoom",
+"description": "A coiled spring flicked: a wobbling boing.",
+"use_for": [
+"Something springing up or popping out",
+"Playful, cartoon moments",
+"A jack-in-the-box reveal"
+],
+"avoid_for": [
+"Serious or corporate scenes"
+],
+"duration": 0.899,
+"sync": 0,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.36,
+0.51
+]
+},
+"move-zoom-in": {
+"category": "bounce-spin-zoom",
+"description": "Zooming in: air rushing nearer and rising to the moment it arrives.",
+"use_for": [
+"Zooming into a detail or a screen",
+"Pushing in on a scene",
+"Focusing on one thing"
+],
+"avoid_for": [
+"Small, subtle moves (use a soft whoosh)"
+],
+"duration": 0.566,
+"sync": 0.489,
+"meets": "arrival",
+"lufs": -22,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.38,
+0.54
+]
+},
+"move-zoom-out": {
+"category": "bounce-spin-zoom",
+"description": "Zooming out: air falling away as it recedes.",
+"use_for": [
+"Zooming out to the bigger picture",
+"Pulling back from a scene",
+"Revealing the whole"
+],
+"avoid_for": [
+"Small, subtle moves (use a soft whoosh)"
+],
+"duration": 0.547,
+"sync": 0,
+"meets": "action-start",
+"lufs": -22,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.34,
+0.48
+]
+},
+"impact-deep-firm": {
+"category": "impacts",
+"description": "A deep, booming knock: a big object landing on a wooden stage.",
+"use_for": [
+"Big, weighty landings with real bass",
+"A title or object slamming down",
+"Moments that need to be felt",
+"Natural, everyday landings"
+],
+"avoid_for": [
+"On top of speech: the bass masks it",
+"Small elements"
+],
+"duration": 1.145,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -19,
+"sob_voz": -7,
+"taxa": [
+0.92,
+1.1
+],
+"fits": null
+},
+"impact-deep-hard": {
+"category": "impacts",
+"description": "A deep, hard hit: a crisp crack over a heavy, rumbling low end.",
+"use_for": [
+"Big, weighty landings with real bass",
+"A title or object slamming down",
+"Moments that need to be felt",
+"Crisp, confident landings"
+],
+"avoid_for": [
+"On top of speech: the bass masks it",
+"Small elements",
+"Calm, softly spoken films"
+],
+"duration": 1.205,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -19,
+"sob_voz": -7,
+"taxa": [
+0.92,
+1.1
+],
+"fits": null
+},
+"impact-deep-soft": {
+"category": "impacts",
+"description": "A deep, bass-heavy thud: something big landing on something soft.",
+"use_for": [
+"Big, weighty landings with real bass",
+"A title or object slamming down",
+"Moments that need to be felt",
+"Gentle, friendly landings"
+],
+"avoid_for": [
+"On top of speech: the bass masks it",
+"Small elements",
+"Moments that need a crisp edge"
+],
+"duration": 1.276,
+"sync": 0.045,
+"meets": "instant",
+"lufs": -19,
+"sob_voz": -7,
+"taxa": [
+0.92,
+1.1
+],
+"fits": null
+},
+"impact-heavy-firm": {
+"category": "impacts",
+"description": "A deep, weighty knock: a heavy object landing on a wooden floor.",
+"use_for": [
+"Big elements landing",
+"A product or device set down with weight",
+"Section openers and emphatic beats",
+"Natural, everyday landings"
+],
+"avoid_for": [
+"Small elements"
+],
+"duration": 0.3,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -19,
+"sob_voz": -4,
+"taxa": [
+0.92,
+1.1
+],
+"fits": null
+},
+"impact-heavy-hard": {
+"category": "impacts",
+"description": "A big, solid hit: crisp on top and deep underneath.",
+"use_for": [
+"Big elements landing",
+"A product or device set down with weight",
+"Section openers and emphatic beats",
+"Crisp, confident landings"
+],
+"avoid_for": [
+"Small elements",
+"Calm, softly spoken films"
+],
+"duration": 0.3,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -19,
+"sob_voz": -4,
+"taxa": [
+0.92,
+1.1
+],
+"fits": null
+},
+"impact-heavy-soft": {
+"category": "impacts",
+"description": "A heavy, muffled thump: weight landing on something soft.",
+"use_for": [
+"Big elements landing",
+"A product or device set down with weight",
+"Section openers and emphatic beats",
+"Gentle, friendly landings"
+],
+"avoid_for": [
+"Small elements",
+"Moments that need a crisp edge"
+],
+"duration": 0.32,
+"sync": 0.018,
+"meets": "instant",
+"lufs": -19,
+"sob_voz": -4,
+"taxa": [
+0.92,
+1.1
+],
+"fits": null
+},
+"impact-light-firm": {
+"category": "impacts",
+"description": "A light wooden tap: a small object set down on a table.",
+"use_for": [
+"Small elements landing or snapping into place",
+"Icons dropping into a grid",
+"Labels and tags settling",
+"Natural, everyday landings"
+],
+"avoid_for": [
+"Big, heavy moves"
+],
+"duration": 0.099,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.92,
+1.1
+],
+"fits": null
+},
+"impact-light-hard": {
+"category": "impacts",
+"description": "A light, crisp tick: a small, hard object landing on stone.",
+"use_for": [
+"Small elements landing or snapping into place",
+"Icons dropping into a grid",
+"Labels and tags settling",
+"Crisp, confident landings"
+],
+"avoid_for": [
+"Big, heavy moves",
+"Calm, softly spoken films"
+],
+"duration": 0.087,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.92,
+1.1
+],
+"fits": null
+},
+"impact-light-soft": {
+"category": "impacts",
+"description": "A light, muffled landing: something small dropping onto a cushion.",
+"use_for": [
+"Small elements landing or snapping into place",
+"Icons dropping into a grid",
+"Labels and tags settling",
+"Gentle, friendly landings"
+],
+"avoid_for": [
+"Big, heavy moves",
+"Moments that need a crisp edge"
+],
+"duration": 0.166,
+"sync": 0.012,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.92,
+1.1
+],
+"fits": null
+},
+"impact-medium-firm": {
+"category": "impacts",
+"description": "A solid knock: a medium-sized object landing on wood.",
+"use_for": [
+"Cards and panels landing",
+"Objects dropping into frame",
+"A title setting into place",
+"Natural, everyday landings"
+],
+"avoid_for": [
+"Tiny details"
+],
+"duration": 0.175,
+"sync": 0.012,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -3,
+"taxa": [
+0.92,
+1.1
+],
+"fits": null
+},
+"impact-medium-hard": {
+"category": "impacts",
+"description": "A crisp, solid hit with a short, bright edge.",
+"use_for": [
+"Cards and panels landing",
+"Objects dropping into frame",
+"A title setting into place",
+"Crisp, confident landings"
+],
+"avoid_for": [
+"Tiny details",
+"Calm, softly spoken films"
+],
+"duration": 0.162,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -3,
+"taxa": [
+0.92,
+1.1
+],
+"fits": null
+},
+"impact-medium-soft": {
+"category": "impacts",
+"description": "A soft, padded thud: something landing on fabric.",
+"use_for": [
+"Cards and panels landing",
+"Objects dropping into frame",
+"A title setting into place",
+"Gentle, friendly landings"
+],
+"avoid_for": [
+"Tiny details",
+"Moments that need a crisp edge"
+],
+"duration": 0.21,
+"sync": 0.013,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -3,
+"taxa": [
+0.92,
+1.1
+],
+"fits": null
+},
+"cinematic-drum-big": {
+"category": "cinematic-hits",
+"description": "A giant drum struck hard: the crack of the stick and a big, deep boom.",
+"use_for": [
+"Title slams and trailer beats",
+"A logo or product landing with force",
+"Dramatic reveals",
+"Big moments: a title, a reveal, a turning point"
+],
+"avoid_for": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+],
+"duration": 2.178,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -20,
+"sob_voz": -8,
+"taxa": [
+0.85,
+1.15
+],
+"fits": null
+},
+"cinematic-drum-massive": {
+"category": "cinematic-hits",
+"description": "A colossal drum hit: a crack, then a huge boom sinking into a vast hall.",
+"use_for": [
+"Title slams and trailer beats",
+"A logo or product landing with force",
+"Dramatic reveals",
+"The biggest moments: a climax or a final reveal"
+],
+"avoid_for": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+],
+"duration": 3.335,
+"sync": 0.034,
+"meets": "instant",
+"lufs": -17.5,
+"sob_voz": -8,
+"taxa": [
+0.85,
+1.15
+],
+"fits": null
+},
+"cinematic-metal-big": {
+"category": "cinematic-hits",
+"description": "A big metal hit: a deep clang of steel ringing on.",
+"use_for": [
+"Industrial, engineering and tech reveals",
+"A heavy, hard statement",
+"Strength, machines and steel",
+"Big moments: a title, a reveal, a turning point"
+],
+"avoid_for": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+],
+"duration": 2.115,
+"sync": 0.03,
+"meets": "instant",
+"lufs": -20,
+"sob_voz": -8,
+"taxa": [
+0.85,
+1.15
+],
+"fits": null
+},
+"cinematic-metal-massive": {
+"category": "cinematic-hits",
+"description": "A massive metal hit: a great steel beam struck, its clang ringing into a vast hall.",
+"use_for": [
+"Industrial, engineering and tech reveals",
+"A heavy, hard statement",
+"Strength, machines and steel",
+"The biggest moments: a climax or a final reveal"
+],
+"avoid_for": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+],
+"duration": 3.22,
+"sync": 0.015,
+"meets": "instant",
+"lufs": -17.5,
+"sob_voz": -8,
+"taxa": [
+0.85,
+1.15
+],
+"fits": null
+},
+"cinematic-slam-big": {
+"category": "cinematic-hits",
+"description": "A big slam: a heavy wooden door crashing shut in a hall.",
+"use_for": [
+"A door closing on a scene, or an ending",
+"Something final: done, locked, decided",
+"A hard cut to black",
+"Big moments: a title, a reveal, a turning point"
+],
+"avoid_for": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+],
+"duration": 2.225,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -20,
+"sob_voz": -8,
+"taxa": [
+0.85,
+1.15
+],
+"fits": null
+},
+"cinematic-slam-massive": {
+"category": "cinematic-hits",
+"description": "A massive slam: a huge door crashing shut, its frame rattling, the hall booming.",
+"use_for": [
+"A door closing on a scene, or an ending",
+"Something final: done, locked, decided",
+"A hard cut to black",
+"The biggest moments: a climax or a final reveal"
+],
+"avoid_for": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+],
+"duration": 3.143,
+"sync": 0.084,
+"meets": "instant",
+"lufs": -17.5,
+"sob_voz": -8,
+"taxa": [
+0.85,
+1.15
+],
+"fits": null
+},
+"cinematic-thunder-big": {
+"category": "cinematic-hits",
+"description": "A thunderclap: a sharp crack and a rolling rumble.",
+"use_for": [
+"A shock or a big turn in the story",
+"A dramatic warning or reveal",
+"Power, scale and storms",
+"Big moments: a title, a reveal, a turning point"
+],
+"avoid_for": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+],
+"duration": 3.813,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -20,
+"sob_voz": -8,
+"taxa": [
+0.85,
+1.15
+],
+"fits": null
+},
+"cinematic-thunder-massive": {
+"category": "cinematic-hits",
+"description": "A massive thunderclap overhead: a crack tearing into a long, deep roll.",
+"use_for": [
+"A shock or a big turn in the story",
+"A dramatic warning or reveal",
+"Power, scale and storms",
+"The biggest moments: a climax or a final reveal"
+],
+"avoid_for": [
+"On top of speech: the bass masks it",
+"Calm, understated or friendly films",
+"Small elements and UI"
+],
+"duration": 4.939,
+"sync": 0.012,
+"meets": "instant",
+"lufs": -17.5,
+"sob_voz": -8,
+"taxa": [
+0.85,
+1.15
+],
+"fits": null
+},
+"bass-808-long": {
+"category": "booms-and-bass",
+"description": "A long 808-style bass that slides down to F at the end.",
+"use_for": [
+"A punchy accent on a beat or a cut",
+"Modern, energetic edits and social videos",
+"A title or a number hitting with bass"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+],
+"duration": 2.554,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -19,
+"sob_voz": -8,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"bass-808-medium": {
+"category": "booms-and-bass",
+"description": "An 808-style bass that rings on: a tuned bass kick on C.",
+"use_for": [
+"A punchy accent on a beat or a cut",
+"Modern, energetic edits and social videos",
+"A title or a number hitting with bass"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+],
+"duration": 1.469,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -19,
+"sob_voz": -8,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"bass-808-short": {
+"category": "booms-and-bass",
+"description": "A short, punchy 808-style bass: a tuned bass kick on C.",
+"use_for": [
+"A punchy accent on a beat or a cut",
+"Modern, energetic edits and social videos",
+"A title or a number hitting with bass"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+],
+"duration": 0.683,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -19,
+"sob_voz": -8,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"bass-rumble-long": {
+"category": "booms-and-bass",
+"description": "A long, deep rumble: a quake building and settling.",
+"use_for": [
+"Tension building under a scene",
+"Something huge approaching, or the ground shaking",
+"Under a dramatic reveal"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+],
+"duration": 4.679,
+"sync": 0.052,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -8,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+3.26,
+4.6
+]
+},
+"bass-rumble-medium": {
+"category": "booms-and-bass",
+"description": "A low rumble of about three seconds: distant thunder, the ground shaking.",
+"use_for": [
+"Tension building under a scene",
+"Something huge approaching, or the ground shaking",
+"Under a dramatic reveal"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+],
+"duration": 2.805,
+"sync": 0.017,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -8,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+1.8,
+2.54
+]
+},
+"bass-rumble-short": {
+"category": "booms-and-bass",
+"description": "A quick low rumble, rolling in and away.",
+"use_for": [
+"Tension building under a scene",
+"Something huge approaching, or the ground shaking",
+"Under a dramatic reveal"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+],
+"duration": 1.528,
+"sync": 0.003,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -8,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.97,
+1.36
+]
+},
+"bass-sub-drop-long": {
+"category": "booms-and-bass",
+"description": "A long sub drop of about four seconds, sinking slowly away.",
+"use_for": [
+"The moment after a build: a reveal, a logo or a big statement",
+"Scene changes and title cards with weight",
+"The bottom dropping out"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+],
+"duration": 3.909,
+"sync": 0.021,
+"meets": "instant",
+"lufs": -21,
+"sob_voz": -8,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"bass-sub-drop-medium": {
+"category": "booms-and-bass",
+"description": "A sub drop of about two seconds: deep and falling, felt more than heard.",
+"use_for": [
+"The moment after a build: a reveal, a logo or a big statement",
+"Scene changes and title cards with weight",
+"The bottom dropping out"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+],
+"duration": 2.154,
+"sync": 0.021,
+"meets": "instant",
+"lufs": -21,
+"sob_voz": -8,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"bass-sub-drop-short": {
+"category": "booms-and-bass",
+"description": "A short sub drop: a deep tone dropping away, about a second.",
+"use_for": [
+"The moment after a build: a reveal, a logo or a big statement",
+"Scene changes and title cards with weight",
+"The bottom dropping out"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+],
+"duration": 1.175,
+"sync": 0.021,
+"meets": "instant",
+"lufs": -21,
+"sob_voz": -8,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"boom-drop-medium": {
+"category": "booms-and-bass",
+"description": "A deep drop: a boom sinking, with a low roll under it.",
+"use_for": [
+"The reveal after a build (a riser or reverse whoosh into it)",
+"A bold opening or a section opener",
+"A dramatic pause: the bottom dropping out"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+],
+"duration": 3.441,
+"sync": 0.052,
+"meets": "instant",
+"lufs": -24.5,
+"sob_voz": -8,
+"taxa": [
+0.9,
+1.1
+],
+"fits": null
+},
+"boom-drop-soft": {
+"category": "booms-and-bass",
+"description": "A soft boom that sinks away.",
+"use_for": [
+"The reveal after a build (a riser or reverse whoosh into it)",
+"A bold opening or a section opener",
+"A dramatic pause: the bottom dropping out"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+],
+"duration": 2.905,
+"sync": 0.019,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -8,
+"taxa": [
+0.9,
+1.1
+],
+"fits": null
+},
+"boom-drop-strong": {
+"category": "booms-and-bass",
+"description": "A huge, sinking drop with a rolling rumble: the biggest moment.",
+"use_for": [
+"The reveal after a build (a riser or reverse whoosh into it)",
+"A bold opening or a section opener",
+"A dramatic pause: the bottom dropping out"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI",
+"Calm or understated films"
+],
+"duration": 4.293,
+"sync": 0.095,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -8,
+"taxa": [
+0.9,
+1.1
+],
+"fits": null
+},
+"boom-hit-medium": {
+"category": "booms-and-bass",
+"description": "A deep, rounded boom with a warm hall.",
+"use_for": [
+"A title card or logo landing with weight",
+"A big statement or a key number",
+"A scene change with impact"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+],
+"duration": 1.301,
+"sync": 0.038,
+"meets": "instant",
+"lufs": -24.5,
+"sob_voz": -8,
+"taxa": [
+0.9,
+1.1
+],
+"fits": null
+},
+"boom-hit-soft": {
+"category": "booms-and-bass",
+"description": "A soft, deep boom: a big drum struck gently in a hall.",
+"use_for": [
+"A title card or logo landing with weight",
+"A big statement or a key number",
+"A scene change with impact"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI"
+],
+"duration": 1.02,
+"sync": 0.031,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -8,
+"taxa": [
+0.9,
+1.1
+],
+"fits": null
+},
+"boom-hit-strong": {
+"category": "booms-and-bass",
+"description": "A big, deep boom that fills the room.",
+"use_for": [
+"A title card or logo landing with weight",
+"A big statement or a key number",
+"A scene change with impact"
+],
+"avoid_for": [
+"On top of speech: its low end masks it",
+"Small elements and UI",
+"Calm or understated films"
+],
+"duration": 1.693,
+"sync": 0.047,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -8,
+"taxa": [
+0.9,
+1.1
+],
+"fits": null
+},
+"pop-large-bubble": {
+"category": "pops",
+"description": "A deep, round bubble bloop.",
+"use_for": [
+"Playful appear moments",
+"Chat bubbles and messages appearing",
+"Light, friendly reveals",
+"Big shapes and panels"
+],
+"avoid_for": [
+"Serious or corporate moments",
+"Tiny details"
+],
+"duration": 0.208,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -20,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.25
+],
+"fits": null
+},
+"pop-large-in": {
+"category": "pops",
+"description": "A full, round pop with a little puff of air.",
+"use_for": [
+"Elements appearing or scaling up into view",
+"Icons, badges and stickers popping in",
+"Points on a chart appearing",
+"Big shapes and panels"
+],
+"avoid_for": [
+"Things leaving the screen (use pop out)",
+"Tiny details"
+],
+"duration": 0.112,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -20,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.25
+],
+"fits": null
+},
+"pop-large-out": {
+"category": "pops",
+"description": "A low, soft pop that sinks away.",
+"use_for": [
+"Elements disappearing or scaling down",
+"Closing or dismissing something",
+"Removing an item from a list",
+"Big shapes and panels"
+],
+"avoid_for": [
+"Things arriving (use pop in)",
+"Tiny details"
+],
+"duration": 0.11,
+"sync": 0.012,
+"meets": "instant",
+"lufs": -20,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.25
+],
+"fits": null
+},
+"pop-medium-bubble": {
+"category": "pops",
+"description": "A clean bubble plip with a small one after it.",
+"use_for": [
+"Playful appear moments",
+"Chat bubbles and messages appearing",
+"Light, friendly reveals",
+"Cards, buttons and labels"
+],
+"avoid_for": [
+"Serious or corporate moments"
+],
+"duration": 0.126,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.25
+],
+"fits": null
+},
+"pop-medium-in": {
+"category": "pops",
+"description": "A round, friendly pop that lifts into place.",
+"use_for": [
+"Elements appearing or scaling up into view",
+"Icons, badges and stickers popping in",
+"Points on a chart appearing",
+"Cards, buttons and labels"
+],
+"avoid_for": [
+"Things leaving the screen (use pop out)"
+],
+"duration": 0.06,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.25
+],
+"fits": null
+},
+"pop-medium-out": {
+"category": "pops",
+"description": "A soft pop that falls away as something disappears.",
+"use_for": [
+"Elements disappearing or scaling down",
+"Closing or dismissing something",
+"Removing an item from a list",
+"Cards, buttons and labels"
+],
+"avoid_for": [
+"Things arriving (use pop in)"
+],
+"duration": 0.069,
+"sync": 0.012,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.25
+],
+"fits": null
+},
+"pop-small-bubble": {
+"category": "pops",
+"description": "A tiny water-bubble blip, light and quick.",
+"use_for": [
+"Playful appear moments",
+"Chat bubbles and messages appearing",
+"Light, friendly reveals",
+"Small elements: dots, icons, badges"
+],
+"avoid_for": [
+"Serious or corporate moments",
+"Big shapes"
+],
+"duration": 0.081,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.25
+],
+"fits": null
+},
+"pop-small-in": {
+"category": "pops",
+"description": "A tiny, bright pop that lifts as it appears.",
+"use_for": [
+"Elements appearing or scaling up into view",
+"Icons, badges and stickers popping in",
+"Points on a chart appearing",
+"Small elements: dots, icons, badges"
+],
+"avoid_for": [
+"Things leaving the screen (use pop out)",
+"Big shapes"
+],
+"duration": 0.04,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.25
+],
+"fits": null
+},
+"pop-small-out": {
+"category": "pops",
+"description": "A tiny, soft pop that drops away.",
+"use_for": [
+"Elements disappearing or scaling down",
+"Closing or dismissing something",
+"Removing an item from a list",
+"Small elements: dots, icons, badges"
+],
+"avoid_for": [
+"Things arriving (use pop in)",
+"Big shapes"
+],
+"duration": 0.051,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.25
+],
+"fits": null
+},
+"appear-burst": {
+"category": "appear-and-vanish",
+"description": "Something bursting apart: a pop, a thump and pieces scattering.",
+"use_for": [
+"A bubble or shape bursting",
+"Breaking free, breaking through",
+"An explosion of ideas or confetti"
+],
+"avoid_for": [
+"Things that simply slide or fade (a whoosh suits those)"
+],
+"duration": 1.005,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -21,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"appear-dissolve": {
+"category": "appear-and-vanish",
+"description": "Something dissolving into fine particles that drift away.",
+"use_for": [
+"An element dissolving or breaking into particles",
+"Problems or data fading away",
+"Soft exits"
+],
+"avoid_for": [
+"Things that simply slide or fade (a whoosh suits those)"
+],
+"duration": 1.15,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.78,
+1.1
+]
+},
+"appear-flip-quick": {
+"category": "appear-and-vanish",
+"description": "A card flipping over quickly, landing with a light tap.",
+"use_for": [
+"A card flipping to reveal its back",
+"Tiles turning over",
+"Quick reveals"
+],
+"avoid_for": [
+"Things that simply slide or fade (a whoosh suits those)"
+],
+"duration": 0.178,
+"sync": 0.155,
+"meets": "arrival",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.13,
+0.18
+]
+},
+"appear-flip-slow": {
+"category": "appear-and-vanish",
+"description": "A panel turning over slowly, landing softly.",
+"use_for": [
+"A big panel or page turning over",
+"Before and after reveals",
+"Considered reveals"
+],
+"avoid_for": [
+"Things that simply slide or fade (a whoosh suits those)"
+],
+"duration": 0.437,
+"sync": 0.407,
+"meets": "arrival",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.34,
+0.48
+]
+},
+"appear-materialise": {
+"category": "appear-and-vanish",
+"description": "Something materialising: particles gathering in and settling.",
+"use_for": [
+"An element appearing out of particles",
+"A product or idea taking shape",
+"Soft, magical entrances"
+],
+"avoid_for": [
+"Things that simply slide or fade (a whoosh suits those)"
+],
+"duration": 1.209,
+"sync": 0.026,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.93,
+1.32
+]
+},
+"appear-poof": {
+"category": "appear-and-vanish",
+"description": "A poof: something vanishing in a puff of smoke, a few glints as it clears.",
+"use_for": [
+"Something vanishing, magically",
+"An icon or problem disappearing",
+"A quick change of scene"
+],
+"avoid_for": [
+"Things that simply slide or fade (a whoosh suits those)"
+],
+"duration": 0.62,
+"sync": 0.026,
+"meets": "instant",
+"lufs": -23,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"transform-deflate": {
+"category": "shape-changes",
+"description": "Air going out of a balloon, its note falling, the neck fluttering.",
+"use_for": [
+"A shape or balloon going flat",
+"Deflated hopes, a let-down",
+"Something losing air or value"
+],
+"avoid_for": [
+"Hard, mechanical movements (use whooshes or impacts)"
+],
+"duration": 0.891,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+0.8,
+1.25
+],
+"fits": [
+0.69,
+1.08
+]
+},
+"transform-empty": {
+"category": "shape-changes",
+"description": "Water draining away with a gurgle.",
+"use_for": [
+"Something running out or draining",
+"Losing resources or time",
+"Emptying a container"
+],
+"avoid_for": [
+"Hard, mechanical movements (use whooshes or impacts)"
+],
+"duration": 0.952,
+"sync": 0.003,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+0.8,
+1.25
+],
+"fits": [
+0.73,
+1.14
+]
+},
+"transform-fill": {
+"category": "shape-changes",
+"description": "Water filling a glass, its note rising as it fills.",
+"use_for": [
+"A container or bar filling up",
+"Progress, capacity, a goal filling",
+"Pouring a drink"
+],
+"avoid_for": [
+"Hard, mechanical movements (use whooshes or impacts)"
+],
+"duration": 1.218,
+"sync": 0.003,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+0.8,
+1.25
+],
+"fits": [
+0.94,
+1.47
+]
+},
+"transform-grow": {
+"category": "shape-changes",
+"description": "Something growing: a swell of air rising, with a stretching creak.",
+"use_for": [
+"A shape, icon or chart growing",
+"Growth, progress, scaling up",
+"A plant or an idea growing"
+],
+"avoid_for": [
+"Hard, mechanical movements (use whooshes or impacts)"
+],
+"duration": 0.693,
+"sync": 0.003,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.8,
+1.25
+],
+"fits": [
+0.54,
+0.85
+]
+},
+"transform-inflate": {
+"category": "shape-changes",
+"description": "A balloon inflating: air rushing in, its note rising.",
+"use_for": [
+"A shape or balloon growing",
+"Prices or numbers inflating",
+"Something pumping up"
+],
+"avoid_for": [
+"Hard, mechanical movements (use whooshes or impacts)"
+],
+"duration": 0.891,
+"sync": 0.001,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+0.8,
+1.25
+],
+"fits": [
+0.7,
+1.09
+]
+},
+"transform-morph": {
+"category": "shape-changes",
+"description": "A soft, liquid morph: a shape reshaping itself.",
+"use_for": [
+"A shape morphing into another",
+"Icons transforming",
+"Liquid, playful transitions"
+],
+"avoid_for": [
+"Hard, mechanical movements (use whooshes or impacts)"
+],
+"duration": 0.803,
+"sync": 0.002,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.8,
+1.25
+],
+"fits": [
+0.62,
+0.97
+]
+},
+"transform-shrink": {
+"category": "shape-changes",
+"description": "Something shrinking: air falling away, tucking in at the end.",
+"use_for": [
+"A shape or icon shrinking away",
+"Reducing costs, size or effort",
+"Something tucking into a smaller space"
+],
+"avoid_for": [
+"Hard, mechanical movements (use whooshes or impacts)"
+],
+"duration": 0.604,
+"sync": 0,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.8,
+1.25
+],
+"fits": [
+0.46,
+0.72
+]
+},
+"transform-stretch": {
+"category": "shape-changes",
+"description": "Rubber stretching, squeaking higher as it tightens.",
+"use_for": [
+"A shape stretching or pulling",
+"Elastic, bouncy animation",
+"Stretching a budget or a resource"
+],
+"avoid_for": [
+"Hard, mechanical movements (use whooshes or impacts)"
+],
+"duration": 0.599,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+0.8,
+1.25
+],
+"fits": [
+0.47,
+0.73
+]
+},
+"click-button-firm": {
+"category": "interface",
+"description": "A firm, bright button click with a little snap.",
+"use_for": [
+"Pressing on-screen buttons",
+"Submitting a form",
+"Confirming a choice"
+],
+"avoid_for": [
+"Rapid repeated clicks (use soft or medium)"
+],
+"duration": 0.02,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-button-medium": {
+"category": "interface",
+"description": "A clean, crisp button click.",
+"use_for": [
+"Pressing on-screen buttons",
+"Submitting a form",
+"Confirming a choice"
+],
+"avoid_for": [
+"Very quiet, delicate moments (use soft)"
+],
+"duration": 0.017,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-button-soft": {
+"category": "interface",
+"description": "A gentle, soft press of a small button.",
+"use_for": [
+"Pressing on-screen buttons",
+"Submitting a form",
+"Confirming a choice"
+],
+"avoid_for": [
+"Moments that need to be noticed over music"
+],
+"duration": 0.016,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -29,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-clap-firm": {
+"category": "interface",
+"description": "A sharp, bright hand clap.",
+"use_for": [
+"A moment of celebration or praise",
+"Marking a beat or a start (a clapper)",
+"Something done well"
+],
+"avoid_for": [
+"Rapid repeated clicks (use soft or medium)"
+],
+"duration": 0.149,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -23.5,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-clap-medium": {
+"category": "interface",
+"description": "A single hand clap.",
+"use_for": [
+"A moment of celebration or praise",
+"Marking a beat or a start (a clapper)",
+"Something done well"
+],
+"avoid_for": [
+"Very quiet, delicate moments (use soft)"
+],
+"duration": 0.166,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -24.5,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-clap-soft": {
+"category": "interface",
+"description": "A soft, cupped hand clap.",
+"use_for": [
+"A moment of celebration or praise",
+"Marking a beat or a start (a clapper)",
+"Something done well"
+],
+"avoid_for": [
+"Moments that need to be noticed over music"
+],
+"duration": 0.177,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -26,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-clip-firm": {
+"category": "interface",
+"description": "A firm metal clip snapping shut with a ring.",
+"use_for": [
+"Attaching a file or a document",
+"Pinning, clipping or fastening something",
+"Paperwork being put together"
+],
+"avoid_for": [
+"Rapid repeated clicks (use soft or medium)"
+],
+"duration": 0.056,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-clip-medium": {
+"category": "interface",
+"description": "A spring clip snapping shut on paper.",
+"use_for": [
+"Attaching a file or a document",
+"Pinning, clipping or fastening something",
+"Paperwork being put together"
+],
+"avoid_for": [
+"Very quiet, delicate moments (use soft)"
+],
+"duration": 0.049,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-clip-soft": {
+"category": "interface",
+"description": "A small clip closing gently on paper.",
+"use_for": [
+"Attaching a file or a document",
+"Pinning, clipping or fastening something",
+"Paperwork being put together"
+],
+"avoid_for": [
+"Moments that need to be noticed over music"
+],
+"duration": 0.046,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -29,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-hover-firm": {
+"category": "interface",
+"description": "A small, crisp tick: a hover that wants to be noticed.",
+"use_for": [
+"A cursor moving over buttons, links or menu items",
+"A highlight stepping through a list",
+"Scrolling past items, one tick each"
+],
+"avoid_for": [
+"Rapid repeated clicks (use soft or medium)",
+"Clicks and presses (use button, tap or mouse)"
+],
+"duration": 0.015,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -28,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-hover-medium": {
+"category": "interface",
+"description": "A tiny, light tick for a hover or a highlight moving.",
+"use_for": [
+"A cursor moving over buttons, links or menu items",
+"A highlight stepping through a list",
+"Scrolling past items, one tick each"
+],
+"avoid_for": [
+"Very quiet, delicate moments (use soft)",
+"Clicks and presses (use button, tap or mouse)"
+],
+"duration": 0.014,
+"sync": 0.008,
+"meets": "instant",
+"lufs": -30,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-hover-soft": {
+"category": "interface",
+"description": "The faintest tick: a cursor gliding over something.",
+"use_for": [
+"A cursor moving over buttons, links or menu items",
+"A highlight stepping through a list",
+"Scrolling past items, one tick each"
+],
+"avoid_for": [
+"Moments that need to be noticed over music",
+"Clicks and presses (use button, tap or mouse)"
+],
+"duration": 0.014,
+"sync": 0.007,
+"meets": "instant",
+"lufs": -32,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-latch-firm": {
+"category": "interface",
+"description": "A firm latch: a sharp, definite click with a metal tick.",
+"use_for": [
+"A push button locking in: record, power, select",
+"A pen click: writing, signing, noting",
+"Something set and held"
+],
+"avoid_for": [
+"Rapid repeated clicks (use soft or medium)"
+],
+"duration": 0.038,
+"sync": 0.021,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-latch-medium": {
+"category": "interface",
+"description": "A push button catching: the spring, then a crisp click home.",
+"use_for": [
+"A push button locking in: record, power, select",
+"A pen click: writing, signing, noting",
+"Something set and held"
+],
+"avoid_for": [
+"Very quiet, delicate moments (use soft)"
+],
+"duration": 0.038,
+"sync": 0.021,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-latch-soft": {
+"category": "interface",
+"description": "A soft push button latching, like a pen clicking.",
+"use_for": [
+"A push button locking in: record, power, select",
+"A pen click: writing, signing, noting",
+"Something set and held"
+],
+"avoid_for": [
+"Moments that need to be noticed over music"
+],
+"duration": 0.038,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -29,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-mouse-firm": {
+"category": "interface",
+"description": "A firm, crisp mouse click with a clear release.",
+"use_for": [
+"Mouse clicks in software demos",
+"A cursor clicking a link or button",
+"Selecting text or an item"
+],
+"avoid_for": [
+"Rapid repeated clicks (use soft or medium)",
+"Touchscreen taps (use tap)"
+],
+"duration": 0.094,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-mouse-medium": {
+"category": "interface",
+"description": "A natural mouse click: the press and its release.",
+"use_for": [
+"Mouse clicks in software demos",
+"A cursor clicking a link or button",
+"Selecting text or an item"
+],
+"avoid_for": [
+"Very quiet, delicate moments (use soft)",
+"Touchscreen taps (use tap)"
+],
+"duration": 0.092,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-mouse-soft": {
+"category": "interface",
+"description": "A quiet mouse click, down and up.",
+"use_for": [
+"Mouse clicks in software demos",
+"A cursor clicking a link or button",
+"Selecting text or an item"
+],
+"avoid_for": [
+"Moments that need to be noticed over music",
+"Touchscreen taps (use tap)"
+],
+"duration": 0.099,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -29,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-rocker-firm": {
+"category": "interface",
+"description": "A firm rocker switch: a solid, chunky clunk, like a power switch.",
+"use_for": [
+"A power switch: on, off, start",
+"A physical switch on a device",
+"A firm, chunky change of state"
+],
+"avoid_for": [
+"Rapid repeated clicks (use soft or medium)"
+],
+"duration": 0.046,
+"sync": 0.021,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-rocker-medium": {
+"category": "interface",
+"description": "A rocker switch: it tips over and lands with a chunky clunk.",
+"use_for": [
+"A power switch: on, off, start",
+"A physical switch on a device",
+"A firm, chunky change of state"
+],
+"avoid_for": [
+"Very quiet, delicate moments (use soft)"
+],
+"duration": 0.045,
+"sync": 0.021,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-rocker-soft": {
+"category": "interface",
+"description": "A soft rocker switch: a tip and a gentle clunk.",
+"use_for": [
+"A power switch: on, off, start",
+"A physical switch on a device",
+"A firm, chunky change of state"
+],
+"avoid_for": [
+"Moments that need to be noticed over music"
+],
+"duration": 0.04,
+"sync": 0.021,
+"meets": "instant",
+"lufs": -29,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-snap-firm": {
+"category": "interface",
+"description": "A sharp, bright finger snap.",
+"use_for": [
+"Just like that: a change done in an instant",
+"A transition on a snap of the fingers",
+"An idea, a trick, a magic moment"
+],
+"avoid_for": [
+"Rapid repeated clicks (use soft or medium)"
+],
+"duration": 0.125,
+"sync": 0.015,
+"meets": "instant",
+"lufs": -23,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-snap-medium": {
+"category": "interface",
+"description": "A clean finger snap.",
+"use_for": [
+"Just like that: a change done in an instant",
+"A transition on a snap of the fingers",
+"An idea, a trick, a magic moment"
+],
+"avoid_for": [
+"Very quiet, delicate moments (use soft)"
+],
+"duration": 0.128,
+"sync": 0.015,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-snap-soft": {
+"category": "interface",
+"description": "A soft finger snap.",
+"use_for": [
+"Just like that: a change done in an instant",
+"A transition on a snap of the fingers",
+"An idea, a trick, a magic moment"
+],
+"avoid_for": [
+"Moments that need to be noticed over music"
+],
+"duration": 0.148,
+"sync": 0.015,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-tap-firm": {
+"category": "interface",
+"description": "A firm, definite tap with a crisp tick.",
+"use_for": [
+"Touchscreen taps in app demos",
+"A finger tapping a card or tile",
+"Selecting an item on a phone screen"
+],
+"avoid_for": [
+"Rapid repeated clicks (use soft or medium)",
+"Mouse clicks (use mouse)"
+],
+"duration": 0.024,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-tap-medium": {
+"category": "interface",
+"description": "A clear tap on a screen, with a faint glassy tick.",
+"use_for": [
+"Touchscreen taps in app demos",
+"A finger tapping a card or tile",
+"Selecting an item on a phone screen"
+],
+"avoid_for": [
+"Very quiet, delicate moments (use soft)",
+"Mouse clicks (use mouse)"
+],
+"duration": 0.022,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-tap-soft": {
+"category": "interface",
+"description": "A soft fingertip tap on glass.",
+"use_for": [
+"Touchscreen taps in app demos",
+"A finger tapping a card or tile",
+"Selecting an item on a phone screen"
+],
+"avoid_for": [
+"Moments that need to be noticed over music",
+"Mouse clicks (use mouse)"
+],
+"duration": 0.016,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -29,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-toggle-firm": {
+"category": "interface",
+"description": "A firm, definite switch: a crisp tick and snap.",
+"use_for": [
+"Switching a setting on or off",
+"Checkboxes and switches",
+"Changing a mode"
+],
+"avoid_for": [
+"Rapid repeated clicks (use soft or medium)"
+],
+"duration": 0.044,
+"sync": 0.031,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-toggle-medium": {
+"category": "interface",
+"description": "A neat toggle: tick, then a clear snap into place.",
+"use_for": [
+"Switching a setting on or off",
+"Checkboxes and switches",
+"Changing a mode"
+],
+"avoid_for": [
+"Very quiet, delicate moments (use soft)"
+],
+"duration": 0.042,
+"sync": 0.031,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-toggle-off-firm": {
+"category": "interface",
+"description": "A firm switch off: a crisp tick and a low, solid snap.",
+"use_for": [
+"Turning a setting or feature off",
+"A switch or checkbox going inactive",
+"Disabling, muting, stopping"
+],
+"avoid_for": [
+"Rapid repeated clicks (use soft or medium)"
+],
+"duration": 0.054,
+"sync": 0.035,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-toggle-off-medium": {
+"category": "interface",
+"description": "A switch flipping off: tick, then a lower, duller snap.",
+"use_for": [
+"Turning a setting or feature off",
+"A switch or checkbox going inactive",
+"Disabling, muting, stopping"
+],
+"avoid_for": [
+"Very quiet, delicate moments (use soft)"
+],
+"duration": 0.051,
+"sync": 0.035,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-toggle-off-soft": {
+"category": "interface",
+"description": "A soft switch flipping off: a tick falling into a dull snap.",
+"use_for": [
+"Turning a setting or feature off",
+"A switch or checkbox going inactive",
+"Disabling, muting, stopping"
+],
+"avoid_for": [
+"Moments that need to be noticed over music"
+],
+"duration": 0.052,
+"sync": 0.04,
+"meets": "instant",
+"lufs": -29,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-toggle-on-firm": {
+"category": "interface",
+"description": "A firm switch on: a crisp tick and a bright, definite snap.",
+"use_for": [
+"Turning a setting or feature on",
+"A switch or checkbox becoming active",
+"Enabling, unlocking, starting"
+],
+"avoid_for": [
+"Rapid repeated clicks (use soft or medium)"
+],
+"duration": 0.038,
+"sync": 0.025,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-toggle-on-medium": {
+"category": "interface",
+"description": "A switch flipping on: tick, then a bright snap above it.",
+"use_for": [
+"Turning a setting or feature on",
+"A switch or checkbox becoming active",
+"Enabling, unlocking, starting"
+],
+"avoid_for": [
+"Very quiet, delicate moments (use soft)"
+],
+"duration": 0.034,
+"sync": 0.025,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-toggle-on-soft": {
+"category": "interface",
+"description": "A soft switch flipping on: a light tick rising into a snap.",
+"use_for": [
+"Turning a setting or feature on",
+"A switch or checkbox becoming active",
+"Enabling, unlocking, starting"
+],
+"avoid_for": [
+"Moments that need to be noticed over music"
+],
+"duration": 0.038,
+"sync": 0.03,
+"meets": "instant",
+"lufs": -29,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"click-toggle-soft": {
+"category": "interface",
+"description": "A soft switch flip: a light tick, then a gentle snap.",
+"use_for": [
+"Switching a setting on or off",
+"Checkboxes and switches",
+"Changing a mode"
+],
+"avoid_for": [
+"Moments that need to be noticed over music"
+],
+"duration": 0.046,
+"sync": 0.037,
+"meets": "instant",
+"lufs": -29,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"keyboard-letter-firm": {
+"category": "keyboard",
+"description": "A firm, crisp keypress.",
+"use_for": [
+"One character appearing",
+"A keyboard shortcut being pressed",
+"Building your own typing to match on-screen text"
+],
+"avoid_for": [
+"Long runs of typing (use a typing run)",
+"Quiet, delicate scenes"
+],
+"duration": 0.081,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.92,
+1.08
+],
+"fits": null
+},
+"keyboard-letter-medium": {
+"category": "keyboard",
+"description": "A natural keypress: the key going down and coming back up.",
+"use_for": [
+"One character appearing",
+"A keyboard shortcut being pressed",
+"Building your own typing to match on-screen text"
+],
+"avoid_for": [
+"Long runs of typing (use a typing run)"
+],
+"duration": 0.083,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -27.5,
+"sob_voz": -1,
+"taxa": [
+0.92,
+1.08
+],
+"fits": null
+},
+"keyboard-letter-soft": {
+"category": "keyboard",
+"description": "A soft keypress and its quiet release.",
+"use_for": [
+"One character appearing",
+"A keyboard shortcut being pressed",
+"Building your own typing to match on-screen text"
+],
+"avoid_for": [
+"Long runs of typing (use a typing run)"
+],
+"duration": 0.089,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -30,
+"sob_voz": -1,
+"taxa": [
+0.92,
+1.08
+],
+"fits": null
+},
+"keyboard-return-firm": {
+"category": "keyboard",
+"description": "A firm, decisive Return: send, submit, done.",
+"use_for": [
+"Pressing Enter to send, submit or search",
+"The end of a typed line",
+"A decisive keyboard moment"
+],
+"avoid_for": [
+"Long runs of typing (use a typing run)",
+"Quiet, delicate scenes"
+],
+"duration": 0.09,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.92,
+1.08
+],
+"fits": null
+},
+"keyboard-return-medium": {
+"category": "keyboard",
+"description": "A Return key press: a fuller knock with a hint of rattle.",
+"use_for": [
+"Pressing Enter to send, submit or search",
+"The end of a typed line",
+"A decisive keyboard moment"
+],
+"avoid_for": [
+"Long runs of typing (use a typing run)"
+],
+"duration": 0.1,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -27.5,
+"sob_voz": -1,
+"taxa": [
+0.92,
+1.08
+],
+"fits": null
+},
+"keyboard-return-soft": {
+"category": "keyboard",
+"description": "A soft press of the Return key, a little fuller than a letter.",
+"use_for": [
+"Pressing Enter to send, submit or search",
+"The end of a typed line",
+"A decisive keyboard moment"
+],
+"avoid_for": [
+"Long runs of typing (use a typing run)"
+],
+"duration": 0.106,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -30,
+"sob_voz": -1,
+"taxa": [
+0.92,
+1.08
+],
+"fits": null
+},
+"keyboard-space-firm": {
+"category": "keyboard",
+"description": "A firm space bar: a deeper knock and a clear release.",
+"use_for": [
+"A word finishing in a typing animation",
+"The gap between typed words",
+"Single key moments with weight"
+],
+"avoid_for": [
+"Long runs of typing (use a typing run)",
+"Quiet, delicate scenes"
+],
+"duration": 0.116,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.92,
+1.08
+],
+"fits": null
+},
+"keyboard-space-medium": {
+"category": "keyboard",
+"description": "A space bar press with a hint of stabiliser rattle.",
+"use_for": [
+"A word finishing in a typing animation",
+"The gap between typed words",
+"Single key moments with weight"
+],
+"avoid_for": [
+"Long runs of typing (use a typing run)"
+],
+"duration": 0.103,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -27.5,
+"sob_voz": -1,
+"taxa": [
+0.92,
+1.08
+],
+"fits": null
+},
+"keyboard-space-soft": {
+"category": "keyboard",
+"description": "A soft space bar press, a little lower and wider than a key.",
+"use_for": [
+"A word finishing in a typing animation",
+"The gap between typed words",
+"Single key moments with weight"
+],
+"avoid_for": [
+"Long runs of typing (use a typing run)"
+],
+"duration": 0.116,
+"sync": 0.009,
+"meets": "instant",
+"lufs": -30,
+"sob_voz": -1,
+"taxa": [
+0.92,
+1.08
+],
+"fits": null
+},
+"keyboard-typing-quick-long": {
+"category": "keyboard",
+"description": "Quick typing for a full line of text.",
+"use_for": [
+"Text being typed into a field or document",
+"Typing that lasts about 3.1 seconds",
+"Fast, confident typing: search boxes, chat"
+],
+"avoid_for": [
+"Text that appears all at once (use a single key or nothing)",
+"Typing much longer than the run: loop a medium run instead of stretching it"
+],
+"duration": 3.152,
+"sync": 0,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+2.81,
+3.44
+]
+},
+"keyboard-typing-quick-medium": {
+"category": "keyboard",
+"description": "Quick, fluent typing, about a short phrase.",
+"use_for": [
+"Text being typed into a field or document",
+"Typing that lasts about 1.6 seconds",
+"Fast, confident typing: search boxes, chat"
+],
+"avoid_for": [
+"Text that appears all at once (use a single key or nothing)",
+"Typing much longer than the run: loop a medium run instead of stretching it"
+],
+"duration": 1.656,
+"sync": 0,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+1.44,
+1.76
+]
+},
+"keyboard-typing-quick-short": {
+"category": "keyboard",
+"description": "A quick burst of typing: a word or two.",
+"use_for": [
+"Text being typed into a field or document",
+"Typing that lasts about 0.75 seconds",
+"Fast, confident typing: search boxes, chat"
+],
+"avoid_for": [
+"Text that appears all at once (use a single key or nothing)",
+"Typing much longer than the run: loop a medium run instead of stretching it"
+],
+"duration": 0.73,
+"sync": 0,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+0.58,
+0.71
+]
+},
+"keyboard-typing-steady-long": {
+"category": "keyboard",
+"description": "Steady typing for a full line of text.",
+"use_for": [
+"Text being typed into a field or document",
+"Typing that lasts about 3.1 seconds",
+"Calm, deliberate typing: forms, documents"
+],
+"avoid_for": [
+"Text that appears all at once (use a single key or nothing)",
+"Typing much longer than the run: loop a medium run instead of stretching it"
+],
+"duration": 3.076,
+"sync": 0,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+2.73,
+3.34
+]
+},
+"keyboard-typing-steady-medium": {
+"category": "keyboard",
+"description": "Steady typing, about a short phrase.",
+"use_for": [
+"Text being typed into a field or document",
+"Typing that lasts about 1.6 seconds",
+"Calm, deliberate typing: forms, documents"
+],
+"avoid_for": [
+"Text that appears all at once (use a single key or nothing)",
+"Typing much longer than the run: loop a medium run instead of stretching it"
+],
+"duration": 1.532,
+"sync": 0,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+1.34,
+1.64
+]
+},
+"keyboard-typing-steady-short": {
+"category": "keyboard",
+"description": "A short burst of steady typing: a word or two.",
+"use_for": [
+"Text being typed into a field or document",
+"Typing that lasts about 0.75 seconds",
+"Calm, deliberate typing: forms, documents"
+],
+"avoid_for": [
+"Text that appears all at once (use a single key or nothing)",
+"Typing much longer than the run: loop a medium run instead of stretching it"
+],
+"duration": 0.788,
+"sync": 0,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+0.66,
+0.81
+]
+},
+"writing-chalk-draw": {
+"category": "writing-and-drawing",
+"description": "Chalk on a blackboard, drawing a few long strokes.",
+"use_for": [
+"Lines, arrows, shapes and diagrams being drawn",
+"Whiteboard animations",
+"Sketching an idea"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 1.008,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.8,
+1.13
+]
+},
+"writing-chalk-tick": {
+"category": "writing-and-drawing",
+"description": "Chalk on a blackboard, ticking a box.",
+"use_for": [
+"A checkbox being ticked",
+"A to-do list done",
+"Approving something"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 0.238,
+"sync": 0.165,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"writing-chalk-write": {
+"category": "writing-and-drawing",
+"description": "Chalk on a blackboard, writing a word or two.",
+"use_for": [
+"Handwritten words appearing",
+"Whiteboard and hand-drawn explainers",
+"Notes, signatures and labels being written"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 1.372,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+1.13,
+1.6
+]
+},
+"writing-eraser": {
+"category": "writing-and-drawing",
+"description": "A rubber eraser rubbing out pencil on paper.",
+"use_for": [
+"Mistakes being rubbed out",
+"Changing a plan or a sketch"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 0.764,
+"sync": 0,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.63,
+0.89
+]
+},
+"writing-highlighter": {
+"category": "writing-and-drawing",
+"description": "A highlighter swept across a line of text.",
+"use_for": [
+"Highlighting a key line or number",
+"Marking what matters"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 0.381,
+"sync": 0,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.3,
+0.42
+]
+},
+"writing-marker-draw": {
+"category": "writing-and-drawing",
+"description": "A marker on a whiteboard, drawing a few long strokes.",
+"use_for": [
+"Lines, arrows, shapes and diagrams being drawn",
+"Whiteboard animations",
+"Sketching an idea"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 1.063,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.84,
+1.19
+]
+},
+"writing-marker-tick": {
+"category": "writing-and-drawing",
+"description": "A marker on a whiteboard, ticking a box.",
+"use_for": [
+"A checkbox being ticked",
+"A to-do list done",
+"Approving something"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 0.243,
+"sync": 0.15,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"writing-marker-write": {
+"category": "writing-and-drawing",
+"description": "A marker on a whiteboard, writing a word or two.",
+"use_for": [
+"Handwritten words appearing",
+"Whiteboard and hand-drawn explainers",
+"Notes, signatures and labels being written"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 1.341,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+1.11,
+1.56
+]
+},
+"writing-pen-draw": {
+"category": "writing-and-drawing",
+"description": "A pen on paper, drawing a few long strokes.",
+"use_for": [
+"Lines, arrows, shapes and diagrams being drawn",
+"Whiteboard animations",
+"Sketching an idea"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 1.269,
+"sync": 0,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+1.04,
+1.46
+]
+},
+"writing-pen-tick": {
+"category": "writing-and-drawing",
+"description": "A pen on paper, ticking a box.",
+"use_for": [
+"A checkbox being ticked",
+"A to-do list done",
+"Approving something"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 0.242,
+"sync": 0.155,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"writing-pen-write": {
+"category": "writing-and-drawing",
+"description": "A pen on paper, writing a word or two.",
+"use_for": [
+"Handwritten words appearing",
+"Whiteboard and hand-drawn explainers",
+"Notes, signatures and labels being written"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 1.328,
+"sync": 0,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+1.1,
+1.55
+]
+},
+"writing-pencil-draw": {
+"category": "writing-and-drawing",
+"description": "A pencil on paper, drawing a few long strokes.",
+"use_for": [
+"Lines, arrows, shapes and diagrams being drawn",
+"Whiteboard animations",
+"Sketching an idea"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 1.448,
+"sync": 0,
+"meets": "action-start",
+"lufs": -26,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+1.21,
+1.7
+]
+},
+"writing-pencil-tick": {
+"category": "writing-and-drawing",
+"description": "A pencil on paper, ticking a box.",
+"use_for": [
+"A checkbox being ticked",
+"A to-do list done",
+"Approving something"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 0.242,
+"sync": 0.157,
+"meets": "instant",
+"lufs": -26,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"writing-pencil-write": {
+"category": "writing-and-drawing",
+"description": "A pencil on paper, writing a word or two.",
+"use_for": [
+"Handwritten words appearing",
+"Whiteboard and hand-drawn explainers",
+"Notes, signatures and labels being written"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 1.191,
+"sync": 0,
+"meets": "action-start",
+"lufs": -26,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.98,
+1.39
+]
+},
+"writing-scribble": {
+"category": "writing-and-drawing",
+"description": "A quick, busy pencil scribble.",
+"use_for": [
+"Scribbling out a mistake",
+"Busy brainstorming"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 0.997,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.82,
+1.16
+]
+},
+"writing-wipe": {
+"category": "writing-and-drawing",
+"description": "A whiteboard eraser wiping the board clean.",
+"use_for": [
+"Clearing a whiteboard between scenes",
+"A fresh start"
+],
+"avoid_for": [
+"Typed text (use keyboard)",
+"Loud moments: it's a quiet, close sound"
+],
+"duration": 0.736,
+"sync": 0.001,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.59,
+0.84
+]
+},
+"phone-keypad": {
+"category": "phone",
+"description": "Six keys dialled, each with its keypad tone.",
+"use_for": [
+"Dialling a number",
+"Calling support or sales",
+"Entering a code"
+],
+"avoid_for": [
+"On top of speech: its tones sit in the voice's range"
+],
+"duration": 1.116,
+"sync": 0,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -4,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"phone-ring-classic": {
+"category": "phone",
+"description": "A classic telephone ring: bells rattling, twice.",
+"use_for": [
+"A call in a classic or retro scene",
+"Phones ringing off the hook: demand",
+"Old ways of doing things"
+],
+"avoid_for": [
+"On top of speech: its tones sit in the voice's range"
+],
+"duration": 2.906,
+"sync": 0,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -4,
+"taxa": [
+0.92,
+1.08
+],
+"fits": null
+},
+"phone-ring-modern": {
+"category": "phone",
+"description": "A modern ringtone: a short kalimba figure, played twice.",
+"use_for": [
+"An incoming call on a smartphone",
+"Customers calling, sales and support",
+"Answering, connecting"
+],
+"avoid_for": [
+"On top of speech: its tones sit in the voice's range"
+],
+"duration": 2.079,
+"sync": 0,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -4,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"phone-vibrate-hand": {
+"category": "phone",
+"description": "A phone buzzing once in the hand.",
+"use_for": [
+"A quick alert on a phone in hand",
+"Haptic feedback in an app demo",
+"A reminder"
+],
+"avoid_for": [
+"Scenes with no phone in them: a buzz reads as a phone"
+],
+"duration": 0.344,
+"sync": 0,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -4,
+"taxa": [
+0.92,
+1.08
+],
+"fits": null
+},
+"phone-vibrate-table": {
+"category": "phone",
+"description": "A phone vibrating on a table, twice: a buzzing rattle.",
+"use_for": [
+"A message or call arriving on a phone",
+"Notifications piling up",
+"A phone on a desk in a scene"
+],
+"avoid_for": [
+"Scenes with no phone in them: a buzz reads as a phone"
+],
+"duration": 1.116,
+"sync": 0,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -4,
+"taxa": [
+0.92,
+1.08
+],
+"fits": null
+},
+"mechanical-latch-heavy": {
+"category": "mechanical",
+"description": "A door latch catching: a slide and a solid click home.",
+"use_for": [
+"A door, lid or panel closing",
+"Something clicking securely into place",
+"Locking a card or module in"
+],
+"avoid_for": [
+"Small, delicate UI (use light)"
+],
+"duration": 0.191,
+"sync": 0.078,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"mechanical-latch-light": {
+"category": "mechanical",
+"description": "A small latch clicking shut, like a cabinet door.",
+"use_for": [
+"A door, lid or panel closing",
+"Something clicking securely into place",
+"Locking a card or module in"
+],
+"avoid_for": [
+"Big, heavy objects (use heavy)"
+],
+"duration": 0.112,
+"sync": 0.052,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"mechanical-lock-heavy": {
+"category": "mechanical",
+"description": "A deadbolt locking: pins turning, then a heavy clunk.",
+"use_for": [
+"Security and privacy moments: data locked, account secured",
+"Unlocking a feature",
+"A padlock icon closing"
+],
+"avoid_for": [
+"Small, delicate UI (use light)"
+],
+"duration": 0.464,
+"sync": 0.331,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"mechanical-lock-light": {
+"category": "mechanical",
+"description": "A small lock turning: pin clicks and a light bolt.",
+"use_for": [
+"Security and privacy moments: data locked, account secured",
+"Unlocking a feature",
+"A padlock icon closing"
+],
+"avoid_for": [
+"Big, heavy objects (use heavy)"
+],
+"duration": 0.293,
+"sync": 0.21,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"mechanical-ratchet-heavy": {
+"category": "mechanical",
+"description": "A heavier ratchet, slower and deeper clicks.",
+"use_for": [
+"A dial or knob being turned",
+"Values stepping up or down",
+"Tightening or adjusting something"
+],
+"avoid_for": [
+"Small, delicate UI (use light)"
+],
+"duration": 0.532,
+"sync": 0,
+"meets": "action-start",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.12
+],
+"fits": [
+0.46,
+0.57
+]
+},
+"mechanical-ratchet-light": {
+"category": "mechanical",
+"description": "A small dial or ratchet turning, quick clicks.",
+"use_for": [
+"A dial or knob being turned",
+"Values stepping up or down",
+"Tightening or adjusting something"
+],
+"avoid_for": [
+"Big, heavy objects (use heavy)"
+],
+"duration": 0.398,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": [
+0.35,
+0.43
+]
+},
+"mechanical-shutter-heavy": {
+"category": "mechanical",
+"description": "A camera's mirror and shutter: a fuller, slower ka-chunk.",
+"use_for": [
+"A screenshot or photo being taken",
+"Capturing a moment, snapshot transitions",
+"Camera icons"
+],
+"avoid_for": [
+"Small, delicate UI (use light)"
+],
+"duration": 0.184,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"mechanical-shutter-light": {
+"category": "mechanical",
+"description": "A compact camera shutter: a quick ka-chik.",
+"use_for": [
+"A screenshot or photo being taken",
+"Capturing a moment, snapshot transitions",
+"Camera icons"
+],
+"avoid_for": [
+"Big, heavy objects (use heavy)"
+],
+"duration": 0.11,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"mechanical-slider-heavy": {
+"category": "mechanical",
+"description": "A wooden drawer sliding shut.",
+"use_for": [
+"A drawer or panel sliding shut",
+"A slider control moving to its end",
+"Sliding a tray or card into place"
+],
+"avoid_for": [
+"Small, delicate UI (use light)"
+],
+"duration": 0.734,
+"sync": 0.615,
+"meets": "arrival",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.12
+],
+"fits": [
+0.55,
+0.68
+]
+},
+"mechanical-slider-light": {
+"category": "mechanical",
+"description": "A small slider gliding to its stop.",
+"use_for": [
+"A drawer or panel sliding shut",
+"A slider control moving to its end",
+"Sliding a tray or card into place"
+],
+"avoid_for": [
+"Big, heavy objects (use heavy)"
+],
+"duration": 0.439,
+"sync": 0.424,
+"meets": "arrival",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": [
+0.38,
+0.47
+]
+},
+"mechanical-switch-heavy": {
+"category": "mechanical",
+"description": "A heavy switch thrown: a deep, solid clack.",
+"use_for": [
+"A setting switched on",
+"Lights or power coming on",
+"A physical-feeling toggle"
+],
+"avoid_for": [
+"Small, delicate UI (use light)"
+],
+"duration": 0.099,
+"sync": 0.021,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"mechanical-switch-light": {
+"category": "mechanical",
+"description": "A light switch flicked: a crisp snap.",
+"use_for": [
+"A setting switched on",
+"Lights or power coming on",
+"A physical-feeling toggle"
+],
+"avoid_for": [
+"Big, heavy objects (use heavy)"
+],
+"duration": 0.032,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"foley-card-slide": {
+"category": "foley",
+"description": "A card slid across a table: a smooth little zip.",
+"use_for": [
+"Cards dealt or placed",
+"Business or credit cards",
+"Tickets and labels",
+"Something sliding into or across the frame"
+],
+"avoid_for": [
+"Single taps (use touch)"
+],
+"duration": 0.362,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": [
+0.3,
+0.38
+]
+},
+"foley-card-touch": {
+"category": "foley",
+"description": "A stiff card set down: a short, crisp tack.",
+"use_for": [
+"Cards dealt or placed",
+"Business or credit cards",
+"Tickets and labels",
+"Something being touched, tapped or set down"
+],
+"avoid_for": [
+"Long movements (use slide)"
+],
+"duration": 0.05,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"foley-fabric-slide": {
+"category": "foley",
+"description": "A cloth swish, soft and airy.",
+"use_for": [
+"Clothing, bags and soft products",
+"Gentle, human touches",
+"Covers lifting",
+"Something sliding into or across the frame"
+],
+"avoid_for": [
+"Single taps (use touch)"
+],
+"duration": 0.44,
+"sync": 0.006,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": [
+0.35,
+0.44
+]
+},
+"foley-fabric-touch": {
+"category": "foley",
+"description": "A soft pat and rustle of fabric.",
+"use_for": [
+"Clothing, bags and soft products",
+"Gentle, human touches",
+"Covers lifting",
+"Something being touched, tapped or set down"
+],
+"avoid_for": [
+"Long movements (use slide)"
+],
+"duration": 0.265,
+"sync": 0.022,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"foley-glass-slide": {
+"category": "foley",
+"description": "Glass gliding on a surface, faintly singing.",
+"use_for": [
+"Glasses and bottles",
+"Glass screens and panels",
+"A toast or a clink of success",
+"Something sliding into or across the frame"
+],
+"avoid_for": [
+"Single taps (use touch)"
+],
+"duration": 0.645,
+"sync": 0.002,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": [
+0.47,
+0.58
+]
+},
+"foley-glass-touch": {
+"category": "foley",
+"description": "A glass clink that rings out.",
+"use_for": [
+"Glasses and bottles",
+"Glass screens and panels",
+"A toast or a clink of success",
+"Something being touched, tapped or set down"
+],
+"avoid_for": [
+"Long movements (use slide)",
+"Rapid repeats: it rings"
+],
+"duration": 0.47,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"foley-paper-slide": {
+"category": "foley",
+"description": "Paper sliding across a desk: a soft, dry hiss.",
+"use_for": [
+"Documents, letters and invoices appearing",
+"Pages turning or notes being handled",
+"Paperwork and forms",
+"Something sliding into or across the frame"
+],
+"avoid_for": [
+"Single taps (use touch)"
+],
+"duration": 0.492,
+"sync": 0.006,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": [
+0.4,
+0.5
+]
+},
+"foley-paper-touch": {
+"category": "foley",
+"description": "A sheet of paper handled: a quick crinkle and rustle.",
+"use_for": [
+"Documents, letters and invoices appearing",
+"Pages turning or notes being handled",
+"Paperwork and forms",
+"Something being touched, tapped or set down"
+],
+"avoid_for": [
+"Long movements (use slide)"
+],
+"duration": 0.31,
+"sync": 0.022,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"foley-plastic-slide": {
+"category": "foley",
+"description": "Plastic sliding: a bright, light scrape.",
+"use_for": [
+"Plastic products and packaging",
+"Devices and cases",
+"Containers opening or being set down",
+"Something sliding into or across the frame"
+],
+"avoid_for": [
+"Single taps (use touch)"
+],
+"duration": 0.407,
+"sync": 0.006,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": [
+0.32,
+0.39
+]
+},
+"foley-plastic-touch": {
+"category": "foley",
+"description": "A hollow tap on plastic.",
+"use_for": [
+"Plastic products and packaging",
+"Devices and cases",
+"Containers opening or being set down",
+"Something being touched, tapped or set down"
+],
+"avoid_for": [
+"Long movements (use slide)"
+],
+"duration": 0.079,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"foley-wood-slide": {
+"category": "foley",
+"description": "Wood sliding on wood: a grainy rub.",
+"use_for": [
+"Wooden objects and furniture",
+"Knocking on a surface",
+"Natural, crafted products",
+"Something sliding into or across the frame"
+],
+"avoid_for": [
+"Single taps (use touch)"
+],
+"duration": 0.585,
+"sync": 0.01,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": [
+0.47,
+0.59
+]
+},
+"foley-wood-touch": {
+"category": "foley",
+"description": "A knuckle knock on wood.",
+"use_for": [
+"Wooden objects and furniture",
+"Knocking on a surface",
+"Natural, crafted products",
+"Something being touched, tapped or set down"
+],
+"avoid_for": [
+"Long movements (use slide)"
+],
+"duration": 0.128,
+"sync": 0.012,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"props-book-close": {
+"category": "everyday-props",
+"description": "A book closing: a puff of air and a thud of its cover.",
+"use_for": [
+"Closing a chapter or a case",
+"Finished: done reading or learning",
+"Education and books"
+],
+"avoid_for": [
+"Abstract ideas better shown with a UI or motion sound"
+],
+"duration": 0.204,
+"sync": 0.052,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.15
+],
+"fits": null
+},
+"props-box-open": {
+"category": "everyday-props",
+"description": "A cardboard box opening: two flaps scraping and thumping open.",
+"use_for": [
+"Unboxing a product",
+"A delivery arriving",
+"Opening something new"
+],
+"avoid_for": [
+"Abstract ideas better shown with a UI or motion sound"
+],
+"duration": 0.688,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.15
+],
+"fits": [
+0.55,
+0.75
+]
+},
+"props-doorbell": {
+"category": "everyday-props",
+"description": "A doorbell: two chime bars, ding and dong.",
+"use_for": [
+"Someone at the door: a visitor, a delivery",
+"Opportunity knocking",
+"Home and deliveries"
+],
+"avoid_for": [
+"Abstract ideas better shown with a UI or motion sound"
+],
+"duration": 1.712,
+"sync": 0,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"props-drip": {
+"category": "everyday-props",
+"description": "Water dripping into a basin: plink, plink.",
+"use_for": [
+"A leak, a drip, waste",
+"Water, plumbing and saving water",
+"Time passing slowly"
+],
+"avoid_for": [
+"Abstract ideas better shown with a UI or motion sound"
+],
+"duration": 1.417,
+"sync": 0,
+"meets": "instant",
+"lufs": -26,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.15
+],
+"fits": null
+},
+"props-page-turn": {
+"category": "everyday-props",
+"description": "A page turning: lifted at the corner, swung over and falling flat.",
+"use_for": [
+"Turning to the next page or chapter",
+"Reports, documents and guides",
+"Moving on to the next step"
+],
+"avoid_for": [
+"Abstract ideas better shown with a UI or motion sound"
+],
+"duration": 0.54,
+"sync": 0,
+"meets": "action-start",
+"lufs": -26,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.15
+],
+"fits": [
+0.42,
+0.57
+]
+},
+"props-scissors": {
+"category": "everyday-props",
+"description": "Scissors sliding and snipping through paper.",
+"use_for": [
+"Cutting costs, prices or red tape",
+"Cutting something out or to size",
+"Crafts and making"
+],
+"avoid_for": [
+"Abstract ideas better shown with a UI or motion sound"
+],
+"duration": 0.19,
+"sync": 0.158,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.15
+],
+"fits": null
+},
+"props-shop-bell": {
+"category": "everyday-props",
+"description": "A shop door bell: a small brass bell jingling on its spring.",
+"use_for": [
+"A customer walking into a shop",
+"Retail, small businesses and cafés",
+"A new arrival"
+],
+"avoid_for": [
+"Abstract ideas better shown with a UI or motion sound"
+],
+"duration": 1.415,
+"sync": 0,
+"meets": "instant",
+"lufs": -23,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"props-splash": {
+"category": "everyday-props",
+"description": "Something dropping into water: a plop, a splash and drops falling back.",
+"use_for": [
+"Something dropping into water",
+"Diving in, taking the plunge",
+"Drinks, water and cleaning"
+],
+"avoid_for": [
+"Abstract ideas better shown with a UI or motion sound"
+],
+"duration": 0.673,
+"sync": 0.013,
+"meets": "instant",
+"lufs": -23,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.15
+],
+"fits": null
+},
+"props-tape": {
+"category": "everyday-props",
+"description": "Sticky tape peeled off its roll in a quick, rising rip.",
+"use_for": [
+"Packing and sealing a parcel",
+"Fixing or sticking something together",
+"Shipping and e-commerce"
+],
+"avoid_for": [
+"Abstract ideas better shown with a UI or motion sound"
+],
+"duration": 0.608,
+"sync": 0,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.15
+],
+"fits": [
+0.51,
+0.69
+]
+},
+"props-zip": {
+"category": "everyday-props",
+"description": "A zip pulled: its teeth clicking by, faster and faster.",
+"use_for": [
+"Packing a bag, zipping up",
+"Closing or securing something",
+"Travel and clothing"
+],
+"avoid_for": [
+"Abstract ideas better shown with a UI or motion sound"
+],
+"duration": 0.611,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+0.85,
+1.15
+],
+"fits": [
+0.53,
+0.71
+]
+},
+"notification-alert-clear": {
+"category": "notifications",
+"description": "A bright double ding: an alert.",
+"use_for": [
+"A new alert or warning",
+"A badge or banner calling attention",
+"Reminders"
+],
+"avoid_for": [
+"Calm, reassuring moments",
+"Quiet, delicate scenes (use soft)"
+],
+"duration": 0.657,
+"sync": 0,
+"meets": "instant",
+"lufs": -21,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-alert-soft": {
+"category": "notifications",
+"description": "A warm double note: something needs a look.",
+"use_for": [
+"A new alert or warning",
+"A badge or banner calling attention",
+"Reminders"
+],
+"avoid_for": [
+"Calm, reassuring moments",
+"Moments that must cut through loud music (use clear)"
+],
+"duration": 0.458,
+"sync": 0,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-attention-clear": {
+"category": "notifications",
+"description": "A single ringing chime.",
+"use_for": [
+"Asking the viewer to look",
+"A gentle prompt or tip",
+"Knocking: someone's here, something new"
+],
+"avoid_for": [
+"Under busy music: it's gentle",
+"Quiet, delicate scenes (use soft)"
+],
+"duration": 0.548,
+"sync": 0,
+"meets": "instant",
+"lufs": -21,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-attention-soft": {
+"category": "notifications",
+"description": "A knock-knock on wood.",
+"use_for": [
+"Asking the viewer to look",
+"A gentle prompt or tip",
+"Knocking: someone's here, something new"
+],
+"avoid_for": [
+"Under busy music: it's gentle",
+"Moments that must cut through loud music (use clear)"
+],
+"duration": 0.328,
+"sync": 0,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-error-clear": {
+"category": "notifications",
+"description": "A clear, falling two-note chime: an error, without alarm.",
+"use_for": [
+"A failed action or a wrong input",
+"A cross or warning icon",
+"Something that needs fixing"
+],
+"avoid_for": [
+"Positive moments",
+"Quiet, delicate scenes (use soft)"
+],
+"duration": 0.905,
+"sync": 0,
+"meets": "instant",
+"lufs": -21,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-error-soft": {
+"category": "notifications",
+"description": "A soft, falling two-note marimba: something's not right, gently.",
+"use_for": [
+"A failed action or a wrong input",
+"A cross or warning icon",
+"Something that needs fixing"
+],
+"avoid_for": [
+"Positive moments",
+"Moments that must cut through loud music (use clear)"
+],
+"duration": 0.567,
+"sync": 0,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-failure-deflate": {
+"category": "notifications",
+"description": "Air whistling down, like a balloon letting go: a playful fail.",
+"use_for": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"avoid_for": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+],
+"duration": 0.541,
+"sync": 0.002,
+"meets": "instant",
+"lufs": -23.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-failure-fall": {
+"category": "notifications",
+"description": "Two bells falling a minor third: not quite.",
+"use_for": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"avoid_for": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+],
+"duration": 1.318,
+"sync": 0,
+"meets": "instant",
+"lufs": -23.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-failure-knock": {
+"category": "notifications",
+"description": "Two wooden knocks, the second lower: nope.",
+"use_for": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"avoid_for": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+],
+"duration": 0.318,
+"sync": 0,
+"meets": "instant",
+"lufs": -23.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-failure-low": {
+"category": "notifications",
+"description": "A single low, soft note: a quiet no.",
+"use_for": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"avoid_for": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+],
+"duration": 0.703,
+"sync": 0,
+"meets": "instant",
+"lufs": -23.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-failure-minor": {
+"category": "notifications",
+"description": "A soft marimba chord falling in a minor key: a gentle letdown.",
+"use_for": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"avoid_for": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+],
+"duration": 0.748,
+"sync": 0,
+"meets": "instant",
+"lufs": -23.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-failure-pluck": {
+"category": "notifications",
+"description": "A muted pluck falling a fourth: a dud.",
+"use_for": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"avoid_for": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+],
+"duration": 0.319,
+"sync": 0,
+"meets": "instant",
+"lufs": -23.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-failure-thud": {
+"category": "notifications",
+"description": "A dull, low bonk: that didn't work.",
+"use_for": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"avoid_for": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+],
+"duration": 0.982,
+"sync": 0,
+"meets": "instant",
+"lufs": -23.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-failure-wobble": {
+"category": "notifications",
+"description": "A kalimba note bending down as it rings: womp.",
+"use_for": [
+"A wrong answer, a mistake or a failed attempt",
+"A cross, a warning or something that didn't work",
+"Before and after: the 'before' moment"
+],
+"avoid_for": [
+"Positive moments",
+"Serious errors that need urgency (use an alert)"
+],
+"duration": 0.535,
+"sync": 0,
+"meets": "instant",
+"lufs": -23.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-message-in-clear": {
+"category": "notifications",
+"description": "A bubble and a bright ping: a message arrives.",
+"use_for": [
+"A message or email arriving",
+"A chat bubble appearing",
+"A new notification on a phone"
+],
+"avoid_for": [
+"Sending (use message out)",
+"Quiet, delicate scenes (use soft)"
+],
+"duration": 0.607,
+"sync": 0.041,
+"meets": "instant",
+"lufs": -21,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-message-in-soft": {
+"category": "notifications",
+"description": "A little bubble and a warm note: a new message.",
+"use_for": [
+"A message or email arriving",
+"A chat bubble appearing",
+"A new notification on a phone"
+],
+"avoid_for": [
+"Sending (use message out)",
+"Moments that must cut through loud music (use clear)"
+],
+"duration": 0.423,
+"sync": 0.046,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-message-out-clear": {
+"category": "notifications",
+"description": "A quick airy send with a bright little ping.",
+"use_for": [
+"A message or email being sent",
+"Sharing or posting",
+"Something flying off to someone"
+],
+"avoid_for": [
+"Receiving (use message in)",
+"Quiet, delicate scenes (use soft)"
+],
+"duration": 0.568,
+"sync": 0.052,
+"meets": "instant",
+"lufs": -21,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-message-out-soft": {
+"category": "notifications",
+"description": "A soft puff of air with a small note: sent.",
+"use_for": [
+"A message or email being sent",
+"Sharing or posting",
+"Something flying off to someone"
+],
+"avoid_for": [
+"Receiving (use message in)",
+"Moments that must cut through loud music (use clear)"
+],
+"duration": 0.283,
+"sync": 0.061,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-success-bubble": {
+"category": "notifications",
+"description": "A bubble and two bright notes: a playful success.",
+"use_for": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"avoid_for": [
+"Errors and warnings"
+],
+"duration": 0.636,
+"sync": 0.045,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-success-chime": {
+"category": "notifications",
+"description": "Two bells rising a fifth: a clear, bright success.",
+"use_for": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"avoid_for": [
+"Errors and warnings"
+],
+"duration": 0.963,
+"sync": 0,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-success-clear": {
+"category": "notifications",
+"description": "A bright, rising three-note chime: success.",
+"use_for": [
+"A task completed or a form submitted",
+"A tick or checkmark appearing",
+"Goals reached, positive results"
+],
+"avoid_for": [
+"Errors or warnings",
+"Quiet, delicate scenes (use soft)"
+],
+"duration": 0.606,
+"sync": 0,
+"meets": "instant",
+"lufs": -21,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-success-ding-ding": {
+"category": "notifications",
+"description": "Two quick bell dings: correct!",
+"use_for": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"avoid_for": [
+"Errors and warnings"
+],
+"duration": 0.987,
+"sync": 0,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-success-fanfare": {
+"category": "notifications",
+"description": "A little marimba ta-da: two quick chords, resolving.",
+"use_for": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"avoid_for": [
+"Errors and warnings"
+],
+"duration": 0.524,
+"sync": 0,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-success-flourish": {
+"category": "notifications",
+"description": "A fast marimba run up to a high, ringing note: achieved.",
+"use_for": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"avoid_for": [
+"Errors and warnings"
+],
+"duration": 0.535,
+"sync": 0,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-success-pluck": {
+"category": "notifications",
+"description": "A plucked string rising a fourth: a warm, simple yes.",
+"use_for": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"avoid_for": [
+"Errors and warnings"
+],
+"duration": 1.161,
+"sync": 0,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-success-soft": {
+"category": "notifications",
+"description": "A warm, rising three-note marimba arpeggio: done.",
+"use_for": [
+"A task completed or a form submitted",
+"A tick or checkmark appearing",
+"Goals reached, positive results"
+],
+"avoid_for": [
+"Errors or warnings",
+"Moments that must cut through loud music (use clear)"
+],
+"duration": 0.53,
+"sync": 0,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-success-sparkle": {
+"category": "notifications",
+"description": "A quick kalimba arpeggio up an octave, with a few glints: delight.",
+"use_for": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"avoid_for": [
+"Errors and warnings"
+],
+"duration": 0.632,
+"sync": 0,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"notification-success-warm": {
+"category": "notifications",
+"description": "A soft, rolled marimba chord: quietly done.",
+"use_for": [
+"A task done, a goal reached, a right answer",
+"A tick, a badge or a reward appearing",
+"Positive results and progress"
+],
+"avoid_for": [
+"Errors and warnings"
+],
+"duration": 0.68,
+"sync": 0,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"tone-ding-high": {
+"category": "tones",
+"description": "A small bell's clear ding (E, high).",
+"use_for": [
+"Highlighting a key point, a feature or a benefit",
+"A tick, an answer or a result appearing",
+"An idea: the lightbulb moment"
+],
+"avoid_for": [
+"Errors or warnings"
+],
+"duration": 0.812,
+"sync": 0,
+"meets": "instant",
+"lufs": -23,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"tone-ding-low": {
+"category": "tones",
+"description": "A small bell's clear ding (G, low).",
+"use_for": [
+"Highlighting a key point, a feature or a benefit",
+"A tick, an answer or a result appearing",
+"An idea: the lightbulb moment"
+],
+"avoid_for": [
+"Errors or warnings"
+],
+"duration": 1.14,
+"sync": 0,
+"meets": "instant",
+"lufs": -23,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"tone-ding-mid": {
+"category": "tones",
+"description": "A small bell's clear ding (C, middle).",
+"use_for": [
+"Highlighting a key point, a feature or a benefit",
+"A tick, an answer or a result appearing",
+"An idea: the lightbulb moment"
+],
+"avoid_for": [
+"Errors or warnings"
+],
+"duration": 1.064,
+"sync": 0,
+"meets": "instant",
+"lufs": -23,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"tone-step-1": {
+"category": "tones",
+"description": "Step 1 of 5: a soft marimba note (C), each one higher.",
+"use_for": [
+"Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+"Bullet points and checklists building up",
+"Icons or cards appearing in a row"
+],
+"avoid_for": [
+"Items appearing all at once (use a single pop)",
+"Lists longer than five: there are five steps"
+],
+"duration": 0.513,
+"sync": 0,
+"meets": "instant",
+"lufs": -26,
+"sob_voz": -2,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"tone-step-2": {
+"category": "tones",
+"description": "Step 2 of 5: a soft marimba note (E), each one higher.",
+"use_for": [
+"Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+"Bullet points and checklists building up",
+"Icons or cards appearing in a row"
+],
+"avoid_for": [
+"Items appearing all at once (use a single pop)",
+"Lists longer than five: there are five steps"
+],
+"duration": 0.445,
+"sync": 0,
+"meets": "instant",
+"lufs": -26,
+"sob_voz": -2,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"tone-step-3": {
+"category": "tones",
+"description": "Step 3 of 5: a soft marimba note (G), each one higher.",
+"use_for": [
+"Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+"Bullet points and checklists building up",
+"Icons or cards appearing in a row"
+],
+"avoid_for": [
+"Items appearing all at once (use a single pop)",
+"Lists longer than five: there are five steps"
+],
+"duration": 0.403,
+"sync": 0,
+"meets": "instant",
+"lufs": -26,
+"sob_voz": -2,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"tone-step-4": {
+"category": "tones",
+"description": "Step 4 of 5: a soft marimba note (A), each one higher.",
+"use_for": [
+"Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+"Bullet points and checklists building up",
+"Icons or cards appearing in a row"
+],
+"avoid_for": [
+"Items appearing all at once (use a single pop)",
+"Lists longer than five: there are five steps"
+],
+"duration": 0.372,
+"sync": 0,
+"meets": "instant",
+"lufs": -26,
+"sob_voz": -2,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"tone-step-5": {
+"category": "tones",
+"description": "Step 5 of 5: a soft marimba note (C), each one higher.",
+"use_for": [
+"Words, lines or list items appearing one by one: step 1 for the first, 2 for the second…",
+"Bullet points and checklists building up",
+"Icons or cards appearing in a row"
+],
+"avoid_for": [
+"Items appearing all at once (use a single pop)",
+"Lists longer than five: there are five steps"
+],
+"duration": 0.347,
+"sync": 0,
+"meets": "instant",
+"lufs": -26,
+"sob_voz": -2,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"shimmer-long-bright": {
+"category": "shimmers",
+"description": "A long shimmer: a bright cloud of glassy glints.",
+"use_for": [
+"Positive reveals: a result, a product, a logo",
+"Elements lighting up or being highlighted",
+"A slow, lingering reveal"
+],
+"avoid_for": [
+"Negative or serious moments",
+"Fast edits"
+],
+"duration": 2.072,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -23.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"shimmer-long-soft": {
+"category": "shimmers",
+"description": "A long shimmer: a few soft, glassy glints that ring out gently.",
+"use_for": [
+"Gentle highlights: a feature, a benefit, a tick",
+"Elements lighting up or being highlighted",
+"A slow, lingering reveal"
+],
+"avoid_for": [
+"Negative or serious moments",
+"Fast edits"
+],
+"duration": 1.923,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"shimmer-long-sparkle": {
+"category": "shimmers",
+"description": "A long shimmer: a dense, tinkling sparkle, high and light.",
+"use_for": [
+"Magic moments: something new, delightful or premium",
+"Elements lighting up or being highlighted",
+"A slow, lingering reveal"
+],
+"avoid_for": [
+"Negative or serious moments",
+"Fast edits"
+],
+"duration": 1.854,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"shimmer-medium-bright": {
+"category": "shimmers",
+"description": "A shimmer: a bright cloud of glassy glints.",
+"use_for": [
+"Positive reveals: a result, a product, a logo",
+"Elements lighting up or being highlighted",
+"A quick highlight"
+],
+"avoid_for": [
+"Negative or serious moments"
+],
+"duration": 1.109,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -23.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"shimmer-medium-soft": {
+"category": "shimmers",
+"description": "A shimmer: a few soft, glassy glints that ring out gently.",
+"use_for": [
+"Gentle highlights: a feature, a benefit, a tick",
+"Elements lighting up or being highlighted",
+"A quick highlight"
+],
+"avoid_for": [
+"Negative or serious moments"
+],
+"duration": 1.13,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"shimmer-medium-sparkle": {
+"category": "shimmers",
+"description": "A shimmer: a dense, tinkling sparkle, high and light.",
+"use_for": [
+"Magic moments: something new, delightful or premium",
+"Elements lighting up or being highlighted",
+"A quick highlight"
+],
+"avoid_for": [
+"Negative or serious moments"
+],
+"duration": 1.105,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"shimmer-short-bright": {
+"category": "shimmers",
+"description": "A short shimmer: a bright cloud of glassy glints.",
+"use_for": [
+"Positive reveals: a result, a product, a logo",
+"Elements lighting up or being highlighted",
+"A quick highlight"
+],
+"avoid_for": [
+"Negative or serious moments"
+],
+"duration": 0.511,
+"sync": 0.013,
+"meets": "instant",
+"lufs": -23.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"shimmer-short-soft": {
+"category": "shimmers",
+"description": "A short shimmer: a few soft, glassy glints that ring out gently.",
+"use_for": [
+"Gentle highlights: a feature, a benefit, a tick",
+"Elements lighting up or being highlighted",
+"A quick highlight"
+],
+"avoid_for": [
+"Negative or serious moments"
+],
+"duration": 0.478,
+"sync": 0.012,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"shimmer-short-sparkle": {
+"category": "shimmers",
+"description": "A short shimmer: a dense, tinkling sparkle, high and light.",
+"use_for": [
+"Magic moments: something new, delightful or premium",
+"Elements lighting up or being highlighted",
+"A quick highlight"
+],
+"avoid_for": [
+"Negative or serious moments"
+],
+"duration": 0.53,
+"sync": 0.012,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"sting-airy-long": {
+"category": "logo-stings",
+"description": "An airy sting: air swelling slowly into a soft bell and glass tones that hang in a big room.",
+"use_for": [
+"Calm, caring brands: health, wellbeing, finance",
+"Soft, elegant end cards",
+"Reflective or hopeful endings",
+"A logo that builds in over about a second"
+],
+"avoid_for": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+],
+"duration": 4.649,
+"sync": 0.861,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -6,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"sting-airy-short": {
+"category": "logo-stings",
+"description": "An airy sting: a breath into a soft bell over hanging glass tones.",
+"use_for": [
+"Calm, caring brands: health, wellbeing, finance",
+"Soft, elegant end cards",
+"Reflective or hopeful endings",
+"A logo that appears at once"
+],
+"avoid_for": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+],
+"duration": 3.14,
+"sync": 0.148,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -6,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"sting-bold-long": {
+"category": "logo-stings",
+"description": "A bold sting: air building into a deep drum hit and a struck chord in a big hall.",
+"use_for": [
+"Energetic, confident brands",
+"Big openings and launch films",
+"A title card that should land hard",
+"A logo that builds in over about a second"
+],
+"avoid_for": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice",
+"Calm, softly spoken films"
+],
+"duration": 2.627,
+"sync": 1.041,
+"meets": "instant",
+"lufs": -20.5,
+"sob_voz": -6,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"sting-bold-short": {
+"category": "logo-stings",
+"description": "A bold sting: a quick pull of air into a deep drum, a knock and a struck chord.",
+"use_for": [
+"Energetic, confident brands",
+"Big openings and launch films",
+"A title card that should land hard",
+"A logo that appears at once"
+],
+"avoid_for": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice",
+"Calm, softly spoken films"
+],
+"duration": 1.708,
+"sync": 0.304,
+"meets": "instant",
+"lufs": -20.5,
+"sob_voz": -6,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"sting-bright-long": {
+"category": "logo-stings",
+"description": "A bright sting: glints climbing into a bell chord and a long, glittering shimmer.",
+"use_for": [
+"Premium or tech brands",
+"A logo or product reveal that should sparkle",
+"Launches and announcements",
+"A logo that builds in over about a second"
+],
+"avoid_for": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+],
+"duration": 3.206,
+"sync": 0.919,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -6,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"sting-bright-short": {
+"category": "logo-stings",
+"description": "A bright sting: glass glints into a bell chord, with a shimmer trailing off.",
+"use_for": [
+"Premium or tech brands",
+"A logo or product reveal that should sparkle",
+"Launches and announcements",
+"A logo that appears at once"
+],
+"avoid_for": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+],
+"duration": 1.53,
+"sync": 0.139,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -6,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"sting-minimal-long": {
+"category": "logo-stings",
+"description": "A minimal sting: a breath of air into a single bell over a soft low note.",
+"use_for": [
+"Understated, elegant brands",
+"A quiet end card",
+"Calm films where a big sting would jar",
+"A logo that builds in over about a second"
+],
+"avoid_for": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+],
+"duration": 2.222,
+"sync": 0.797,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -6,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"sting-minimal-short": {
+"category": "logo-stings",
+"description": "A minimal sting: two kalimba notes, rising.",
+"use_for": [
+"Understated, elegant brands",
+"A quiet end card",
+"Calm films where a big sting would jar",
+"A logo that appears at once"
+],
+"avoid_for": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+],
+"duration": 1.263,
+"sync": 0.1,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -6,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"sting-playful-long": {
+"category": "logo-stings",
+"description": "A playful sting: plucked strings bouncing in like a ball, landing on a bright chord with a pop.",
+"use_for": [
+"Fun, consumer and family brands",
+"Apps, games and playful products",
+"Light-hearted endings",
+"A logo that builds in over about a second"
+],
+"avoid_for": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+],
+"duration": 2.028,
+"sync": 0.871,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -6,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"sting-playful-short": {
+"category": "logo-stings",
+"description": "A playful sting: two plucks bounce into a bright pluck chord with a wood block and a bubble.",
+"use_for": [
+"Fun, consumer and family brands",
+"Apps, games and playful products",
+"Light-hearted endings",
+"A logo that appears at once"
+],
+"avoid_for": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+],
+"duration": 1.237,
+"sync": 0.131,
+"meets": "instant",
+"lufs": -22.5,
+"sob_voz": -6,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"sting-tech-long": {
+"category": "logo-stings",
+"description": "A tech sting: a scan sweeping up through data pips into a clean digital chord and a sparkle.",
+"use_for": [
+"Software, SaaS and tech brands",
+"Product and feature launches",
+"Data, AI and digital services",
+"A logo that builds in over about a second"
+],
+"avoid_for": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+],
+"duration": 4.357,
+"sync": 0.926,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -6,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"sting-tech-short": {
+"category": "logo-stings",
+"description": "A tech sting: a few data pips and a flick of glitch into a clean digital chord.",
+"use_for": [
+"Software, SaaS and tech brands",
+"Product and feature launches",
+"Data, AI and digital services",
+"A logo that appears at once"
+],
+"avoid_for": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+],
+"duration": 3.143,
+"sync": 0.155,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -6,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"sting-warm-long": {
+"category": "logo-stings",
+"description": "A warm marimba sting: a gentle run up into a rich chord that rings and settles.",
+"use_for": [
+"Friendly, human brands",
+"A logo at the end of an explainer",
+"Warm, reassuring endings",
+"A logo that builds in over about a second"
+],
+"avoid_for": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+],
+"duration": 2.476,
+"sync": 0.782,
+"meets": "instant",
+"lufs": -23,
+"sob_voz": -6,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"sting-warm-short": {
+"category": "logo-stings",
+"description": "A warm marimba sting: a quick roll up into a rich, rounded chord.",
+"use_for": [
+"Friendly, human brands",
+"A logo at the end of an explainer",
+"Warm, reassuring endings",
+"A logo that appears at once"
+],
+"avoid_for": [
+"Mid-film transitions: a sting says 'ending' or 'brand moment'",
+"On top of speech: time its hit to a pause in the voice"
+],
+"duration": 1.672,
+"sync": 0.107,
+"meets": "instant",
+"lufs": -23,
+"sob_voz": -6,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"celebration-applause-big": {
+"category": "celebration",
+"description": "A crowd applauding in a hall.",
+"use_for": [
+"A big achievement or launch",
+"An award, an event, a stage",
+"Celebrating with customers or a community"
+],
+"avoid_for": [
+"Serious or sensitive moments",
+"On top of speech: it's busy"
+],
+"duration": 4.577,
+"sync": 0,
+"meets": "action-start",
+"lufs": -22,
+"sob_voz": -5,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+3.53,
+4.32
+]
+},
+"celebration-applause-small": {
+"category": "celebration",
+"description": "A few people applauding warmly.",
+"use_for": [
+"Praise for a person or a team",
+"A small win or a milestone",
+"A presentation or a demo ending"
+],
+"avoid_for": [
+"Serious or sensitive moments",
+"On top of speech: it's busy"
+],
+"duration": 2.938,
+"sync": 0,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -5,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+2.6,
+3.17
+]
+},
+"celebration-confetti": {
+"category": "celebration",
+"description": "A burst of confetti: a soft puff, then tiny paper flakes falling.",
+"use_for": [
+"Confetti falling on screen",
+"A success moment lingering",
+"Celebrations and parties"
+],
+"avoid_for": [
+"Serious or sensitive moments",
+"On top of speech: it's busy"
+],
+"duration": 2.05,
+"sync": 0.166,
+"meets": "instant",
+"lufs": -27,
+"sob_voz": -5,
+"taxa": [
+0.9,
+1.1
+],
+"fits": null
+},
+"celebration-fireworks": {
+"category": "celebration",
+"description": "A firework: a rocket whistling up, a boom and a crackling shower.",
+"use_for": [
+"Big launches and grand openings",
+"New year, festivals and records",
+"A grand finale"
+],
+"avoid_for": [
+"Serious or sensitive moments",
+"On top of speech: it's busy"
+],
+"duration": 3.334,
+"sync": 0.989,
+"meets": "instant",
+"lufs": -20,
+"sob_voz": -5,
+"taxa": [
+0.9,
+1.1
+],
+"fits": null
+},
+"celebration-popper": {
+"category": "celebration",
+"description": "A party popper: a sharp pop and streamers rustling out.",
+"use_for": [
+"Congratulations, birthdays, anniversaries",
+"A celebration starting",
+"A new feature or milestone unveiled"
+],
+"avoid_for": [
+"Serious or sensitive moments",
+"On top of speech: it's busy"
+],
+"duration": 0.953,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -21,
+"sob_voz": -5,
+"taxa": [
+0.9,
+1.1
+],
+"fits": null
+},
+"time-alarm": {
+"category": "time",
+"description": "An alarm clock ringing: a hammer rattling between two bells.",
+"use_for": [
+"Wake-up calls, reminders",
+"A problem demanding attention",
+"Starting the day"
+],
+"avoid_for": [
+"Calm scenes",
+"On top of speech: it's loud and long"
+],
+"duration": 2.314,
+"sync": 0,
+"meets": "action-start",
+"lufs": -21,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+1.89,
+2.31
+]
+},
+"time-clock": {
+"category": "time",
+"description": "A clock ticking: tick, tock, once a second.",
+"use_for": [
+"Time passing, waiting",
+"Saving time, deadlines, schedules",
+"Loop it under a scene"
+],
+"avoid_for": [
+"Moments that need no sense of time"
+],
+"duration": 3.037,
+"sync": 0,
+"meets": "action-start",
+"lufs": -27,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+2.75,
+3.36
+]
+},
+"time-clock-fast": {
+"category": "time",
+"description": "Fast, urgent ticking: twice a second.",
+"use_for": [
+"Time running out, urgency",
+"A deadline approaching",
+"Tension before a reveal"
+],
+"avoid_for": [
+"Moments that need no sense of time"
+],
+"duration": 2.534,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -1,
+"taxa": [
+0.9,
+1.1
+],
+"fits": [
+2.29,
+2.8
+]
+},
+"time-countdown": {
+"category": "time",
+"description": "A countdown: three beeps a second apart, then a higher beep on go.",
+"use_for": [
+"3, 2, 1, go: launches and starts",
+"Counting down to a reveal",
+"Races and challenges"
+],
+"avoid_for": [
+"Moments that need no sense of time"
+],
+"duration": 3.604,
+"sync": 0,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -3,
+"taxa": [
+1,
+1
+],
+"fits": null
+},
+"time-stopwatch": {
+"category": "time",
+"description": "A stopwatch: a click to start, fine ticking, a click to stop.",
+"use_for": [
+"Timing something: speed, records, races",
+"How long something takes",
+"Quick results"
+],
+"avoid_for": [
+"Moments that need no sense of time"
+],
+"duration": 1.628,
+"sync": 0,
+"meets": "instant",
+"lufs": -26,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.1
+],
+"fits": null
+},
+"time-timer": {
+"category": "time",
+"description": "A timer finishing: a click and a bright ting-ting.",
+"use_for": [
+"Time's up, done, ready",
+"Cooking and processes finishing",
+"A task complete"
+],
+"avoid_for": [
+"Moments that need no sense of time"
+],
+"duration": 1.102,
+"sync": 0.139,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.1
+],
+"fits": null
+},
+"money-card-tap": {
+"category": "money",
+"description": "A contactless card tapped on a reader, and its beep.",
+"use_for": [
+"Paying by card or phone",
+"Checkout and payments",
+"A transaction approved"
+],
+"avoid_for": [
+"Abstract money moments that are better as a chart or a number (use data sounds)"
+],
+"duration": 0.274,
+"sync": 0.113,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"money-coin-drop": {
+"category": "money",
+"description": "A coin dropped on a table: it rings, bounces and rattles flat.",
+"use_for": [
+"A saving or a small payment",
+"Tips, change, a coin of the realm",
+"One coin landing on a graph or pile"
+],
+"avoid_for": [
+"Abstract money moments that are better as a chart or a number (use data sounds)"
+],
+"duration": 0.681,
+"sync": 0.01,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"money-coin-spin": {
+"category": "money",
+"description": "A coin spinning on a table, rattling faster until it lies still.",
+"use_for": [
+"A decision hanging: a coin toss",
+"Money in motion",
+"Waiting for a result"
+],
+"avoid_for": [
+"Abstract money moments that are better as a chart or a number (use data sounds)"
+],
+"duration": 2.065,
+"sync": 1.672,
+"meets": "arrival",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.12
+],
+"fits": [
+1.49,
+1.86
+]
+},
+"money-coin-stack": {
+"category": "money",
+"description": "Coins set down on a stack, one by one: short, dry chinks.",
+"use_for": [
+"Savings growing step by step",
+"Counting coins, adding up",
+"A stack chart rising"
+],
+"avoid_for": [
+"Abstract money moments that are better as a chart or a number (use data sounds)"
+],
+"duration": 0.865,
+"sync": 0,
+"meets": "instant",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"money-coins-pour": {
+"category": "money",
+"description": "A handful of coins poured onto a pile: a dense, short clatter.",
+"use_for": [
+"Savings, revenue or rewards piling up",
+"A jackpot or a big win",
+"Money flowing in"
+],
+"avoid_for": [
+"Abstract money moments that are better as a chart or a number (use data sounds)"
+],
+"duration": 1.125,
+"sync": 0,
+"meets": "action-start",
+"lufs": -23,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.12
+],
+"fits": [
+0.9,
+1.12
+]
+},
+"money-notes": {
+"category": "money",
+"description": "Banknotes being counted, flicked through one by one.",
+"use_for": [
+"Counting money, cash payments",
+"Wages, budgets and costs",
+"Saving up"
+],
+"avoid_for": [
+"Abstract money moments that are better as a chart or a number (use data sounds)"
+],
+"duration": 0.808,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.12
+],
+"fits": [
+0.7,
+0.87
+]
+},
+"money-register": {
+"category": "money",
+"description": "A cash register: a key, the bell's ching and the drawer sliding open.",
+"use_for": [
+"A sale made, revenue in",
+"Ka-ching: profit, pricing and offers",
+"Shops and retail"
+],
+"avoid_for": [
+"Abstract money moments that are better as a chart or a number (use data sounds)"
+],
+"duration": 0.912,
+"sync": 0.093,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -3,
+"taxa": [
+0.9,
+1.12
+],
+"fits": null
+},
+"digital-blip-clear": {
+"category": "digital",
+"description": "A clean, bright blip.",
+"use_for": [
+"Small digital events: a data point, a selection",
+"A cursor or highlight moving between items",
+"Status changes"
+],
+"avoid_for": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Quiet, delicate scenes (use subtle)"
+],
+"duration": 0.163,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"digital-blip-subtle": {
+"category": "digital",
+"description": "A soft, low digital blip.",
+"use_for": [
+"Small digital events: a data point, a selection",
+"A cursor or highlight moving between items",
+"Status changes"
+],
+"avoid_for": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Moments that must cut through music (use clear)"
+],
+"duration": 0.137,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -26,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"digital-breach": {
+"category": "digital",
+"description": "A security breach: an urgent two-tone alarm, three times.",
+"use_for": [
+"A security breach or threat detected",
+"A system alert or alarm",
+"Something urgent going wrong"
+],
+"avoid_for": [
+"Calm, natural or friendly scenes"
+],
+"duration": 0.924,
+"sync": 0,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"digital-corrupt": {
+"category": "digital",
+"description": "Data corrupting: a slice of data stuttering, crushed and smeared.",
+"use_for": [
+"A data error or a corrupted file",
+"A screen or text breaking up",
+"Glitch transitions"
+],
+"avoid_for": [
+"Calm, natural or friendly scenes",
+"On top of speech: its noise masks the voice"
+],
+"duration": 0.649,
+"sync": 0,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.54,
+0.76
+]
+},
+"digital-decrypt": {
+"category": "digital",
+"description": "Decrypted: a scramble slowing and resolving into a clean, rising chime.",
+"use_for": [
+"Decrypted, unlocked, access granted",
+"A password cracked or a code solved",
+"Data made safe"
+],
+"avoid_for": [
+"Calm, natural or friendly scenes"
+],
+"duration": 1.262,
+"sync": 0.659,
+"meets": "instant",
+"lufs": -24,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"digital-denied": {
+"category": "digital",
+"description": "Access denied: two short, low buzzes.",
+"use_for": [
+"Access denied, a wrong password, a blocked action",
+"A security block or firewall",
+"A rejected payment or login"
+],
+"avoid_for": [
+"Calm, natural or friendly scenes"
+],
+"duration": 0.35,
+"sync": 0,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"digital-glitch-clear": {
+"category": "digital",
+"description": "A crisp little glitch, stepping in pitch.",
+"use_for": [
+"A digital error or interference",
+"A screen or text glitching",
+"Switching between digital states"
+],
+"avoid_for": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Quiet, delicate scenes (use subtle)"
+],
+"duration": 0.24,
+"sync": 0.018,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"digital-glitch-subtle": {
+"category": "digital",
+"description": "A gentle, clean stutter.",
+"use_for": [
+"A digital error or interference",
+"A screen or text glitching",
+"Switching between digital states"
+],
+"avoid_for": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Moments that must cut through music (use clear)"
+],
+"duration": 0.164,
+"sync": 0.02,
+"meets": "instant",
+"lufs": -26,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.15
+],
+"fits": null
+},
+"digital-hacker": {
+"category": "digital",
+"description": "Hacker chatter: a terminal pouring out data in tiny ticks and blips.",
+"use_for": [
+"Hacking, code running, a terminal at work",
+"Data being extracted or analysed",
+"Cyber security scenes"
+],
+"avoid_for": [
+"Calm, natural or friendly scenes",
+"On top of speech: its noise masks the voice"
+],
+"duration": 1.569,
+"sync": 0,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+1.29,
+1.82
+]
+},
+"digital-interference": {
+"category": "digital",
+"description": "Electrical interference: a buzz stuttering on and off with crackle.",
+"use_for": [
+"A signal being disrupted or hacked",
+"Faulty electronics or a power problem",
+"Tension in a tech scene"
+],
+"avoid_for": [
+"Calm, natural or friendly scenes",
+"On top of speech: its noise masks the voice"
+],
+"duration": 0.866,
+"sync": 0,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.72,
+1.02
+]
+},
+"digital-power-down": {
+"category": "digital",
+"description": "A device powering down: a click, then its hum sinking away.",
+"use_for": [
+"A device or screen switching off",
+"Shutting down, ending a session",
+"Losing power, running out"
+],
+"avoid_for": [
+"Calm, natural or friendly scenes"
+],
+"duration": 0.882,
+"sync": 0,
+"meets": "instant",
+"lufs": -23,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"digital-power-up": {
+"category": "digital",
+"description": "A device powering up: a click, its hum rising, a ping when it's ready.",
+"use_for": [
+"A device or screen switching on",
+"A system starting up, going live",
+"Energy, launch, getting going"
+],
+"avoid_for": [
+"Calm, natural or friendly scenes"
+],
+"duration": 1.131,
+"sync": 0,
+"meets": "instant",
+"lufs": -23,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"digital-process-clear": {
+"category": "digital",
+"description": "Busy processing: a bright, steady run of pips.",
+"use_for": [
+"Something loading or computing",
+"Data being processed",
+"AI or automation at work"
+],
+"avoid_for": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Quiet, delicate scenes (use subtle)"
+],
+"duration": 1.098,
+"sync": 0.071,
+"meets": "action-start",
+"lufs": -22,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.15
+],
+"fits": [
+0.83,
+1.06
+]
+},
+"digital-process-subtle": {
+"category": "digital",
+"description": "Quiet processing: a soft run of tiny pips.",
+"use_for": [
+"Something loading or computing",
+"Data being processed",
+"AI or automation at work"
+],
+"avoid_for": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Moments that must cut through music (use clear)"
+],
+"duration": 1.119,
+"sync": 0.093,
+"meets": "action-start",
+"lufs": -26,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.15
+],
+"fits": [
+0.81,
+1.03
+]
+},
+"digital-radio": {
+"category": "digital",
+"description": "A radio being tuned: static, whistles sweeping past, snatches of stations.",
+"use_for": [
+"Searching for a signal, scanning channels",
+"Retro or broadcast moments",
+"Something tuning in to the right answer"
+],
+"avoid_for": [
+"Calm, natural or friendly scenes",
+"On top of speech: its noise masks the voice"
+],
+"duration": 1.625,
+"sync": 0,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+1.3,
+1.83
+]
+},
+"digital-scan-clear": {
+"category": "digital",
+"description": "A clean scan: a defined tone gliding up, pulsing.",
+"use_for": [
+"Scanning a document, face or code",
+"A progress sweep or a search",
+"Analysing or reading data"
+],
+"avoid_for": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Quiet, delicate scenes (use subtle)"
+],
+"duration": 0.837,
+"sync": 0,
+"meets": "action-start",
+"lufs": -22,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.15
+],
+"fits": [
+0.7,
+0.9
+]
+},
+"digital-scan-subtle": {
+"category": "digital",
+"description": "A soft scan: a gentle tone gliding up with slow pulses.",
+"use_for": [
+"Scanning a document, face or code",
+"A progress sweep or a search",
+"Analysing or reading data"
+],
+"avoid_for": [
+"Natural, physical subjects (use foley, impacts or whooshes)",
+"Moments that must cut through music (use clear)"
+],
+"duration": 0.841,
+"sync": 0,
+"meets": "action-start",
+"lufs": -26,
+"sob_voz": -2,
+"taxa": [
+0.9,
+1.15
+],
+"fits": [
+0.68,
+0.86
+]
+},
+"digital-scramble": {
+"category": "digital",
+"description": "Scrambling: rapid random pips, like text decoding.",
+"use_for": [
+"Text or code decoding or scrambling",
+"Passwords and encryption",
+"Data being shuffled"
+],
+"avoid_for": [
+"Calm, natural or friendly scenes",
+"On top of speech: its noise masks the voice"
+],
+"duration": 0.955,
+"sync": 0,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.79,
+1.12
+]
+},
+"digital-signal-drop": {
+"category": "digital",
+"description": "A signal failing: a tone stuttering, sagging and cutting out.",
+"use_for": [
+"A connection lost: a call, a stream, a network",
+"Something switching off or failing",
+"The moment before a cut to black"
+],
+"avoid_for": [
+"Calm, natural or friendly scenes"
+],
+"duration": 0.793,
+"sync": 0,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.52,
+0.73
+]
+},
+"digital-static": {
+"category": "digital",
+"description": "A burst of TV static: bright snow with a faint buzz in it.",
+"use_for": [
+"A screen fuzzing or switching channel",
+"A glitchy transition between scenes",
+"Lost signal or old technology"
+],
+"avoid_for": [
+"Calm, natural or friendly scenes",
+"On top of speech: its noise masks the voice"
+],
+"duration": 0.646,
+"sync": 0,
+"meets": "action-start",
+"lufs": -24,
+"sob_voz": -4,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.53,
+0.75
+]
+},
+"data-bar-grow": {
+"category": "data",
+"description": "A quick upward swish that lands on a tick: a bar growing to its value.",
+"use_for": [
+"A bar in a chart growing",
+"A level meter rising",
+"A value being set"
+],
+"avoid_for": [
+"Things that aren't data (use whooshes, pops or shimmers)"
+],
+"duration": 0.35,
+"sync": 0.328,
+"meets": "arrival",
+"lufs": -23,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.27,
+0.38
+]
+},
+"data-chart-reveal": {
+"category": "data",
+"description": "A soft swell with a few glints: a chart appearing.",
+"use_for": [
+"A chart or graph appearing",
+"A dashboard revealing",
+"A set of results arriving"
+],
+"avoid_for": [
+"Things that aren't data (use whooshes, pops or shimmers)"
+],
+"duration": 0.833,
+"sync": 0.007,
+"meets": "action-start",
+"lufs": -23,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.64,
+0.9
+]
+},
+"data-countup-long": {
+"category": "data",
+"description": "A long count-up of about 2.2 seconds.",
+"use_for": [
+"A statistic counting up to its value",
+"A percentage climbing",
+"A price or total adding up"
+],
+"avoid_for": [
+"Counts much longer than the run: use the next length or a count tick per step"
+],
+"duration": 2.219,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+1.84,
+2.6
+]
+},
+"data-countup-medium": {
+"category": "data",
+"description": "A count-up of about 1.2 seconds: ticks that speed up and settle.",
+"use_for": [
+"A statistic counting up to its value",
+"A percentage climbing",
+"A price or total adding up"
+],
+"avoid_for": [
+"Counts much longer than the run: use the next length or a count tick per step"
+],
+"duration": 1.222,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+1.01,
+1.43
+]
+},
+"data-countup-short": {
+"category": "data",
+"description": "A short count-up: ticks that speed up and settle, about 0.6 seconds.",
+"use_for": [
+"A statistic counting up to its value",
+"A percentage climbing",
+"A price or total adding up"
+],
+"avoid_for": [
+"Counts much longer than the run: use the next length or a count tick per step"
+],
+"duration": 0.621,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.51,
+0.72
+]
+},
+"data-decrease-long": {
+"category": "data",
+"description": "A long count-down of about 2.2 seconds.",
+"use_for": [
+"A cost, price or time coming down",
+"Risks, errors or waste falling",
+"Counting down to zero"
+],
+"avoid_for": [
+"Counts much longer than the run: use the next length or a count tick per step"
+],
+"duration": 2.221,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+1.85,
+2.6
+]
+},
+"data-decrease-medium": {
+"category": "data",
+"description": "A count-down of about 1.2 seconds: a value easing down.",
+"use_for": [
+"A cost, price or time coming down",
+"Risks, errors or waste falling",
+"Counting down to zero"
+],
+"avoid_for": [
+"Counts much longer than the run: use the next length or a count tick per step"
+],
+"duration": 1.221,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+1.01,
+1.43
+]
+},
+"data-decrease-short": {
+"category": "data",
+"description": "A short count-down: ticks that speed up and settle, falling a little, about 0.6 seconds.",
+"use_for": [
+"A cost, price or time coming down",
+"Risks, errors or waste falling",
+"Counting down to zero"
+],
+"avoid_for": [
+"Counts much longer than the run: use the next length or a count tick per step"
+],
+"duration": 0.62,
+"sync": 0,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.51,
+0.72
+]
+},
+"data-number-land": {
+"category": "data",
+"description": "A woody knock with a small, bright ping: a number landing.",
+"use_for": [
+"The final number of a count-up landing",
+"A key figure appearing",
+"A result confirmed"
+],
+"avoid_for": [
+"Things that aren't data (use whooshes, pops or shimmers)"
+],
+"duration": 0.233,
+"sync": 0.011,
+"meets": "instant",
+"lufs": -22,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+},
+"data-progress-long": {
+"category": "data",
+"description": "A two-second progress fill.",
+"use_for": [
+"A progress bar filling",
+"Loading or uploading",
+"A goal being reached"
+],
+"avoid_for": [
+"Things that aren't data (use whooshes, pops or shimmers)"
+],
+"duration": 1.976,
+"sync": 0.008,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+1.64,
+2.31
+]
+},
+"data-progress-short": {
+"category": "data",
+"description": "A one-second progress fill: rising air with soft ticks filling in.",
+"use_for": [
+"A progress bar filling",
+"Loading or uploading",
+"A goal being reached"
+],
+"avoid_for": [
+"Things that aren't data (use whooshes, pops or shimmers)"
+],
+"duration": 0.992,
+"sync": 0.007,
+"meets": "action-start",
+"lufs": -25,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": [
+0.82,
+1.15
+]
+},
+"data-tick": {
+"category": "data",
+"description": "A single soft, woody tick: one step of a number changing.",
+"use_for": [
+"A number stepping up or down",
+"Each value of a counter (repeat it, a little varied)",
+"Chart points appearing one by one"
+],
+"avoid_for": [
+"Long counts (use a count-up run)"
+],
+"duration": 0.018,
+"sync": 0.008,
+"meets": "instant",
+"lufs": -28,
+"sob_voz": -2,
+"taxa": [
+0.85,
+1.2
+],
+"fits": null
+}
+}
