@@ -5,7 +5,7 @@ Uso: python chatterbox_amostra.py <saida_pasta> [referencia.wav]
   ex.: um trecho de 10 s da narração da Ava; NUNCA voz de pessoa real).
 - exaggeration (0,25-1,0) = quanta emoção; cfg_weight (0-1) = ritmo (mais baixo = mais lento e calmo).
 - O áudio sai com marca d'água inaudível da Resemble (Perth), padrão do modelo.
-No Windows (RTX 3050): device="cuda" (detecta sozinho). Na nuvem (CPU) leva minutos por frase.
+No Windows (RTX 3050): device="cuda" (detecta sozinho). Na nuvem (CPU): ~35 s por frase de 9 s.
 """
 import sys
 from pathlib import Path

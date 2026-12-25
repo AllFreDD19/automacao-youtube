@@ -232,7 +232,8 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   modelo (contador e "pouso" no `ano`, notas que sobem nos `icones`/`lista`, barras, página no `estudo`, caneta no
   `marcador`, teclado no `digitar`, brilho no nome do canal). Na cena: `"sfx": [{"som": "<id do kit>", "ev"|"t"}]`.
   Regras de ofício para as próximas animações (iart-ai/motion-skills, MIT): `canal_psicologia/OFICIO_MOTION.md`.
-  Voz Chatterbox (opcional, só no Windows com a placa, ambiente separado): `modelos/voz/CHATTERBOX_WINDOWS.md`.
+  Voz Chatterbox (opcional, em teste; ambiente separado `/home/user/venv_chatterbox` na nuvem, ~4 s de CPU por 1 s de
+  fala, ou no Windows com a placa: `modelos/voz/CHATTERBOX_WINDOWS.md`; amostras em `entregas/amostras-voz-chatterbox`).
   NUNCA instalar chatterbox-tts no Python principal (rebaixa o torch e quebra a ferramenta).
 
 ### Modelo para canal novo

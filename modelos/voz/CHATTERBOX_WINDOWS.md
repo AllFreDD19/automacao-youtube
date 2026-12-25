@@ -1,7 +1,7 @@
 # Testar a voz Chatterbox no Windows (RTX 3050) — opcional
 
 Chatterbox (Resemble AI, licença MIT, grátis, uso comercial): voz em inglês mais expressiva, com controle de emoção.
-Na nuvem roda só no processador (lento); no seu PC usa a placa. Instalar num AMBIENTE SEPARADO: ele exige torch 2.6 e
+Na nuvem roda no processador (~4 s por 1 s de fala: 15 min de vídeo ≈ 1 h, dá para usar); no seu PC usa a placa. Instalar num AMBIENTE SEPARADO: ele exige torch 2.6 e
 quebraria o Whisper/CLIP da ferramenta se fosse instalado junto (aconteceu na nuvem em 2026-12-25 e foi desfeito).
 
 ## Passo a passo (PowerShell, na pasta do projeto)
