@@ -134,14 +134,16 @@ VOZES_CANAIS = {
     # suave que faz as perguntas do espectador. Nunca imitar voz de pessoa real (o dono citou Jake Johnson e Liv
     # Tyler só como clima: relaxado/conversado e suave/calmo).
     "psicologia": {"voz": "en-US-BrianMultilingualNeural", "velocidade": "-6%", "tom": "-3Hz",
-                   "pausa": 0.75,
+                   # 2026-12-25: 0,75 -> 0,4 s (a referência tem 17 silêncios >= 0,5 s em 14 min; o nosso tinha 110,
+                   # com a imagem parada: era o "ritmo estranho"). A calma vem do texto ficar na tela, não do silêncio.
+                   "pausa": 0.4,
                    # 2026-12-23: dono preferiu UMA voz por vídeo (Brian em uns, Ava em outros); o papel [Ava] fica
                    # para um eventual vídeo em dueto
                    "papeis": {"Ava": {"voz": "en-US-AvaMultilingualNeural", "velocidade": "-3%", "tom": "+0Hz",
                                       "eq": "suave", "ganho": -3}}},
     # So Why Do We?, vídeos apresentados pela Ava (voz única, mais suave)
     "psicologia-ava": {"voz": "en-US-AvaMultilingualNeural", "velocidade": "-3%", "tom": "+0Hz", "eq": "suave",
-                       "pausa": 0.75},
+                       "pausa": 0.4},
 }
 VOZ_VELOCIDADE = _env("VOZ_VELOCIDADE", "+5%")
 

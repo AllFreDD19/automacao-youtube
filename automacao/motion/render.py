@@ -153,7 +153,7 @@ def montar_dados(pasta):
                 for w in palavras[idx:fim_idx + 1]] if not (ultima and not c.get("ate")) else \
                [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)} for w in palavras[idx:]]
         cena = {"modelo": c["modelo"], "t0": round(t0, 3), "t1": round(t1, 3), "params": params, "ev": ev, "fala": fala}
-        for chave in ("trans", "iris", "foco", "climax", "sfx"):
+        for chave in ("trans", "iris", "foco", "climax", "sfx", "camera", "reenquadrar"):
             if chave in c:
                 cena[chave] = c[chave]
         cenas.append(cena)
@@ -166,8 +166,10 @@ def montar_dados(pasta):
 def escolher_transicoes(cenas, paleta):
     """Transição de cada cena quando o storyboard não diz (2026-12-24, guia de ofício do HyperFrames): 3 a 5 tipos,
     cada um com motivo; mudança de mundo (paleta) nunca é fusão; título atravessa (zoom); pergunta abre em íris a partir
-    do "?"; depois da pergunta, passada rápida; no resto, fusão na maioria, com whip e dip alternados."""
-    ciclo, n = ["fusao", "whip", "fusao", "dip", "fusao", "whip"], 0
+    do "?"; depois da pergunta, passada rápida; no resto, corte seco na maioria, com fusão, whip e dip alternados."""
+    # 2026-12-25: a referência ("O Universo é Mental") troca de cena quase sempre por CORTE SECO (~5 por minuto,
+    # mais os reenquadramentos); fusão em toda troca deixava o ritmo mole. Agora o corte é o padrão.
+    ciclo, n = ["corte", "fusao", "corte", "whip", "corte", "dip"], 0
     for i, c in enumerate(cenas):
         if i == 0 or c.get("trans"):
             continue

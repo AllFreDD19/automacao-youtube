@@ -199,7 +199,7 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   originais em `APRESENTADORES`: brian, ava): "Hi, I'm Brian, and this is So Why Do We? The channel where we take the
   strange things your own mind does, and ask what the science really says. If that sounds like your kind of question,
   subscribe, and let's find out." Vinheta da Ava pronta: `projetos/psico-intro-ava`.
-- RITMO (dono, 2026-12-23: "muito rápido, o nome do professor apareceu e já sumiu"): pausa entre parágrafos 0,75 s
+- RITMO (dono, 2026-12-23: "muito rápido, o nome do professor apareceu e já sumiu"): pausa entre parágrafos 0,4 s (era 0,75 até 2026-12-25)
   (`"pausa"` em VOZES_CANAIS), cena >= 5 s (exceto frase que só mostra a própria fala), texto/nome/balão aparece no
   1o segundo e meio e fica na tela; `[pausa 0.6]` depois de títulos de parte e perguntas. Conferir com
   `modelos/nuvem/duracoes_motion.py projetos/<pasta>` antes do render (lista cenas curtas e eventos tardios).
@@ -220,7 +220,7 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   (`automacao/motion/sons.py`, `sons/sfx/`, Pixabay, uso comercial): whoosh nas transições com movimento, pop quando
   ícone/balão/número/pergunta pousa, riser + impacto UMA vez na cena `"climax": true` (a revelação). (3) Transições com
   causa (`escolher_transicoes` em render.py, ou `"trans"` na cena): fusao, whip, zoom (títulos), iris (perguntas), dip,
-  corte; mundo diferente (paleta) nunca é fusão. Câmera: assenta na chegada e fica parada; aproximação de propósito com
+  corte; mundo diferente (paleta) nunca é fusão. Câmera: SUBSTITUÍDO em 2026-12-25 (ver abaixo: câmera viva); aproximação de propósito com
   `"ev": {"zoom": "trecho"}`. Palavra falada entra com desfoque (sem deslizar). Grão de filme vivo. (4) Personagem com
   expressão (sorriso, triste, surpresa, preocupado, ergue): automática pela ação ou `"expr"`/`"expr2"` + `ev.expr`.
   (5) Marcador à mão na `frase`: `"marcador": "sublinhar"|"circulo"|"marca"|"riscar"` sobre o `destaque`.
@@ -235,6 +235,16 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   Voz Chatterbox (opcional, em teste; ambiente separado `/home/user/venv_chatterbox` na nuvem, ~4 s de CPU por 1 s de
   fala, ou no Windows com a placa: `modelos/voz/CHATTERBOX_WINDOWS.md`; amostras em `entregas/amostras-voz-chatterbox`).
   NUNCA instalar chatterbox-tts no Python principal (rebaixa o torch e quebra a ferramenta).
+- 2026-12-25 (dono: "imagens muito paradas, pouco movimento e ritmo estranho"): engenharia reversa da referência com a skill
+  `reverse-engineer-video` (instalada em `.claude/skills/`), relatório em `canal_psicologia/ANALISE_REFERENCIA.md`.
+  Referência: câmera andando 63% do tempo, 9% de imagem toda parada, ~5 cortes secos/min, 17 silêncios; o nosso: 18%,
+  27%, só fusões, 110 silêncios. Motor mudou: CÂMERA VIVA em toda cena (aproximação/afastamento contínuo até 12% +
+  deriva, alternando), REENQUADRAMENTO automático em cenas >= 9 s (corte para plano 10% mais fechado a cada ~6 s;
+  `"reenquadrar": false`/`"camera": false` na cena), fundo com manchas de luz que derivam, frase com as palavras futuras
+  apagadas (tela nunca vazia), CORTE SECO como transição padrão, pausa 0,4 s. Medir qualquer vídeo:
+  `modelos/nuvem/camera_video.py <mp4>` (meta: câmera >= 55%, imagem parada <= 10%, nenhum trecho parado > 5 s) e
+  `python3 .claude/skills/reverse-engineer-video/scripts/pulse.py <mp4> <saida>`. No storyboard: título de parte <= 4 s,
+  elementos que continuam se mexendo depois de entrar, cenários cheios, legenda em pedaços de 2-5 palavras.
 
 ### Modelo para canal novo
 ```
