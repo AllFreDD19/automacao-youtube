@@ -15,19 +15,28 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0d0b1e
 #leg{position:absolute;left:0;right:0;bottom:62px;text-align:center;font-family:Mont;font-size:44px;color:#fff;
      text-shadow:0 3px 10px rgba(0,0,0,.85),0 0 2px #000;z-index:50}
 #leg b{color:var(--ouro);font-weight:700}
+/* fonte do estudo no canto (2026-12-25, como o Kurzgesagt faz em toda cena com dado): pequena e discreta */
+#cita{position:absolute;right:46px;bottom:22px;font-family:Mont;font-size:21px;color:rgba(255,255,255,.62);z-index:50;letter-spacing:.02em}
 #vinheta{position:absolute;inset:0;z-index:40;pointer-events:none;
  background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
 #graos{position:absolute;inset:0;width:1920px;height:1080px;z-index:41;opacity:.07;mix-blend-mode:overlay}
 </style></head>
 <body>
-<div id="palco"></div><div id="vinheta"></div><canvas id="graos" width="960" height="540"></canvas><div id="leg"></div>
+<div id="palco"></div><div id="vinheta"></div><canvas id="graos" width="960" height="540"></canvas><div id="leg"></div><div id="cita"></div>
 <script>
 // ===================== runtime =====================
 // Tudo é função do tempo: quadro(t) desenha o instante t (determinístico, sem relógio do navegador).
 const EAS={out:x=>1-Math.pow(1-x,3),inout:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,lin:x=>x,
   back:x=>{const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},
   // 2026-12-24 (guia de ofício do HyperFrames): chegada com cauda longa (expo), saída/zoom que acelera (in)
-  expo:x=>x>=1?1:1-Math.pow(2,-10*x), in:x=>x*x*x};
+  expo:x=>x>=1?1:1-Math.pow(2,-10*x), in:x=>x*x*x,
+  // 2026-12-25 (dono: "acelera devagar, freia devagar, recua antes de um salto"): antecipa = recua ~10% antes de ir e
+  // passa um pouco do ponto antes de assentar (easeInOutBack)
+  antecipa:x=>{const c=2.6;return x<.5?(Math.pow(2*x,2)*((c+1)*2*x-c))/2:(Math.pow(2*x-2,2)*((c+1)*(2*x-2)+c)+2)/2}};
+// sons ligados ao que acontece NA TELA (2026-12-25): passo quando o pé toca o chão, salto, aterrissagem, entrada e saída
+// do quadro. Cada som tem uma chave única (o mesmo quadro pode ser desenhado de novo); o render lê SONS no fim.
+let SONS={}, CUR_INI=0;
+function SOM(ch,nome,ganho,tl){if(!(ch in SONS))SONS[ch]=[+(CUR_INI+tl).toFixed(3),nome,ganho||0]}
 function k(t,a,b,e='out'){if(t<=a)return 0;if(t>=b)return 1;return EAS[e]((t-a)/(b-a))}
 function mix(a,b,x){return a+(b-a)*x}
 function rnd(s){let x=Math.sin(s*9301+49297)*233280;return x-Math.floor(x)}
@@ -80,8 +89,14 @@ function fundo(pai,p){ // fundo noturno com poeira dourada que flutua
   // camada ambiente (2026-12-25, referência: sempre há algo vivo no fundo): 3 manchas de luz grandes que derivam
   const luz=[0,1,2].map(j=>{const r=280+rnd(p.id*5+j)*220;return H('div',`position:absolute;left:0;top:0;width:${2*r}px;height:${2*r}px;border-radius:50%;
     background:radial-gradient(circle,${j===1?(P.azul||P.ouro):P.ouro}${P.claro?'22':'1c'} 0%,rgba(0,0,0,0) 70%);pointer-events:none`,null,pai)});
+  // feixes de luz (2026-12-25): 2 raios diagonais largos e suaves que balançam e respiram, como luz de janela
+  const feixes=P.claro?[]:[0,1].map(j=>H('div',`position:absolute;left:${300+rnd(p.id*3+j)*1100}px;top:-300px;width:${220+j*120}px;height:1700px;
+    background:radial-gradient(ellipse 50% 55% at 50% 0%,${P.ouro2||P.ouro}24 0%,${P.ouro2||P.ouro}0c 55%,rgba(0,0,0,0) 100%);transform-origin:50% 0;
+    pointer-events:none`,null,pai));
   const pts=[];for(let i=0;i<60;i++){pts.push(S('circle',{r:1+rnd(i+p.id*7)*2.6,fill:P.claro?P.linha:P.ouro2,opacity:0},svg))}
-  return t=>{luz.forEach((d,j)=>{const s=p.id*5+j,r=parseFloat(d.style.width)/2;
+  return t=>{feixes.forEach((d,j)=>{const s=p.id*3+j;d.style.transform=`rotate(${(24+j*9+Math.sin(t*.23+s)*4).toFixed(2)}deg)`;
+    d.style.opacity=(.55+.3*Math.sin(t*.37+s*2)+.1*Math.sin(t*1.9+s)).toFixed(2)});
+    luz.forEach((d,j)=>{const s=p.id*5+j,r=parseFloat(d.style.width)/2;
     const x=rnd(s+1)*1920+Math.sin(t*.13+s)*260-r,y=rnd(s+2)*1080+Math.cos(t*.11+s*2)*160-r;
     d.style.transform=`translate(${x.toFixed(0)}px,${y.toFixed(0)}px)`;d.style.opacity=(.7+.3*Math.sin(t*.4+s)).toFixed(2)});
     pts.forEach((c,i)=>{const s=i+p.id*7;const x=(rnd(s)*1920+t*(8+rnd(s+1)*14))%1920;
@@ -91,6 +106,14 @@ function fundo(pai,p){ // fundo noturno com poeira dourada que flutua
 function brilho(pai,x,y,r,cor,css){ // halo barato (gradiente, sem filtro de desfoque)
   return H('div',`position:absolute;left:${x-r}px;top:${y-r}px;width:${2*r}px;height:${2*r}px;border-radius:50%;
    background:radial-gradient(circle,${cor} 0%,rgba(0,0,0,0) 70%);${css||''}`,null,pai)}
+function primeiroPlano(pai,id){ // silhueta de folhas numa borda (lado alterna por cena), quase preta, com paralaxe
+  const lado=id%2?1:-1,svg=S('svg',{viewBox:'0 0 1920 1080',style:'position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none'},pai);
+  const g=S('g',{fill:'#05040c',opacity:.88},svg),x0=lado>0?1920:0;
+  for(let j=0;j<7;j++){const a=(lado>0?180:0)+(-40+j*14+rnd(id*9+j)*8)*lado*-1,L=260+rnd(id+j)*240,w=46+rnd(id*2+j)*30;
+    const rad=a*Math.PI/180,bx=x0,by=1080-j*30;const tx=bx+Math.cos(rad)*L,ty=by-Math.abs(Math.sin(rad))*L;
+    const nx=-Math.sin(rad)*w,ny=Math.cos(rad)*w;
+    S('path',{d:`M${bx},${by} Q${(bx+tx)/2+nx},${(by+ty)/2+ny} ${tx},${ty} Q${(bx+tx)/2-nx},${(by+ty)/2-ny} ${bx},${by}Z`},g)}
+  return (t,dur)=>{const u=t/Math.max(dur,1)-.5;g.setAttribute('transform',`translate(${(-u*150*lado).toFixed(1)} ${(Math.sin(t*.7+id)*6).toFixed(1)}) rotate(${(Math.sin(t*.9+id)*1.2).toFixed(2)} ${x0} 1080)`)}}
 function cabecalho(pai,txt){ // "— TEXTO —" no alto, como capítulo
   const d=H('div','position:absolute;left:0;right:0;top:70px;display:flex;justify-content:center;align-items:center;gap:26px',null,pai);
   H('div',`width:150px;height:1px;background:linear-gradient(90deg,transparent,${P.linha})`,null,d);
@@ -169,10 +192,12 @@ function personagem(svg,o){
   // digitar (braço dir. estendido, dedos), olhar (-1..1 olhos de lado), inclinar (graus), bandeja; sempre respira.
   let bandeja=null;
   return {g,pose(t,e){
-    const a=e.andar||0, sw=Math.sin(t*9)*28*a, fase=e.fase||0;
+    const a=e.andar||0, ph=e.passo!=null?e.passo:t*9, sw=Math.sin(ph)*28*a, fase=e.fase||0;
+    // agachar 0..1 (antecipação, aterrissagem, assentar o peso), esticar 0..1 (subida do salto)
+    const ag=e.agachar||0, es=e.esticar||0;
     tr(pernaE,-26,20,1,sw);tr(pernaD,26,20,1,-sw);
     const resp=1+.012*Math.sin(t*2.1+fase);
-    corpo.setAttribute('transform',`translate(0 ${Math.abs(Math.sin(t*9))*-8*a}) scale(1 ${resp})`);
+    corpo.setAttribute('transform',`translate(0 ${Math.abs(Math.sin(ph))*-8*a+ag*24-es*10}) scale(${1+ag*.06-es*.04} ${resp*(1-ag*.12+es*.1)})`);
     const balanco=(1-a)*Math.sin(t*1.3+fase)*3;
     let aE=-sw*.8+12+balanco, aD=sw*.8-12-balanco;
     aD=mix(aD,-130+Math.sin(t*6)*8*(e.falar||0),e.bracoUp||0);
@@ -182,12 +207,14 @@ function personagem(svg,o){
     aD=mix(aD,-150,e.bandeja||0);
     aD=mix(aD,-145+Math.sin(t*9)*22,e.acenar||0);
     aD=mix(aD,-98+Math.sin(t*2)*4,e.apontar||0);
-    tr(bE,-74,-200+(resp-1)*-200,1,aE);tr(bD,74,-200+(resp-1)*-200,1,aD);
+    // braços vão para trás ao agachar (impulso) e continuam balançando depois que o corpo para (swing amortecido)
+    aE+=ag*28+(e.swingE||0);aD+=-ag*28+(e.swingD||0);
+    const yo=ag*24-es*10;tr(bE,-74,-200+(resp-1)*-200+yo,1,aE);tr(bD,74,-200+(resp-1)*-200+yo,1,aD);
     if(e.bandeja&&!bandeja){bandeja=S('g',{},bD);S('ellipse',{cx:0,cy:0,rx:70,ry:12,fill:'#c9ced6',stroke:'#7d838c','stroke-width':3},bandeja);
       S('rect',{x:-40,y:-38,width:22,height:36,rx:4,fill:'#f4e2b8'},bandeja);S('path',{d:'M10,-30 h34 l-6,28 h-22 z',fill:'#8a4b2a'},bandeja)}
     if(bandeja){bandeja.setAttribute('transform',`translate(0 168) rotate(${150})`);bandeja.style.opacity=e.bandeja>.5?1:0}
     const cb=e.cabecaBaixa||0, inc=e.inclinar||0;
-    tr(cab,cb*10+inc*1.5,-215+cb*22+Math.abs(Math.sin(t*9))*-8*a+(resp-1)*-215,1,cb*24+inc+Math.sin(t*1.1+fase)*1.5*(1-a));
+    tr(cab,cb*10+inc*1.5,-215+cb*22+Math.abs(Math.sin(ph))*-8*a+(resp-1)*-215+ag*34-es*16,1,cb*24+inc+Math.sin(t*1.1+fase)*1.5*(1-a)+(e.cabLag||0));
     const pisca=((t+fase)%3.7)<.12?.1:1;const ox=(e.olhar||0)*9;
     olhos.setAttribute('transform',`translate(${ox} ${-100*(1-pisca)}) scale(1 ${pisca})`);
     if(cb>.5)olhos.setAttribute('transform','translate(0 -45) scale(1 .45)');
@@ -250,7 +277,13 @@ MODELOS.titulo=(el,p,ev,dur)=>{ // cartão de título com ornamento e varredura 
      background:linear-gradient(100deg,${P.ouro} 40%,${P.ouro2} 50%,${P.ouro} 60%);background-size:300% 100%;-webkit-background-clip:text;color:transparent`,p.titulo,c);
   const l3=H('div',`font-family:var(--fonte);font-size:58px;letter-spacing:.35em;color:${P.texto};margin-top:10px;opacity:0`,p.sub||'',c);
   const orn=H('div',`margin:34px auto 0;width:560px;height:2px;background:linear-gradient(90deg,transparent,${P.linha},transparent);transform:scaleX(0)`,null,c);
-  return t=>{bg(t);op(l1,k(t,.1,.8));op(l2,k(t,.3,1.2));l2.style.transform=`translateY(${mix(24,0,k(t,.3,1.4))}px)`;
+  // órbita (2026-12-25, Kurzgesagt): uma curva fina se desenha e um ponto de luz corre por ela
+  const so=S('svg',{viewBox:'0 0 1920 1080',style:'position:absolute;left:0;top:0;width:1920px;height:1080px'},el);
+  const cv=S('path',{d:'M260,760 C620,980 900,240 1240,420 S1700,700 1720,260',fill:'none',stroke:P.ouro,'stroke-width':2.5,opacity:.55,'stroke-linecap':'round'},so);
+  const Lc=cv.getTotalLength();cv.style.strokeDasharray=Lc;const orb=S('circle',{r:9,fill:P.ouro2||'#fff'},so),orbh=S('circle',{r:26,fill:P.ouro,opacity:.25},so);
+  return t=>{const a=k(t,.15,2.4,'inout');cv.style.strokeDashoffset=Lc*(1-a);const pt=cv.getPointAtLength(Lc*a);
+    [orb,orbh].forEach(o=>{o.setAttribute('cx',pt.x);o.setAttribute('cy',pt.y)});op(orb,a>0&&a<1?1:k(t,2.4,3,'inout')>0?1-k(t,2.4,3):0);op(orbh,a>0&&a<1?.25:0);
+    bg(t);op(l1,k(t,.1,.8));op(l2,k(t,.3,1.2));l2.style.transform=`translateY(${mix(24,0,k(t,.3,1.4))}px)`;
     l2.style.backgroundPosition=`${mix(120,-20,k(t,.9,2.6,'inout'))}% 0`;op(l3,k(t,.9,1.6));orn.style.transform=`scaleX(${k(t,.8,1.8,'inout')})`;
     op(halo,.6+.4*Math.sin(t*1.5))}};
 
@@ -260,7 +293,15 @@ MODELOS.cena_personagem=(el,p,ev,dur)=>{ // personagem num cenário, com uma AÇ
   const bg=fundo(el,p);const svg=S('svg',{viewBox:'0 0 1920 1080'},el);
   const sol=brilho(el,1450,330,420,'rgba(255,190,110,.35)');
   const cen=p.cenario||'templo';
+  // luz (2026-12-25): sombra de contato no chão (encolhe no salto) e halo quente atrás do personagem que tremula com a
+  // lâmpada (filtro de sombra no SVG deixava o render 30% mais lento; o halo é um gradiente barato)
+  const rim=brilho(el,p.x||880,520,360,'rgba(255,200,130,.16)');el.insertBefore(rim,svg);
   if(cen==='templo')colunas(svg,'#2c2350');else if(cenarios[cen])cenarios[cen](svg);
+  // holofote (2026-12-25, Kurzgesagt): semicírculo de cor que cresce atrás do personagem no momento-chave (ev.holofote)
+  const holo=p.holofote?S('path',{d:'',fill:p.holofote===true?P.ouro:p.holofote,opacity:.6},svg):null;
+  const somb=S('ellipse',{cx:0,cy:0,rx:100,ry:17,fill:'#000',opacity:.3},svg);
+  // PRIMEIRO PLANO (2026-12-25, Kurzgesagt/TED-Ed): folhas escuras numa borda, andando mais que o fundo (profundidade)
+  const fg=(cen!=='nenhum'&&p.primeiro_plano!==false)?primeiroPlano(el,p.id):null;
   const per=personagem(svg,Object.assign(p.roupa?{roupa:p.roupa,faixa:p.faixa||'#2b3a5c',cabelo:p.cabelo||'#3a2a22',pele:p.pele||'#e8c39e'}:{},{barba:p.barba,oculos:p.oculos,longo:p.longo}));
   if(p.cabecalho)cabecalho(el,p.cabecalho);
   const acao=p.acao||'chegar', X=p.x||880, E=p.escala||1.25, fase=p.id*1.7;
@@ -272,25 +313,57 @@ MODELOS.cena_personagem=(el,p,ev,dur)=>{ // personagem num cenário, com uma AÇ
     return {b,ti:ev['icone'+i]!=null?ev['icone'+i]:1+i*.9,ang:-150+i*(120/Math.max(1,(p.icones.length-1)))}});
   const qs=acao==='esquecer'?[0,1,2].map(i=>H('div',`position:absolute;font-family:var(--fonte);font-size:${90-i*16}px;color:${P.ouro};opacity:0`,'?',el)):[];
   const ent=p.entrada||(acao==='chegar'||acao==='bandeja'?'andar':'parado');
-  const tc=ev.chega!=null?ev.chega:(ent==='parado'?0:1.6), tb=ev.balao!=null?ev.balao:dur*.5, ts=ev.sai!=null?ev.sai:dur*.6;
-  return t=>{bg(t);let x=X,y=640,est={fase};
-    if(ent==='andar')x=mix(-200,X,k(t,0,tc,'out'));else if(ent==='lado')x=mix(2100,X,k(t,0,tc,'out'));
-    const chegando=ent!=='parado'?1-k(t,tc-.4,tc+.2):0;est.andar=chegando;
-    if(acao==='chegar'){est.falar=k(t,tb,tb+.2);est.bracoUp=k(t,tb,tb+.4,'back')}
-    if(acao==='explicar'){const g=Math.floor((t-tc)/1.8)%3;est.falar=t>tc?.8:0;
-      est.bracoUp=t>tc&&g===0?k((t-tc)%1.8,0,.4):0;est.bracoUpE=t>tc&&g===2?k((t-tc)%1.8,0,.4)*.7:0;est.olhar=Math.sin(t*.7)*.6;est.inclinar=Math.sin(t*.9)*4}
-    if(acao==='bandeja'){est.bandeja=1;const vai=Math.sin(Math.max(0,t-tc)*.8);x=X+vai*260*k(t,tc,tc+1);est.andar=Math.max(chegando,Math.abs(Math.cos(Math.max(0,t-tc)*.8))*k(t,tc,tc+1)*.9);
-      est.olhar=vai>0?.7:-.7;est.falar=k(t,tb,tb+.2)*(1-k(t,tb+1.6,tb+1.8))}
-    if(acao==='esquecer'){est.bracoCabeca=k(t,tb,tb+.5);est.inclinar=-8*k(t,tb,tb+.6);est.olhar=Math.sin(t*1.5)*.8;
-      qs.forEach((q,i)=>{const ti=tb+.3+i*.35;op(q,k(t,ti,ti+.3));q.style.left=(x-230-i*70)+'px';q.style.top=(330-i*60-((t-ti)*12))+'px';
-        q.style.transform=`rotate(${Math.sin(t*3+i)*12}deg)`})}
-    if(acao==='digitar'){est.digitar=k(t,tc+.2,tc+.8);est.olhar=.8;est.inclinar=6*est.digitar;est.cabecaBaixa=.15*est.digitar}
-    if(acao==='pensar'){est.bracoCabeca=.75*k(t,tc,tc+.6);est.olhar=-.6;est.inclinar=-5}
-    if(acao==='sair'){const s2=k(t,ts,ts+2.2,'inout');x=X+s2*1300;est.andar=s2>0&&s2<1?1:chegando;est.olhar=s2>0?-.8:.5;
-      est.cabecaBaixa=s2>0?0:.25}
+  // MOVIMENTO (2026-12-25, princípios de animação): cada cena tem um ritmo próprio (pace), a caminhada acelera e freia
+  // devagar (inout), a passada é presa ao chão (fase = distância andada, sem "patinar"), o corpo inclina para frente ao
+  // acelerar e para trás ao frear, e depois de parar os braços e a cabeça ainda balançam (continuidade).
+  const pace=.85+rnd(p.id*3.3)*.5;
+  const tc=ev.chega!=null?ev.chega:(ent==='parado'?0:1.9*pace), tb=ev.balao!=null?ev.balao:dur*.5, ts=ev.sai!=null?ev.sai:dur*.6;
+  const x0=ent==='andar'?-220:ent==='lado'?2140:X, tsai=2.4*pace;
+  const pos=tt=>{if(acao==='sair'&&tt>ts)return X+k(tt,ts,ts+tsai,'inout')*1400;return ent==='parado'?X:mix(x0,X,k(tt,0,tc,'inout'))};
+  const passoPx=110*E;
+  // gestos do "explicar" com intervalos diferentes (1,3 a 2,5 s), braço sobe com antecipação e DESCE no fim (sem salto)
+  const segs=[];{let s0=tc;while(s0<dur+3){segs.push(s0);s0+=1.3+rnd(p.id*11+segs.length)*1.2}}
+  return t=>{bg(t);let y=640,est={fase},lean=0,salto=0;
+    const h=.03,x=pos(t),v=(pos(t+h)-pos(t-h))/(2*h),acel=(pos(t+h)-2*x+pos(t-h))/(h*h);
+    const anda=Math.min(1,Math.abs(v)/260);est.andar=anda;
+    if(anda>.02){est.passo=Math.abs(x-(acao==='sair'&&t>ts?X:x0))/passoPx*Math.PI;
+      lean=Math.max(-1,Math.min(1,acel/2200))*7+Math.sign(v)*anda*2.5;
+      const n=Math.floor(est.passo/Math.PI);if(anda>.25&&n>0&&x>-80&&x<2000)SOM(`p${p.id}_${t>ts?'s':'e'}${n}`,'passo-'+(1+n%4),-2+Math.round(anda*2),t)}
+    // entrada e saída do quadro: um "fuu" leve quando o corpo cruza a borda
+    if(ent!=='parado'&&t<tc&&Math.abs(x-x0)>120)SOM(`b${p.id}e`,'whoosh-fast-soft',-6,t);
+    if(acao==='sair'&&x>1920)SOM(`b${p.id}s`,'whoosh-fast-soft',-6,t);
+    // depois de chegar: o peso assenta (agacha um pouco e volta) e braços/cabeça continuam balançando
+    if(ent!=='parado'&&t>tc){const dt=t-tc;est.agachar=.32*Math.exp(-dt*6)*Math.abs(Math.cos(dt*7));
+      est.swingD=20*Math.exp(-dt*3)*Math.sin(dt*9);est.swingE=-16*Math.exp(-dt*3)*Math.sin(dt*9+.8);est.cabLag=7*Math.exp(-dt*2.6)*Math.sin(dt*7+.6)}
+    if(acao==='chegar'){est.falar=k(t,tb,tb+.2);est.bracoUp=k(t,tb-.15,tb+.5,'antecipa')}
+    if(acao==='explicar'&&t>tc){let q=0;while(q<segs.length-1&&segs[q+1]<=t)q++;const lc=t-segs[q],len=segs[q+1]-segs[q],g=q%3;
+      const sob=k(lc,0,.5,'antecipa')*(1-k(lc,len-.4,len,'inout'));est.falar=.8;
+      est.bracoUp=g===0?sob:0;est.bracoUpE=g===2?sob*.7:0;if(g===1)est.cabLag=(est.cabLag||0)+Math.sin(lc*3)*3;
+      est.olhar=Math.sin(t*.7)*.6;est.inclinar=Math.sin(t*.9)*4}
+    let xx=x;
+    if(acao==='bandeja'){est.bandeja=1;const tt=Math.max(0,t-tc),vai=Math.sin(tt*.8);xx=X+vai*260*k(t,tc,tc+1);
+      const vb=Math.abs(Math.cos(tt*.8))*k(t,tc,tc+1);est.andar=Math.max(anda,vb*.9);if(vb>.3){est.passo=t*9;
+        const n=Math.floor(t*9/Math.PI);SOM(`p${p.id}_b${n}`,'passo-'+(1+n%4),-3,t)}
+      est.swingD=0;est.olhar=vai>0?.7:-.7;est.falar=k(t,tb,tb+.2)*(1-k(t,tb+1.6,tb+1.8))}
+    if(acao==='esquecer'){est.bracoCabeca=k(t,tb-.1,tb+.5,'antecipa');est.inclinar=-8*k(t,tb,tb+.6);est.olhar=Math.sin(t*1.5)*.8;
+      qs.forEach((q,i)=>{const ti=tb+.3+i*.35;op(q,k(t,ti,ti+.3));if(t>=ti)SOM(`q${p.id}_${i}`,'pop-small-bubble',-4,ti);
+        q.style.left=(xx-230-i*70)+'px';q.style.top=(330-i*60-((t-ti)*12))+'px';
+        q.style.transform=`rotate(${Math.sin(t*3+i)*12}deg) scale(${mix(.3,1,k(t,ti,ti+.4,'back'))})`})}
+    if(acao==='digitar'){est.digitar=k(t,tc+.2,tc+.8,'antecipa');est.olhar=.8;est.inclinar=6*est.digitar;est.cabecaBaixa=.15*est.digitar}
+    if(acao==='pensar'){est.bracoCabeca=.75*k(t,tc,tc+.7,'antecipa');est.olhar=-.6;est.inclinar=-5+Math.sin(t*.8)*2}
+    if(acao==='sair'){// antecipação: agacha e inclina para trás antes de sair andando
+      const an=k(t,ts-.45,ts-.05,'inout')*(1-k(t,ts-.05,ts+.3,'inout'));est.agachar=(est.agachar||0)+.45*an;lean-=6*an;
+      est.olhar=t>ts-.5?-.8:.5;est.cabecaBaixa=t>ts-.5?0:.25;if(t>ts+.6)op(bal,0)}
+    // SALTO (acao "pular", ev.pula): agacha (antecipação), estica na subida, braços sobem atrasados, amassa ao cair
+    if(acao==='pular'){const tj=ev.pula!=null?ev.pula:Math.max(tc+.6,dur*.35),ar=.62,dt2=t-(tj+ar);
+      if(t<tj)est.agachar=(est.agachar||0)+.95*k(t,tj-.5,tj,'inout');
+      else if(t<tj+ar){const u=(t-tj)/ar;salto=180*4*u*(1-u);est.esticar=Math.max(0,1-u*1.8)}
+      else est.agachar=(est.agachar||0)+.85*Math.exp(-dt2*7)*Math.abs(Math.cos(dt2*6));
+      const br=k(t,tj+.06,tj+.36,'back')*(1-k(t,tj+ar+.3,tj+ar+.9,'inout'));est.bracoUp=Math.max(est.bracoUp||0,br);est.bracoUpE=br;
+      if(t>=tj)SOM(`j${p.id}a`,'swish-soft',-3,tj);if(t>=tj+ar){SOM(`j${p.id}b`,'impact-light-soft',0,tj+ar);SOM(`j${p.id}c`,'passo-2',0,tj+ar+.04)}}
     const EXPR={feliz:{sorriso:.8},triste:{sorriso:-.7,preocupado:.6},surpreso:{surpresa:1,sorriso:0},preocupado:{preocupado:.8,sorriso:-.3},
       pensativo:{ergue:1,sorriso:-.1},neutro:{sorriso:.1},sorriso:{sorriso:.5}};
-    const base={chegar:'sorriso',explicar:'sorriso',bandeja:'feliz',digitar:'neutro',pensar:'pensativo',sair:'sorriso',deitado:'preocupado',esquecer:'neutro'}[acao]||'neutro';
+    const base={pular:'feliz',chegar:'sorriso',explicar:'sorriso',bandeja:'feliz',digitar:'neutro',pensar:'pensativo',sair:'sorriso',deitado:'preocupado',esquecer:'neutro'}[acao]||'neutro';
     let ex=Object.assign({},EXPR[p.expr||base]);
     if(acao==='esquecer'){const a1=k(t,tb,tb+.25),a2=k(t,tb+1.4,tb+2);ex={surpresa:a1*(1-a2),preocupado:a2*.7,sorriso:mix(.1,-.3,a2)}}
     if(acao==='explicar'&&(est.bracoUp||est.bracoUpE))ex.surpresa=.25*Math.max(est.bracoUp||0,est.bracoUpE||0);
@@ -298,8 +371,16 @@ MODELOS.cena_personagem=(el,p,ev,dur)=>{ // personagem num cenário, com uma AÇ
     Object.assign(est,ex);
     if(acao==='deitado'){est.olhar=Math.sin(t*.6)*.9;per.pose(t,est);
       per.g.setAttribute('transform',`translate(${1450+Math.sin(t*.5)*6} ${672}) rotate(-90) scale(${E*.8})`)}
-    else{per.pose(t,est);tr(per.g,x,y,E)}
-    op(bal,k(t,tb,tb+.3)*(acao==='sair'?1-k(t,ts,ts+.4):1));bal.style.left=(x+130)+'px';bal.style.transform=`scale(${mix(.4,1,k(t,tb,tb+.45,'back'))})`;
+    else{per.pose(t,est);tr(per.g,xx,y-salto,E,lean)}
+    if(fg)fg(t,dur);
+    if(holo){const th=ev.holofote!=null?ev.holofote:tb,r=Math.max(0,k(t,th,th+.6,'back')*(250*E)),fy=y+176*E;
+      holo.setAttribute('d',`M${(xx-r).toFixed(1)},${fy} A${r.toFixed(1)},${r.toFixed(1)} 0 0 1 ${(xx+r).toFixed(1)},${fy} Z`);if(t>=th)SOM(`h${p.id}`,'pop-large-in',-5,th)}
+    // luz: lâmpada que respira/tremula, contorno que acompanha, sombra presa ao chão
+    const fl=.82+.12*Math.sin(t*1.7+fase)+.06*Math.sin(t*7.3+fase*2);op(sol,fl);sol.style.transform=`scale(${(1+.05*Math.sin(t*.9)).toFixed(3)})`;
+    rim.style.transform=`translate(${(xx-X).toFixed(0)}px,${(-salto*.6).toFixed(0)}px)`;op(rim,acao==='deitado'?0:fl);
+    if(acao==='deitado')somb.style.display='none';else{const ss=1-salto/420;somb.setAttribute('cx',xx);somb.setAttribute('cy',y+176*E);
+      somb.setAttribute('rx',(100*E*ss).toFixed(1));somb.setAttribute('ry',(17*E*ss).toFixed(1));somb.setAttribute('opacity',(.3*ss).toFixed(2))}
+    op(bal,k(t,tb,tb+.3)*(acao==='sair'?1-k(t,ts,ts+.4):1));if(acao==='sair'&&t>=ts)SOM(`bl${p.id}`,'pop-small-out',-4,ts);bal.style.left=(xx+130)+'px';bal.style.transform=`scale(${mix(.4,1,k(t,tb,tb+.45,'back'))})`;
     const cx=acao==='deitado'?1400:X, cy=acao==='deitado'?540:310;
     ics.forEach((o,i)=>{const a=o.ang*Math.PI/180, r=acao==='deitado'?250:330, f=k(t,o.ti,o.ti+.5,'back');
       op(o.b,k(t,o.ti,o.ti+.3));const dt=acao==='deitado';o.b.style.left=(dt?cx+Math.cos(a)*r-60:X-560+i*165)+'px';o.b.style.top=((dt?cy+Math.sin(a)*r*.6-60:170+(i%2)*90)+Math.sin(t*1.6+i)*10)+'px';
@@ -511,6 +592,19 @@ MODELOS.barras=(el,p,ev,dur)=>{ // barras que crescem (comparação de resultado
   return t=>{bg(t);bs.forEach(o=>{const h=o.h*k(t,o.ti,o.ti+1.1,'out');o.b.style.height=h+'px';o.v.style.top=(base-h-80)+'px';op(o.v,k(t,o.ti+.8,o.ti+1.2))});
     op(nota,.8*k(t,1.5,2.2))}};
 
+MODELOS.roleta=(el,p,ev,dur)=>{ // palavras que rolam numa janela (2026-12-25, Kurzgesagt): p.itens, p.rotulo; ev.item0..
+  const bg=fundo(el,p);brilho(el,960,520,520,'rgba(95,196,214,.14)');
+  const its=p.itens||[],H0=150;
+  if(p.rotulo)H('div',`position:absolute;left:0;right:0;top:370px;text-align:center;font-family:var(--fonte);font-size:30px;letter-spacing:.35em;color:${P.texto}`,p.rotulo,el);
+  const jan=H('div',`position:absolute;left:510px;top:450px;width:900px;height:${H0}px;overflow:hidden;border-radius:22px;
+    border:3px solid ${P.azul||P.linha};background:rgba(255,255,255,.05);box-shadow:0 0 40px ${P.azul||P.linha}55 inset`,null,el);
+  const col=H('div','position:absolute;left:0;top:0;width:100%',null,jan);
+  its.forEach(w=>H('div',`height:${H0}px;display:flex;align-items:center;justify-content:center;font-family:var(--fonte);font-size:72px;color:${P.ouro}`,w,col));
+  const ti=its.map((_,i)=>ev['item'+i]!=null?ev['item'+i]:.6+i*Math.max(1.2,(dur-1.5)/Math.max(its.length,1)));
+  return t=>{bg(t);let y=0;its.forEach((_,i)=>{if(i&&t>=ti[i]-.45){y=mix(y,i,k(t,ti[i]-.45,ti[i]+.1,'antecipa'));
+      if(t>=ti[i])SOM(`r${p.id}_${i}`,'data-tick',0,ti[i])}});
+    col.style.transform=`translateY(${(-y*H0).toFixed(1)}px)`;op(jan,k(t,0,.4));jan.style.transform=`scale(${mix(.85,1,k(t,0,.5,'back'))})`}};
+
 MODELOS.estudo=(el,p,ev,dur)=>{ // ficha do estudo (credibilidade): autores, ano, revista e o achado
   const bg=fundo(el,p);const halo=brilho(el,960,480,460,'rgba(95,196,214,.18)');
   const f=H('div',`position:absolute;left:460px;top:190px;width:1000px;min-height:560px;border-radius:26px;background:${P.claro?'#fffaf0':'rgba(255,255,255,.06)'};
@@ -642,7 +736,8 @@ function iniciar(dados){
     // instante de "fundo vazio" entre uma cena e outra; eventos e fala andam junto
     const off=i&&!D.sem_fusao?FUSAO:0;const ev={};for(const n in (c.ev||{}))ev[n]=c.ev[n]+off;
     const p=Object.assign({id:i+1},c.params);if(c.fala)p.fala=c.fala.map(f=>({w:f.w,s:f.s+off,e:f.e+off}));
-    const up=MODELOS[c.modelo](el,p,ev,c.t1-c.t0+off);return {c,el,up,pc,off,trans:i?(D.sem_fusao?'corte':(c.trans||'fusao')):'nenhuma'}});
+    let up=MODELOS[c.modelo](el,p,ev,c.t1-c.t0+off);if(c.climax){const u0=up,bz=explosao(el,i,off);up=t=>{u0(t);bz(t)}}
+    return {c,el,up,pc,off,trans:i?(D.sem_fusao?'corte':(c.trans||'fusao')):'nenhuma'}});
   P=PAL0;
   // grão de filme fixo (leve)
   const g=document.getElementById('graos').getContext('2d');const im=g.createImageData(960,540);
@@ -650,6 +745,14 @@ function iniciar(dados){
   return Promise.all([document.fonts.ready,...[...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))]);
 }
 const FUSAO=.5;
+function explosao(pai,id,t0){ // clímax (2026-12-25, Kurzgesagt): raios e quadradinhos de luz saem do centro uma vez
+  const w=H('div','position:absolute;inset:0;pointer-events:none;z-index:30',null,pai);
+  const ps=[...Array(34)].map((_,j)=>{const a=rnd(id*13+j)*Math.PI*2,d=500+rnd(id+j*3)*700,sz=14+rnd(j*7+id)*30;
+    return {a,d,sz,e:H('div',`position:absolute;left:${960-sz/2}px;top:${540-sz/2}px;width:${sz}px;height:${sz}px;border-radius:4px;background:${j%3?P.ouro:(P.ouro2||'#fff')};opacity:0`,null,w)}});
+  const anel=H('div',`position:absolute;left:760px;top:340px;width:400px;height:400px;border-radius:50%;border:6px solid ${P.ouro2||P.ouro};opacity:0`,null,w);
+  return t=>{const u=k(t,t0,t0+1.4,'expo'),f=1-k(t,t0+.5,t0+1.6);
+    ps.forEach((q,j)=>{q.e.style.transform=`translate(${(Math.cos(q.a)*q.d*u).toFixed(0)}px,${(Math.sin(q.a)*q.d*u).toFixed(0)}px) rotate(${(u*220+j*20).toFixed(0)}deg)`;op(q.e,t>=t0?f:0)});
+    anel.style.transform=`scale(${mix(.2,3.2,u).toFixed(3)})`;op(anel,t>=t0?f*.8:0)}}
 const PERSONAGEM=new Set(['cena_personagem','apresentacao','recusa']);
 // modelos em que o reenquadramento não corta texto de leitura (frase, pergunta e título ficam de fora)
 const REENQ=new Set(['cena_personagem','futuro','nuvem','barras','tarefas','icones','meta','estudo','abas','cerebro','cabeca','comparacao','portas','ano','moldura','recusa']);
@@ -664,31 +767,37 @@ function entrada(tr,t,ini,c){ // devolve {o:opacidade, tf:transform, f:filter, c
     const b=k(t,ini+.1,ini+.5,'out');if(b<1)r.f=`blur(${(16*(1-b)).toFixed(1)}px)`;return r}
   if(tr==='zoom'){const a=k(t,ini+.12,ini+.5,'expo');r.o=k(t,ini+.12,ini+.3);r.tf=`scale(${mix(1.3,1,a)})`;if(a<1)r.f=`blur(${(10*(1-a)).toFixed(1)}px)`;return r}
   if(tr==='iris'){const a=k(t,ini+.05,ini+.5,'inout'),pt=c.iris||[960,400];r.clip=a<1?`circle(${(a*2300).toFixed(0)}px at ${pt[0]}px ${pt[1]}px)`:'';return r}
+  // circulo (2026-12-25, Kurzgesagt): a cena anterior encolhe num círculo e vai para o lado; a nova abre de um círculo
+  if(tr==='circulo'){const a=k(t,ini+.12,ini+.32,'back'),b=k(t,ini+.3,ini+.55,'in');r.o=t>=ini+.12?1:0;
+    r.clip=b<1?`circle(${(a*330+b*2000).toFixed(0)}px at ${mix(1380,960,b).toFixed(0)}px 540px)`:'';return r}
   if(tr==='dip'||tr==='corte'){r.o=t>=ini+.25?1:0;return r}
   return r}
 function saida(tr,t,ini){ // efeito na cena que SAI quando a próxima entra
-  const r={tf:'',f:''};
+  const r={tf:'',f:'',clip:''};
   if(tr==='whip'){const a=k(t,ini,ini+.3,'in');r.tf=`translateX(${-900*a}px)`;if(a>0)r.f=`blur(${(16*a).toFixed(1)}px)`}
   else if(tr==='zoom'){const a=k(t,ini,ini+.45,'in');r.tf=`scale(${mix(1,1.35,a)})`;if(a>0)r.f=`blur(${(8*a).toFixed(1)}px)`}
   else if(tr==='dip'){const a=k(t,ini+.12,ini+.25);if(a>0)r.f=`brightness(${mix(1,.5,a).toFixed(2)})`}
+  else if(tr==='circulo'){const a=k(t,ini,ini+.25,'inout');r.clip=`circle(${mix(1300,330,a).toFixed(0)}px at 960px 540px)`;r.tf=`translateX(${(-520*k(t,ini+.15,ini+.5,'inout')).toFixed(0)}px)`}
   return r}
 function quadro(t){
   CENAS.forEach(({c,el,up,pc,off,trans},i)=>{P=pc;const ini=c.t0-off,fim=c.t1;
     if(t<ini-.01||t>fim+FUSAO){el.style.display='none';return}
-    el.style.display='block';up(t-ini);
+    el.style.display='block';CUR_INI=ini;up(t-ini);
     const e=entrada(trans,t,ini,c);let tf=e.tf,f=e.f;el.style.opacity=e.o;el.style.clipPath=e.clip;
-    const nx=CENAS[i+1];if(nx&&t>=nx.c.t0-nx.off){const s2=saida(nx.trans,t,nx.c.t0-nx.off);tf=s2.tf+' '+tf;if(s2.f)f=(f+' '+s2.f).trim()}
+    const nx=CENAS[i+1];if(nx&&t>=nx.c.t0-nx.off){const s2=saida(nx.trans,t,nx.c.t0-nx.off);tf=s2.tf+' '+tf;if(s2.f)f=(f+' '+s2.f).trim();if(s2.clip)el.style.clipPath=s2.clip}
     // câmera VIVA (2026-12-25, medida no vídeo de referência "O Universo é Mental": câmera andando em 63% do tempo,
     // ~1%/s de zoom, só 9% do tempo com a imagem toda parada; o nosso tinha 18% e 27%). Cada cena: aproximação ou
     // afastamento lento e contínuo + deriva de lado, alternando o sentido entre cenas. Cenas longas ganham
     // REENQUADRAMENTO (corte seco para um plano mais fechado e de volta, a cada ~6 s), como a referência faz. Aproximação
     // de propósito no evento c.ev.zoom continua. "camera": false na cena desliga; "reenquadrar": false só o corte.
-    if(!D.sem_camera&&c.camera!==false){const dur=Math.max(fim-ini,1),u=k(t,ini,fim+FUSAO,'lin'),dir=i%2?1:-1;
-      const amp=Math.min(.02*dur,.12);let z=dir>0?1+amp*u:1+amp*(1-u);
+    if(!D.sem_camera&&c.camera!==false){const dur=Math.max(fim-ini,1),u=mix(k(t,ini,fim+FUSAO,'lin'),k(t,ini,fim+FUSAO,'inout'),.5),dir=i%2?1:-1;
+      // zoom mais rápido (dono, 2026-12-25): ~3%/s, até 18%; começa e termina mais devagar
+      const amp=Math.min(.032*dur,.18);let z=dir>0?1+amp*u:1+amp*(1-u);
       let dx=(u-.5)*2*Math.min(4*dur,40)*(i%3===1?-1:1),dy=0;
       const pz=c.ev&&c.ev.zoom;if(pz!=null)z+=.07*k(t,c.t0+pz,c.t0+pz+.7,'inout');
-      if(c.reenquadrar!==false&&REENQ.has(c.modelo)&&dur>=9){const n=Math.floor(dur/6),pl=Math.min(n,Math.floor((t-ini)/(dur/(n+1))));
-        if(pl%2===1){z*=1.1;dx*=.6;dy=-18}}
+      // 2026-12-25 (Kurzgesagt troca de plano a cada ~2,5 s): planos de ~4 s, alternando aberto, fechado e deslocado
+      if(c.reenquadrar!==false&&REENQ.has(c.modelo)&&dur>=8){const n=Math.floor(dur/4),pl=Math.min(n,Math.floor((t-ini)/(dur/(n+1))));
+        const q=(pl+i)%3;if(pl>0&&q===1){z*=1.12;dx*=.6;dy=-20}else if(pl>0&&q===2){z*=1.06;dx+=(i%2?70:-70)}}
       tf+=` translate(${dx.toFixed(1)}px,${dy}px) scale(${z.toFixed(4)})`;
       if(c.foco)el.style.transformOrigin=`${c.foco[0]}px ${c.foco[1]}px`}
     el.style.transform=tf.trim();el.style.filter=f});
@@ -698,5 +807,7 @@ function quadro(t){
   const atual=CENAS.find(({c})=>t>=c.t0&&t<c.t1);const semLeg=atual&&(atual.c.modelo==='pergunta'||(atual.c.params||{}).sem_legenda);
   const L=semLeg?null:D.legendas.find(l=>t>=l.t0&&t<l.t1);const leg=document.getElementById('leg');
   leg.innerHTML=L?L.html:'';
+  const ci=document.getElementById('cita'),cc=atual&&(atual.c.cita||(atual.c.params||{}).cita);
+  ci.textContent=cc?'▸ '+cc:'';ci.style.opacity=cc?k(t,atual.c.t0+.3,atual.c.t0+.9).toFixed(2):0;
 }
 </script></body></html>

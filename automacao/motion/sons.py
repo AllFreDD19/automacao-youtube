@@ -44,14 +44,36 @@ def kit():
 
 
 def _arquivo(nome):
+    if nome.startswith("passo-"):
+        return "sintetizado"
     if nome in kit() and (KIT / f"{nome}.ogg").exists():
         return KIT / f"{nome}.ogg"
     f = PASTA / f"{nome}.mp3"
     return f if f.exists() else None
 
 
+def _passo(n):
+    """Passo sintetizado (o kit não tem passos): calcanhar (baque grave) + ponta do pé 70 ms depois, sola macia.
+    4 versões diferentes; o render ainda varia a altura. Gerado aqui, sem licença de terceiros."""
+    rng = np.random.default_rng(100 + n)
+    dur = int(0.22 * SR)
+    t = np.arange(dur) / SR
+    def toque(t0, grave, brilho, nivel):
+        u = np.clip(t - t0, 0, None)
+        env = np.where(t >= t0, np.exp(-u / 0.018), 0)
+        ruido = rng.standard_normal(dur)
+        ruido = np.convolve(ruido, np.ones(brilho) / brilho, mode="same")  # abafa (sola de sapato)
+        corpo = np.sin(2 * np.pi * grave * u) * np.where(t >= t0, np.exp(-u / 0.03), 0)
+        return nivel * (env * ruido * 0.6 + corpo)
+    x = toque(0.004, 85 + 12 * n, 6 + n, 1.0) + toque(0.07 + 0.01 * n, 140 + 9 * n, 4, 0.45)
+    x = x / (np.abs(x).max() or 1) * 10 ** (-17 / 20)
+    return x.astype(np.float32)
+
+
 def _som(nome):
     """(amostras, amostra que deve cair no momento da tela, faixa de taxa permitida)."""
+    if nome.startswith("passo-") and nome not in _cache:
+        _cache[nome] = (_passo(int(nome.split("-")[1])), int(0.004 * SR), [0.9, 1.12])
     if nome not in _cache:
         arq = _arquivo(nome)
         bruto = subprocess.run([config.ffmpeg(), "-v", "error", "-i", str(arq), "-f", "f32le",
@@ -100,6 +122,9 @@ def pistas(dados):
             add(ini + 0.25, vez("whip", ["whoosh-medium-soft", "whoosh-fast-soft"]))
         elif tr == "zoom":
             add(ini + 0.3, "whoosh-slow-soft")
+        elif tr == "circulo":
+            add(ini + 0.2, "reverse-whoosh-short-soft", -2)
+            add(ini + 0.45, "whoosh-fast-soft", -3)
         elif tr == "iris":
             add(ini + 0.5, "reverse-whoosh-short-soft")
         if c.get("climax"):
@@ -169,6 +194,9 @@ def pistas(dados):
         for s in c.get("sfx") or []:
             t = t0 + (ev[s["ev"]] if s.get("ev") in ev else float(s.get("t", 0)))
             add(t, s["som"], float(s.get("ganho", 0)))
+    # sons ligados ao que a tela realmente fez (passos, salto, entrada/saída do quadro), gravados pelo palco.html
+    for t, nome, ganho in dados.get("sons_tela") or []:
+        add(float(t), nome, float(ganho))
     return cues
 
 
@@ -181,7 +209,7 @@ def montar(dados, destino, de=0.0, ate=None):
             print(f"  aviso: efeito sonoro inexistente: {nome}")
             continue
         fam = nome.split("-")[0]
-        if t - ultimo.get(fam, -9) < 0.5:  # dois sons iguais colados soam como erro
+        if fam != "passo" and t - ultimo.get(fam, -9) < 0.5:  # dois sons iguais colados soam como erro
             continue
         ultimo[fam] = t
         x, pk, faixa = _som(nome)

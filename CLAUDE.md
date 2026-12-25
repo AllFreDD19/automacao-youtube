@@ -245,6 +245,17 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   `modelos/nuvem/camera_video.py <mp4>` (meta: câmera >= 55%, imagem parada <= 10%, nenhum trecho parado > 5 s) e
   `python3 .claude/skills/reverse-engineer-video/scripts/pulse.py <mp4> <saida>`. No storyboard: título de parte <= 4 s,
   elementos que continuam se mexendo depois de entrar, cenários cheios, legenda em pedaços de 2-5 palavras.
+- 2026-12-25 (dono: zoom mais rápido, personagem que acelera/freia devagar, recua antes de saltar e continua se mexendo
+  depois de parar, luz melhor, sons de passo/entrada/saída; e "analise canais de animação"): análise do Kurzgesagt e do
+  TED-Ed (só material com licença no Internet Archive; YouTube e Vimeo bloqueiam daqui) em
+  `canal_psicologia/ANALISE_CANAIS_ANIMACAO.md`. Motor: zoom ~3%/s, reenquadra a cada ~4 s (aberto/fechado/deslocado);
+  personagem com ritmo próprio por cena, caminhada inout com passada presa ao chão, inclinação na aceleração, peso que
+  assenta e braços/cabeça que continuam balançando, gestos com antecipação (EAS.antecipa), ação `pular` (ev.pula);
+  luz: halo atrás do personagem, sombra de contato, feixes que balançam; sons da TELA (palco grava `SONS`, render
+  mistura): passos sintetizados, entrada/saída da borda, salto/aterrissagem. Do Kurzgesagt: `"cita"` na cena (fonte no
+  canto; usar em toda cena com estudo), `"holofote": true` na cena_personagem, transição `circulo`, modelo `roleta`,
+  órbita no título, explosão em toda cena `"climax"`, primeiro plano com folhas (`"primeiro_plano": false` desliga).
+  NUNCA usar `filter: blur()`/mix-blend ou filtro SVG animado por quadro (render 2,3x mais lento): usar gradientes.
 
 ### Modelo para canal novo
 ```
