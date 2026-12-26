@@ -20,3 +20,5 @@ dados_youtube/
 referencias_canais/*
 !referencias_canais/metricas.jsonl
 !referencias_canais/NOTAS.md
+biblioteca/globo/*.jpg
+!referencias_canais/ESTILO_DOC3D.md

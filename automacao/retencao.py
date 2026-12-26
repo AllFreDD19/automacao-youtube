@@ -79,7 +79,7 @@ def _cenas(pasta):
         r = json.loads(f.read_text(encoding="utf-8"))
         out, t = [], 0.0
         for c in r.get("cenas", []):
-            tempos = c.get("tempos") or []
+            tempos = [{"s": x[0], "e": x[1]} if isinstance(x, (list, tuple)) else x for x in (c.get("tempos") or [])]
             t0 = tempos[0]["s"] if tempos and isinstance(tempos[0], dict) and "s" in tempos[0] else t
             t1 = c.get("fim") or (tempos[-1]["e"] if tempos and isinstance(tempos[-1], dict) and "e" in tempos[-1]
                                   else t0 + float(c.get("duracao", 8)))

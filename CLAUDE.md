@@ -37,6 +37,16 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
   notas em `referencias_canais/NOTAS.md`); vídeos de referência vêm do dono (chat ou `referencias_canais/entrada/`) ou
   de material com licença no Internet Archive; YouTube/Vimeo bloqueiam aqui e não se contorna.
 
+- Estilo "documentário de ciência" (dono, 2026-12-26; referência: vídeo do petróleo do canal "O Mundo e Tudo ao Redor"):
+  análise em `referencias_canais/ESTILO_DOC3D.md`. Modelos novos do motion em `automacao/motion/doc3d.js`: `globo`
+  (texturas NASA em `biblioteca/globo/`, `python -m automacao.mapas globo`), `mapa` (satélite NASA/USGS Landsat, domínio
+  público: `python -m automacao.mapas mapa <pasta> <nome> "<lugar>" --km 30`; contorno/anéis/grade em lat/lon), `corte`
+  (bloco/frente de rocha em camadas, fluidos, poços, afundamento), `graos` (poros, compactação), `grafico_linha` (com
+  fonte), `livro` ("IDEIA EQUIVOCADA"), `regua`, `foto` (crédito no canto); manchete curta em maiúsculas com unidade
+  pequena "(30 ft)"; `"legenda": false` no storyboard para o visual da referência. Mapas do Google/Esri/EOX: NÃO (licença).
+  Onde usar: `python -m automacao.estilo_doc avaliar` (Impérios SIM 30-50%; So Why Do We? em parte; Le Disciple/coreano
+  pouco; jogos/Popô não) e `planejar <pasta> --canal X [--aplicar]` sugere cena a cena. Exemplo: `projetos/teste-doc3d`.
+
 ## Tamanho dos roteiros
 - Os vídeos têm 15 ou 30 minutos. Perguntar qual, se o pedido não disser.
 - Velocidade real medida nas narrações dos canais (2026-11-19), que a voz Remy reproduz:

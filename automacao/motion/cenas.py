@@ -51,8 +51,12 @@ def dados_da_cena(roteiro, cena, pasta):
     m = cena["motion"]
     dur = cena["duracao"] + SOBRA
     params = dict(m.get("params") or {})
-    if params.get("imagem") and not str(params["imagem"]).startswith(("http", "file:")):
-        params["imagem"] = (pasta / params["imagem"]).resolve().as_uri()
+    for chave in ("imagem", "mapa", "topo", "textura_dia", "textura_noite"):  # estilo documentário (2026-12-26)
+        if params.get(chave) and not str(params[chave]).startswith(("http", "file:")):
+            arq = (pasta / params[chave]).resolve()
+            if chave in ("mapa", "topo") and "geo" not in params and arq.with_suffix(".json").exists():
+                params["geo"] = json.loads(arq.with_suffix(".json").read_text(encoding="utf-8"))
+            params[chave] = arq.as_uri()
     paleta = m.get("paleta") or roteiro.get("paleta_motion") or PADRAO_CANAL.get(roteiro.get("canal"), "noite_dourada")
     params["id"] = cena["id"]
     return {"paleta": paleta, "sem_fusao": True, "legendas": [],

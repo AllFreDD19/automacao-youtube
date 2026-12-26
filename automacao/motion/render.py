@@ -147,8 +147,12 @@ def montar_dados(pasta):
                 i, _ = _achar(palavras, trecho, idx)
                 ev[nome] = round(palavras[i]["s"] - t0, 3)
         params = dict(c.get("params") or {})
-        if params.get("imagem") and not str(params["imagem"]).startswith(("http", "file:")):
-            params["imagem"] = (pasta / params["imagem"]).resolve().as_uri()
+        for chave_img in ("imagem", "mapa", "topo", "textura_dia", "textura_noite"):
+            if params.get(chave_img) and not str(params[chave_img]).startswith(("http", "file:")):
+                arq = (pasta / params[chave_img]).resolve()
+                if chave_img in ("mapa", "topo") and "geo" not in params and arq.with_suffix(".json").exists():
+                    params["geo"] = json.loads(arq.with_suffix(".json").read_text(encoding="utf-8"))
+                params[chave_img] = arq.as_uri()
         fala = [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)}
                 for w in palavras[idx:fim_idx + 1]] if not (ultima and not c.get("ate")) else \
                [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)} for w in palavras[idx:]]
