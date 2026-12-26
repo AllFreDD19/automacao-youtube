@@ -58,6 +58,8 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
   gráfico/livro/mapa do estilo A); Le Disciple e coreano: VARIAR entre A e B conforme o vídeo. Regra geral, em TODOS os
   canais: escolher pelo estilo do vídeo e pelo assunto (tema físico/lugar/dados -> A; ideia/comportamento/conceito -> B),
   sem fugir da identidade do canal. `python -m automacao.estilo_doc planejar <pasta> --canal X` ajuda a decidir.
+  Motor de motion: usar `automacao/motion/` (palco.html + doc3d.js, `python -m automacao.motion.render|cenas`). O
+  `motion/render.js` + `modelos/nuvem/motion_cenas.py` (feito em outra sessão, cena HTML avulsa) é o caminho antigo/simples.
 
 ## Tamanho dos roteiros
 - Os vídeos têm 15 ou 30 minutos. Perguntar qual, se o pedido não disser.
