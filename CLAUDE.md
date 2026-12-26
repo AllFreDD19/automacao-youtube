@@ -51,6 +51,11 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
   (`"inclina"`); sons próprios; reenquadramento virou movimento suave (não corta mais para o mesmo conteúdo). Comparação
   A (doc) x B (motion com peças do doc) e tempos por modelo no fim de `referencias_canais/ESTILO_DOC3D.md`; o render grava
   `tempo_render.json`. Outras sessões: `bash modelos/nuvem/puxar_melhorias.sh` junta este branch (sessão nova começa do main).
+  DECISÃO DO DONO (2026-12-26, depois de ver os testes A e B): Impérios = versão A (documentário: globo, mapa, corte,
+  grãos, gráfico, livro, régua) misturada com fotos reais; So Why Do We? = versão B (motion com personagem, usando só
+  gráfico/livro/mapa do estilo A); Le Disciple e coreano: VARIAR entre A e B conforme o vídeo. Regra geral, em TODOS os
+  canais: escolher pelo estilo do vídeo e pelo assunto (tema físico/lugar/dados -> A; ideia/comportamento/conceito -> B),
+  sem fugir da identidade do canal. `python -m automacao.estilo_doc planejar <pasta> --canal X` ajuda a decidir.
 
 ## Tamanho dos roteiros
 - Os vídeos têm 15 ou 30 minutos. Perguntar qual, se o pedido não disser.

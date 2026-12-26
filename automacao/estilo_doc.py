@@ -42,14 +42,14 @@ CANAIS = {
                   "(estudo famoso que não se confirmou) e o globo/mapa quando o estudo compara países. Corte e grãos não "
                   "têm assunto aqui."},
     "le-disciple": {
-        "nome": "Le Disciple du Savoir (FR)", "nota": "POUCO", "parte": "0-10% do vídeo",
-        "modelos": ["livro", "mapa (biografia)", "globo (biografia)"],
+        "nome": "Le Disciple du Savoir (FR)", "nota": "VARIA", "parte": "0-40% (A ou B conforme o vídeo)",
+        "modelos": ["livro", "mapa", "globo", "grafico_linha", "foto", "corte (só se o tema pedir)"],
         "porque": "Filosofia é conceitual: não há chão, camada nem curva para mostrar. Serve o livro (releitura de obra: "
                   "'a interpretação equivocada') e um mapa/globo rápido para situar onde o filósofo viveu (Atenas, Roma). "
                   "O motion clássico (noite dourada) continua sendo o estilo do canal."},
     "coreano": {
-        "nome": "밤의 철학자 (KO)", "nota": "POUCO", "parte": "0-10% do vídeo",
-        "modelos": ["livro", "mapa (lugares da metáfora)"],
+        "nome": "밤의 철학자 (KO)", "nota": "VARIA", "parte": "0-40% (A ou B conforme o vídeo)",
+        "modelos": ["livro", "mapa", "globo", "foto"],
         "porque": "Mesma razão do Le Disciple; a identidade do canal é pintura a tinta coreana. Mapa só quando a metáfora "
                   "fala de um lugar real (montanha, rio, palácio)."},
     "jogos": {
