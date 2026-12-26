@@ -323,6 +323,12 @@ def _opcoes_roteiro(s):
 
 
 def main():
+    # retenção e referências (2026-12-26): repassa para o módulo, com os mesmos argumentos
+    if len(sys.argv) > 1 and sys.argv[1] in ("retencao", "referencias"):
+        import importlib
+        mod = importlib.import_module("automacao." + sys.argv[1])
+        sys.argv = [sys.argv[0]] + sys.argv[2:]
+        return mod.main()
     ap = argparse.ArgumentParser(description="Automação de vídeos para canais dark do YouTube")
     sub = ap.add_subparsers(dest="comando", required=True)
 

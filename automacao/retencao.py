@@ -15,7 +15,7 @@ Três comandos:
       PALAVRAS faladas naquele segundo e propõe a correção (no vídeo publicado: corte no Editor do Studio; nos próximos:
       regra nova). Grava <pasta>/retencao_real.md e acrescenta as lições em <canal>/LICOES_RETENCAO.md.
 
-  python -m automacao.retencao baixar [--canal pasta] [--min-views 50]
+  python -m automacao.retencao baixar --canal <nome> [--min-views 50] [--atualizar]
       SÓ NO WINDOWS (precisa do navegador para autorizar uma vez). Baixa a curva de todos os vídeos do canal pela
       API oficial do YouTube Analytics (só leitura), com a credencial do PRÓPRIO dono (client_secrets.json, criado
       por ele no Google Cloud; nunca colar no chat). Saída em dados_youtube/<canal>/ (fora do Git).
@@ -29,6 +29,7 @@ import re
 import statistics
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -357,29 +358,124 @@ def real(pasta, arq, video=None, canal_dir=None):
 
 
 # ------------------------------------------------------------------ baixar (Windows)
-def baixar(canal="geral", min_views=50):
+# Adaptado de github.com/CaiqueDourado/youtube-retention-csv (MIT, (c) Caique Dourado): mesma API oficial,
+# mesmos escopos SÓ DE LEITURA e o mesmo formato de retention.csv; aqui sem precisar do Git e com um token por canal.
+ESCOPOS = ["https://www.googleapis.com/auth/yt-analytics.readonly",
+           "https://www.googleapis.com/auth/youtube.readonly"]
+PASSO_A_PASSO = """Falta a credencial do Google (uma vez só, ~5 min, grátis). Faça VOCÊ, com a sua conta:
+ 1. console.cloud.google.com > criar projeto (ex.: "retencao-canais")
+ 2. APIs e serviços > Biblioteca: ativar "YouTube Data API v3" e "YouTube Analytics API"
+ 3. APIs e serviços > Tela de consentimento OAuth (ou "Google Auth Platform"): tipo Externo; nome do app e seu e-mail;
+    em Público/Usuários de teste, adicionar o SEU e-mail (o da conta dona dos canais)
+ 4. APIs e serviços > Credenciais > Criar credenciais > ID do cliente OAuth > tipo "App para computador"
+ 5. Baixar o JSON e salvar como: {sec}
+Depois rode de novo. Esse arquivo e o token.json são privados: ficam só no seu PC (o Git ignora), nunca no chat."""
+
+
+def _pacotes():
+    try:
+        import google_auth_oauthlib  # noqa: F401
+        import googleapiclient  # noqa: F401
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "google-api-python-client",
+                        "google-auth-oauthlib"], check=True)
+
+
+def _autorizar(pasta_canal, sec):
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from google_auth_oauthlib.flow import InstalledAppFlow
+    tok = pasta_canal / "token.json"
+    cred = Credentials.from_authorized_user_file(str(tok), ESCOPOS) if tok.exists() else None
+    if cred and cred.expired and cred.refresh_token:
+        try:
+            cred.refresh(Request())
+        except Exception:
+            cred = None  # token vencido (app em "teste" vence em 7 dias): autoriza de novo
+    if not cred or not cred.valid:
+        print("Abrindo o navegador: entre na conta dona do canal e, se perguntar, ESCOLHA O CANAL CERTO (conta de marca).")
+        print('Aviso "O Google não verificou este app": é o seu próprio app; clique em Avançado > Acessar.')
+        cred = InstalledAppFlow.from_client_secrets_file(str(sec), ESCOPOS).run_local_server(port=0)
+        tok.write_text(cred.to_json(), encoding="utf-8")
+    return cred
+
+
+def _duracao_iso(iso):
+    m = re.fullmatch(r"P(?:\d+D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", iso or "")
+    return sum(int(x or 0) * k for x, k in zip(m.groups(), (3600, 60, 1))) if m else 0
+
+
+def baixar(canal="geral", min_views=50, atualizar=False):
+    import datetime
     destino = RAIZ / "dados_youtube" / canal
     destino.mkdir(parents=True, exist_ok=True)
-    sec = destino / "client_secrets.json"
-    if not sec.exists() and (RAIZ / "client_secrets.json").exists():
-        sec.write_bytes((RAIZ / "client_secrets.json").read_bytes())
+    sec = RAIZ / "client_secrets.json"  # uma credencial serve para todos os canais
     if not sec.exists():
-        raise SystemExit(
-            "Falta a credencial do Google (uma vez só, 5 min, grátis):\n"
-            " 1. console.cloud.google.com > projeto novo\n"
-            " 2. APIs e serviços > Biblioteca: ativar 'YouTube Data API v3' e 'YouTube Analytics API'\n"
-            " 3. Tela de consentimento OAuth: Externo; seu e-mail em 'Usuários de teste'\n"
-            " 4. Credenciais > Criar credenciais > ID do cliente OAuth > Aplicativo para computador\n"
-            f" 5. Baixar o JSON e salvar como {sec}\n"
-            "Na 1a vez abre o navegador para você autorizar (só leitura). Se o canal for conta de marca, escolha o canal certo.")
-    try:
-        import youtube_retention_csv  # noqa: F401
-    except ImportError:
-        subprocess.run([sys.executable, "-m", "pip", "install",
-                        "youtube-retention-csv @ git+https://github.com/CaiqueDourado/youtube-retention-csv"], check=True)
-    subprocess.run([sys.executable, "-m", "youtube_retention_csv.cli", "--out-dir", str(destino),
-                    "--min-views", str(min_views)], check=True)
-    print(f"Curvas em {destino / 'retention.csv'} e lista em {destino / 'videos.csv'}")
+        raise SystemExit(PASSO_A_PASSO.format(sec=sec))
+    _pacotes()
+    from googleapiclient.discovery import build
+    from googleapiclient.errors import HttpError
+    cred = _autorizar(destino, sec)
+    yt, an = build("youtube", "v3", credentials=cred), build("youtubeAnalytics", "v2", credentials=cred)
+    ch = yt.channels().list(part="contentDetails,snippet", mine=True).execute().get("items", [])
+    if not ch:
+        raise SystemExit("Essa conta não tem canal. Apague dados_youtube/%s/token.json e autorize escolhendo o canal." % canal)
+    print("Canal autorizado:", ch[0]["snippet"]["title"], f"({ch[0]['id']})")
+    ids, pg = [], None
+    while True:
+        r = yt.playlistItems().list(part="contentDetails", maxResults=50, pageToken=pg,
+                                    playlistId=ch[0]["contentDetails"]["relatedPlaylists"]["uploads"]).execute()
+        ids += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
+        pg = r.get("nextPageToken")
+        if not pg:
+            break
+    videos = []
+    for k in range(0, len(ids), 50):
+        for v in yt.videos().list(part="snippet,contentDetails,statistics", id=",".join(ids[k:k + 50])).execute()["items"]:
+            videos.append({"video_id": v["id"], "title": v["snippet"]["title"], "published_at": v["snippet"]["publishedAt"][:10],
+                           "duration_sec": _duracao_iso(v["contentDetails"]["duration"]),
+                           "views": int(v["statistics"].get("viewCount", 0)), "url": "https://youtu.be/" + v["id"]})
+    videos = sorted({v["video_id"]: v for v in videos}.values(), key=lambda v: -v["views"])
+    with open(destino / "videos.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(videos[0]) if videos else ["video_id"])
+        w.writeheader()
+        w.writerows(videos)
+    arq = destino / "retention.csv"
+    feitos = set()
+    if arq.exists() and not atualizar:
+        with open(arq, newline="", encoding="utf-8") as f:
+            feitos = {r["video_id"] for r in csv.DictReader(f)}
+    alvo = [v for v in videos if v["views"] >= min_views and v["duration_sec"] > 0 and v["video_id"] not in feitos]
+    print(f"{len(videos)} vídeos; {len(alvo)} curvas para baixar (>= {min_views} views).")
+    novo = atualizar or not arq.exists()
+    with open(arq, "w" if novo else "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if novo:
+            w.writerow(["video_id", "video_fraction", "approx_second", "watch_ratio", "relative_retention"])
+        for n, v in enumerate(alvo, 1):
+            try:
+                r = an.reports().query(ids="channel==MINE", startDate="2010-01-01",
+                                       endDate=datetime.date.today().isoformat(),
+                                       metrics="audienceWatchRatio,relativeRetentionPerformance",
+                                       dimensions="elapsedVideoTimeRatio", filters="video==" + v["video_id"]).execute()
+            except HttpError as e:
+                if e.resp.status == 403 and b"quota" in e.content.lower():
+                    print("Cota diária da API acabou (200 vídeos/dia): rode amanhã que continua daqui.")
+                    break
+                print(f"[{n}] erro em {v['title'][:50]}: {e}")
+                continue
+            cols = [c["name"] for c in r.get("columnHeaders", [])]
+            for row in r.get("rows", []):
+                d = dict(zip(cols, row))
+                fr = float(d["elapsedVideoTimeRatio"])
+                rel = d.get("relativeRetentionPerformance")
+                w.writerow([v["video_id"], fr, round(fr * v["duration_sec"], 1), d.get("audienceWatchRatio"),
+                            "" if rel is None else rel])
+            f.flush()
+            print(f"[{n}/{len(alvo)}] {v['views']:>7} views  {v['title'][:70]}")
+            time.sleep(0.2)
+    print(f"Pronto: {arq} e {destino / 'videos.csv'}.")
+    print("Mande esses dois arquivos no chat (não têm dado pessoal, só os números das curvas) ou faça commit em outro lugar.")
 
 
 def main():
@@ -394,7 +490,7 @@ def main():
     elif pos[0] == "real":
         real(pos[1], pos[2], op.get("video"), op.get("canal"))
     else:
-        baixar(op.get("canal", "geral"), int(op.get("min-views", 50)))
+        baixar(op.get("canal", "geral"), int(op.get("min-views", 50)), "--atualizar" in a)
 
 
 if __name__ == "__main__":
