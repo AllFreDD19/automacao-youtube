@@ -177,6 +177,26 @@ def _nasa(termo, n=30):
     return saida
 
 
+def _unsplash(termo, n=20):
+    """Unsplash (limite da chave demo: 50 pedidos/hora; licença Unsplash: uso comercial grátis, sem atribuição obrigatória; o crédito vai assim mesmo).
+    Na nuvem a chave é um segredo do ambiente (o proxy injeta no cabeçalho); no Windows vem do .env."""
+    chave = os.environ.get("UNSPLASH_ACCESS_KEY") or "proxy-injected"
+    cab = {**H, "Authorization": f"Client-ID {chave}"}
+    try:
+        j = requests.get("https://api.unsplash.com/search/photos", headers=cab, timeout=60,
+                         params={"query": termo, "per_page": min(n, 30), "orientation": "landscape"}).json()
+    except (requests.RequestException, ValueError):
+        return []
+    saida = []
+    for f in j.get("results", []):
+        nome = (f.get("user") or {}).get("name", "Unsplash")
+        saida.append({"fonte": "unsplash", "url": f["urls"]["raw"] + "&w=1920&q=85&fm=jpg", "preview": f["urls"]["small"],
+                      "titulo": f.get("alt_description") or "", "aviso": (f.get("links") or {}).get("download_location"),
+                      "credito": {"arquivo": (f.get("alt_description") or "Unsplash photo")[:90], "autor": nome,
+                                  "licenca": "Unsplash License", "url": f["links"]["html"]}})
+    return saida
+
+
 def _ajustar(im):
     """1920x1080 sem faixas: corta se a foto já é quase 16:9; senão, foto inteira sobre fundo desfocado dela."""
     im = im.convert("RGB")
@@ -230,6 +250,8 @@ def acervo(pasta, termos, maximo=60):
             novos = _infos_commons(_categoria(termo))
         elif termo.startswith("nasa:"):
             novos = _nasa(termo[5:])
+        elif termo.startswith("unsplash:"):
+            novos = _unsplash(termo[9:], maximo)
         elif termo.startswith("flickr:"):  # só Openverse (sem o Commons, quando ele está bloqueando)
             novos = _openverse(termo[7:])
         else:
@@ -276,6 +298,8 @@ def usar(pasta, escolhas):
     (pasta / "visuais").mkdir(exist_ok=True)  # projeto novo ainda sem a pasta
     for cena, n in escolhas.items():
         it, c = itens[int(n)], cenas[str(cena)]
+        if c.get("visual") == "motion" and "--forcar" not in sys.argv:  # não apagar cena de motion (Asiria, 2026-12-23)
+            print(cena, "é cena de motion: pulada (use --forcar para trocar)"); continue
         destino = pasta / "visuais" / f"cena_{int(cena):03d}_r.jpg"
         bruto = destino.with_suffix(".bruto")
         local = pasta / "acervo" / f"{int(n):03d}.jpg"
@@ -305,6 +329,11 @@ def usar(pasta, escolhas):
             c.pop(k, None)
         c.update(visual="stock", visual_arquivo=f"visuais/{destino.name}", visual_tipo="imagem",
                  credito=it["credito"])
+        if it.get("aviso"):  # Unsplash: a API pede avisar cada foto usada (só as usadas: o aviso conta no limite/hora)
+            try:
+                requests.get(it["aviso"], headers={**H, "Authorization": "Client-ID " + (os.environ.get("UNSPLASH_ACCESS_KEY") or "proxy-injected")}, timeout=30)
+            except requests.RequestException:
+                pass
         print(cena, "<-", n, it["titulo"][:60])
         time.sleep(1)
     (pasta / "roteiro.json").write_text(json.dumps(rot, ensure_ascii=False, indent=1), encoding="utf-8")

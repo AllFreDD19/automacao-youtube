@@ -6,8 +6,10 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
 ## Decisões do dono (valem para todos os canais)
 - Conversa no chat: sempre em português (Brasil), inclusive explicações técnicas e resumos.
 - Meta: expandir para mais canais. Cada canal novo ganha uma seção em "Canais" (copiar o modelo no fim da seção).
-- Meta de cada canal: 1.000 inscritos. Ritmo (dono, 2026-12-01): 3 a 4 vídeos por dia em cada canal de documentário
-  (Impérios e Le Disciple), metade de cada tipo da pauta do canal. Como dar conta: `modelos/nuvem/ESCALA.md`.
+- Meta de cada canal: 1.000 inscritos. RITMO NOVO (dono, 2026-12-22, substitui o de 3-4/dia): 1 vídeo longo a cada 1-2 dias,
+  feito com 100% do potencial (mais longo, mais imagens reais, animações com movimento). Duração pelo material: tema atual
+  ou livro conforme os dados verificados que houver (não esticar). ENTREGA de novo vídeo a vídeo, assim que fica pronto
+  (o "tudo junto" de 2026-12-22 ficou confuso). Tempo livre: pensar e testar formatos novos (`modelos/nuvem/NOVOS_FORMATOS.md`).
 - Roteiros seguem o Prompt Mestre em `prompts/roteiro_mestre.md` (não alterar sem pedido): abertura de retenção nos
   primeiros 30-45 s (1a frase confirma título e thumb, 2+ loops de curiosidade, revelação só no último terço) e
   regra dos 3 CTAs (depois da abertura, no meio do vídeo e no final).
@@ -80,7 +82,9 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
 - Abertura fixa (jingle) em todo vídeo. CTA padrão: "Rejoignez la communauté des personnes qui pensent différemment".
 - Entregáveis por vídeo: roteiro, título principal + 3 alternativas, miniatura, 25 prompts de imagens em ordem cronológica
   (alternando o Disciple da biblioteca e imagens conceituais), descrição com 6 hashtags, anúncio para a comunidade.
-- Thumbs (pedido do dono em 2026-11-23): personagem SEMPRE o Disciple exato (prompt fixo em
+- Thumbs: DESDE 2026-12-23 (dono: "pode variar") o estilo é `thumb_forte` e pode variar: o Disciple em parte das opções e,
+  nas outras, obra real do filósofo/tema (busto, retrato, gravura) ou objeto; nunca um rosto de IA que pareça outra pessoa.
+  Regra anterior (2026-11-23): personagem SEMPRE o Disciple exato (prompt fixo em
   `biblioteca/disciple/personagem.md`, referência oficial `referencias/ref_8.png`). O gerador grátis daqui NÃO repete o
   rosto (testado: só com o prompt sai outro homem; partindo da foto, o rosto muda): a thumb usa uma imagem real dele
   (`referencias/`) e troca só o lado do texto (`thumb_impacto.disciple`, ver `biblioteca/disciple/LEIA.md`): palavra
@@ -112,7 +116,10 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   hacker). O atual não precisa ser do dia: começa explicando por que aquilo acontece, o que ocorreu até agora e por
   que continua; pode passar de 15 min se precisar. Fatos recentes: pesquisar na web na hora (WebSearch) e citar a
   data ("hasta noviembre de 2026"); nunca confiar só na memória do modelo, que tem data de corte.
-- Temas já feitos: `temas_usados.md` (não repetir os dessa lista; atualizar a cada vídeo).
+- Temas já feitos: `temas_usados.md` E `temas_publicados.md` (lista pública dos vídeos dos dois canais). Antes de escolher
+  tema, procurar nos DOIS (o `temas_usados.md` não tinha os vídeos antigos: em 2026-12-21/22 saíram 25 temas repetidos,
+  ex.: Axum, olmecas, etruscos, Átila, Pyrrhon, Démocrite, Sartre). Atualizar `temas_publicados.md` com
+  `yt-dlp --flat-playlist --print "%(id)s\t%(view_count)s\t%(duration)s\t%(title)s" https://www.youtube.com/@<canal>/videos`.
 - O dono lê o roteiro antes da edição quando quiser: mandar o roteiro assim que ficar pronto.
 - Toda descrição leva a seção "Fuentes" (pedido do dono em 2026-11-22): SÓ o título do artigo/obra e quem publica
   (ex.: "Tercera guerra púnica (Wikipedia)", "Al Jazeera / Reuters, «...» (17/11/2026)"), SEM link. Fica em
@@ -483,6 +490,13 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   chamando para o canal (não para "o vídeo completo"). Pode misturar: 1 trecho do vídeo + 1 avulso.
   Pendente do dono: chave `sk_` do Pollinations (enter.pollinations.ai) em
   Network secrets (host gen.pollinations.ai, Authorization Bearer); lembrete agendado para 2026-12-02.
+- ENTREGA VÍDEO A VÍDEO (dono, 2026-12-23): UMA mensagem por vídeo (SendUserFile) com vídeo, shorts, título/descrição e
+  thumbs, legenda "NN/total · Canal · Título"; todos os arquivos com o mesmo prefixo do tema (`pacote.py --soltos` já faz).
+  Nunca juntar vários vídeos numa mensagem (ficou difícil associar os arquivos baixados).
+- LIMITE DE ENVIO (2026-12-23): o SendUserFile recusou 672 MiB (limite 500) e depois 456 MiB (limite 400): o `pacote.py`
+  recomprime sozinho para 380 MiB (2 passadas, 1080p). Recomprimir SEMPRE do mp4 original do projeto, não de uma cópia já
+  recomprimida. Vídeo de 44 min fica ~1,1 Mbps (aceitável para cenas paradas/animadas).
+- MÁQUINA (2026-12-23): reiniciou 3 vezes num dia mesmo com a sessão trabalhando; usar `uptime` a cada checagem e relançar a fila.
 - ENTREGA SEM ZIP (dono, 2026-12-02: "mande uma pasta normal sem ser zip"): `python3 modelos/nuvem/pacote.py --soltos
   projetos/<pasta>` copia para `entregas/<pasta>/` (vídeo com nome ASCII, titulo_e_descricao.txt, thumb_1..3, roteiro,
   entregaveis.md, short_N.mp4/.txt) e manda os arquivos soltos com SendUserFile. Não apagar o mp4 de `entregas/` antes
@@ -564,6 +578,43 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   retratos, ex.: Burhan, Hemedti, "Kierkegaard.jpg") como se fossem "sem licença livre": horas esperando foto que nunca vinha.
   Agora ele lista os que ficaram "fora"; escolher a versão grande do arquivo ou rodar com `COMMONS_MIN_LARGURA=600`.
   Museus: o SMK (Dinamarca) e o Met derrubam a conexão e atrasam cada termo; `MUSEUS_SEM=smk,met python -m automacao.museus acervo ...`.
+- Lote de 16 (2026-12-21): Pollinations em 402 e AI Horde morto o dia todo: só o gerador local anima. Ele faz ~2-3
+  imagens/min sozinho, mas cai para ~0,3/min com `editar` + Whisper + thumbs juntos (4 núcleos). Para render: copiar
+  as cenas repetidas (louros dos CTAs, lamparinas) de vídeo já pronto da mesma paleta (recolorir para outra paleta),
+  pôr mais obras de museu (M) e fotos do Commons, e revisar a grade de cada vídeo (navios-galeão, arranha-céus, igreja
+  com torre e luminária moderna em cena romana; soldado moderno em cena de 1965). De madrugada o Commons entregou
+  rápido (Orwell, Arendt, Kafka, Assad, Maidan, Atlas catalão em minutos). Thumb: nunca pôr pessoa real anônima
+  (combatente) sob texto acusatório; trocar por retrato da figura pública certa. Rodar a fila SEMPRE com
+  `--sem-pollinations` enquanto ele der 402: senão o trabalhador do Pollinations pega cenas, falha 4 vezes e desiste,
+  e elas ficam sem imagem (Pitágoras perdeu 10). Duas filas `--local` ao mesmo tempo + `editar` = processo morto por falta
+  de memória (2026-12-21, a fila de La Fontaine morreu em silêncio): uma fila local por vez, com as pastas em sequência. Gerador local de imagem sem nada para copiar (norias de Hama)
+  desenhou pontes: short com objeto específico só com foto real.
+- Análise dos canais (2026-12-22, lista pública; decisões aprovadas pelo dono no mesmo dia):
+  - TÍTULOS com mistério/promessa ("El hombre que…", "…y nadie sabe por qué", reticências): mediana 108 views no Impérios
+    contra 33 dos outros; o formato "Tema: subtítulo" dos lotes recentes caiu para mediana 18. Usar esse estilo nos dois canais.
+  - DURAÇÃO no Impérios: vídeos de 25-30 min (mediana 104) contra 33 dos menores: voltar ao tamanho longo (~24-28 mil
+    caracteres). Le Disciple: duração não pesa; SÉRIES numeradas ("Histoire de la Philosophie Épisode N", média 414) são o
+    melhor formato: continuar a série e criar uma no Impérios. Meditações guiadas rendem pouco (mediana 40).
+  - "Vous/votre" no título não ajuda no Le Disciple (51 contra 63).
+  - Canal errado: "David Hume : Pourquoi Vos Émotions…" (youtu.be/7LHr7iM1mHY) e "Carol Dweck : Pourquoi « Tu Es Doué »…"
+    (youtu.be/e3uSbjkZIyg) estão no Impérios (já existem no Le Disciple). Conferir o canal antes de cada upload.
+- ANIMAÇÕES (2026-12-22, aprovado pelo dono): o gerador local agora roda com CFG 2,0 + prompt negativo (`animacao.NEGATIVO_*`,
+  `ANIM_CFG=1` volta ao antigo; ~50% mais lento) e cada plano pode ter `EPOCA = "antiga"|"medieval"|"moderna"|"seculo20"`
+  (vai para o roteiro.json e escolhe palavras de época e o negativo). Depois da fila: `modelos/nuvem/checar_anacronismos.py
+  projetos/<pasta> [--permitir=minarete,galeao] [--grade=x.jpg]` (CLIP) aponta arranha-céus, galeões, torres góticas,
+  minaretes, pagodes, samurais, anime, celular etc. É uma triagem: a grade ainda precisa ser vista. Teste com a mesma
+  semente: só trocar palavras do prompt NÃO resolve (o SD 1.5 sempre desenha galeão de 3-4 mastros e pagode para "cidade
+  antiga"); navio/cidade antigos específicos = foto real ou obra de museu.
+- THUMBS NOVAS (2026-12-23, dono: "estão muito parecidas"): estilo `automacao/thumb_forte.py` (comparação com os canais
+  grandes: texto ENORME em Anton, 2-4 palavras, amarelo/branco com contorno grosso; sujeito grande recortado com luz de
+  contorno; fundo da cena tingido pela paleta da mensagem; 3 layouts lado/baixo/centro). Exemplo: `modelos/nuvem/
+  thumbs_forte_teste.py`. Recorte SÓ com o modelo leve (isnet, via thumb_impacto.recortar): o padrão do rembg novo
+  (bria, 1 GB) matou a fila por falta de memória. Le Disciple: variar (dono aprovou em 2026-12-23): o Disciple em parte
+  das opções + obra real do filósofo nas outras. Postagem: `modelos/nuvem/PLANO_POSTAGEM.md`.
+- MOTION (2026-12-22): cenas de motion graphics sem IA em `automacao/motion.py` (HTML renderizado quadro a quadro,
+  ~2 s por 1 s de vídeo; frase, arcos, quadro com obra real, réguas, cartões, capítulo, legenda). O vídeo que o dono mandou
+  ("O universo é mental") é só referência de que dá para fazer: NÃO copiar. Cores SEMPRE pela mensagem/tipo do vídeo,
+  com as mesmas 7 paletas das animações (`motion.TEMAS`). Ver `modelos/nuvem/NOVOS_FORMATOS.md`.
 - 2026-12-02 (Babilônia, Montaigne): `museus acervo` rendeu muito (Babilônia: 62 obras, Montaigne: 79; AIC e SMK
   acrescentaram gravuras e pinturas antigas). O Commons liberou só 3 fotos em ~4 h, mesmo com `commons_paciente.py`
   (rodízio entre arquivos, miniatura de 960 px): arquivos vindos do Flickr ("(2689...)" no nome) ficaram em 429 sem fim.

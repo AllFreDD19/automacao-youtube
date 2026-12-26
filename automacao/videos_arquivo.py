@@ -229,6 +229,8 @@ def usar(pasta, escolhas, de=None):
     (pasta / "visuais").mkdir(exist_ok=True)
     for cena, (n, inicio) in escolhas.items():
         it, c = itens[int(n)], cenas[str(cena)]
+        if c.get("visual") == "motion" and "--forcar" not in sys.argv:  # não apagar cena de motion (Asiria, 2026-12-23)
+            print(cena, "é cena de motion: pulada (use --forcar para trocar)"); continue
         dur = float(c.get("duracao") or 8) + 1.5
         destino = pasta / "visuais" / f"cena_{int(cena):03d}_v.mp4"
         filtro = (f"scale={LARG}:{ALT}:force_original_aspect_ratio=increase,crop={LARG}:{ALT},fps=30,format=yuv420p")

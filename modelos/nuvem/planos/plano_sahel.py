@@ -1,0 +1,14 @@
+# Impérios — Sahel (investigacao, ATUAL). Pessoas reais (Goïta, Camara): só foto real. Nada de bandeiras inventadas; combatentes só em silhueta anônima.
+E='poeira'; S='estrelas'; X='nenhum'
+A=lambda p,e=E,t=None: ('a',p,e,t) if t else ('a',p,e)
+SA="the dry Sahel savanna with acacia trees and a red dirt road at dusk, no people"
+LR="a golden laurel wreath on a stone pedestal"
+L={1:"a fuel tanker truck escorted by military pickup trucks on a dusty road, silhouettes",2:"a West African city by a wide river at dusk with low buildings and a bridge",3:SA,4:"a map of West Africa with three countries glowing",5:"desert dunes with a lone pickup truck, silhouette",6:"a door opening onto light",7:LR,8:"sand dunes of the Sahara at night",
+9:"armed men on pickup trucks in the desert, silhouettes",10:"military helicopters over a desert town, silhouettes",11:"tracks of vehicles disappearing into the desert",12:"armed men gathered around a campfire in the desert at night, silhouettes",13:SA,14:"an empty school classroom with abandoned desks",15:"armoured vehicles in front of a presidential palace at night, silhouettes",16:"soldiers on a street at night near a palace, silhouettes",17:"three military berets on a table",18:LR,
+19:"a crowd protesting in a dusty square, silhouettes",20:"military trucks leaving a desert base at sunrise, silhouettes",21:"armed men in camouflage boarding a transport plane at night, silhouettes",22:"three country shapes joined on a map",23:"a pickup truck with armed men on a ridge at sunset, silhouettes",24:"a long convoy of fuel tanker trucks on a desert road",25:"a long convoy of fuel tanker trucks on a desert road",26:"burning fuel tanker trucks on a road at night",27:"an empty school with closed doors",28:"a long line of cars and motorbikes waiting at a gas station",
+29:"smoke rising over a city at dawn",30:"an empty office chair in a ministry at night",31:"a roadblock with burning tyres on a road leading to a city",32:"a city surrounded by a dark ring",33:"a road cut by a trench in the savanna",34:"burning fuel tanker trucks on a road at night",35:"a West African city by a wide river at night with few lights",36:"a road through the savanna with an armed escort, silhouettes",37:"a chessboard with no winner",38:"soldiers in a town and armed men in the bush, two silhouettes",39:"displaced families walking on a road with bundles, silhouettes",40:"a desert road at sunset",41:LR}
+T={2:["Bamako","2026"],12:["2017","JNIM"],16:["2020 · 2021","golpes de Estado"],22:["enero de 2025","Alianza de Estados del Sahel"],24:["septiembre de 2025","bloqueo del combustible"],29:["25 de abril de 2026",""],31:["28 de abril de 2026","bloqueo de Bamako"]}
+EF={1:X,4:X,6:X,7:X,14:X,17:X,18:X,22:X,27:X,30:X,32:X,37:X,41:X,26:'brasas',29:'brasas',31:'brasas',34:'brasas',8:S,12:S,35:S}
+P={k:A(L.get(k,SA),EF.get(k,E),T.get(k)) for k in range(1,42)}
+M={9:19,39:20,38:17}; M_DE='proprio'
+FOTOS={2:2}

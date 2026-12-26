@@ -727,7 +727,7 @@ def _buscar_visual(cena, pasta, usados):
     return (arquivo, "imagem") if arquivo else (None, None)
 
 
-def gerar_visuais(roteiro, pasta_projeto, em_paralelo=3):  # Wikimedia pede no máximo 3 pedidos simultâneos
+def gerar_visuais(roteiro, pasta_projeto, em_paralelo=2):  # política de robôs do Wikimedia (2026): no máximo 2 downloads de mídia ao mesmo tempo
     pasta = pasta_projeto / "visuais"
     pasta.mkdir(exist_ok=True)
     from . import animacao
