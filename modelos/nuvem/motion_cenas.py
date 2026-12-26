@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from automacao import motion  # noqa: E402
+from automacao import motion_html as motion  # noqa: E402  (motor simples; o novo é automacao/motion/)
 
 pasta, plano = Path(sys.argv[1]), sys.argv[2]
 MOTION = runpy.run_path(plano)["MOTION"]
