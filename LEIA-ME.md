@@ -17,6 +17,9 @@ Quem usa o Claude Code pode copiar `extras\skill-roteiro-mestre` para `%USERPROF
 (mesmos comandos). Lá não há placa de vídeo nem `.env`: imagens de IA vêm do Pollinations, e Pixabay e pesquisa do
 YouTube ficam para o Windows. Detalhes no CLAUDE.md.
 
+**Atualizar a ferramenta (sem Git):** dois cliques em `atualizar.bat`. Ele baixa a versão nova do GitHub e copia por
+cima; `.env`, credenciais, projetos, músicas e modelos não são tocados.
+
 ## 1. Configurar (uma vez)
 
 Abra o arquivo `.env` (no Bloco de Notas) e preencha:
