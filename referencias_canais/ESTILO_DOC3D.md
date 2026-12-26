@@ -68,3 +68,28 @@ servem (licença); só NASA (domínio público).
 3. Motion puro: copiar os blocos para o `storyboard.json` (`"legenda": false` para o visual da referência).
    Documentário: `--aplicar` marca as cenas no `roteiro.json`; depois `python -m automacao.motion.cenas <pasta>`.
 4. Exemplo completo: `projetos/teste-doc3d/storyboard.json` (Cidade do México, 1 min, renderiza a ~6 quadros/s).
+
+## Tempos medidos (2026-12-26, nuvem com 4 núcleos, sem placa de vídeo)
+
+Teste de 59 s (Cidade do México), mesma narração nos dois:
+
+| | A: documentário v2 | B: motion (com peças do doc) |
+|---|---|---|
+| Render do vídeo | 5 min 24 s | 4 min 40 s |
+| Escrever o storyboard + conferir amostras | ~10 min | ~8 min |
+| Câmera andando / imagem parada | 84% / 0% | 91% / 0% |
+
+Segundos de render por segundo de vídeo (`tempo_render.json`, que o render grava agora em toda pasta):
+
+| Modelo | s/s | Modelo | s/s |
+|---|---|---|---|
+| regua | 2,3 | globo | 5,8 |
+| grafico_linha | 2,8 | mapa | 5,7-7,3 |
+| frase | 2,9 | corte | 5,0-5,5 |
+| pergunta | 3,2 | livro | 5,3 |
+| ano | 3,4 | graos | 6,2-6,6 |
+| comparacao | 3,9 | cena_personagem | 3,1-5,4 |
+
+Projeção para um vídeo de 15 min só de render: tudo doc ≈ 80-90 min; tudo motion ≈ 55-65 min; vídeo do Impérios
+com 30-50% de cenas doc e o resto foto real (fotos não passam pelo navegador) ≈ 30-45 min. Mapas: ~20 s cada para baixar.
+No Windows do dono o render usa 2 núcleos a menos de propósito (para não travar o PC): contar ~1,5x.

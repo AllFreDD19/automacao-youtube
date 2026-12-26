@@ -267,8 +267,9 @@ MODELOS.corte=(el,p,ev,dur)=>{
       if(a>=1){const pul=(t*2)%1;g.strokeStyle=inj?`rgba(120,230,245,${1-pul})`:`rgba(255,220,160,${1-pul})`;g.lineWidth=3;g.beginPath();g.arc(x,yb,10+pul*40,0,Math.PI*2);g.stroke()}
       const r=rotPoco[i];if(r){r.style.left=(x+22)+'px';r.style.top=(yA-104)+'px';op(r,k(t,q.t0,q.t0+.4))}});
     if(reg){const tr0=ev.regua!=null?ev.regua:.6,x=B.x0+(frente?200:-48),a=k(t,tr0,tr0+.8,'inout'),y0=L[0][0],y1=mix(y0,L[0][res+1],a);
+      if(a>0){
       g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2;g.beginPath();g.moveTo(x,y0);g.lineTo(x,y1);g.moveTo(x-10,y0);g.lineTo(x+10,y0);g.moveTo(x-10,y1);g.lineTo(x+10,y1);
-      for(let j=1;j<6;j++){const yy=mix(y0,y1,j/6);g.moveTo(x-5,yy);g.lineTo(x+5,yy)}g.stroke();reg.style.left=(x+18)+'px';reg.style.top=((y0+y1)/2-16)+'px';op(reg,a);if(t>=tr0)SOM(`cr${p.id}`,'data-tick',-8,tr0)}
+      for(let j=1;j<6;j++){const yy=mix(y0,y1,j/6);g.moveTo(x-5,yy);g.lineTo(x+5,yy)}g.stroke();reg.style.left=(x+18)+'px';reg.style.top=((y0+y1)/2-16)+'px';}op(reg,a);if(t>=tr0)SOM(`cr${p.id}`,'data-tick',-8,tr0)}
     pe(t);txt(t)}};
 
 // ---------- GRÃOS ----------

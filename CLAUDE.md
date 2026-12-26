@@ -46,6 +46,11 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
   pequena "(30 ft)"; `"legenda": false` no storyboard para o visual da referência. Mapas do Google/Esri/EOX: NÃO (licença).
   Onde usar: `python -m automacao.estilo_doc avaliar` (Impérios SIM 30-50%; So Why Do We? em parte; Le Disciple/coreano
   pouco; jogos/Popô não) e `planejar <pasta> --canal X [--aplicar]` sugere cena a cena. Exemplo: `projetos/teste-doc3d`.
+  v2 (dono, 2026-12-26: "cru, cores opacas, sem movimento, a cena parece repetir"): globo com nuvens, luzes noturnas, brilho do
+  mar e atmosfera; bloco que gira com cidade em miniatura (`"cidade": true`); grãos em 3 profundidades; mapa em sobrevoo
+  (`"inclina"`); sons próprios; reenquadramento virou movimento suave (não corta mais para o mesmo conteúdo). Comparação
+  A (doc) x B (motion com peças do doc) e tempos por modelo no fim de `referencias_canais/ESTILO_DOC3D.md`; o render grava
+  `tempo_render.json`. Outras sessões: `bash modelos/nuvem/puxar_melhorias.sh` junta este branch (sessão nova começa do main).
 
 ## Tamanho dos roteiros
 - Os vídeos têm 15 ou 30 minutos. Perguntar qual, se o pedido não disser.
