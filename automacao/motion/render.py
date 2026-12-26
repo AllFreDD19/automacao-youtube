@@ -239,12 +239,22 @@ def renderizar(pasta, dados, sb, total, de=0.0, ate=None, fps=30):
     t_ini = time.time()
     with sync_playwright() as p:
         nav, pg = _abrir(p, dados)
+        gasto = {}  # segundos de render por cena (2026-12-26: base de tempo por modelo)
         for i in range(n):
+            t0q = time.time()
             pg.evaluate(f"quadro({de + i / fps})")
             ff.stdin.write(pg.screenshot(type="jpeg", quality=93))
+            tq = de + i / fps
+            ci = next((j for j, c in enumerate(dados["cenas"]) if c["t0"] <= tq < c["t1"]), len(dados["cenas"]) - 1)
+            gasto[ci] = gasto.get(ci, 0.0) + time.time() - t0q
             if i % (fps * 10) == 0:
                 print(f"  {i / fps:.0f}/{(ate - de):.0f} s ({i / max(time.time() - t_ini, .01):.1f} quadros/s)", flush=True)
         dados["sons_tela"] = pg.evaluate("Object.values(SONS)")  # passos, saltos, entradas e saídas
+        por_cena = [{"cena": j + 1, "modelo": dados["cenas"][j]["modelo"],
+                     "duracao_s": round(dados["cenas"][j]["t1"] - dados["cenas"][j]["t0"], 2),
+                     "render_s": round(g, 1)} for j, g in sorted(gasto.items())]
+        (pasta / "tempo_render.json").write_text(json.dumps({"total_s": round(time.time() - t_ini, 1), "cenas": por_cena},
+                                                            ensure_ascii=False, indent=1), encoding="utf-8")
         nav.close()
     ff.stdin.close()
     ff.wait()

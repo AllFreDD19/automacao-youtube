@@ -796,8 +796,12 @@ function quadro(t){
       let dx=(u-.5)*2*Math.min(4*dur,40)*(i%3===1?-1:1),dy=0;
       const pz=c.ev&&c.ev.zoom;if(pz!=null)z+=.07*k(t,c.t0+pz,c.t0+pz+.7,'inout');
       // 2026-12-25 (Kurzgesagt troca de plano a cada ~2,5 s): planos de ~4 s, alternando aberto, fechado e deslocado
-      if(c.reenquadrar!==false&&REENQ.has(c.modelo)&&dur>=8){const n=Math.floor(dur/4),pl=Math.min(n,Math.floor((t-ini)/(dur/(n+1))));
-        const q=(pl+i)%3;if(pl>0&&q===1){z*=1.12;dx*=.6;dy=-20}else if(pl>0&&q===2){z*=1.06;dx+=(i%2?70:-70)}}
+      // 2026-12-26 (dono: "a mesma cena repete como se travasse"): o reenquadramento deixou de ser corte seco para o
+      // mesmo conteúdo; agora a câmera VAI até o novo plano em 0,6 s (movimento intencional, sem salto)
+      if(c.reenquadrar!==false&&REENQ.has(c.modelo)&&dur>=8){const n=Math.floor(dur/4),seg=dur/(n+1),pl=Math.min(n,Math.floor((t-ini)/seg));
+        const PL=j=>{const q=(j+i)%3;return j>0&&q===1?[1.12,.6,-20,0]:j>0&&q===2?[1.06,1,0,i%2?70:-70]:[1,1,0,0]};
+        const A=PL(Math.max(pl-1,0)),Bq=PL(pl),w=pl>0?k(t-ini-pl*seg,0,.6,'inout'):1,m=(x,y)=>x+(y-x)*w;
+        z*=m(A[0],Bq[0]);dx=dx*m(A[1],Bq[1])+m(A[3],Bq[3]);dy=m(A[2],Bq[2])}
       tf+=` translate(${dx.toFixed(1)}px,${dy}px) scale(${z.toFixed(4)})`;
       if(c.foco)el.style.transformOrigin=`${c.foco[0]}px ${c.foco[1]}px`}
     el.style.transform=tf.trim();el.style.filter=f});
