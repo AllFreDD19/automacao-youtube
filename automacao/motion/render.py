@@ -292,6 +292,14 @@ def main():
     (pasta / "motion_dados.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
     for c in dados["cenas"]:
         print(f"  {c['t0']:6.2f}-{c['t1']:6.2f}  {c['modelo']:<16} {c['ev']}")
+    # retenção prevista (2026-12-26): riscos de abandono ANTES de gastar o render (o mp4 velho não conta)
+    try:
+        from .. import retencao
+        graves = [x for x in retencao.prever(pasta, medir_mp4=False) if x[1] == 3]
+        if graves:
+            print(f"  ATENÇÃO: {len(graves)} riscos graves de retenção (●●●) em retencao_prevista.md — corrigir antes do render final.")
+    except Exception as e:
+        print(f"  aviso: retenção prevista falhou ({e})")
     if a.amostras:
         amostras(pasta, dados)
     else:

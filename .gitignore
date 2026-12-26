@@ -11,3 +11,11 @@ musicas/
 modelos_ia/
 logs_retomar/
 entregas/
+# retenção (2026-12-26): credencial e token do Google do dono, curvas baixadas — nunca subir
+client_secrets.json
+token.json
+dados_youtube/
+# referências de outros canais: só o histórico de medidas e as notas vão para o Git (vídeos e folhas não)
+referencias_canais/*
+!referencias_canais/metricas.jsonl
+!referencias_canais/NOTAS.md

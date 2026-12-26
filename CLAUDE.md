@@ -26,6 +26,17 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
   capítulos. Para corrigir sem mudar o nº de cenas: trocar frases (mesmo nº de frases), regravar só os blocos
   mudados, realinhar e `mesclar_visuais.py <pasta> <roteiro_antigo.json>` devolve as imagens às cenas.
 
+- Retenção e pesquisa de canais (dono, 2026-12-26; vale para todos os canais): dois agentes em `.claude/agents/`.
+  `analista-retencao`: `python -m automacao.retencao prever <pasta>` (riscos ANTES do render: silêncios, imagem sem
+  troca > 12 s, sem re-gancho > 90 s, CTA, abertura; roda sozinho no `motion.render`) e `real <pasta> <retention.csv>
+  --video ID --canal <pasta do canal>` (curva real: liga cada queda à cena e à fala, propõe correção, grava
+  `LICOES_RETENCAO.md` do canal). Curvas reais: `retencao baixar` SÓ no Windows, com OAuth do dono (client_secrets.json
+  criado por ele no Google Cloud; nunca no chat), via github.com/CaiqueDourado/youtube-retention-csv (MIT); sem isso,
+  print do gráfico do Studio lido à mão (aproximado). Vídeo publicado: cortes pelo Editor do Studio.
+  `pesquisa-canais`: `python -m automacao.referencias medir|tabela|buscar` (histórico em `referencias_canais/metricas.jsonl`,
+  notas em `referencias_canais/NOTAS.md`); vídeos de referência vêm do dono (chat ou `referencias_canais/entrada/`) ou
+  de material com licença no Internet Archive; YouTube/Vimeo bloqueiam aqui e não se contorna.
+
 ## Tamanho dos roteiros
 - Os vídeos têm 15 ou 30 minutos. Perguntar qual, se o pedido não disser.
 - Velocidade real medida nas narrações dos canais (2026-11-19), que a voz Remy reproduz:
