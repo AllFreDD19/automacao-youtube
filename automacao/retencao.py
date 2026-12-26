@@ -410,6 +410,11 @@ def baixar(canal="geral", min_views=50, atualizar=False):
     destino = RAIZ / "dados_youtube" / canal
     destino.mkdir(parents=True, exist_ok=True)
     sec = RAIZ / "client_secrets.json"  # uma credencial serve para todos os canais
+    if not sec.exists():  # aceita o nome original do Google (client_secret_<id>.json), na pasta ou em Downloads
+        achados = sorted(RAIZ.glob("client_secret*.json")) + sorted((Path.home() / "Downloads").glob("client_secret*.json"))
+        if achados:
+            sec.write_bytes(achados[-1].read_bytes())
+            print(f"Credencial copiada de {achados[-1]} para {sec}")
     if not sec.exists():
         raise SystemExit(PASSO_A_PASSO.format(sec=sec))
     _pacotes()
