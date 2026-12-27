@@ -341,7 +341,7 @@ MODELOS.grafico_linha=(el,p,ev,dur)=>{
   let mk=null;if(p.marca){const mx=px(p.marca.x);let my=py(s[s.length-1][1]);for(let i=1;i<s.length;i++)if(s[i][0]>=p.marca.x){const a=(p.marca.x-s[i-1][0])/(s[i][0]-s[i-1][0]);my=py(mix(s[i-1][1],s[i][1],a));break}
     mk=S('circle',{cx:mx,cy:my,r:16,fill:'none',stroke:'#fff','stroke-width':3,opacity:0},svg)}
   const dest=p.destaque?H('div',`position:absolute;left:0;right:0;top:852px;text-align:center;font-family:${MONT};font-weight:800;font-size:48px;color:#fff;text-transform:uppercase;opacity:0`,unid(p.destaque),el):null;
-  if(p.fonte)H('div',`position:absolute;right:120px;top:${Y1+42}px;font-family:${MONT};font-size:20px;color:rgba(255,255,255,.55)`,'Fonte: '+p.fonte,el);
+  if(p.fonte)H('div',`position:absolute;right:120px;top:${Y1+42}px;font-family:${MONT};font-size:20px;color:rgba(255,255,255,.55)`,(p.fonte_rotulo||'Fonte:')+' '+p.fonte,el);
   const pe=poeira(el,p.id,18,'rgba(255,220,160,.8)');
   const tl0=ev.linha!=null?ev.linha:.6,tld=p.duracao_linha||Math.min(4,Math.max(2,dur*.45));
   return t=>{op(tit,k(t,0,.5));const a=k(t,tl0,tl0+tld,'inout');tl(a);th(a);const q=lin.getPointAtLength(L*a);cr.setAttribute('width',Math.max(0,q.x-X0+10));
@@ -367,13 +367,19 @@ MODELOS.livro=(el,p,ev,dur)=>{
   for(let i=0;i<14;i++)H('div',`position:absolute;left:70px;top:${170+i*34}px;width:${380+rnd(i)*100}px;height:9px;background:rgba(60,60,60,.25);border-radius:4px`,null,esq);
   const svg=S('svg',{viewBox:'0 0 630 760',style:'position:absolute;inset:0;width:630px;height:760px'},dir);
   if(p.imagem){const im=H('img','position:absolute;left:50px;top:90px;width:530px;height:420px;object-fit:cover',null,dir);im.src=p.imagem}
-  else{['#dcb88e','#c99a6b','#b5835c','#a57250'].forEach((c,i)=>S('path',{d:`M40 ${260+i*70} Q315 ${235+i*70} 590 ${262+i*70} L590 ${330+i*70} Q315 ${305+i*70} 40 ${332+i*70}Z`,fill:c},svg));
-    S('ellipse',{cx:330,cy:470,rx:180,ry:48,fill:'#1d1714'},svg);
-    if(p.diagrama!=='lago'){S('path',{d:'M300 250 L322 70 L338 70 L360 250 M305 210 L355 210 M310 170 L350 170 M315 130 L345 130 M305 210 L350 170 L310 130 M355 210 L310 170 L350 130',fill:'none',stroke:'#333','stroke-width':4},svg);
+  else{const camadasLivro=!['volcan','tonneau'].includes(p.diagrama);if(camadasLivro)['#dcb88e','#c99a6b','#b5835c','#a57250'].forEach((c,i)=>S('path',{d:`M40 ${260+i*70} Q315 ${235+i*70} 590 ${262+i*70} L590 ${330+i*70} Q315 ${305+i*70} 40 ${332+i*70}Z`,fill:c},svg));
+    if(camadasLivro)S('ellipse',{cx:330,cy:470,rx:180,ry:48,fill:'#1d1714'},svg);
+    if(p.diagrama==='volcan'){S('path',{d:'M60 470 L260 150 L330 150 L560 470Z',fill:'#8a7a6a'},svg);S('path',{d:'M260 150 Q295 120 330 150',fill:'#5a4a3a'},svg);
+      S('path',{d:'M295 150 C300 260 250 330 230 470 L300 470 C310 360 330 260 305 150Z',fill:'#d2452c'},svg);[[200,100],[300,60],[400,95]].forEach(([x,y])=>S('circle',{cx:x,cy:y,r:34,fill:'#9a9590',opacity:.7},svg));
+      S('rect',{x:380,y:430,width:150,height:40,fill:'#c9b089'},svg);[390,425,460,495].forEach(x=>S('rect',{x,y:400,width:22,height:30,fill:'#a8865c'},svg))}
+    else if(p.diagrama==='tonneau'){S('ellipse',{cx:315,cy:470,rx:200,ry:30,fill:'#c9a77a'},svg);S('path',{d:'M200 250 Q170 340 200 430 L420 430 Q450 340 420 250Z',fill:'#8b5a32',stroke:'#4a2e18','stroke-width':4},svg);
+      [280,340,400].forEach(y=>S('path',{d:`M${y===340?178:192} ${y} L${y===340?452:438} ${y}`,stroke:'#3a3a3a','stroke-width':8},svg));S('ellipse',{cx:310,cy:250,rx:110,ry:22,fill:'#5a3a20'},svg);
+      S('circle',{cx:310,cy:205,r:26,fill:'#d9b48c'},svg);S('path',{d:'M270 250 Q310 215 350 250',fill:'#7a6a55'},svg)}
+    else if(p.diagrama!=='lago'){S('path',{d:'M300 250 L322 70 L338 70 L360 250 M305 210 L355 210 M310 170 L350 170 M315 130 L345 130 M305 210 L350 170 L310 130 M355 210 L310 170 L350 130',fill:'none',stroke:'#333','stroke-width':4},svg);
       S('path',{d:'M330 250 L330 440',stroke:'#b23a2e','stroke-width':8},svg)}
     else{S('ellipse',{cx:330,cy:470,rx:180,ry:48,fill:'#3d7fa0'},svg);[180,280,380,470].forEach((x,i)=>S('rect',{x,y:200-i%2*30,width:40,height:60+i%2*30,fill:'#555'},svg))}
     (p.rotulos||['Torre de perfuração','Poço','Petróleo']).map((tx,i)=>[tx,[400,90,400][i],[110,300,520][i]]).forEach(([tx,x,y])=>{const e=S('text',{x,y,'font-family':'Georgia,serif','font-size':26,fill:'#333','font-style':'italic'},svg);e.textContent=tx})}
-  H('div',`position:absolute;left:50px;top:560px;width:530px;font-family:Georgia,serif;font-size:20px;color:#7a1f1f`,'<b>FIGURA 4.7</b> '+(p.legenda_figura||'Modelo hipotético de um reservatório.'),dir);
+  H('div',`position:absolute;left:50px;top:560px;width:530px;font-family:Georgia,serif;font-size:20px;color:#7a1f1f`,'<b>'+(p.figura||'FIGURA 4.7')+'</b> '+(p.legenda_figura||'Modelo hipotético de um reservatório.'),dir);
   const luz=H('div','position:absolute;left:380px;top:80px;width:1200px;height:900px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,226,170,.22) 0%,rgba(255,200,120,0) 65%);pointer-events:none',null,el);
   H('div','position:absolute;left:1420px;top:520px;width:18px;height:360px;background:linear-gradient(90deg,#d7a13a,#f2c35a,#b8862c);transform:rotate(18deg);border-radius:4px;box-shadow:16px 10px 18px rgba(0,0,0,.45)',null,el);
   const xis=S('svg',{viewBox:'0 0 1920 1080',style:'position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:12'},el);
@@ -396,7 +402,11 @@ MODELOS.regua=(el,p,ev,dur)=>{
   H('div',`position:absolute;left:${x-100}px;width:200px;top:${y0-46}px;text-align:center;font-family:${MONT};font-weight:800;font-size:20px;color:rgba(255,255,255,.75);letter-spacing:.1em;text-transform:uppercase`,p.inicio||'ANTES',el);
   S('line',{x1:540,x2:1000,y1:y0,y2:y0,stroke:'rgba(255,255,255,.35)','stroke-width':2,'stroke-dasharray':'8 8'},svg);
   const andares=p.predio||3,ph=(y1-y0)*(p.fracao!=null?p.fracao:1)/andares*.98;
-  const pr=S('g',{},svg);for(let a=0;a<andares;a++){S('rect',{x:640,y:-(a+1)*ph,width:240,height:ph-4,fill:a%2?'#3a4049':'#434a54',stroke:'rgba(255,255,255,.25)'},pr);
+  const pr=S('g',{},svg);
+  if(p.predio_estilo==='templo'){const hh=(y1-y0)*(p.fracao!=null?p.fracao:1)*.98,c='#cdbf9f';S('rect',{x:600,y:-hh*.12,width:320,height:hh*.12,fill:c},pr);
+    for(let j=0;j<5;j++)S('rect',{x:618+j*64,y:-hh*.82,width:30,height:hh*.7,fill:j%2?'#bfae8a':c},pr);S('rect',{x:596,y:-hh*.88,width:328,height:hh*.06,fill:c},pr);
+    S('path',{d:`M590 ${-hh*.88} L760 ${-hh} L930 ${-hh*.88}Z`,fill:'#d8cbac'},pr)}
+  else for(let a=0;a<andares;a++){S('rect',{x:640,y:-(a+1)*ph,width:240,height:ph-4,fill:a%2?'#3a4049':'#434a54',stroke:'rgba(255,255,255,.25)'},pr);
     for(let c=0;c<4;c++)S('rect',{x:658+c*56,y:-(a+1)*ph+ph*.25,width:30,height:ph*.4,fill:'rgba(255,210,140,.85)'},pr)}
   const chao=S('rect',{x:500,y:0,width:540,height:600,fill:'rgba(120,100,80,.35)'},svg);
   const m=S('path',{d:'M-24 0 L0 -13 L0 13Z',fill:'#fff'},svg);
