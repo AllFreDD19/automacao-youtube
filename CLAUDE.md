@@ -53,6 +53,17 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
   (`"inclina"`); sons próprios; reenquadramento virou movimento suave (não corta mais para o mesmo conteúdo). Comparação
   A (doc) x B (motion com peças do doc) e tempos por modelo no fim de `referencias_canais/ESTILO_DOC3D.md`; o render grava
   `tempo_render.json`. Outras sessões: `bash modelos/nuvem/puxar_melhorias.sh` junta este branch (sessão nova começa do main).
+  v3 (dono, 2026-12-27, depois dos testes Pompeya/Ebbinghaus/Diogène: "movimento trava e às vezes não faz sentido; não se
+  limite às referências, faça montanhas, mar, lugares"): (1) grão de filme agora muda a cada quadro (12x/s em 30 q/s dava
+  cadência 2-3 quadros = sensação de travar); (2) câmera com propósito: aproximação lenta e contínua para o assunto, sem
+  alternar aproximar/afastar nem balançar de lado (`"camera": "afastar"` só para revelar o todo); reenquadramento lento
+  (1,4 s); (3) modelo `paisagem` (doc3d.js) em camadas com paralaxe e luz/sombra por pico: `tipo` montanhas (vulcão com
+  fumaça e `ev.erupcao`), mar (navio antigo, brilho do sol, ondas), submarino (raios de luz, peixes, algas, ruínas), deserto
+  (dunas, caravana), cidade_antiga (acrópole com templo, casas, porto); `hora` dia|tarde|noite|aurora; som ambiente
+  sintetizado (amb-mar/vento/fundo em sons.py); (4) livro vira a página (3D) ao entrar; (5) palavra em destaque da `frase`
+  com IMPACTO (cresce e assenta, outras apagam, anel + raios, tranco e som; `"impacto": false` desliga); (6) holofote do
+  personagem virou luz (poça + cone); (7) corte de frente com `ruinas` soterradas e `caverna.forma: "corpo"` + `ev.gesso`
+  (molde de Pompeia). Galeria: `projetos/teste-paisagens`. `estilo_doc planejar` já sugere paisagem.
   DECISÃO DO DONO (2026-12-26, depois de ver os testes A e B): Impérios = versão A (documentário: globo, mapa, corte,
   grãos, gráfico, livro, régua) misturada com fotos reais; So Why Do We? = versão B (motion com personagem, usando só
   gráfico/livro/mapa do estilo A); Le Disciple e coreano: VARIAR entre A e B conforme o vídeo. Regra geral, em TODOS os

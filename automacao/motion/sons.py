@@ -44,7 +44,7 @@ def kit():
 
 
 def _arquivo(nome):
-    if nome.startswith("passo-"):
+    if nome.startswith("passo-") or nome.startswith("amb-"):
         return "sintetizado"
     if nome in kit() and (KIT / f"{nome}.ogg").exists():
         return KIT / f"{nome}.ogg"
@@ -70,10 +70,49 @@ def _passo(n):
     return x.astype(np.float32)
 
 
+def _ambiente(nome):
+    """Som ambiente sintetizado (2026-12-27, modelo paisagem; o kit não tem mar/vento): 8 s com entrada e saída suaves,
+    para emendar um no outro a cada 7 s. amb-mar (ondas que crescem e quebram), amb-vento, amb-fundo (debaixo d'água,
+    grave + bolhas), amb-fogo (estalos). Gerado aqui, sem licença de terceiros."""
+    tipo = nome.split("-", 1)[1]
+    rng = np.random.default_rng(7 + len(tipo))
+    n = int(8 * SR)
+    t = np.arange(n) / SR
+    ruido = rng.standard_normal(n).astype(np.float32)
+
+    def passa_baixa(x, k):
+        return np.convolve(x, np.ones(k) / k, mode="same")
+    if tipo == "mar":
+        grave = passa_baixa(passa_baixa(ruido, 30), 30)
+        onda = (0.25 + 0.75 * np.sin(np.pi * ((t / 4.0) % 1)) ** 4)  # cresce e quebra a cada 4 s
+        x = grave * onda * 3 + passa_baixa(ruido, 3) * onda ** 2 * 0.25
+    elif tipo == "fundo":
+        x = passa_baixa(passa_baixa(passa_baixa(ruido, 120), 120), 60) * 30
+        for _ in range(14):  # bolhas: pios curtos que sobem
+            t0 = rng.uniform(0.3, 7.5)
+            u = np.clip(t - t0, 0, None)
+            env = np.where(t >= t0, np.exp(-u / 0.03), 0)
+            x += 0.15 * env * np.sin(2 * np.pi * (500 + 2500 * u) * u + rng.uniform(0, 6))
+    elif tipo == "fogo":
+        x = passa_baixa(ruido, 60) * 4
+        for _ in range(90):
+            i = int(rng.uniform(0, n - 400))
+            x[i:i + 200] += rng.uniform(.2, 1) * np.exp(-np.arange(200) / 25) * rng.standard_normal(200)
+    else:  # vento
+        lento = np.interp(t, np.linspace(0, 8, 9), rng.uniform(0.3, 1.0, 9))
+        x = passa_baixa(passa_baixa(ruido, 18), 18) * lento * 4
+    fade = np.minimum(1, np.minimum(t / 0.6, (8 - t) / 0.6))
+    x = x * fade
+    x = x / (np.abs(x).max() or 1) * 10 ** (-24 / 20)
+    return x.astype(np.float32)
+
+
 def _som(nome):
     """(amostras, amostra que deve cair no momento da tela, faixa de taxa permitida)."""
     if nome.startswith("passo-") and nome not in _cache:
         _cache[nome] = (_passo(int(nome.split("-")[1])), int(0.004 * SR), [0.9, 1.12])
+    if nome.startswith("amb-") and nome not in _cache:
+        _cache[nome] = (_ambiente(nome), 0, [1, 1])
     if nome not in _cache:
         arq = _arquivo(nome)
         bruto = subprocess.run([config.ffmpeg(), "-v", "error", "-i", str(arq), "-f", "f32le",
@@ -209,7 +248,7 @@ def montar(dados, destino, de=0.0, ate=None):
             print(f"  aviso: efeito sonoro inexistente: {nome}")
             continue
         fam = nome.split("-")[0]
-        if fam != "passo" and t - ultimo.get(fam, -9) < 0.5:  # dois sons iguais colados soam como erro
+        if fam not in ("passo", "amb") and t - ultimo.get(fam, -9) < 0.5:  # dois sons iguais colados soam como erro
             continue
         ultimo[fam] = t
         x, pk, faixa = _som(nome)

@@ -19,7 +19,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0d0b1e
 #cita{position:absolute;right:46px;bottom:22px;font-family:Mont;font-size:21px;color:rgba(255,255,255,.62);z-index:50;letter-spacing:.02em}
 #vinheta{position:absolute;inset:0;z-index:40;pointer-events:none;
  background:radial-gradient(ellipse at center,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
-#graos{position:absolute;inset:0;width:1920px;height:1080px;z-index:41;opacity:.07;mix-blend-mode:overlay}
+#graos{position:absolute;inset:0;width:1920px;height:1080px;z-index:41;opacity:.05;mix-blend-mode:overlay}
 </style></head>
 <body>
 <div id="palco"></div><div id="vinheta"></div><canvas id="graos" width="960" height="540"></canvas><div id="leg"></div><div id="cita"></div>
@@ -140,6 +140,21 @@ function marcaMao(el,alvos,tipo,cor,sem){
       path=S('path',{d,fill:'none',stroke:cor,'stroke-width':8,'stroke-linecap':'round'},svg)}
     draw=tracar(path)};
   return (t,t0)=>{if(!path&&t>=t0-.3)montar();if(draw)draw(k(t,t0,t0+(tipo==='circulo'?.55:.4),'out'))}}
+// IMPACTO na palavra-chave (2026-12-27, dono: "half fica destacada, mas podia ter mais impacto"): a palavra cresce com
+// sobra e assenta, as outras apagam, anel de choque + raios saem dela, a frase dá um tranco e soa um impacto.
+function impactoPalavra(el,alvos,cor,sem){
+  const svg=S('svg',{viewBox:'0 0 1920 1080',style:'position:absolute;inset:0;width:1920px;height:1080px;overflow:visible;pointer-events:none'},el);
+  let b=null;const anel=S('circle',{cx:0,cy:0,r:0,fill:'none',stroke:cor,'stroke-width':6,opacity:0},svg),anel2=S('circle',{cx:0,cy:0,r:0,fill:'none',stroke:cor,'stroke-width':3,opacity:0},svg);
+  const raios=[...Array(12)].map((_,j)=>S('line',{x1:0,y1:0,x2:0,y2:0,stroke:cor,'stroke-width':5,'stroke-linecap':'round',opacity:0},svg));
+  const caixa=()=>{let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;for(const a of alvos()){let x=0,y=0,n=a;while(n&&n!==el){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}
+      x1=Math.min(x1,x);y1=Math.min(y1,y);x2=Math.max(x2,x+a.offsetWidth);y2=Math.max(y2,y+a.offsetHeight)}return x2>x1?{cx:(x1+x2)/2,cy:(y1+y2)/2,w:x2-x1,h:y2-y1}:null};
+  return (t,t0)=>{if(!b&&t>=t0-.3)b=caixa();if(!b)return;const a=k(t,t0,t0+.7,'out'),f=1-k(t,t0+.25,t0+.8);
+    [[anel,1,6],[anel2,1.6,3]].forEach(([c,m,w])=>{const aa=k(t,t0+(m>1?.08:0),t0+.8,'out');c.setAttribute('cx',b.cx);c.setAttribute('cy',b.cy);c.setAttribute('r',(b.w*.5+aa*260*m).toFixed(1));
+      c.setAttribute('stroke-width',(w*(1-aa)+.5).toFixed(2));op(c,t>=t0?(1-aa)*.9:0)});
+    raios.forEach((l,j)=>{const an=j/12*Math.PI*2+rnd(sem+j)*.3,r0=b.w*.55+a*120,r1=r0+40+90*(1-a)*rnd(sem*3+j);
+      l.setAttribute('x1',(b.cx+Math.cos(an)*r0).toFixed(1));l.setAttribute('y1',(b.cy+Math.sin(an)*r0*.6).toFixed(1));
+      l.setAttribute('x2',(b.cx+Math.cos(an)*r1).toFixed(1));l.setAttribute('y2',(b.cy+Math.sin(an)*r1*.6).toFixed(1));op(l,t>=t0?f:0)});
+    if(t>=t0)SOM(`imp${sem}`,'impact-medium-soft',-4,t0)}}
 function tracar(path){const L=path.getTotalLength();path.style.strokeDasharray=L;return x=>path.style.strokeDashoffset=L*(1-x)}
 
 // Revela um texto palavra por palavra NO TEMPO DA FALA (pedido do dono em 2026-12-23: "a frase surge na hora que é dita").
@@ -298,7 +313,10 @@ MODELOS.cena_personagem=(el,p,ev,dur)=>{ // personagem num cenário, com uma AÇ
   const rim=brilho(el,p.x||880,520,360,'rgba(255,200,130,.16)');el.insertBefore(rim,svg);
   if(cen==='templo')colunas(svg,'#2c2350');else if(cenarios[cen])cenarios[cen](svg);
   // holofote (2026-12-25, Kurzgesagt): semicírculo de cor que cresce atrás do personagem no momento-chave (ev.holofote)
-  const holo=p.holofote?S('path',{d:'',fill:p.holofote===true?P.ouro:p.holofote,opacity:.6},svg):null;
+  const holo=p.holofote?(()=>{const cor=p.holofote===true?P.ouro:p.holofote,df=S('defs',{},svg),rg=S('radialGradient',{id:'hg'+p.id,cx:.5,cy:1,r:1},df);
+    S('stop',{offset:0,'stop-color':cor,'stop-opacity':.55},rg);S('stop',{offset:.55,'stop-color':cor,'stop-opacity':.18},rg);S('stop',{offset:1,'stop-color':cor,'stop-opacity':0},rg);
+    const lg=S('linearGradient',{id:'hc'+p.id,x1:0,y1:0,x2:0,y2:1},df);S('stop',{offset:0,'stop-color':cor,'stop-opacity':0},lg);S('stop',{offset:1,'stop-color':cor,'stop-opacity':.22},lg);
+    const gg=S('g',{},svg);return {cone:S('path',{d:'',fill:`url(#hc${p.id})`},gg),poca:S('path',{d:'',fill:`url(#hg${p.id})`},gg)}})():null;
   const somb=S('ellipse',{cx:0,cy:0,rx:100,ry:17,fill:'#000',opacity:.3},svg);
   // PRIMEIRO PLANO (2026-12-25, Kurzgesagt/TED-Ed): folhas escuras numa borda, andando mais que o fundo (profundidade)
   const fg=(cen!=='nenhum'&&p.primeiro_plano!==false)?primeiroPlano(el,p.id):null;
@@ -374,7 +392,8 @@ MODELOS.cena_personagem=(el,p,ev,dur)=>{ // personagem num cenário, com uma AÇ
     else{per.pose(t,est);tr(per.g,xx,y-salto,E,lean)}
     if(fg)fg(t,dur);
     if(holo){const th=ev.holofote!=null?ev.holofote:tb,r=Math.max(0,k(t,th,th+.6,'back')*(250*E)),fy=y+176*E;
-      holo.setAttribute('d',`M${(xx-r).toFixed(1)},${fy} A${r.toFixed(1)},${r.toFixed(1)} 0 0 1 ${(xx+r).toFixed(1)},${fy} Z`);if(t>=th)SOM(`h${p.id}`,'pop-large-in',-5,th)}
+      holo.poca.setAttribute('d',`M${(xx-r*1.4).toFixed(1)},${fy} A${(r*1.4).toFixed(1)},${(r*1.1).toFixed(1)} 0 0 1 ${(xx+r*1.4).toFixed(1)},${fy} Z`);
+      const ab=r*.55;holo.cone.setAttribute('d',`M${(xx-40).toFixed(1)},-20 L${(xx+40).toFixed(1)},-20 L${(xx+r+ab*.3).toFixed(1)},${fy} L${(xx-r-ab*.3).toFixed(1)},${fy} Z`);if(t>=th)SOM(`h${p.id}`,'pop-large-in',-5,th)}
     // luz: lâmpada que respira/tremula, contorno que acompanha, sombra presa ao chão
     const fl=.82+.12*Math.sin(t*1.7+fase)+.06*Math.sin(t*7.3+fase*2);op(sol,fl);sol.style.transform=`scale(${(1+.05*Math.sin(t*.9)).toFixed(3)})`;
     rim.style.transform=`translate(${(xx-X).toFixed(0)}px,${(-salto*.6).toFixed(0)}px)`;op(rim,acao==='deitado'?0:fl);
@@ -671,12 +690,17 @@ MODELOS.frase=(el,p,ev,dur)=>{ // frase-chave grande; palavra em destaque acende
   const f=H('div',`position:absolute;left:200px;right:200px;top:360px;font-family:var(--fonte);font-size:${p.tamanho||80}px;line-height:1.18;color:${P.ouro2};text-align:center;opacity:0`,html,el);
   const dq=f.querySelector('.dq');if(dq){dq.style.color=P.ouro;dq.style.transition='none'}
   const rv=p.sincronizar===false?null:revelar(f,p.texto,p.fala,ev.aparece!=null?ev.aparece:.3);
-  if(rv&&p.destaque){const dws=p.destaque.split(/\s+/).map(_nz);[...f.children].forEach(sp=>{if(dws.includes(_nz(sp.textContent)))sp.classList.add('dqw')})}
+  if(rv&&p.destaque){const dws=p.destaque.split(/\s+/).map(_nz);[...f.children].forEach(sp=>{if(dws.includes(_nz(sp.textContent))){sp.classList.add('dqw');if(p.impacto!==false)sp.style.margin='0 .16em'}})}
   const td=ev.destaque!=null?ev.destaque:1;
+  const alvosDq=()=>rv?[...f.querySelectorAll('.dqw')]:[dq].filter(Boolean);
+  const imp=p.destaque&&p.impacto!==false?impactoPalavra(el,alvosDq,p.cor_marcador||(P.azul||P.ouro),p.id||1):null;
   const mk=p.marcador&&p.destaque?marcaMao(el,()=>rv?[...f.querySelectorAll('.dqw')]:[dq].filter(Boolean),p.marcador,p.cor_marcador||(P.azul||P.ouro),p.id):null;
   return t=>{bg(t);if(mk)mk(t,td+.12);op(r,.8*k(t,0,.6));if(rv){op(f,1);rv(t);f.querySelectorAll('.dqw').forEach(sp=>{const v=k(t,td,td+.4);sp.style.color=v>.5?P.ouro:P.ouro2;
-      sp.style.textShadow=`0 0 ${30*v}px ${P.ouro}`})}else{op(f,k(t,.15,.9));f.style.transform=`translateY(${mix(24,0,k(t,.15,1))}px)`}
-    if(dq){dq.style.color=k(t,td,td+.3)>.5?P.ouro:P.ouro2;dq.style.textShadow=`0 0 ${30*k(t,td,td+.5)}px ${P.ouro}`}op(halo,.6+.4*Math.sin(t*1.4))}};
+      sp.style.textShadow=`0 0 ${30*v+40*k(t,td,td+.3)*(1-k(t,td+.4,td+1.2))}px ${P.ouro}`;
+      if(imp){const s=1+.3*k(t,td,td+.28,'back')-.22*k(t,td+.3,td+.75,'inout');sp.style.transform=`scale(${s.toFixed(3)})`;sp.style.transformOrigin='50% 70%'}});
+      if(imp){const dim=mix(1,.42,k(t,td,td+.35));[...f.children].forEach(sp=>{if(!sp.classList.contains('dqw'))sp.style.opacity=(parseFloat(sp.style.opacity||1)*dim).toFixed(3)})}}else{op(f,k(t,.15,.9));f.style.transform=`translateY(${mix(24,0,k(t,.15,1))}px)`}
+    if(dq){dq.style.color=k(t,td,td+.3)>.5?P.ouro:P.ouro2;dq.style.textShadow=`0 0 ${30*k(t,td,td+.5)}px ${P.ouro}`}op(halo,.6+.4*Math.sin(t*1.4));
+    if(imp){imp(t,td);const sh=k(t,td,td+.12)*(1-k(t,td+.12,td+.45));f.style.transform=`translate(${(Math.sin(t*90)*7*sh).toFixed(1)}px,${(Math.cos(t*77)*5*sh).toFixed(1)}px) scale(${(1+.035*sh).toFixed(3)})`}}};
 
 
 // ===================== procrastinação (2026-12-24) =====================
@@ -790,23 +814,23 @@ function quadro(t){
     // afastamento lento e contínuo + deriva de lado, alternando o sentido entre cenas. Cenas longas ganham
     // REENQUADRAMENTO (corte seco para um plano mais fechado e de volta, a cada ~6 s), como a referência faz. Aproximação
     // de propósito no evento c.ev.zoom continua. "camera": false na cena desliga; "reenquadrar": false só o corte.
-    if(!D.sem_camera&&c.camera!==false){const dur=Math.max(fim-ini,1),u=mix(k(t,ini,fim+FUSAO,'lin'),k(t,ini,fim+FUSAO,'inout'),.5),dir=i%2?1:-1;
-      // zoom mais rápido (dono, 2026-12-25): ~3%/s, até 18%; começa e termina mais devagar
-      const amp=Math.min(.032*dur,.18);let z=dir>0?1+amp*u:1+amp*(1-u);
-      let dx=(u-.5)*2*Math.min(4*dur,40)*(i%3===1?-1:1),dy=0;
-      const pz=c.ev&&c.ev.zoom;if(pz!=null)z+=.07*k(t,c.t0+pz,c.t0+pz+.7,'inout');
-      // 2026-12-25 (Kurzgesagt troca de plano a cada ~2,5 s): planos de ~4 s, alternando aberto, fechado e deslocado
-      // 2026-12-26 (dono: "a mesma cena repete como se travasse"): o reenquadramento deixou de ser corte seco para o
-      // mesmo conteúdo; agora a câmera VAI até o novo plano em 0,6 s (movimento intencional, sem salto)
-      if(c.reenquadrar!==false&&REENQ.has(c.modelo)&&dur>=8){const n=Math.floor(dur/4),seg=dur/(n+1),pl=Math.min(n,Math.floor((t-ini)/seg));
-        const PL=j=>{const q=(j+i)%3;return j>0&&q===1?[1.12,.6,-20,0]:j>0&&q===2?[1.06,1,0,i%2?70:-70]:[1,1,0,0]};
-        const A=PL(Math.max(pl-1,0)),Bq=PL(pl),w=pl>0?k(t-ini-pl*seg,0,.6,'inout'):1,m=(x,y)=>x+(y-x)*w;
+    // 2026-12-27 (dono: "bastante movimento, mas trava e alguns movimentos não fazem sentido"): a câmera não alterna mais
+    // aproximar/afastar nem balança de lado sem motivo. Padrão: aproximação lenta e contínua em direção ao assunto da cena
+    // (c.foco), começando e terminando devagar; afasta só com "camera": "afastar" (revelar o todo). Reenquadramento das
+    // cenas longas vira um movimento lento (1,4 s) e pequeno, nunca um salto.
+    if(!D.sem_camera&&c.camera!==false){const dur=Math.max(fim-ini,1),u=k(t,ini,fim+FUSAO,'inout');
+      const amp=Math.min(.022*dur,.11);let z=c.camera==='afastar'?1+amp*(1-u):1+amp*u;
+      let dx=(u-.5)*Math.min(2.5*dur,18)*(i%2?1:-1),dy=0;
+      const pz=c.ev&&c.ev.zoom;if(pz!=null)z+=.06*k(t,c.t0+pz,c.t0+pz+1,'inout');
+      if(c.reenquadrar!==false&&REENQ.has(c.modelo)&&dur>=9){const n=Math.floor(dur/4.5),seg=dur/(n+1),pl=Math.min(n,Math.floor((t-ini)/seg));
+        const PL=j=>{const q=(j+i)%3;return j>0&&q===1?[1.07,.6,-12,0]:j>0&&q===2?[1.04,1,0,i%2?36:-36]:[1,1,0,0]};
+        const A=PL(Math.max(pl-1,0)),Bq=PL(pl),w=pl>0?k(t-ini-pl*seg,0,1.4,'inout'):1,m=(x,y)=>x+(y-x)*w;
         z*=m(A[0],Bq[0]);dx=dx*m(A[1],Bq[1])+m(A[3],Bq[3]);dy=m(A[2],Bq[2])}
       tf+=` translate(${dx.toFixed(1)}px,${dy}px) scale(${z.toFixed(4)})`;
       if(c.foco)el.style.transformOrigin=`${c.foco[0]}px ${c.foco[1]}px`}
     el.style.transform=tf.trim();el.style.filter=f});
   // grão de filme vivo: muda de posição 12 vezes por segundo (como película), bem leve
-  const gr=document.getElementById('graos'),q=Math.floor(t*12);gr.style.transform=`translate(${(rnd(q)*40-20).toFixed(0)}px,${(rnd(q+7)*40-20).toFixed(0)}px) scale(1.06)`;
+  const gr=document.getElementById('graos'),q=Math.floor(t*30+.001);gr.style.transform=`translate(${(rnd(q)*40-20).toFixed(0)}px,${(rnd(q+7)*40-20).toFixed(0)}px) scale(1.06)`;
   // cena que já mostra a frase falada na tela (pergunta da Ava, sem_legenda): sem legenda embaixo, para não repetir
   const atual=CENAS.find(({c})=>t>=c.t0&&t<c.t1);const semLeg=atual&&(atual.c.modelo==='pergunta'||(atual.c.params||{}).sem_legenda);
   const L=semLeg?null:D.legendas.find(l=>t>=l.t0&&t<l.t1);const leg=document.getElementById('leg');

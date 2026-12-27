@@ -93,3 +93,17 @@ Segundos de render por segundo de vídeo (`tempo_render.json`, que o render grav
 Projeção para um vídeo de 15 min só de render: tudo doc ≈ 80-90 min; tudo motion ≈ 55-65 min; vídeo do Impérios
 com 30-50% de cenas doc e o resto foto real (fotos não passam pelo navegador) ≈ 30-45 min. Mapas: ~20 s cada para baixar.
 No Windows do dono o render usa 2 núcleos a menos de propósito (para não travar o PC): contar ~1,5x.
+
+
+## v3 (2026-12-27) — retorno do dono aos testes Pompeya, Ebbinghaus e Diogène
+
+O que ele gostou: rotação do globo, zoom no mapa, a maior parte do vídeo de Pompeia. O que pediu: movimento sem travar e
+com sentido, destaque de palavra com impacto, página que vira no livro, e não ficar preso às referências (montanhas, mar,
+lugares).
+
+- Travada medida: a diferença entre quadros tinha um padrão de 5 quadros (baixo, baixo, alto, baixo, alto) em todas as
+  cenas = grão de filme mudando 12 vezes por segundo num vídeo de 30 q/s. Agora muda a cada quadro (ritmo regular).
+- Câmera: aproximação contínua e única por cena (até 11%), deriva lateral máx. 18 px; reenquadrar = movimento de 1,4 s.
+- `paisagem`: params e eventos no comentário do modelo em `automacao/motion/doc3d.js`. Custo parecido com o mapa.
+- Livro: `virar` (padrão true), `ev.virar`. Frase: `impacto` (padrão true quando há destaque).
+- Corte de frente: textura 512 px sem listras onduladas; `ruinas {camada, x, largura}`; `caverna {forma: "corpo"}` + `ev.gesso`.

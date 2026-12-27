@@ -27,7 +27,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 CANAIS = {
     "imperios": {
         "nome": "Impérios Caídos (ES)", "nota": "SIM", "parte": "30-50% do vídeo",
-        "modelos": ["mapa", "globo", "grafico_linha", "regua", "livro", "foto", "corte (só arqueologia/geologia)"],
+        "modelos": ["mapa", "globo", "paisagem", "grafico_linha", "regua", "livro", "foto", "corte (só arqueologia/geologia)"],
         "porque": "A referência é do canal 'O Mundo e Tudo ao Redor', o mesmo estilo que o dono aprovou para o Impérios "
                   "em 2026-11-20. Batalhas, rotas, fronteiras e guerras atuais pedem mapa de satélite com contorno e "
                   "setas; o globo situa o império; gráficos de linha mostram população, território, preço do petróleo "
@@ -35,7 +35,7 @@ CANAIS = {
                   "de Troia, Pompeia, cidades soterradas. Substitui boa parte das animações antigas de silhueta."},
     "psicologia": {
         "nome": "So Why Do We? (EN)", "nota": "EM PARTE", "parte": "10-20% do vídeo",
-        "modelos": ["grafico_linha", "livro", "globo", "mapa"],
+        "modelos": ["grafico_linha", "livro", "globo", "mapa", "paisagem (às vezes)"],
         "porque": "O canal é 100% motion com personagem; o mundo 'realista' do satélite destoa se usado demais. Mas "
                   "três peças combinam com a marca 'o que a ciência realmente diz': o gráfico de linha escuro com fonte "
                   "(curva do esquecimento, replicações, dados de estudos), o livro com 'MYTH'/'IDEIA EQUIVOCADA' "
@@ -43,13 +43,13 @@ CANAIS = {
                   "têm assunto aqui."},
     "le-disciple": {
         "nome": "Le Disciple du Savoir (FR)", "nota": "VARIA", "parte": "0-40% (A ou B conforme o vídeo)",
-        "modelos": ["livro", "mapa", "globo", "grafico_linha", "foto", "corte (só se o tema pedir)"],
+        "modelos": ["livro", "mapa", "globo", "paisagem", "grafico_linha", "foto", "corte (só se o tema pedir)"],
         "porque": "Filosofia é conceitual: não há chão, camada nem curva para mostrar. Serve o livro (releitura de obra: "
                   "'a interpretação equivocada') e um mapa/globo rápido para situar onde o filósofo viveu (Atenas, Roma). "
                   "O motion clássico (noite dourada) continua sendo o estilo do canal."},
     "coreano": {
         "nome": "밤의 철학자 (KO)", "nota": "VARIA", "parte": "0-40% (A ou B conforme o vídeo)",
-        "modelos": ["livro", "mapa", "globo", "foto"],
+        "modelos": ["livro", "mapa", "globo", "paisagem", "foto"],
         "porque": "Mesma razão do Le Disciple; a identidade do canal é pintura a tinta coreana. Mapa só quando a metáfora "
                   "fala de um lugar real (montanha, rio, palácio)."},
     "jogos": {
@@ -59,7 +59,7 @@ CANAIS = {
                   "jogo sai da gameplay.)"},
     "ciencia": {
         "nome": "Canal novo de ciência do planeta (PT, proposta)", "nota": "SIM", "parte": "80-100% do vídeo",
-        "modelos": ["globo", "mapa", "corte", "graos", "grafico_linha", "regua", "livro", "foto"],
+        "modelos": ["globo", "mapa", "paisagem", "corte", "graos", "grafico_linha", "regua", "livro", "foto"],
         "porque": "É o nicho da referência: o vídeo inteiro pode ser feito com estes modelos + fotos reais de arquivo."},
     "urso-popo": {
         "nome": "Urso Popô (PT, infantil)", "nota": "NÃO", "parte": "0%",
@@ -91,6 +91,11 @@ REGRAS = [
     ("globo", r"\b(planeta|planet|plan[eè]te|mundo inteiro|todo el mundo|monde entier|whole world|continente?s?|"
               r"hemisf|outro lado do (planeta|mundo)|otro lado del mundo|around the world|global)\b",
      "escala do mundo (globo girando com pontos)"),
+    ("paisagem", r"\b(montanhas?|montañas?|montagnes?|mountains?|cordilheira|cordillera|vulc[aã]o|volc[aá]n|volcan|volcano|"
+                 r"oceano|océano|océan|ocean|mar aberto|alto mar|haute mer|open sea|navega|navio|barco|bateau|ship|naufr|"
+                 r"fundo do mar|fondo del mar|fond de la mer|seabed|underwater|debaixo d.água|bajo el agua|sous l.eau|"
+                 r"dunas?|dunes?|caravana|caravane|caravan|acr[oó]pole|acropolis|cidade antiga|ciudad antigua|cité antique|ancient city)\b",
+     "paisagem animada em camadas (montanhas, mar, fundo do mar, deserto, cidade antiga): dá lugar e clima sem foto"),
     ("mapa", r"\b(cidade|ciudad|ville|city|baía|bahía|baie|bay|porto|puerto|port|ilha|isla|île|island|lago|lac|lake|"
              r"rio|río|river|fronteira|frontera|frontière|border|estreito|estrecho|détroit|strait|península|deserto|"
              r"desierto|désert|desert|região|región|région|region|território|territorio|campo de)\b",
@@ -128,6 +133,17 @@ def _bloco(modelo, frase):
         return {"modelo": "mapa", "params": {"mapa": f"mapas/{(nome or 'lugar').lower().replace(' ', '_')}.jpg",
                                              "texto": nome or curta, "aneis": None},
                 "_fazer": f'python -m automacao.mapas mapa <pasta> {(nome or "lugar").lower().replace(" ", "_")} "{nome or "LUGAR"}" --km 30'}
+    if modelo == "paisagem":
+        f = frase.lower()
+        tipo = ("submarino" if re.search(r"fundo do mar|fondo del mar|fond de la mer|seabed|underwater|debaixo|bajo el agua|sous l", f)
+                else "mar" if re.search(r"oceano|océano|océan|ocean|mar |navio|barco|bateau|ship|naufr", f)
+                else "deserto" if re.search(r"duna|dune|caravan", f)
+                else "cidade_antiga" if re.search(r"acr[oó]pole|acropolis|cidade antiga|ciudad antigua|cité antique|ancient city", f)
+                else "montanhas")
+        par = {"tipo": tipo, "hora": "tarde", "textos": [{"txt": nome or curta, "t": 0.4}]}
+        if re.search(r"vulc|volc", f):
+            par["vulcao"] = {"x": 0.55, "camada": 2}
+        return {"modelo": "paisagem", "params": par}
     if modelo == "globo":
         return {"modelo": "globo", "params": {"lat": 15, "lon": 0, "modo": "dia", "pontos": [], "texto": curta}}
     if modelo == "grafico_linha":
