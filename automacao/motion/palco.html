@@ -832,7 +832,7 @@ function quadro(t){
   // grão de filme vivo: muda de posição 12 vezes por segundo (como película), bem leve
   const gr=document.getElementById('graos'),q=Math.floor(t*30+.001);gr.style.transform=`translate(${(rnd(q)*40-20).toFixed(0)}px,${(rnd(q+7)*40-20).toFixed(0)}px) scale(1.06)`;
   // cena que já mostra a frase falada na tela (pergunta da Ava, sem_legenda): sem legenda embaixo, para não repetir
-  const atual=CENAS.find(({c})=>t>=c.t0&&t<c.t1);const semLeg=atual&&(atual.c.modelo==='pergunta'||(atual.c.params||{}).sem_legenda);
+  const atual=CENAS.find(({c})=>t>=c.t0&&t<c.t1);const semLeg=atual&&(atual.c.modelo==='pergunta'||(atual.c.modelo==='frase'&&(atual.c.params||{}).sincronizar!==false)||(atual.c.params||{}).sem_legenda);
   const L=semLeg?null:D.legendas.find(l=>t>=l.t0&&t<l.t1);const leg=document.getElementById('leg');
   leg.innerHTML=L?L.html:'';
   const ci=document.getElementById('cita'),cc=atual&&(atual.c.cita||(atual.c.params||{}).cita);
