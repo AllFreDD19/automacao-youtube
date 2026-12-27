@@ -107,3 +107,6 @@ lugares).
 - `paisagem`: params e eventos no comentário do modelo em `automacao/motion/doc3d.js`. Custo parecido com o mapa.
 - Livro: `virar` (padrão true), `ev.virar`. Frase: `impacto` (padrão true quando há destaque).
 - Corte de frente: textura 512 px sem listras onduladas; `ruinas {camada, x, largura}`; `caverna {forma: "corpo"}` + `ev.gesso`.
+- 2026-12-27, aprovado pelo dono para os próximos vídeos, com 3 ajustes: sombras da paisagem assadas uma vez por camada
+  (antes recalculadas por quadro e "se mexiam"), transição `mergulho` do globo para mapa/paisagem, lápis na mesa.
+  Também: molde de gesso com mãos/pés, ruínas mais visíveis, camelos com corcova, pescoço e joelhos.

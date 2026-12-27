@@ -64,6 +64,9 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
   com IMPACTO (cresce e assenta, outras apagam, anel + raios, tranco e som; `"impacto": false` desliga); (6) holofote do
   personagem virou luz (poça + cone); (7) corte de frente com `ruinas` soterradas e `caverna.forma: "corpo"` + `ev.gesso`
   (molde de Pompeia). Galeria: `projetos/teste-paisagens`. `estilo_doc planejar` já sugere paisagem.
+  Ajustes do dono (2026-12-27, "ficou muito bom, pode usar nos próximos vídeos"): sombras das montanhas PARADAS (cada camada
+  é desenhada uma vez e só desliza; nunca recalcular luz/sombra por quadro); globo -> mapa/paisagem com transição
+  `mergulho` (automática); lápis do livro na mesa, ao lado do livro (nada flutuando por onde a página passa).
   DECISÃO DO DONO (2026-12-26, depois de ver os testes A e B): Impérios = versão A (documentário: globo, mapa, corte,
   grãos, gráfico, livro, régua) misturada com fotos reais; So Why Do We? = versão B (motion com personagem, usando só
   gráfico/livro/mapa do estilo A); Le Disciple e coreano: VARIAR entre A e B conforme o vídeo. Regra geral, em TODOS os

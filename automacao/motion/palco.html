@@ -789,6 +789,9 @@ function entrada(tr,t,ini,c){ // devolve {o:opacidade, tf:transform, f:filter, c
   if(tr==='fusao'){r.o=k(t,ini,ini+FUSAO,'inout');return r}
   if(tr==='whip'){const a=k(t,ini+.1,ini+.42,'expo');r.o=t>=ini+.1?1:0;r.tf=`translateX(${mix(1100,0,a)}px)`;
     const b=k(t,ini+.1,ini+.5,'out');if(b<1)r.f=`blur(${(16*(1-b)).toFixed(1)}px)`;return r}
+  // mergulho (2026-12-27, dono: "a transição do globo para o mapa podia melhorar"): o globo cresce até sair da tela e a
+  // câmera "desce" no mapa, que chega de cima (maior, desfocado e claro) e assenta.
+  if(tr==='mergulho'){const a=k(t,ini+.18,ini+.95,'out');r.o=k(t,ini+.15,ini+.4);r.tf=`scale(${mix(1.9,1,a).toFixed(4)})`;if(a<1)r.f=`blur(${(9*(1-a)).toFixed(1)}px) brightness(${(1+.6*(1-a)).toFixed(2)})`;return r}
   if(tr==='zoom'){const a=k(t,ini+.12,ini+.5,'expo');r.o=k(t,ini+.12,ini+.3);r.tf=`scale(${mix(1.3,1,a)})`;if(a<1)r.f=`blur(${(10*(1-a)).toFixed(1)}px)`;return r}
   if(tr==='iris'){const a=k(t,ini+.05,ini+.5,'inout'),pt=c.iris||[960,400];r.clip=a<1?`circle(${(a*2300).toFixed(0)}px at ${pt[0]}px ${pt[1]}px)`:'';return r}
   // circulo (2026-12-25, Kurzgesagt): a cena anterior encolhe num círculo e vai para o lado; a nova abre de um círculo
@@ -799,6 +802,7 @@ function entrada(tr,t,ini,c){ // devolve {o:opacidade, tf:transform, f:filter, c
 function saida(tr,t,ini){ // efeito na cena que SAI quando a próxima entra
   const r={tf:'',f:'',clip:''};
   if(tr==='whip'){const a=k(t,ini,ini+.3,'in');r.tf=`translateX(${-900*a}px)`;if(a>0)r.f=`blur(${(16*a).toFixed(1)}px)`}
+  else if(tr==='mergulho'){const a=k(t,ini,ini+.5,'in');r.tf=`scale(${mix(1,3.4,a).toFixed(4)})`;if(a>0)r.f=`brightness(${(1+1.4*a).toFixed(2)})`}
   else if(tr==='zoom'){const a=k(t,ini,ini+.45,'in');r.tf=`scale(${mix(1,1.35,a)})`;if(a>0)r.f=`blur(${(8*a).toFixed(1)}px)`}
   else if(tr==='dip'){const a=k(t,ini+.12,ini+.25);if(a>0)r.f=`brightness(${mix(1,.5,a).toFixed(2)})`}
   else if(tr==='circulo'){const a=k(t,ini,ini+.25,'inout');r.clip=`circle(${mix(1300,330,a).toFixed(0)}px at 960px 540px)`;r.tf=`translateX(${(-520*k(t,ini+.15,ini+.5,'inout')).toFixed(0)}px)`}

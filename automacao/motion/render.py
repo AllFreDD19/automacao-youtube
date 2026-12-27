@@ -179,7 +179,9 @@ def escolher_transicoes(cenas, paleta):
             continue
         ant = cenas[i - 1]
         pal = (c["params"].get("paleta") or paleta), (ant["params"].get("paleta") or paleta)
-        if c["modelo"] in ("titulo", "apresentacao"):
+        if ant["modelo"] == "globo" and c["modelo"] in ("mapa", "paisagem"):
+            c["trans"] = "mergulho"  # do espaço para o chão (2026-12-27)
+        elif c["modelo"] in ("titulo", "apresentacao"):
             c["trans"] = "zoom"
         elif c["modelo"] == "pergunta":
             c["trans"], c["iris"] = "iris", c.get("iris") or [960, 400]
