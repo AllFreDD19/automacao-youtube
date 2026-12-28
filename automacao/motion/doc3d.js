@@ -396,11 +396,13 @@ MODELOS.livro=(el,p,ev,dur)=>{
   linhas(verso,14,0);
   const svg=S('svg',{viewBox:'0 0 630 760',style:'position:absolute;inset:0;width:630px;height:760px'},dir);
   if(p.imagem){const im=H('img','position:absolute;left:50px;top:90px;width:530px;height:420px;object-fit:cover',null,dir);im.src=p.imagem}
-  else{const camadasLivro=!['volcan','tonneau'].includes(p.diagrama);if(camadasLivro)['#dcb88e','#c99a6b','#b5835c','#a57250'].forEach((c,i)=>S('path',{d:`M40 ${260+i*70} Q315 ${235+i*70} 590 ${262+i*70} L590 ${330+i*70} Q315 ${305+i*70} 40 ${332+i*70}Z`,fill:c},svg));
+  else{const camadasLivro=!['volcan','tonneau','estilos'].includes(p.diagrama);if(camadasLivro)['#dcb88e','#c99a6b','#b5835c','#a57250'].forEach((c,i)=>S('path',{d:`M40 ${260+i*70} Q315 ${235+i*70} 590 ${262+i*70} L590 ${330+i*70} Q315 ${305+i*70} 40 ${332+i*70}Z`,fill:c},svg));
     if(camadasLivro)S('ellipse',{cx:330,cy:470,rx:180,ry:48,fill:'#1d1714'},svg);
     if(p.diagrama==='volcan'){S('path',{d:'M60 470 L260 150 L330 150 L560 470Z',fill:'#8a7a6a'},svg);S('path',{d:'M260 150 Q295 120 330 150',fill:'#5a4a3a'},svg);
       S('path',{d:'M295 150 C300 260 250 330 230 470 L300 470 C310 360 330 260 305 150Z',fill:'#d2452c'},svg);[[200,100],[300,60],[400,95]].forEach(([x,y])=>S('circle',{cx:x,cy:y,r:34,fill:'#9a9590',opacity:.7},svg));
       S('rect',{x:380,y:430,width:150,height:40,fill:'#c9b089'},svg);[390,425,460,495].forEach(x=>S('rect',{x,y:400,width:22,height:30,fill:'#a8865c'},svg))}
+    else if(p.diagrama==='estilos'){['👁️','👂','✋'].forEach((e,i)=>{const cx=130+i*185;S('circle',{cx,cy:300,r:78,fill:['#c9d8e8','#e8d9c0','#d8e8c9'][i],stroke:'#555','stroke-width':3},svg);
+      const tx=S('text',{x:cx,y:328,'text-anchor':'middle','font-size':76},svg);tx.textContent=e})}
     else if(p.diagrama==='tonneau'){S('ellipse',{cx:315,cy:470,rx:200,ry:30,fill:'#c9a77a'},svg);S('path',{d:'M200 250 Q170 340 200 430 L420 430 Q450 340 420 250Z',fill:'#8b5a32',stroke:'#4a2e18','stroke-width':4},svg);
       [280,340,400].forEach(y=>S('path',{d:`M${y===340?178:192} ${y} L${y===340?452:438} ${y}`,stroke:'#3a3a3a','stroke-width':8},svg));S('ellipse',{cx:310,cy:250,rx:110,ry:22,fill:'#5a3a20'},svg);
       S('circle',{cx:310,cy:205,r:26,fill:'#d9b48c'},svg);S('path',{d:'M270 250 Q310 215 350 250',fill:'#7a6a55'},svg)}
