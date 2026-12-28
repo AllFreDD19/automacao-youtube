@@ -97,3 +97,4 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 ## So Why Do We?
 - Why Your Brain Won't Let Go of Unfinished Things (efeito Zeigarnik) — 2026-12-23
 - Why You Procrastinate (It's Not Laziness) (procrastinação, apresentado pela Ava) — 2026-12-24
+- Why You Forget Almost Everything You Learn (curva do esquecimento, teste, espaçamento, mito dos estilos; Brian) — 2026-12-28

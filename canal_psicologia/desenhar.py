@@ -141,6 +141,43 @@ def thumbs_procrastinacao(pasta):
         """, pasta / "thumb_3_antes_depois.png")
         nav.close()
 
+def thumbs_esquecimento(pasta):
+    """Thumbs do vídeo 3 (curva do esquecimento, 2026-12-28): título "Why You Forget Almost Everything You Learn";
+    as palavras da thumb não repetem o título."""
+    with sync_playwright() as p:
+        nav = p.chromium.launch(executable_path=render._chromium(), args=["--allow-file-access-from-files"])
+        pg = nav.new_page()
+        # 1) objeto: a curva do esquecimento despencando
+        tela(pg, 1280, 720, TEXTO + """
+          const svg=svgN();estrelas(svg,40);brilho(palco,380,380,420,'rgba(255,194,92,.25)');
+          const s2=svgN();S('path',{d:'M110 140 L110 600 L640 600',fill:'none',stroke:P.linha,'stroke-width':8,'stroke-linecap':'round'},s2);
+          S('path',{d:'M118 160 C150 430 210 500 320 525 S520 555 630 560',fill:'none',stroke:'#ffc25c','stroke-width':16,'stroke-linecap':'round'},s2);
+          S('circle',{cx:118,cy:160,r:18,fill:'#fff4dc'},s2);S('circle',{cx:630,cy:560,r:18,fill:'#ff6b5c'},s2);
+          H('div',`position:absolute;left:150px;top:110px;font-family:Mont;font-weight:700;font-size:56px;color:#fff4dc`,'100%',palco);
+          H('div',`position:absolute;left:520px;top:470px;font-family:Mont;font-weight:700;font-size:56px;color:#ff6b5c`,'?',palco);
+          grande('GONE BY<br>TOMORROW',650,180,92,P.ouro);grande('your brain does this',656,410,44,P.ouro2);
+        """, pasta / "thumb_1_objeto.png")
+        # 2) rosto: personagem genérico confuso, livro aberto
+        tela(pg, 1280, 720, TEXTO + """
+          const svg=svgN();estrelas(svg,50);brilho(palco,350,330,330,'rgba(124,196,255,.28)');
+          const s2=svgN();const per=personagem(s2,{roupa:'#4f6b8a',faixa:'#26364a',barba:false,oculos:true});per.pose(1,{surpresa:.9,bracoUp:.5,olhar:.4});tr(per.g,330,900,1.8);
+          H('div','position:absolute;left:540px;top:430px;font-size:140px;transform:rotate(-10deg)','📖',palco);
+          H('div',`position:absolute;left:470px;top:110px;font-family:Mont;font-weight:700;font-size:120px;color:#fff4dc`,'?',palco);
+          grande('STOP<br>REREADING',660,170,86,'#fff4dc');grande('it lies to you',666,380,58,'#ffc25c');
+        """, pasta / "thumb_2_rosto.png")
+        # 3) antes/depois: reler x lembrar de livro fechado
+        tela(pg, 1280, 720, TEXTO + """
+          const dir=H('div',`position:absolute;left:640px;top:0;width:640px;height:720px;background:radial-gradient(ellipse at 50% 45%,#123a4f,#04121a)`,null,palco);
+          H('div',`position:absolute;left:632px;top:0;width:16px;height:720px;background:#ffc25c;box-shadow:0 0 30px #ffc25c`,null,palco);
+          H('div','position:absolute;left:180px;top:200px;font-size:250px;filter:grayscale(.7) brightness(.6)','📖',palco);
+          H('div','position:absolute;left:150px;top:150px;font-size:330px;color:#ff5c5c;font-family:Mont;font-weight:700;line-height:1','✕',palco);
+          H('div','position:absolute;left:790px;top:200px;font-size:250px','📕',palco);
+          H('div','position:absolute;left:1010px;top:330px;font-size:150px;transform:rotate(20deg)','✏️',palco);
+          grande('REREAD',60,50,100,'#9aa3b5');grande('RECALL',700,50,100,'#7cf0c0');
+          H('div','position:absolute;left:0;right:0;top:560px;height:140px;background:rgba(5,9,18,.8)',null,palco);grande('do this instead',0,578,100,'#fff4dc','c');
+        """, pasta / "thumb_3_antes_depois.png")
+        nav.close()
+
 if __name__ == "__main__":
     pasta = Path(sys.argv[2]); pasta.mkdir(parents=True, exist_ok=True)
-    {"identidade": identidade, "thumbs": thumbs, "thumbs-procrastinacao": thumbs_procrastinacao}[sys.argv[1]](pasta)
+    {"identidade": identidade, "thumbs": thumbs, "thumbs-procrastinacao": thumbs_procrastinacao, "thumbs-esquecimento": thumbs_esquecimento}[sys.argv[1]](pasta)

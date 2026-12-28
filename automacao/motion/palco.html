@@ -410,7 +410,7 @@ MODELOS.moldura=(el,p,ev,dur)=>{ // imagem REAL numa moldura dourada, zoom lento
   const W=p.largura||520,Hh=p.altura||680;
   const f=H('div',`position:absolute;left:${960-W/2}px;top:${440-Hh/2}px;width:${W}px;height:${Hh}px;border:3px solid ${P.ouro};
     box-shadow:0 0 0 12px rgba(0,0,0,.35),0 0 0 14px ${P.linha},0 30px 80px rgba(0,0,0,.6);overflow:hidden;opacity:0`,null,el);
-  const im=H('img',`width:100%;height:100%;object-fit:cover;object-position:${p.foco||'50% 30%'};filter:sepia(.35) contrast(1.05)`,null,f);im.src=p.imagem;
+  const im=H('img',`width:100%;height:100%;object-fit:cover;object-position:${p.foco||'50% 30%'};filter:${p.sem_filtro?'none':'sepia(.35) contrast(1.05)'}`,null,f);im.src=p.imagem;
   const nome=H('div',`position:absolute;left:0;right:0;top:${440+Hh/2+38}px;font-size:40px;opacity:0`,p.nome||'',el);nome.className='t';
   const cred=H('div',`position:absolute;left:0;right:0;top:${440+Hh/2+92}px;font-size:20px;opacity:0`,p.credito||'',el);cred.className='rot';
   if(p.cabecalho)cabecalho(el,p.cabecalho);
