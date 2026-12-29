@@ -79,7 +79,8 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
   vai para o HD externo, drive `D:`, nunca para o disco interno (`C:`): programas, modelos de IA, vídeos, projetos, caches e
   temporários. Se o D: não estiver conectado, parar e avisar. `instalar.ps1` faz isso (Python e FFmpeg portáteis em
   `programas/`, navegador em `programas/navegadores`, caches em `modelos_ia/` e `temp/`; se a pasta estiver no C:, copia para
-  `D:\automacao-youtube`); `config.py` se recusa a rodar a partir do C:. Todo script ou passo a passo novo para o Windows
+  `D:\automacao-youtube`); `config.py` se recusa a rodar a partir do C:. `limpar_c.bat` (rodado no D:) confere
+  arquivo por arquivo e apaga do C: o que já está no D: (autorizado pelo dono). Todo script ou passo a passo novo para o Windows
   segue a mesma regra. A máquina da nuvem não é o PC dele: lá não se aplica.
 
 ## Tamanho dos roteiros

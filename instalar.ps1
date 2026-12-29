@@ -19,7 +19,7 @@ if ((Split-Path -Qualifier $PSScriptRoot) -ne $Disco) {
     if ($LASTEXITCODE) { throw "A instalação no HD não terminou. A pasta antiga continua intacta." }
     ""
     "A partir de agora use SÓ a pasta $novo."
-    "A pasta antiga ($PSScriptRoot) não foi apagada: confira a nova e apague a antiga você mesmo para liberar espaço."
+    "Para apagar o que ficou no disco interno (confere tudo antes): feche esta janela e rode $novo\limpar_c.bat"
     exit 0
 }
 Set-Location $PSScriptRoot

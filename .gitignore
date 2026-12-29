@@ -25,3 +25,4 @@ biblioteca/globo/*.jpg
 temp/
 programas/
 .venv_antigo/
+_veio_do_C/
