@@ -109,6 +109,23 @@ def _duracao(arq):
     return float(r.stdout.strip())
 
 
+def _quadro_arte(pasta, q):
+    """Põe o endereço das imagens do quadro e cria (uma vez) o mapa de profundidade usado na paralaxe."""
+    q = dict(q)
+    for img, prof in (("img", "d"), ("img2", "d2")):
+        if not q.get(img):
+            continue
+        arq = (pasta / q[img]).resolve()
+        mapa = arq.with_name(arq.stem + "_prof.png")
+        if not mapa.exists() or mapa.stat().st_mtime < arq.stat().st_mtime:
+            from PIL import Image
+            from automacao import paralaxe
+            im = Image.open(arq).convert("RGB")
+            Image.fromarray((paralaxe.profundidade(im) * 255).astype("uint8")).convert("RGB").save(mapa)
+        q[img], q[prof] = arq.as_uri(), mapa.as_uri()
+    return q
+
+
 def montar_dados(pasta):
     sb = json.loads((pasta / "storyboard.json").read_text(encoding="utf-8"))
     arq = pasta / "palavras.json"
@@ -153,6 +170,8 @@ def montar_dados(pasta):
                 if chave_img in ("mapa", "topo") and "geo" not in params and arq.with_suffix(".json").exists():
                     params["geo"] = json.loads(arq.with_suffix(".json").read_text(encoding="utf-8"))
                 params[chave_img] = arq.as_uri()
+        if c["modelo"] in ("hq", "desenho"):  # desenhos da arte_ia: caminho e mapa de profundidade de cada um
+            params["quadros"] = [_quadro_arte(pasta, q) for q in params["quadros"]]
         fala = [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)}
                 for w in palavras[idx:fim_idx + 1]] if not (ultima and not c.get("ate")) else \
                [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)} for w in palavras[idx:]]

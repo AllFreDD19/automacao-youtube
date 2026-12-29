@@ -75,6 +75,11 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
   Motor de motion: usar `automacao/motion/` (palco.html + doc3d.js, `python -m automacao.motion.render|cenas`). O
   `motion/render.js` + `automacao/motion_html.py` + `modelos/nuvem/motion_cenas.py` (cena HTML avulsa; o arquivo antigo `automacao/motion.py` virou `motion_html.py` porque o pacote novo tinha o mesmo nome) é o caminho antigo/simples.
 
+- ARMAZENAMENTO NO PC DO DONO (2026-12-29: "use sempre apenas a memória externa, nunca a interna"): no Windows, tudo que a
+  ferramenta baixar, instalar ou gravar (modelos de IA, vídeos, projetos, caches como o do Hugging Face/pip, temporários)
+  vai para o HD externo, nunca para o disco interno. Letra do drive: [preencher, perguntada ao dono]. Todo passo a passo
+  ou script para o Windows já deve apontar para o drive externo. Não vale para a máquina da nuvem.
+
 ## Tamanho dos roteiros
 - Os vídeos têm 15 ou 30 minutos. Perguntar qual, se o pedido não disser.
 - Velocidade real medida nas narrações dos canais (2026-11-19), que a voz Remy reproduz:

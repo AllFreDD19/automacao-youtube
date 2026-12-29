@@ -4,7 +4,8 @@
 param([string]$Ramo = "claude/cool-ritchie-vmtvgh")
 $ErrorActionPreference = "Stop"
 $aqui = Split-Path -Parent $MyInvocation.MyCommand.Path
-$tmp = Join-Path $env:TEMP ("automacao-atualizar-" + [guid]::NewGuid().ToString("N"))
+# temporário dentro da pasta da ferramenta (HD externo), não no TEMP do disco C:
+$tmp = Join-Path (Join-Path $aqui "temp") ("automacao-atualizar-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $tmp | Out-Null
 $zip = Join-Path $tmp "codigo.zip"
 $url = "https://codeload.github.com/AllFreDD19/automacao-youtube/zip/refs/heads/$Ramo"

@@ -25,6 +25,14 @@ FONTE_TITULO_ESCALA = 1.0 if FONTE_TITULO_NOME == "Impact" else 1.3
 # Na nuvem a internet passa por um proxy; o Edge TTS (aiohttp) não lê HTTPS_PROXY sozinho
 PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
 
+# 2026-12-29 (dono: "use sempre apenas a memória externa, nunca a interna"): com a ferramenta num drive que não é o do
+# Windows, os caches de modelos e os temporários também ficam nela (o padrão do Windows é o disco C:).
+if NO_WINDOWS and RAIZ.drive.upper() != os.environ.get("SystemDrive", "C:").upper():
+    for _var, _sub in (("HF_HOME", "modelos_ia/hf"), ("TORCH_HOME", "modelos_ia/torch"), ("U2NET_HOME", "modelos_ia/u2net"),
+                       ("PIP_CACHE_DIR", "temp/pip"), ("TEMP", "temp"), ("TMP", "temp")):
+        (RAIZ / _sub).mkdir(parents=True, exist_ok=True)
+        os.environ[_var] = str(RAIZ / _sub)
+
 # 2026-12-21: no notebook do dono a ferramenta travava o Claude e os outros programas: Whisper e gerador local
 # usavam TODOS os núcleos e a edição abria 4 ffmpeg de uma vez, tudo em prioridade normal. No Windows agora:
 # deixa núcleos livres e roda em prioridade "abaixo do normal" (os ffmpeg filhos herdam). Na nuvem nada muda.
