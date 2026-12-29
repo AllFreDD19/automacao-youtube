@@ -1,0 +1,374 @@
+{
+ "paleta": "sombra",
+ "fonte": "Mont",
+ "musica": "misterio",
+ "volume_musica": 0.08,
+ "cenas": [
+  {
+   "modelo": "hq",
+   "ate": "dinner last week.",
+   "params": {
+    "tom": 0.55,
+    "quadros": [
+     {
+      "img": "arte/hq_ficha.png",
+      "img2": "arte/hq_ficha_2.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1010,
+      "corte": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        0.94
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "foco": [
+       0.5,
+       0.36
+      ],
+      "ev2": "p0",
+      "cheio": true,
+      "impacto": true
+     },
+     {
+      "img": "arte/hq_roupa.png",
+      "x": 0,
+      "y": 1040,
+      "w": 1180,
+      "h": 1000,
+      "corte": [
+       [
+        0,
+        0.02
+       ],
+       [
+        1,
+        -0.03
+       ],
+       [
+        0.95,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "ev": "q1",
+      "foco": [
+       0.42,
+       0.45
+      ]
+     },
+     {
+      "img": "arte/hq_reuniao_2.png",
+      "x": 1170,
+      "y": 1000,
+      "w": 1000,
+      "h": 520,
+      "corte": [
+       [
+        0.02,
+        0
+       ],
+       [
+        1,
+        -0.04
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -0.03,
+        1
+       ]
+      ],
+      "ev": "q2",
+      "foco": [
+       0.5,
+       0.35
+      ]
+     },
+     {
+      "img": "arte/hq_jantar.png",
+      "img2": "arte/hq_jantar_2.png",
+      "x": 1130,
+      "y": 1550,
+      "w": 1040,
+      "h": 600,
+      "corte": [
+       [
+        0.01,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -0.04,
+        1
+       ]
+      ],
+      "ev": "q3",
+      "ev2": "p3",
+      "foco": [
+       0.5,
+       0.4
+      ],
+      "linhas2": true
+     }
+    ]
+   },
+   "ev": {
+    "p0": "far more than",
+    "q1": "Your outfit",
+    "q2": "your mistake",
+    "q3": "the thing you said",
+    "p3": "last week"
+   }
+  },
+  {
+   "modelo": "hq",
+   "ate": "bigger than you think.",
+   "params": {
+    "tom": 0.5,
+    "quadros": [
+     {
+      "img": "arte/hq_olhos.png",
+      "img2": "arte/hq_olhos_2.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "cheio": true,
+      "impacto": true,
+      "ev2": "p0",
+      "foco": [
+       0.5,
+       0.5
+      ],
+      "par": 0.05
+     }
+    ]
+   },
+   "ev": {
+    "p0": "And it's bigger"
+   }
+  },
+  {
+   "modelo": "hq",
+   "ate": "anyone would remember.",
+   "params": {
+    "tom": 0.55,
+    "quadros": [
+     {
+      "img": "arte/hq_porta.png",
+      "img2": "arte/hq_porta_2.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1000,
+      "corte": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        0.94
+       ]
+      ],
+      "cheio": true,
+      "ev2": "p0",
+      "foco": [
+       0.5,
+       0.45
+      ],
+      "par": 0.05
+     },
+     {
+      "img": "arte/hq_cafe.png",
+      "img2": "arte/hq_cafe_2.png",
+      "x": 0,
+      "y": 970,
+      "w": 1080,
+      "h": 1000,
+      "corte": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0.055
+       ],
+       [
+        0.92,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "ev": "q1",
+      "ev2": "p1",
+      "foco": [
+       0.5,
+       0.45
+      ],
+      "impacto": true,
+      "linhas": true,
+      "onom": {
+       "txt": "SPLASH!",
+       "x": 90,
+       "y": 690,
+       "ev": "q1b",
+       "tam": 190,
+       "cor": "#ffd21f",
+       "rot": -10,
+       "som": "props-splash"
+      }
+     },
+     {
+      "img": "arte/hq_reuniao.png",
+      "img2": "arte/hq_reuniao_2.png",
+      "x": 1030,
+      "y": 1035,
+      "w": 890,
+      "h": 935,
+      "corte": [
+       [
+        0.05,
+        0
+       ],
+       [
+        1,
+        0.04
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -0.04,
+        1
+       ]
+      ],
+      "ev": "q2",
+      "ev2": "p2",
+      "foco": [
+       0.5,
+       0.33
+      ],
+      "linhas": true,
+      "onom": {
+       "txt": "CRACK!",
+       "x": 230,
+       "y": 600,
+       "ev": "q2b",
+       "tam": 170,
+       "cor": "#ff5a3c",
+       "sombra": "#2a0a0a",
+       "rot": 8,
+       "som": "impact-light-hard"
+      }
+     },
+     {
+      "img": "arte/hq_cama.png",
+      "img2": "arte/hq_cama_2.png",
+      "x": 0,
+      "y": 2010,
+      "w": 1920,
+      "h": 1000,
+      "ev": "q3",
+      "ev2": "p3",
+      "foco": [
+       0.5,
+       0.45
+      ],
+      "cheio": true
+     }
+    ]
+   },
+   "ev": {
+    "p0": "every eye on",
+    "q1": "Maybe you spilled",
+    "q1b": "coffee on your",
+    "p1": "shirt. Maybe",
+    "q2": "Maybe your voice",
+    "q2b": "cracked in",
+    "p2": "of a sentence",
+    "q3": "For the rest",
+    "p3": "all anyone"
+   }
+  },
+  {
+   "modelo": "hq",
+   "ate": "bring it up?",
+   "segurar": true,
+   "params": {
+    "tom": 0.5,
+    "quadros": [
+     {
+      "img": "arte/hq_celular.png",
+      "img2": "arte/hq_celular_2.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "cheio": true,
+      "impacto": true,
+      "ev2": "p0",
+      "foco": [
+       0.5,
+       0.45
+      ],
+      "par": 0.05,
+      "balao": {
+       "txt": "...hello?",
+       "x": 1180,
+       "y": 130,
+       "ev": "b0",
+       "rabo": [
+        -150,
+        60
+       ]
+      }
+     }
+    ]
+   },
+   "ev": {
+    "p0": "why does nobody",
+    "b0": "bring it up"
+   }
+  }
+ ]
+}
