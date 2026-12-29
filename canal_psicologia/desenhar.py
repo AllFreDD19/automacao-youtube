@@ -178,6 +178,48 @@ def thumbs_esquecimento(pasta):
         """, pasta / "thumb_3_antes_depois.png")
         nav.close()
 
+CENA = """
+// 2026-12-29 (dono: "melhore as thumbs, agora que as animações estão melhores"): a thumb usa uma CENA DE VERDADE do motion
+// (MODELOS[modelo] montado e parado no instante t), ampliada/enquadrada, com gradação de cor e vinheta por cima.
+function cena(modelo,params,ev,t,dur,zoom,ox,oy,paleta){if(paleta){P=pal(paleta);for(const c in P)document.documentElement.style.setProperty('--'+c,P[c])}
+  const box=H('div',`position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transform:translate(${ox||0}px,${oy||0}px) scale(${(W/1920)*(zoom||1)})`,null,palco);box.className='cena';box.style.opacity=1;box.style.inset='auto';
+  const up=MODELOS[modelo](box,Object.assign({id:Math.floor(Math.random()*1e6)},params),ev||{},dur||8);up(t);up(t+1/30);return box}
+function vinheta(forca){H('div',`position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(0,0,0,${forca||.7}) 100%)`,null,palco)}
+function texto(txt,x,y,tam,cor,alin,larg){return H('div',`position:absolute;left:${x}px;top:${y}px;width:${larg||620}px;${alin==='c'?'left:0;width:'+W+'px;text-align:center;':''}
+  font-family:Mont;font-weight:800;font-size:${tam}px;line-height:.92;color:${cor};text-transform:uppercase;letter-spacing:-.02em;
+  -webkit-text-stroke:${Math.round(tam/22)}px #050912;paint-order:stroke fill;text-shadow:0 0 40px rgba(0,0,0,.6),0 10px 28px rgba(0,0,0,.85)`,txt,palco)}
+"""
+
+def thumbs_holofote(pasta):
+    """Thumbs do vídeo 4 (efeito holofote, 2026-12-29): título "Why You Think Everyone Is Watching You (They're Not)";
+    as palavras da thumb não repetem o título. Feitas com cenas reais do motion (modelo plateia e cena_personagem)."""
+    with sync_playwright() as p:
+        nav = p.chromium.launch(executable_path=render._chromium(), args=["--allow-file-access-from-files"])
+        pg = nav.new_page()
+        # 1) a sala: só 1 de 6 olha; enquadrado no personagem e na mesa
+        tela(pg, 1280, 720, CENA + """
+          cena('plateia',{notam:.25,n:4,x1:1500,expr:'preocupado'},{olhar:.2},3,8,1.25,-200,-110,'aprendizado');vinheta(.7);
+          texto('ONLY 1 IN 4',0,26,128,'#ffd166','c');texto('noticed',0,150,64,'#fff4dc','c');
+        """, pasta / "thumb_1_sala.png")
+        # 2) personagem sozinho no holofote, preocupado
+        tela(pg, 1280, 720, CENA + """
+          cena('cena_personagem',{acao:'esquecer',cenario:'nenhum',holofote:true,roupa:'#f2efe8',faixa:'#c9c2b4',barba:false,expr:'preocupado',primeiro_plano:false},{holofote:.1},4,8,1.1,-330,-40,'misterio');
+          vinheta(.8);texto("IT'S ALL<br>IN YOUR<br>HEAD",690,90,128,'#fff4dc',null,580);
+        """, pasta / "thumb_2_holofote.png")
+        # 3) o que você imagina x a realidade (duas salas lado a lado)
+        tela(pg, 1280, 720, CENA + """
+          const a=H('div','position:absolute;left:0;top:0;width:640px;height:720px;overflow:hidden',null,palco);
+          const b=H('div','position:absolute;left:640px;top:0;width:640px;height:720px;overflow:hidden',null,palco);
+          let x=cena('plateia',{todos:true,n:3,x1:1260,expr:'preocupado'},{olhar:.2},3,8,1.6,-830,-330,'investigacao');a.appendChild(x);
+          x=cena('plateia',{notam:0,n:3,x1:1260,expr:'sorriso'},{},3,8,1.6,-830,-330,'esperanca');b.appendChild(x);
+          H('div','position:absolute;left:634px;top:0;width:12px;height:720px;background:#ffd166;box-shadow:0 0 30px #ffd166',null,palco);
+          [90,235,385].forEach(x=>{H('div',`position:absolute;left:${x}px;top:150px;font-size:64px;transform:rotate(-8deg)`,'👀',palco);
+            H('div',`position:absolute;left:${x+640}px;top:170px;font-size:54px;opacity:.9`,'📱',palco)});
+          texto('YOU THINK',40,40,92,'#ff8a7a',null,600);texto('REALITY',690,40,92,'#7cf0c0',null,600);
+          H('div','position:absolute;left:0;right:0;top:575px;height:145px;background:rgba(5,9,18,.82)',null,palco);texto('nobody looked',0,595,104,'#fff4dc','c');
+        """, pasta / "thumb_3_imagina_realidade.png")
+        nav.close()
+
 if __name__ == "__main__":
     pasta = Path(sys.argv[2]); pasta.mkdir(parents=True, exist_ok=True)
-    {"identidade": identidade, "thumbs": thumbs, "thumbs-procrastinacao": thumbs_procrastinacao, "thumbs-esquecimento": thumbs_esquecimento}[sys.argv[1]](pasta)
+    {"identidade": identidade, "thumbs": thumbs, "thumbs-procrastinacao": thumbs_procrastinacao, "thumbs-esquecimento": thumbs_esquecimento, "thumbs-holofote": thumbs_holofote}[sys.argv[1]](pasta)

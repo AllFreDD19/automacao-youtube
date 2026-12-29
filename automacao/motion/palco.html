@@ -302,6 +302,46 @@ MODELOS.titulo=(el,p,ev,dur)=>{ // cartão de título com ornamento e varredura 
     l2.style.backgroundPosition=`${mix(120,-20,k(t,.9,2.6,'inout'))}% 0`;op(l3,k(t,.9,1.6));orn.style.transform=`scaleX(${k(t,.8,1.8,'inout')})`;
     op(halo,.6+.4*Math.sin(t*1.5))}};
 
+// PLATEIA (2026-12-29, vídeo do efeito holofote): personagem de pé sob um holofote (à esquerda), com estampa no peito
+// (p.estampa: true|false, p.estampa_cor), e uma fileira de pessoas sentadas atrás de uma mesa, lendo papéis. Em ev.olhar,
+// uma fração delas (p.notam, 0..1; p.todos: true = todas) levanta a cabeça e olha para ele. ev.apagar: o holofote enfraquece
+// (o "holofote é mais fraco do que parece"). p.rotulo: texto embaixo que entra em ev.rotulo (padrão: 1,2 s depois de olhar).
+MODELOS.plateia=(el,p,ev,dur)=>{
+  const bg=fundo(el,p);const svg=S('svg',{viewBox:'0 0 1920 1080'},el);
+  const N=p.n||6,X1=p.x1||1720,xs=[...Array(N)].map((_,i)=>860+i*((X1-860)/Math.max(1,N-1)));const TX=xs[0]-80,TW=xs[N-1]-xs[0]+180;
+  const df=S('defs',{},svg),cor=p.cor_luz||'#ffe2a8';
+  const lg=S('linearGradient',{id:'pc'+p.id,x1:0,y1:0,x2:0,y2:1},df);S('stop',{offset:0,'stop-color':cor,'stop-opacity':.05},lg);S('stop',{offset:1,'stop-color':cor,'stop-opacity':.34},lg);
+  const rg=S('radialGradient',{id:'pp'+p.id,cx:.5,cy:.5,r:.5},df);S('stop',{offset:0,'stop-color':cor,'stop-opacity':.6},rg);S('stop',{offset:1,'stop-color':cor,'stop-opacity':0},rg);
+  // parede e chão
+  S('rect',{x:0,y:840,width:1920,height:240,fill:'rgba(0,0,0,.28)'},svg);
+  S('rect',{x:0,y:836,width:1920,height:6,fill:'rgba(255,255,255,.06)'},svg);
+  const luzG=S('g',{},svg);
+  const cone=S('path',{d:'M350 -20 L490 -20 L640 860 L200 860 Z',fill:`url(#pc${p.id})`},luzG);
+  const poca=S('ellipse',{cx:420,cy:858,rx:260,ry:46,fill:`url(#pp${p.id})`},luzG);
+  // pessoas sentadas
+  const cores=['#6b4f8a','#3d6b4f','#8a5a3c','#4f6b8a','#7a3c3c','#5a6b3c','#3c5a7a','#8a7a3c'];
+  const gente=xs.map((x,i)=>{const g=S('g',{},svg);const per=personagem(g,{roupa:cores[i%cores.length],faixa:'#22222e',barba:rnd(i+3)>.6,longo:rnd(i+7)>.55,
+      cabelo:['#2a1d18','#6b4a2e','#a3a3a3','#3a2a22'][i%4],pele:['#e8c39e','#c99a72','#8d5a3b','#f0d0b0'][i%4]});tr(g,x,780,.72);return {per,g,x}});
+  S('rect',{x:TX,y:700,width:TW,height:42,rx:8,fill:'#3a2c22'},svg);S('rect',{x:TX+40,y:742,width:TW-80,height:240,fill:'#2b2019'},svg);
+  xs.forEach((x,i)=>{S('rect',{x:x-34,y:688,width:62,height:16,rx:2,fill:'#efe9dc',transform:`rotate(${-6+rnd(i)*12} ${x} 696)`},svg)});
+  // personagem principal com estampa
+  const gp=S('g',{},svg);const eu=personagem(gp,{roupa:p.roupa||'#f2efe8',faixa:p.faixa||'#c9c2b4',barba:p.barba===true,longo:!!p.longo_cabelo,cabelo:p.cabelo||'#3a2a22'});
+  if(p.estampa!==false){const e=S('g',{},gp);S('circle',{cx:0,cy:-112,r:44,fill:p.estampa_cor||'#e0a23c',stroke:'#7a4a18','stroke-width':4},e);
+    S('path',{d:'M-30,-128 Q0,-168 30,-128 L28,-100 Q0,-122 -28,-100Z',fill:'#5a3a1a'},e);S('circle',{cx:-12,cy:-112,r:4,fill:'#2a1d18'},e);S('circle',{cx:12,cy:-112,r:4,fill:'#2a1d18'},e);
+    S('path',{d:'M-14,-94 Q0,-84 14,-94',fill:'none',stroke:'#2a1d18','stroke-width':3},e)}
+  tr(gp,420,690,.95);
+  const notam=p.todos?N:Math.round(N*(p.notam==null?.25:p.notam)),quem=new Set([1,4,2,5,0,3].slice(0,notam));
+  const to=ev.olhar!=null?ev.olhar:1.2,ta=ev.apagar,tr2=ev.rotulo!=null?ev.rotulo:to+1.2;
+  const rot=p.rotulo?H('div',`position:absolute;left:0;right:0;top:930px;text-align:center;font-size:54px;opacity:0;top:110px`,p.rotulo,el):null;if(rot)rot.className='t';
+  let somou=false;
+  return t=>{bg(t);
+    const L=k(t,0,1.1,'out')*(ta!=null?mix(1,.32,k(t,ta,ta+1.6,'inout')):1);op(luzG,L*(.85+.15*Math.sin(t*2.1)));
+    eu.pose(t,{preocupado:p.expr==='sorriso'?0:.7,sorriso:p.expr==='sorriso'?.6:-.2,olhar:.5,cabecaBaixa:.15});
+    gente.forEach((g,i)=>{const v=quem.has(i)?k(t,to+i*.09,to+i*.09+.5,'back'):0;
+      g.per.pose(t+i*.7,{cabecaBaixa:1-v,olhar:-.9*v,surpresa:.4*v})});
+    if(!somou&&t>=to&&notam){somou=true;SOM('pl'+p.id,'pop-small-in',-8,to)}
+    if(rot)op(rot,k(t,tr2,tr2+.5));
+  }};
 MODELOS.cena_personagem=(el,p,ev,dur)=>{ // personagem num cenário, com uma AÇÃO por cena (nunca repetir a mesma em seguida)
   // p.acao: chegar (padrão antigo: entra andando e levanta o braço no balão), explicar, bandeja, esquecer, digitar,
   //         sair, deitado, pensar. p.entrada: andar|lado|parado. p.icones: pensamentos (emoji) que surgem em bolhas.
