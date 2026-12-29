@@ -1,0 +1,128 @@
+{
+ "paleta": "sombra",
+ "fonte": "Mont",
+ "musica": "misterio",
+ "volume_musica": 0.08,
+ "cenas": [
+  {
+   "modelo": "desenho",
+   "ate": "dinner last week.",
+   "params": {
+    "quadros": [
+     {
+      "img": "arte/ct_ficha.png",
+      "img2": "arte/ct_ficha_2.png",
+      "ev2": "p0",
+      "foco": [
+       0.5,
+       0.4
+      ]
+     },
+     {
+      "img": "arte/ct_roupa.png",
+      "ev": "q1"
+     },
+     {
+      "img": "arte/ct_reuniao_2.png",
+      "ev": "q2"
+     },
+     {
+      "img": "arte/ct_jantar.png",
+      "img2": "arte/ct_jantar_2.png",
+      "ev": "q3",
+      "ev2": "p3"
+     }
+    ]
+   },
+   "ev": {
+    "p0": "far more than",
+    "q1": "Your outfit",
+    "q2": "your mistake",
+    "q3": "the thing you said",
+    "p3": "last week"
+   }
+  },
+  {
+   "modelo": "desenho",
+   "ate": "bigger than you think.",
+   "params": {
+    "quadros": [
+     {
+      "img": "arte/ct_olhos.png",
+      "img2": "arte/ct_olhos_2.png",
+      "ev2": "p0",
+      "impacto": true,
+      "par": 0.05
+     }
+    ]
+   },
+   "ev": {
+    "p0": "And it's bigger"
+   }
+  },
+  {
+   "modelo": "desenho",
+   "ate": "anyone would remember.",
+   "params": {
+    "quadros": [
+     {
+      "img": "arte/ct_porta.png",
+      "img2": "arte/ct_porta_2.png",
+      "ev2": "p0",
+      "par": 0.05
+     },
+     {
+      "img": "arte/ct_cafe.png",
+      "img2": "arte/ct_cafe_2.png",
+      "ev": "q1",
+      "ev2": "p1",
+      "impacto": true
+     },
+     {
+      "img": "arte/ct_reuniao.png",
+      "img2": "arte/ct_reuniao_2.png",
+      "ev": "q2",
+      "ev2": "p2",
+      "foco": [
+       0.5,
+       0.35
+      ]
+     },
+     {
+      "img": "arte/ct_cama.png",
+      "img2": "arte/ct_cama_2.png",
+      "ev": "q3",
+      "ev2": "p3"
+     }
+    ]
+   },
+   "ev": {
+    "p0": "every eye on",
+    "q1": "Maybe you spilled",
+    "p1": "shirt. Maybe",
+    "q2": "Maybe your voice",
+    "p2": "of a sentence",
+    "q3": "For the rest",
+    "p3": "all anyone"
+   }
+  },
+  {
+   "modelo": "desenho",
+   "ate": "bring it up?",
+   "params": {
+    "quadros": [
+     {
+      "img": "arte/ct_celular.png",
+      "img2": "arte/ct_celular_2.png",
+      "ev2": "p0",
+      "par": 0.05
+     }
+    ]
+   },
+   "ev": {
+    "p0": "why does nobody"
+   },
+   "segurar": true
+  }
+ ]
+}

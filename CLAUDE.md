@@ -328,6 +328,17 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   kumi0708/2d-cutout-animation-lab (MIT: mistura de poses, mola angular). Pedido para DEPOIS: testes de animação em
   estilo HQ (quadros de quadrinho com movimento) e mais cartunesco.
 
+- ARTE DESENHADA (2026-12-29; dono: "animações meio meh", "thumbs uma pior que a outra", "tá se prendendo a este estilo"):
+  o limite era o boneco geométrico, não o movimento. Agora: `automacao/arte_ia.py` = FLUX.2 klein 4B local (Apache 2.0, sem
+  chave; na nuvem `/home/user/venv_flux2`, modelo em `modelos_ia/flux2-klein` baixado do HF black-forest-labs/FLUX.2-klein-4B,
+  ~15 GB; ~100 s por desenho, ~130 s com referência a 0,5, ~230 s com a referência inteira). Fluxo: 1 desenho-ficha do
+  personagem -> cenas com `refs: [ficha]` -> 2a pose com `refs: [a própria cena], ref_escala: 1`. NUNCA rodar dois ao mesmo
+  tempo (9 GB cada). Conferir SEMPRE os braços (veio com 3 em "encolhe os ombros": pedir "exactly two arms" e dizer o que
+  sai da pose antiga) e a roupa (repetir a jaqueta no prompt). Motor: `automacao/motion/arte.js`, modelos `hq` (página de
+  quadrinhos, câmera de quadro em quadro, balão, onomatopeia) e `desenho` (cartoon em tela cheia); exemplos em
+  `modelos/nuvem/planos/storyboard_teste_hq.json` e `_cartoon.json`. Thumbs: `canal_psicologia/thumb_hq.py`. Personagens
+  sempre originais (estilo de HQ, nunca personagem de editora). Estilo do vídeo 4: esperando a escolha do dono.
+
 ### Modelo para canal novo
 ```
 ### <Nome> (<@handle>, ID <UC...>)
