@@ -5,7 +5,8 @@ def C(modelo,ate,params=None,ev=None,**extra):
     d["params"]=params or {}
     if ev: d["ev"]=ev
     d.update(extra);return d
-A='aprendizado';M='misterio';R='reflexao';I='investigacao';E='esperanca';K='calma'
+# 2026-12-29 (dono: tom mais dark): versões escuras das paletas
+A='sombra_azul';M='sombra_roxa';R='sombra_ambar';I='sombra_vermelha';E='sombra_aurora';K='sombra_verde'
 cenas=[
 C("frase","they actually do.",{"texto":"People notice you far less than you think.","destaque":"less","marcador":"circulo"},{"destaque":"far more than"}),
 C("barras","bigger than you think.",{"cabecalho":"HOW MUCH PEOPLE NOTICE","itens":[{"nome":"What you think","valor":2,"cor":"azul","rotulo_valor":"a lot"},{"nome":"What they do","valor":1,"rotulo_valor":"much less"}],"nota":"the gap was measured"},{"barra0":"Psychologists have","barra1":"bigger"}),
@@ -77,7 +78,7 @@ C("moldura","It's right here.",{"imagem":"proximo.png","largura":896,"altura":50
 C("plateia","their own shirt.",{"notam":0,"rotulo":"thinking about their own shirt","paleta":K,"expr":"sorriso"},{"apagar":"remember"}),
 C("encerramento",None,{"antes":"So Why Do We?","titulo":"Nobody's watching that closely.","sub":"I'm Ava","paleta":K}),
 ]
-sb={"paleta":"psicologia","fonte":"Mont","musica":"sereno","volume_musica":0.07,
+sb={"paleta":"sombra","fonte":"Mont","musica":"misterio","volume_musica":0.07,
  "destaques":["spotlight","watched","notice","transparency","nervous","pose","liking","beautiful","mess"],"cenas":cenas}
 json.dump(sb,open('storyboard.json','w'),ensure_ascii=False,indent=1)
 print(len(cenas))

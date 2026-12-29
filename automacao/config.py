@@ -142,8 +142,9 @@ VOZES_CANAIS = {
                    "papeis": {"Ava": {"voz": "en-US-AvaMultilingualNeural", "velocidade": "-3%", "tom": "+0Hz",
                                       "eq": "suave", "ganho": -3}}},
     # So Why Do We?, vídeos apresentados pela Ava (voz única, mais suave)
-    "psicologia-ava": {"voz": "en-US-AvaMultilingualNeural", "velocidade": "-3%", "tom": "+0Hz", "eq": "suave",
-                       "pausa": 0.4},
+    # 2026-12-29 (dono: "a fala dela meio acelerada"): -3% -> -10% e pausa 0,4 -> 0,55 s
+    "psicologia-ava": {"voz": "en-US-AvaMultilingualNeural", "velocidade": "-10%", "tom": "+0Hz", "eq": "suave",
+                       "pausa": 0.55},
 }
 VOZ_VELOCIDADE = _env("VOZ_VELOCIDADE", "+5%")
 

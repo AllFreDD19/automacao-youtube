@@ -310,6 +310,15 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   canto; usar em toda cena com estudo), `"holofote": true` na cena_personagem, transição `circulo`, modelo `roleta`,
   órbita no título, explosão em toda cena `"climax"`, primeiro plano com folhas (`"primeiro_plano": false` desliga).
   NUNCA usar `filter: blur()`/mix-blend ou filtro SVG animado por quadro (render 2,3x mais lento): usar gradientes.
+- 2026-12-29 (dono, prévia do vídeo 4: "tom mais dark", "fala dela meio acelerada", "personagens fazem os mesmos movimentos
+  toda vez que entram"): Ava -10% e pausa 0,55 s (`psicologia-ava`); paletas escuras `sombra`, `sombra_azul|roxa|ambar|
+  vermelha|aurora|verde` (usar nos temas mais pesados; o vídeo 4 usa todas). Personagem: esqueleto com JOELHO e COTOVELO
+  (passo de perfil sem pernas em X), ENTRADAS variadas por cena (andar, lado, cair do alto com pouso amassado, surgir com
+  mola, espiar da borda; `"entrada"` na cena força uma), GESTOS no ritmo da fala (palavras fortes da narração, >= 1,7 s
+  entre eles: abrir as mãos, apontar, mão no peito, queixo, contar, encolher os ombros, cintura, cruzar os braços; nunca
+  o mesmo seguido; `"gestos": false` desliga), troca de peso quando parado e cabelo longo com mola. Ideias tiradas de
+  kumi0708/2d-cutout-animation-lab (MIT: mistura de poses, mola angular). Pedido para DEPOIS: testes de animação em
+  estilo HQ (quadros de quadrinho com movimento) e mais cartunesco.
 
 ### Modelo para canal novo
 ```

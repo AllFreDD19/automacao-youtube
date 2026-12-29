@@ -198,20 +198,20 @@ def thumbs_holofote(pasta):
         pg = nav.new_page()
         # 1) a sala: só 1 de 6 olha; enquadrado no personagem e na mesa
         tela(pg, 1280, 720, CENA + """
-          cena('plateia',{notam:.25,n:4,x1:1500,expr:'preocupado'},{olhar:.2},3,8,1.25,-200,-110,'aprendizado');vinheta(.7);
+          cena('plateia',{notam:.25,n:4,x1:1500,expr:'preocupado'},{olhar:.2},3,8,1.25,-200,-110,'sombra_azul');vinheta(.7);
           texto('ONLY 1 IN 4',0,26,128,'#ffd166','c');texto('noticed',0,150,64,'#fff4dc','c');
         """, pasta / "thumb_1_sala.png")
         # 2) personagem sozinho no holofote, preocupado
         tela(pg, 1280, 720, CENA + """
-          cena('cena_personagem',{acao:'esquecer',cenario:'nenhum',holofote:true,roupa:'#f2efe8',faixa:'#c9c2b4',barba:false,expr:'preocupado',primeiro_plano:false},{holofote:.1},4,8,1.1,-330,-40,'misterio');
+          cena('cena_personagem',{acao:'esquecer',cenario:'nenhum',holofote:true,roupa:'#f2efe8',faixa:'#c9c2b4',barba:false,expr:'preocupado',primeiro_plano:false},{holofote:.1},4,8,1.1,-330,-40,'sombra_roxa');
           vinheta(.8);texto("IT'S ALL<br>IN YOUR<br>HEAD",690,90,128,'#fff4dc',null,580);
         """, pasta / "thumb_2_holofote.png")
         # 3) o que você imagina x a realidade (duas salas lado a lado)
         tela(pg, 1280, 720, CENA + """
           const a=H('div','position:absolute;left:0;top:0;width:640px;height:720px;overflow:hidden',null,palco);
           const b=H('div','position:absolute;left:640px;top:0;width:640px;height:720px;overflow:hidden',null,palco);
-          let x=cena('plateia',{todos:true,n:3,x1:1260,expr:'preocupado'},{olhar:.2},3,8,1.6,-830,-330,'investigacao');a.appendChild(x);
-          x=cena('plateia',{notam:0,n:3,x1:1260,expr:'sorriso'},{},3,8,1.6,-830,-330,'esperanca');b.appendChild(x);
+          let x=cena('plateia',{todos:true,n:3,x1:1260,expr:'preocupado'},{olhar:.2},3,8,1.6,-830,-330,'sombra_vermelha');a.appendChild(x);
+          x=cena('plateia',{notam:0,n:3,x1:1260,expr:'sorriso'},{},3,8,1.6,-830,-330,'sombra_aurora');b.appendChild(x);
           H('div','position:absolute;left:634px;top:0;width:12px;height:720px;background:#ffd166;box-shadow:0 0 30px #ffd166',null,palco);
           [90,235,385].forEach(x=>{H('div',`position:absolute;left:${x}px;top:150px;font-size:64px;transform:rotate(-8deg)`,'👀',palco);
             H('div',`position:absolute;left:${x+640}px;top:170px;font-size:54px;opacity:.9`,'📱',palco)});

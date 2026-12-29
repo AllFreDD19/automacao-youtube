@@ -73,6 +73,14 @@ const PALETAS={
  // canal de psicologia (So Why Do We?): azul-marinho = confiança e intelecto; âmbar = curiosidade; teal = calma
  psicologia:{fundo1:'#1d2f55',fundo2:'#070b18',ouro:'#ffc25c',ouro2:'#fff4dc',texto:'#d9e3f4',linha:'#5fc4d6',vermelho:'#ff6b6b',azul:'#5fc4d6'},
  templo:{fundo1:'#4a3626',fundo2:'#140d08',ouro:'#f0c27a',ouro2:'#fff3dc',texto:'#efdfca',linha:'#c99a5e',vermelho:'#b8433a'},
+ // tom escuro (2026-12-29, dono: "pelo contexto, um tom um pouco mais dark"): fundos quase pretos, acento contido
+ sombra:{fundo1:'#151a26',fundo2:'#020305',ouro:'#e0a84f',ouro2:'#f6e3c0',texto:'#c3c8d2',linha:'#7d8799',vermelho:'#c2414f',azul:'#6f9fb0'},
+ sombra_azul:{fundo1:'#0f1c30',fundo2:'#010307',ouro:'#7fb8e0',ouro2:'#dcecf8',texto:'#bccbd9',linha:'#4f7898',vermelho:'#c9505e'},
+ sombra_roxa:{fundo1:'#1b1230',fundo2:'#030106',ouro:'#b394e6',ouro2:'#ebe0fb',texto:'#cbc1dc',linha:'#77619f',vermelho:'#c94f6c'},
+ sombra_ambar:{fundo1:'#24190f',fundo2:'#050302',ouro:'#d9a05a',ouro2:'#f5e1c2',texto:'#d6c8b4',linha:'#946b3e',vermelho:'#a8413c'},
+ sombra_vermelha:{fundo1:'#2a0a0e',fundo2:'#050102',ouro:'#d24a58',ouro2:'#f7d4d8',texto:'#d9c3c5',linha:'#8a2c36',vermelho:'#ff5b6b'},
+ sombra_aurora:{fundo1:'#2a1c34',fundo2:'#07040c',ouro:'#f0a978',ouro2:'#fbe6d6',texto:'#dccfd8',linha:'#b07a62',vermelho:'#c9485a'},
+ sombra_verde:{fundo1:'#11241a',fundo2:'#020604',ouro:'#b5d48e',ouro2:'#eef8de',texto:'#c8d6c0',linha:'#6f8f58',vermelho:'#c4604f'},
  // canais
  disciple:null, imperios:null, coreano:{fundo1:'#1d2a33',fundo2:'#080c10',ouro:'#e8d9b0',ouro2:'#fffaf0',texto:'#dfe6e8',linha:'#b9a98a',vermelho:'#c0392b'},
 };
@@ -179,17 +187,22 @@ function personagem(svg,o){
   const c=Object.assign({pele:'#e8c39e',cabelo:'#3a2a22',roupa:'#efe6d2',faixa:'#3b4f8c',capa:null},o||{});
   const g=S('g',P.claro?{stroke:'#5b4630','stroke-width':3,'stroke-linejoin':'round'}:{},svg);
   const pernaE=S('g',{},g),pernaD=S('g',{},g);
-  [pernaE,pernaD].forEach(p=>{S('rect',{x:-13,y:0,width:26,height:150,rx:12,fill:c.pele},p);S('rect',{x:-18,y:138,width:40,height:16,rx:8,fill:'#6b4a2e'},p)});
+  // 2026-12-29 (dono: "as animações dos personagens estão fracas"): esqueleto com JOELHOS e COTOVELOS (antes eram
+  // varetas retas), para dobrar no passo, no agachamento e nos gestos.
+  [pernaE,pernaD].forEach(p=>{S('rect',{x:-13,y:0,width:26,height:82,rx:12,fill:c.pele},p);const sh=S('g',{},p);tr(sh,0,74);
+    S('rect',{x:-12,y:0,width:24,height:76,rx:11,fill:c.pele},sh);S('rect',{x:-18,y:64,width:40,height:16,rx:8,fill:'#6b4a2e'},sh);p.sh=sh});
   const corpo=S('g',{},g);
   if(c.capa)S('path',{d:'M-78,-210 Q-100,-40 -88,40 L88,40 Q100,-40 78,-210 Z',fill:c.capa},corpo);
   S('path',{d:'M-62,-215 Q-80,-60 -72,20 L72,20 Q80,-60 62,-215 Z',fill:c.roupa},corpo);
   S('rect',{x:-72,y:4,width:144,height:16,fill:c.faixa},corpo);
   S('path',{d:'M-40,-215 L0,-150 L40,-215',fill:'none',stroke:c.faixa,'stroke-width':10},corpo);
-  const braco=(lado)=>{const b=S('g',{},g);S('rect',{x:-15,y:0,width:30,height:150,rx:14,fill:c.roupa},b);
-    S('circle',{cx:0,cy:156,r:17,fill:c.pele},b);return b};
+  const braco=(lado)=>{const b=S('g',{},g);S('rect',{x:-15,y:0,width:30,height:86,rx:14,fill:c.roupa},b);const fa=S('g',{},b);tr(fa,0,74);
+    S('rect',{x:-14,y:0,width:28,height:76,rx:13,fill:c.roupa},fa);S('circle',{cx:0,cy:82,r:17,fill:c.pele},fa);b.fa=fa;return b};
   const bE=braco(-1),bD=braco(1);
   const cab=S('g',{},g);
-  if(c.longo)S('path',{d:'M-60,-110 Q-70,-175 0,-170 Q70,-175 60,-110 L66,-10 Q40,8 22,-30 L-22,-30 Q-40,8 -66,-10 Z',fill:c.cabelo},cab);
+  // cabelo longo num grupo próprio com pivô no alto da cabeça: balança atrasado (movimento secundário, "mola")
+  const cabeloG=S('g',{},cab);
+  if(c.longo)S('path',{d:'M-60,-110 Q-70,-175 0,-170 Q70,-175 60,-110 L66,-10 Q40,8 22,-30 L-22,-30 Q-40,8 -66,-10 Z',fill:c.cabelo},cabeloG);
   S('rect',{x:-16,y:-40,width:32,height:40,fill:c.pele},cab);
   S('ellipse',{cx:0,cy:-95,rx:52,ry:62,fill:c.pele},cab);
   S('path',{d:'M-54,-100 Q-60,-165 0,-162 Q60,-165 54,-100 Q40,-140 0,-138 Q-40,-140 -54,-100Z',fill:c.cabelo},cab);
@@ -210,7 +223,11 @@ function personagem(svg,o){
     const a=e.andar||0, ph=e.passo!=null?e.passo:t*9, sw=Math.sin(ph)*28*a, fase=e.fase||0;
     // agachar 0..1 (antecipação, aterrissagem, assentar o peso), esticar 0..1 (subida do salto)
     const ag=e.agachar||0, es=e.esticar||0;
-    tr(pernaE,-26,20,1,sw);tr(pernaD,26,20,1,-sw);
+    // joelho: dobra na perna que levanta (passo) e as duas dobram para fora ao agachar
+    // passo de perfil: os quadris se aproximam ao andar (sem pernas em X), a perna de trás dobra o joelho para trás
+    // (conforme a direção e.dir); ao agachar, os joelhos abrem para fora
+    const dir=e.dir||1,sE=Math.sin(ph)*dir,kE=Math.max(0,sE)*26*a,kD=Math.max(0,-sE)*26*a,hx=26*(1-.78*a);
+    tr(pernaE,-hx,20,1,sw+ag*14);tr(pernaD,hx,20,1,-sw-ag*14);tr(pernaE.sh,0,74,1,dir*kE-ag*30);tr(pernaD.sh,0,74,1,dir*kD+ag*30);
     const resp=1+.012*Math.sin(t*2.1+fase);
     corpo.setAttribute('transform',`translate(0 ${Math.abs(Math.sin(ph))*-8*a+ag*24-es*10}) scale(${1+ag*.06-es*.04} ${resp*(1-ag*.12+es*.1)})`);
     const balanco=(1-a)*Math.sin(t*1.3+fase)*3;
@@ -224,12 +241,20 @@ function personagem(svg,o){
     aD=mix(aD,-98+Math.sin(t*2)*4,e.apontar||0);
     // braços vão para trás ao agachar (impulso) e continuam balançando depois que o corpo para (swing amortecido)
     aE+=ag*28+(e.swingE||0);aD+=-ag*28+(e.swingD||0);
-    const yo=ag*24-es*10;tr(bE,-74,-200+(resp-1)*-200+yo,1,aE);tr(bD,74,-200+(resp-1)*-200+yo,1,aD);
+    // cotovelo: dobra natural (o antebraço acompanha o balanço com atraso), mais nos gestos; e.gD/e.gE = gesto
+    // {a: ombro, f: dobra (+ = para dentro), w: peso, wf: peso do antebraço, que chega um pouco depois = sobreposição}
+    let fD=8+16*a*(1+Math.sin(ph+1))/2+(e.bracoCabeca||0)*45+(e.digitar||0)*30-(e.bracoUp||0)*4, fE=8+16*a*(1+Math.sin(ph+1+Math.PI))/2;
+    const gm=(ang,fl,G)=>G?[mix(ang,G.a,G.w),mix(fl,G.f,G.wf!=null?G.wf:G.w)]:[ang,fl];
+    [aD,fD]=gm(aD,fD,e.gD);[aE,fE]=gm(aE,fE,e.gE);
+    const om=(e.ombros||0)*-14;
+    const yo=ag*24-es*10;tr(bE,-74,-200+(resp-1)*-200+yo+om,1,aE);tr(bD,74,-200+(resp-1)*-200+yo+om,1,aD);
+    tr(bD.fa,0,74,1,fD+(e.lagD||0));tr(bE.fa,0,74,1,-fE-(e.lagE||0));
     if(e.bandeja&&!bandeja){bandeja=S('g',{},bD);S('ellipse',{cx:0,cy:0,rx:70,ry:12,fill:'#c9ced6',stroke:'#7d838c','stroke-width':3},bandeja);
       S('rect',{x:-40,y:-38,width:22,height:36,rx:4,fill:'#f4e2b8'},bandeja);S('path',{d:'M10,-30 h34 l-6,28 h-22 z',fill:'#8a4b2a'},bandeja)}
     if(bandeja){bandeja.setAttribute('transform',`translate(0 168) rotate(${150})`);bandeja.style.opacity=e.bandeja>.5?1:0}
     const cb=e.cabecaBaixa||0, inc=e.inclinar||0;
     tr(cab,cb*10+inc*1.5,-215+cb*22+Math.abs(Math.sin(ph))*-8*a+(resp-1)*-215+ag*34-es*16,1,cb*24+inc+Math.sin(t*1.1+fase)*1.5*(1-a)+(e.cabLag||0));
+    cabeloG.setAttribute('transform',`rotate(${((e.mola||0)+Math.sin(t*1.7+fase)*1.2*(1-a)).toFixed(2)} 0 -150)`);
     const pisca=((t+fase)%3.7)<.12?.1:1;const ox=(e.olhar||0)*9;
     olhos.setAttribute('transform',`translate(${ox} ${-100*(1-pisca)}) scale(1 ${pisca})`);
     if(cb>.5)olhos.setAttribute('transform','translate(0 -45) scale(1 .45)');
@@ -370,20 +395,41 @@ MODELOS.cena_personagem=(el,p,ev,dur)=>{ // personagem num cenário, com uma AÇ
       border:3px solid ${i%2?(P.azul||P.linha):P.ouro};display:flex;align-items:center;justify-content:center;font-size:62px;opacity:0`,ic,el);
     return {b,ti:ev['icone'+i]!=null?ev['icone'+i]:1+i*.9,ang:-150+i*(120/Math.max(1,(p.icones.length-1)))}});
   const qs=acao==='esquecer'?[0,1,2].map(i=>H('div',`position:absolute;font-family:var(--fonte);font-size:${90-i*16}px;color:${P.ouro};opacity:0`,'?',el)):[];
-  const ent=p.entrada||(acao==='chegar'||acao==='bandeja'?'andar':'parado');
+  // ENTRADAS VARIADAS (2026-12-29, dono: "são os mesmos movimentos toda vez que entram em cena"): andar (da esquerda),
+  // lado (da direita), cair (do alto, amassa ao pousar), surgir (cresce com mola), espiar (espia da borda e entra),
+  // parado. Sem "entrada" no storyboard, cada cena pega uma diferente da anterior.
+  const ENTS=['andar','cair','lado','surgir','espiar'];
+  const ent=p.entrada||(acao==='bandeja'?'andar':(acao==='deitado'||acao==='digitar'||acao==='sair')?'parado':ENTS[(p.id*3)%5]);
   // MOVIMENTO (2026-12-25, princípios de animação): cada cena tem um ritmo próprio (pace), a caminhada acelera e freia
   // devagar (inout), a passada é presa ao chão (fase = distância andada, sem "patinar"), o corpo inclina para frente ao
   // acelerar e para trás ao frear, e depois de parar os braços e a cabeça ainda balançam (continuidade).
   const pace=.85+rnd(p.id*3.3)*.5;
-  const tc=ev.chega!=null?ev.chega:(ent==='parado'?0:1.9*pace), tb=ev.balao!=null?ev.balao:dur*.5, ts=ev.sai!=null?ev.sai:dur*.6;
-  const x0=ent==='andar'?-220:ent==='lado'?2140:X, tsai=2.4*pace;
-  const pos=tt=>{if(acao==='sair'&&tt>ts)return X+k(tt,ts,ts+tsai,'inout')*1400;return ent==='parado'?X:mix(x0,X,k(tt,0,tc,'inout'))};
+  const tc=ev.chega!=null?ev.chega:(ent==='parado'?0:ent==='cair'?.62:ent==='surgir'?.55:ent==='espiar'?1.2+1.5*pace:1.9*pace), tb=ev.balao!=null?ev.balao:dur*.5, ts=ev.sai!=null?ev.sai:dur*.6;
+  const x0=ent==='andar'?-220:(ent==='lado'||ent==='espiar')?2140:X, tsai=2.4*pace;
+  const pos=tt=>{if(acao==='sair'&&tt>ts)return X+k(tt,ts,ts+tsai,'inout')*1400;
+    if(ent==='espiar')return tt<1.2?mix(2140,1840,k(tt,0,.5,'out')):mix(1840,X,k(tt,1.2,tc,'inout'));
+    return (ent==='parado'||ent==='cair'||ent==='surgir')?X:mix(x0,X,k(tt,0,tc,'inout'))};
+  // GESTOS NO RITMO DA FALA (2026-12-29): em palavras fortes da narração (>= 6 letras, espaçadas >= 1,7 s) o personagem
+  // faz um gesto diferente do anterior (abrir as mãos, apontar, mão no peito, mão no queixo, contar, encolher os
+  // ombros, mãos na cintura, cruzar os braços), com antecipação, antebraço atrasado e um aceno de cabeça.
+  const GEST={abrir:{D:{a:-42,f:-22},E:{a:42,f:-22}},apontar:{D:{a:-96,f:-6}},peito:{D:{a:22,f:118}},queixo:{D:{a:30,f:150},inc:-6},
+    contar:{D:{a:14,f:96},E:{a:-14,f:96}},encolher:{D:{a:-30,f:-58},E:{a:30,f:-58},omb:1,erg:1},cintura:{D:{a:-34,f:98},E:{a:34,f:98},hold:1},
+    cruzar:{D:{a:32,f:112},E:{a:-32,f:112},hold:1},alto:{D:{a:-150,f:24}}};
+  const ordem=Object.keys(GEST).sort((a,b)=>rnd(p.id*13+a.length)-rnd(p.id*13+b.length));
+  const sem=new Set({pensar:['abrir','apontar','alto','encolher'],esquecer:['cruzar','cintura']}[acao]||[]);
+  const beats=[];if(!['digitar','bandeja','deitado'].includes(acao)&&p.gestos!==false){let ult=-9,gi=0;
+    (p.fala||[]).forEach(f=>{const w=(f.w||'').replace(/[^A-Za-z]/g,'');if(w.length<6||f.s<tc+.4||f.s-ult<1.7||f.s>dur-.6)return;
+      if(acao==='chegar'&&Math.abs(f.s-tb)<1.4)return;if(acao==='esquecer'&&f.s>tb-.6&&f.s<tb+2.4)return;if(acao==='sair'&&f.s>ts-.8)return;
+      if(acao==='pular'&&Math.abs(f.s-(ev.pula!=null?ev.pula:dur*.35))<1.3)return;
+      let nm=ordem[gi%ordem.length];while(sem.has(nm)){gi++;nm=ordem[gi%ordem.length]}gi++;beats.push({t:f.s,nm});ult=f.s})}
+  beats.forEach((b,i)=>{const nx=beats[i+1]?beats[i+1].t:dur;b.fim=GEST[b.nm].hold?Math.min(nx-.25,b.t+3.2):Math.min(nx-.25,b.t+1.25)});
+  const pesoG=(tt,b)=>k(tt,b.t-.2,b.t+.28,'antecipa')*(1-k(tt,b.fim-.1,b.fim+.45,'inout'));
   const passoPx=110*E;
   // gestos do "explicar" com intervalos diferentes (1,3 a 2,5 s), braço sobe com antecipação e DESCE no fim (sem salto)
   const segs=[];{let s0=tc;while(s0<dur+3){segs.push(s0);s0+=1.3+rnd(p.id*11+segs.length)*1.2}}
   return t=>{bg(t);let y=640,est={fase},lean=0,salto=0;
     const h=.03,x=pos(t),v=(pos(t+h)-pos(t-h))/(2*h),acel=(pos(t+h)-2*x+pos(t-h))/(h*h);
-    const anda=Math.min(1,Math.abs(v)/260);est.andar=anda;
+    const anda=Math.min(1,Math.abs(v)/260);est.andar=anda;est.dir=v<0?-1:1;
     if(anda>.02){est.passo=Math.abs(x-(acao==='sair'&&t>ts?X:x0))/passoPx*Math.PI;
       lean=Math.max(-1,Math.min(1,acel/2200))*7+Math.sign(v)*anda*2.5;
       const n=Math.floor(est.passo/Math.PI);if(anda>.25&&n>0&&x>-80&&x<2000)SOM(`p${p.id}_${t>ts?'s':'e'}${n}`,'passo-'+(1+n%4),-2+Math.round(anda*2),t)}
@@ -393,12 +439,27 @@ MODELOS.cena_personagem=(el,p,ev,dur)=>{ // personagem num cenário, com uma AÇ
     // depois de chegar: o peso assenta (agacha um pouco e volta) e braços/cabeça continuam balançando
     if(ent!=='parado'&&t>tc){const dt=t-tc;est.agachar=.32*Math.exp(-dt*6)*Math.abs(Math.cos(dt*7));
       est.swingD=20*Math.exp(-dt*3)*Math.sin(dt*9);est.swingE=-16*Math.exp(-dt*3)*Math.sin(dt*9+.8);est.cabLag=7*Math.exp(-dt*2.6)*Math.sin(dt*7+.6)}
+    // entradas: cair (gravidade e pouso amassado), surgir (mola), espiar (olha para dentro antes de entrar)
+    let yEnt=0,sEnt=1;
+    if(ent==='cair'){const u=k(t,0,.6,'lin');yEnt=-1150*(1-u*u);if(t>=.6){SOM(`c${p.id}`,'impact-light-soft',-2,.6);const dt=t-.6;est.agachar=.9*Math.exp(-dt*6)*Math.abs(Math.cos(dt*6))}else est.esticar=.6}
+    if(ent==='surgir'){sEnt=mix(.05,1,k(t,0,.55,'back'));est.esticar=(1-k(t,.2,.6))*.8;if(t>=.02)SOM(`s${p.id}`,'pop-large-in',-6,.02)}
+    if(ent==='espiar'&&t<1.25){est.olhar=-1;est.inclinar=-9*k(t,.3,.6);est.sorriso=.6}
     if(acao==='chegar'){est.falar=k(t,tb,tb+.2);est.bracoUp=k(t,tb-.15,tb+.5,'antecipa')}
-    if(acao==='explicar'&&t>tc){let q=0;while(q<segs.length-1&&segs[q+1]<=t)q++;const lc=t-segs[q],len=segs[q+1]-segs[q],g=q%3;
+    {const b=beats.find(b=>t>=b.t-.25&&t<b.fim+.5);if(b){const G=GEST[b.nm],w=pesoG(t,b),wf=pesoG(t-.09,b);
+      if(G.D)est.gD=Object.assign({w,wf},G.D);if(G.E)est.gE=Object.assign({w,wf},G.E);
+      est.ombros=(G.omb||0)*w;if(G.erg)est.ergue=w;if(G.inc)est.inclinar=(est.inclinar||0)+G.inc*w;
+      est.cabLag=(est.cabLag||0)+6*Math.exp(-Math.max(0,t-b.t)*5)*Math.sin(Math.max(0,t-b.t)*12);
+      if(b.nm==='contar')est.gD.f+=Math.sin(t*7)*8*w;if(t>=b.t)SOM(`g${p.id}_${b.t.toFixed(1)}`,'swish-soft',-14,b.t)}}
+    if(acao==='explicar'&&t>tc&&!beats.length){let q=0;while(q<segs.length-1&&segs[q+1]<=t)q++;const lc=t-segs[q],len=segs[q+1]-segs[q],g=q%3;
       const sob=k(lc,0,.5,'antecipa')*(1-k(lc,len-.4,len,'inout'));est.falar=.8;
       est.bracoUp=g===0?sob:0;est.bracoUpE=g===2?sob*.7:0;if(g===1)est.cabLag=(est.cabLag||0)+Math.sin(lc*3)*3;
       est.olhar=Math.sin(t*.7)*.6;est.inclinar=Math.sin(t*.9)*4}
-    let xx=x;
+    // PARADO (2026-12-29): troca o peso de uma perna para a outra a cada ~3-5 s (quadril desliza e a cabeça compensa)
+    let dxPeso=0;if(anda<.05&&acao!=='deitado'){const per2=3.2+rnd(p.id*7)*2,u=((t+fase)%per2)/per2,lado=Math.floor((t+fase)/per2)%2?1:-1;
+      const w=k(u,0,.18,'inout')*(1-k(u,.82,1,'inout'));dxPeso=lado*7*w;lean+=lado*1.4*w;est.inclinar=(est.inclinar||0)-lado*2*w}
+    // cabelo: atrasa contra o movimento e chicoteia ao parar
+    est.mola=-Math.max(-1,Math.min(1,v/300))*14+(est.cabLag||0)*1.6+(est.agachar||0)*8;
+    let xx=x+dxPeso;
     if(acao==='bandeja'){est.bandeja=1;const tt=Math.max(0,t-tc),vai=Math.sin(tt*.8);xx=X+vai*260*k(t,tc,tc+1);
       const vb=Math.abs(Math.cos(tt*.8))*k(t,tc,tc+1);est.andar=Math.max(anda,vb*.9);if(vb>.3){est.passo=t*9;
         const n=Math.floor(t*9/Math.PI);SOM(`p${p.id}_b${n}`,'passo-'+(1+n%4),-3,t)}
@@ -429,7 +490,7 @@ MODELOS.cena_personagem=(el,p,ev,dur)=>{ // personagem num cenário, com uma AÇ
     Object.assign(est,ex);
     if(acao==='deitado'){est.olhar=Math.sin(t*.6)*.9;per.pose(t,est);
       per.g.setAttribute('transform',`translate(${1450+Math.sin(t*.5)*6} ${672}) rotate(-90) scale(${E*.8})`)}
-    else{per.pose(t,est);tr(per.g,xx,y-salto,E,lean)}
+    else{per.pose(t,est);tr(per.g,xx,y-salto+yEnt,E*sEnt,lean)}
     if(fg)fg(t,dur);
     if(holo){const th=ev.holofote!=null?ev.holofote:tb,r=Math.max(0,k(t,th,th+.6,'back')*(250*E)),fy=y+176*E;
       holo.poca.setAttribute('d',`M${(xx-r*1.4).toFixed(1)},${fy} A${(r*1.4).toFixed(1)},${(r*1.1).toFixed(1)} 0 0 1 ${(xx+r*1.4).toFixed(1)},${fy} Z`);
