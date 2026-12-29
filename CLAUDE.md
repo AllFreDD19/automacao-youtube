@@ -75,10 +75,12 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
   Motor de motion: usar `automacao/motion/` (palco.html + doc3d.js, `python -m automacao.motion.render|cenas`). O
   `motion/render.js` + `automacao/motion_html.py` + `modelos/nuvem/motion_cenas.py` (cena HTML avulsa; o arquivo antigo `automacao/motion.py` virou `motion_html.py` porque o pacote novo tinha o mesmo nome) é o caminho antigo/simples.
 
-- ARMAZENAMENTO NO PC DO DONO (2026-12-29: "use sempre apenas a memória externa, nunca a interna"): no Windows, tudo que a
-  ferramenta baixar, instalar ou gravar (modelos de IA, vídeos, projetos, caches como o do Hugging Face/pip, temporários)
-  vai para o HD externo, nunca para o disco interno. Letra do drive: `D:` (dono, 2026-12-29). Todo passo a passo
-  ou script para o Windows já deve apontar para o drive externo. Não vale para a máquina da nuvem.
+- **ORDEM DO DONO (2026-12-29), vale para QUALQUER sessão do Claude:** no PC dele, tudo que for criado, baixado ou instalado
+  vai para o HD externo, drive `D:`, nunca para o disco interno (`C:`): programas, modelos de IA, vídeos, projetos, caches e
+  temporários. Se o D: não estiver conectado, parar e avisar. `instalar.ps1` faz isso (Python e FFmpeg portáteis em
+  `programas/`, navegador em `programas/navegadores`, caches em `modelos_ia/` e `temp/`; se a pasta estiver no C:, copia para
+  `D:\automacao-youtube`); `config.py` se recusa a rodar a partir do C:. Todo script ou passo a passo novo para o Windows
+  segue a mesma regra. A máquina da nuvem não é o PC dele: lá não se aplica.
 
 ## Tamanho dos roteiros
 - Os vídeos têm 15 ou 30 minutos. Perguntar qual, se o pedido não disser.

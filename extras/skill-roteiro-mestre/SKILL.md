@@ -1,11 +1,11 @@
 ---
 name: roteiro-mestre
-description: Prompt Mestre Universal de Roteiro do usuário (multinicho e multi-idioma) para vídeos de canais dark do YouTube. Use sempre que for escrever, revisar ou planejar um roteiro de vídeo, ficha de planejamento, títulos para roteiro, ou ao mexer no gerador de roteiros da ferramenta de automação de vídeos (C:\Users\User\Videos\automacao-youtube).
+description: Prompt Mestre Universal de Roteiro do usuário (multinicho e multi-idioma) para vídeos de canais dark do YouTube. Use sempre que for escrever, revisar ou planejar um roteiro de vídeo, ficha de planejamento, títulos para roteiro, ou ao mexer no gerador de roteiros da ferramenta de automação de vídeos (D:\automacao-youtube).
 ---
 
 # Roteiro Mestre
 
-As regras completas estão em `C:\Users\User\Videos\automacao-youtube\prompts\roteiro_mestre.md`.
+As regras completas estão em `D:\automacao-youtube\prompts\roteiro_mestre.md`.
 Esse arquivo é a fonte única: leia-o inteiro antes de escrever ou revisar qualquer roteiro e siga-o à risca.
 A ferramenta de automação também lê esse mesmo arquivo; se o usuário pedir para mudar as regras, edite ele.
 

@@ -23,3 +23,5 @@ referencias_canais/*
 biblioteca/globo/*.jpg
 !referencias_canais/ESTILO_DOC3D.md
 temp/
+programas/
+.venv_antigo/

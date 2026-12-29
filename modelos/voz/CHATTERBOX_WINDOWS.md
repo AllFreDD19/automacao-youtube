@@ -5,10 +5,10 @@ Na nuvem roda no processador (~4 s por 1 s de fala: 15 min de vídeo ≈ 1 h, d�
 quebraria o Whisper/CLIP da ferramenta se fosse instalado junto (aconteceu na nuvem em 2026-12-25 e foi desfeito).
 
 ## Passo a passo (PowerShell, na pasta do projeto)
-1. `py -3.12 -m venv C:\venv_chatterbox`
-2. `C:\venv_chatterbox\Scripts\pip install chatterbox-tts "setuptools<81"`
-3. Versão do torch com a placa: `C:\venv_chatterbox\Scripts\pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124`
-4. Amostra: `C:\venv_chatterbox\Scripts\python modelos\voz\chatterbox_amostra.py amostras_chatterbox`
+1. `programas\python\tools\python.exe -m venv D:\venv_chatterbox`
+2. `D:\venv_chatterbox\Scripts\pip install chatterbox-tts "setuptools<81"`
+3. Versão do torch com a placa: `D:\venv_chatterbox\Scripts\pip install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cu124`
+4. Amostra: `D:\venv_chatterbox\Scripts\python modelos\voz\chatterbox_amostra.py amostras_chatterbox`
    (com o timbre da Ava: acrescente o caminho de um .wav de ~10 s da narração dela no fim)
 5. A 1a vez baixa o modelo (~3 GB). Depois, ~10-20 s por frase na RTX 3050.
 

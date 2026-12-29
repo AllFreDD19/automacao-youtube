@@ -25,11 +25,15 @@ FONTE_TITULO_ESCALA = 1.0 if FONTE_TITULO_NOME == "Impact" else 1.3
 # Na nuvem a internet passa por um proxy; o Edge TTS (aiohttp) não lê HTTPS_PROXY sozinho
 PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
 
-# 2026-12-29 (dono: "use sempre apenas a memória externa, nunca a interna"): com a ferramenta num drive que não é o do
-# Windows, os caches de modelos e os temporários também ficam nela (o padrão do Windows é o disco C:).
-if NO_WINDOWS and RAIZ.drive.upper() != os.environ.get("SystemDrive", "C:").upper():
+# ORDEM DO DONO (2026-12-29): no PC dele nada é gravado no disco interno; tudo no HD externo (D:). Caches de modelos,
+# navegador e temporários ficam na pasta da ferramenta, e ela se recusa a rodar a partir do disco do Windows.
+if NO_WINDOWS:
+    if RAIZ.drive.upper() == os.environ.get("SystemDrive", "C:").upper():
+        raise SystemExit(f"A ferramenta está em {RAIZ}, no disco interno. Ligue o HD externo e rode instalar.bat: "
+                         "ele passa tudo para o D:. Nada foi gravado.")
     for _var, _sub in (("HF_HOME", "modelos_ia/hf"), ("TORCH_HOME", "modelos_ia/torch"), ("U2NET_HOME", "modelos_ia/u2net"),
-                       ("PIP_CACHE_DIR", "temp/pip"), ("TEMP", "temp"), ("TMP", "temp")):
+                       ("PLAYWRIGHT_BROWSERS_PATH", "programas/navegadores"), ("PIP_CACHE_DIR", "temp/pip"),
+                       ("TEMP", "temp"), ("TMP", "temp")):
         (RAIZ / _sub).mkdir(parents=True, exist_ok=True)
         os.environ[_var] = str(RAIZ / _sub)
 
@@ -186,6 +190,10 @@ IDIOMA = _env("IDIOMA", "pt")
 
 
 def _achar_binario(nome):
+    if NO_WINDOWS:  # o portátil que o instalar.ps1 põe no HD externo tem preferência
+        portatil = sorted((RAIZ / "programas" / "ffmpeg").glob(f"*/bin/{nome}.exe"))
+        if portatil:
+            return str(portatil[-1])
     caminho = shutil.which(nome)
     if caminho:
         return caminho
@@ -193,7 +201,7 @@ def _achar_binario(nome):
     achados = glob.glob(padrao)
     if achados:
         return achados[0]
-    raise SystemExit(f"{nome} não encontrado. Instale com: winget install Gyan.FFmpeg")
+    raise SystemExit(f"{nome} não encontrado. Rode instalar.bat (instala no HD externo)")
 
 
 def ffmpeg():

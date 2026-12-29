@@ -6,7 +6,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, r"C:\Users\User\Videos\automacao-youtube")
+sys.path.insert(0, r"D:\automacao-youtube")
 from automacao import config  # noqa: E402
 
 pasta, saida, ids = Path(sys.argv[1]), sys.argv[2], {int(i) for i in sys.argv[3:]}
