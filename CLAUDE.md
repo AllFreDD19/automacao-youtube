@@ -77,7 +77,7 @@ Uso e comandos: ver `LEIA-ME.md`. Rodar com `.\rodar.bat <comando>`; chaves em `
 
 - ARMAZENAMENTO NO PC DO DONO (2026-12-29: "use sempre apenas a memória externa, nunca a interna"): no Windows, tudo que a
   ferramenta baixar, instalar ou gravar (modelos de IA, vídeos, projetos, caches como o do Hugging Face/pip, temporários)
-  vai para o HD externo, nunca para o disco interno. Letra do drive: [preencher, perguntada ao dono]. Todo passo a passo
+  vai para o HD externo, nunca para o disco interno. Letra do drive: `D:` (dono, 2026-12-29). Todo passo a passo
   ou script para o Windows já deve apontar para o drive externo. Não vale para a máquina da nuvem.
 
 ## Tamanho dos roteiros
