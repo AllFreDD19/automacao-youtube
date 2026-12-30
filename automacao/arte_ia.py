@@ -27,10 +27,19 @@ def gerar(lote, passos=4):
     tipo = torch.bfloat16
     t0 = time.time()
     with torch.inference_mode():
-        p = Flux2KleinPipeline.from_pretrained(MODELO, transformer=None, vae=None, torch_dtype=tipo)
-        textos = [p.encode_prompt(prompt=d["prompt"])[0] for d in lote]
-        del p
-        gc.collect()
+        import hashlib
+        guarda = Path(MODELO).parent / "flux_textos"  # texto já lido fica em disco: reinício da máquina não repete ~14 s por desenho
+        guarda.mkdir(exist_ok=True)
+        arqs = [guarda / (hashlib.md5(d["prompt"].encode()).hexdigest() + ".pt") for d in lote]
+        falta = [i for i, a in enumerate(arqs) if not a.exists()]
+        if falta:
+            p = Flux2KleinPipeline.from_pretrained(MODELO, transformer=None, vae=None, torch_dtype=tipo)
+            for n, i in enumerate(falta):
+                torch.save(p.encode_prompt(prompt=lote[i]["prompt"])[0].clone(), arqs[i])
+                print(f"  texto {n + 1}/{len(falta)} ({time.time() - t0:.0f} s)", flush=True)
+            del p
+            gc.collect()
+        textos = [torch.load(a) for a in arqs]
         print(f"textos prontos ({time.time() - t0:.0f} s)", flush=True)
         p = Flux2KleinPipeline.from_pretrained(MODELO, text_encoder=None, tokenizer=None, torch_dtype=tipo)
         p.set_progress_bar_config(disable=True)

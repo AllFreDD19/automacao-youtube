@@ -1,7 +1,7 @@
 """Atalhos para escrever storyboards em HQ (cenas hq_mesa, hq, hq_frase...). Usar de dentro de projetos/<pasta>: from hq_base import *"""
 import json,os
 def f(n):
-    for p in ('arte/'+n,'../psico-holofote/arte/'+n,'../teste-hq/arte2/'+n,'../teste-hq30/arte/'+n):
+    for p in ('arte/'+n,'../psico-zeigarnik/arte/'+n,'../psico-holofote/arte/'+n,'../teste-hq/arte2/'+n,'../teste-hq30/arte/'+n):
         if os.path.exists(p):return p
     FALTA.append(n);return '../teste-hq30/arte/tesoura_rec.png' if '_rec' in n else '../teste-hq/arte2/sala.png'
 FALTA=[]
