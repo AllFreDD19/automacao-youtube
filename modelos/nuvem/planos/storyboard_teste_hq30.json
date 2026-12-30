@@ -2,7 +2,7 @@
  "paleta": "sombra",
  "fonte": "Mont",
  "musica": "misterio",
- "volume_musica": 0.24,
+ "volume_musica": 0.42,
  "musica_presente": true,
  "destaques": [
   "billion",
@@ -205,7 +205,7 @@
     ]
    },
    "ev": {
-    "item0": 0.12,
+    "item0": -0.3,
     "item1": "wrong",
     "item2": "bad"
    }
