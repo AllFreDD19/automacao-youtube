@@ -174,4 +174,5 @@ MODELOS.hq_dado=(el,p,ev,dur)=>{ // fila de N pessoas desenhadas: acendem ou apa
   return t=>{const j=Math.max(0,S1.filter(s=>t>=s.te).length-1),n0=j?S1[j-1].n:(p.de||0),n1=S1[j].n,te=S1[j].te;
     ps.forEach((e,i)=>{const o=ordem.indexOf(i),a=o<n0?1:0,b=o<n1?1:0,q=te+.12*Math.min(o,7),w=t<S1[0].te?0:k(t,q,q+.16);op(e,a+(b-a)*w);if(a!==b&&t>=q)SOM(`hd${p.id}_${j}_${i}`,b?'pop-small-bubble':'swish-soft',-5,q)});
     S1.forEach((s,i)=>{const v=i===j&&t>=s.te;if(v){s.cx(t,s.te);if(s.on)s.on(t,s.te+.1)}else{s.cx(-1,0);if(s.on)s.on(-1,0)}});pal.style.transform=`scale(${(1.02+.05*t/dur).toFixed(4)})`}};
+window.HQ={pintor,quadro1,onoma,balao,caixa,img,mom,fundoHQ};
 })();

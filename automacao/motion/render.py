@@ -174,6 +174,11 @@ def montar_dados(pasta):
             params["quadros"] = [_quadro_arte(pasta, q) for q in params["quadros"]]
         elif c["modelo"].startswith("hq_"):
             params = _quadro_arte(pasta, params)
+            for chave_img in ("navio", "onda"):  # recortes com fundo transparente (modelos/nuvem/recortar_hq.py)
+                if params.get(chave_img):
+                    params[chave_img] = (pasta / params[chave_img]).resolve().as_uri()
+            params["itens"] = [dict(o, **({"img": (pasta / o["img"]).resolve().as_uri()} if o.get("img") else {}))
+                               for o in params.get("itens", [])]
         fala = [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)}
                 for w in palavras[idx:fim_idx + 1]] if not (ultima and not c.get("ate")) else \
                [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)} for w in palavras[idx:]]
@@ -293,7 +298,12 @@ def renderizar(pasta, dados, sb, total, de=0.0, ate=None, fps=30):
     entradas, rotulos, filtros = 2, ["[1:a]"], []
     if faixa:
         cmd += ["-stream_loop", "-1", "-i", faixa]
-        filtros.append(f"[{entradas}:a]volume={sb.get('volume_musica', 0.10)},afade=t=out:st={max(ate - de - 2, 0)}:d=2[m]")
+        filtros.append(f"[{entradas}:a]volume={sb.get('volume_musica', 0.10)},afade=t=out:st={max(ate - de - 2, 0)}:d=2[m0]")
+        if sb.get("musica_presente"):  # 2026-12-30 (dono: "saiu sem música", estava a 7%): alta, recua só de leve sob a voz
+            filtros.append("[1:a]asplit[voz][chave];[m0][chave]sidechaincompress=threshold=0.03:ratio=2.2:attack=60:release=500[m]")
+            rotulos[0] = "[voz]"
+        else:
+            filtros[-1] = filtros[-1].replace("[m0]", "[m]")
         rotulos.append("[m]")
         entradas += 1
     if sfx:
