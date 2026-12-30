@@ -23,6 +23,7 @@ function shader(el,fs,css){const cv=H('canvas',css||'position:absolute;left:0;to
       for(const q of [g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T])g.texParameteri(g.TEXTURE_2D,q,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.uniform1i(g.getUniformLocation(pr,nome),i)},
     pinta(o){g.viewport(0,0,1920,1080);for(const q in o){const x=o[q],u=g.getUniformLocation(pr,q);Array.isArray(x)?g['uniform'+x.length+'f'](u,...x):g.uniform1f(u,x)}g.drawArrays(g.TRIANGLES,0,3)}}}
 
+window.HQ.shader=shader;
 MODELOS.hq_globo=(el,p,ev,dur)=>{document.body.classList.add('hq');
   const T=img(p.textura_hq||'../../biblioteca/globo/hq.png',el),N=img('../../biblioteca/globo/noite.jpg',el);
   const s=shader(el,`uniform sampler2D T,N;uniform float t,lon,lat,R,gente;uniform vec2 c;
@@ -152,7 +153,7 @@ MODELOS.hq_trilha=(el,p,ev,dur)=>{document.body.classList.add('hq');const mu=H('
     neve.forEach((c,i)=>{const v=260+rnd(i*3)*420;c.setAttribute('cx',((rnd(i*7)*2200-t*v*1.1)%2200+2200)%2200-100);c.setAttribute('cy',(rnd(i*5)*1200+t*v*.45)%1200-60)})}};
 })();
 // ---- transições de quadrinho: fatia (lâmina na diagonal), reticula (pontos de impressão que crescem), tinta (borrão que explode) ----
-window.TRANS_HQ={
+window.TRANS_HQ={tem:{fatia:1,tinta:1,reticula:1},
   borrao(r,sd){let d='';for(let i=0;i<44;i++){const a=i*Math.PI/22,q=r*(i%2?.72+rnd(i+sd)*.16:.95+rnd(i*3+sd)*.4);d+=(i?'L':'M')+(960+q*Math.cos(a)).toFixed(0)+','+(540+q*Math.sin(a)*.8).toFixed(0)}return d+'Z'},
   entrada(tr,t,ini,i){const r={o:1,tf:'',f:'',clip:'',mask:''};const a=k(t,ini+.08,ini+.46,'inout');r.o=t>=ini+.08?1:0;if(a>=1)return r;
     if(tr==='fatia'){const x=mix(-520,2300,a),e=260;r.clip=i%2?`polygon(-100px -50px,${x+e}px -50px,${x-e}px 1130px,-100px 1130px)`:`polygon(2020px -50px,${1920-x-e}px -50px,${1920-x+e}px 1130px,2020px 1130px)`;r.linha=i%2?`M${x+e},-50 L${x-e},1130`:`M${1920-x-e},-50 L${1920-x+e},1130`}

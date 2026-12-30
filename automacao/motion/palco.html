@@ -885,7 +885,7 @@ const REENQ=new Set(['cena_personagem','futuro','nuvem','barras','tarefas','icon
 // fundem). c.trans: fusao (mesmo mundo), whip (passada rápida de lado com desfoque), zoom (atravessa para a próxima),
 // iris (abre um círculo a partir do ponto c.iris=[x,y]), dip (escurece 3 quadros e corta), corte.
 function entrada(tr,t,ini,c,i){ // devolve {o:opacidade, tf:transform, f:filter, clip}
-  if(tr==='fatia'||tr==='tinta'||tr==='reticula')return TRANS_HQ.entrada(tr,t,ini,i);
+  if(TRANS_HQ.tem[tr])return TRANS_HQ.entrada(tr,t,ini,i);
   const r={o:1,tf:'',f:'',clip:''};
   if(tr==='nenhuma')return r;
   if(tr==='fusao'){r.o=k(t,ini,ini+FUSAO,'inout');return r}
@@ -910,11 +910,11 @@ function saida(tr,t,ini){ // efeito na cena que SAI quando a próxima entra
   else if(tr==='circulo'){const a=k(t,ini,ini+.25,'inout');r.clip=`circle(${mix(1300,330,a).toFixed(0)}px at 960px 540px)`;r.tf=`translateX(${(-520*k(t,ini+.15,ini+.5,'inout')).toFixed(0)}px)`}
   return r}
 function quadro(t){
-  let linhaT=null;
+  let linhaT=null,luzT=0;
   CENAS.forEach(({c,el,up,pc,off,trans},i)=>{P=pc;const ini=c.t0-off,fim=c.t1;
     if(t<ini-.01||t>fim+FUSAO){el.style.display='none';return}
     el.style.display='block';CUR_INI=ini;up(t-ini);
-    const e=entrada(trans,t,ini,c,i);let tf=e.tf,f=e.f;el.style.opacity=e.o;el.style.clipPath=e.clip;if(e.linha)linhaT=e.linha;
+    const e=entrada(trans,t,ini,c,i);let tf=e.tf,f=e.f;el.style.opacity=e.o;el.style.clipPath=e.clip;if(e.linha){linhaT=e.linha;luzT=e.luz}
     if(e.mask||el.dataset.m){el.style.webkitMaskImage=e.mask||'none';el.style.webkitMaskSize='84px 84px';el.dataset.m=e.mask?1:''}
     const nx=CENAS[i+1];if(nx&&t>=nx.c.t0-nx.off){const s2=saida(nx.trans,t,nx.c.t0-nx.off);tf=s2.tf+' '+tf;if(s2.f)f=(f+' '+s2.f).trim();if(s2.clip)el.style.clipPath=s2.clip}
     // câmera VIVA (2026-12-25, medida no vídeo de referência "O Universo é Mental": câmera andando em 63% do tempo,
@@ -939,7 +939,7 @@ function quadro(t){
     el.style.transform=tf.trim();el.style.filter=f});
   // traço de tinta na borda da transição de quadrinho
   let lt=document.getElementById('linhaT');if(!lt){lt=S('svg',{id:'linhaT',viewBox:'0 0 1920 1080',style:'position:absolute;inset:0;width:1920px;height:1080px;z-index:39;overflow:visible'},document.body);for(const [c,w] of [['#0a0a0a',64],['#ffd21f',30],['#0a0a0a',9]])S('path',{fill:'none',stroke:c,'stroke-width':w,'stroke-linejoin':'miter'},lt)}
-  lt.style.display=linhaT?'':'none';if(linhaT)[...lt.children].forEach(q=>q.setAttribute('d',linhaT));
+  lt.style.display=linhaT?'':'none';if(linhaT)[...lt.children].forEach((q,j)=>{q.setAttribute('d',linhaT);q.setAttribute('stroke',luzT?['#ff6a14','#ffd9a0','#ffffff'][j]:['#0a0a0a','#ffd21f','#0a0a0a'][j]);q.setAttribute('opacity',luzT&&!j?.4:1)});
   // grão de filme vivo: muda de posição 12 vezes por segundo (como película), bem leve
   const gr=document.getElementById('graos'),q=Math.floor(t*30+.001);gr.style.transform=`translate(${(rnd(q)*40-20).toFixed(0)}px,${(rnd(q+7)*40-20).toFixed(0)}px) scale(1.06)`;
   // cena que já mostra a frase falada na tela (pergunta da Ava, sem_legenda): sem legenda embaixo, para não repetir
@@ -950,4 +950,4 @@ function quadro(t){
   ci.textContent=cc?'▸ '+cc:'';ci.style.opacity=cc?k(t,atual.c.t0+.3,atual.c.t0+.9).toFixed(2):0;
 }
 </script>
-<script src="doc3d.js"></script><script src="arte.js"></script><script src="quadrinho.js"></script></body></html>
+<script src="doc3d.js"></script><script src="arte.js"></script><script src="quadrinho.js"></script><script src="mesa.js"></script></body></html>

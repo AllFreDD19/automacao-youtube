@@ -177,6 +177,10 @@ def montar_dados(pasta):
             for chave_img in ("navio", "onda"):  # recortes com fundo transparente (modelos/nuvem/recortar_hq.py)
                 if params.get(chave_img):
                     params[chave_img] = (pasta / params[chave_img]).resolve().as_uri()
+            if params.get("camadas"):  # hq_mesa: quadro tem profundidade; recorte é PNG transparente
+                params["camadas"] = [_quadro_arte(pasta, q) if q["t"] == "quadro" else
+                                     dict(q, **{k: (pasta / q[k]).resolve().as_uri() for k in ("img", "img2") if q.get(k)})
+                                     for q in params["camadas"]]
             params["itens"] = [dict(o, **({"img": (pasta / o["img"]).resolve().as_uri()} if o.get("img") else {}))
                                for o in params.get("itens", [])]
         fala = [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)}
