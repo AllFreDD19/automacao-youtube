@@ -1,0 +1,105 @@
+[
+ {
+  "saida": "arte/maya.png",
+  "w": 896,
+  "h": 1024,
+  "seed": 21,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. Character cutout: the figure is isolated on a completely plain flat pure white background, clean silhouette, nothing else in the picture. Medium shot from the waist up, front view: a woman in her early thirties, Black, with voluminous natural curly hair, small gold hoop earrings, wearing a burgundy red suit jacket over a cream blouse, she forces a tense nervous smile, eyes wide, one drop of sweat on her temple. Both arms hang straight down at her sides, hands out of frame. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/plateia.png",
+  "w": 1344,
+  "h": 768,
+  "seed": 21,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. Wide view from a stage into a dark auditorium: rows of seated people of different ages, only dim silhouettes with cold teal rim light, one hot orange spotlight beam coming from the back of the room towards the viewer. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/maya_raiox.png",
+  "w": 896,
+  "h": 1024,
+  "seed": 21,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. Character cutout: the figure is isolated on a completely plain flat pure white background, clean silhouette, nothing else in the picture. Edit the reference image: the same woman, same pose, same burgundy jacket, but her chest has become transparent like glass and a blazing glowing orange human heart with fiery veins shines through the jacket, orange light on her face from below, her eyes are frightened. No text, no lettering, no logos, no numbers.",
+  "refs": [
+   "arte/maya.png"
+  ],
+  "ref_escala": 1
+ },
+ {
+  "saida": "arte/maya_costas.png",
+  "w": 1024,
+  "h": 768,
+  "seed": 21,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. Character cutout: the figure is isolated on a completely plain flat pure white background, clean silhouette, nothing else in the picture. View from behind, over the shoulder, head and shoulders only, big in the foreground: the back of the head and shoulders of a woman in her early thirties, Black, with voluminous natural curly hair, small gold hoop earrings, wearing a burgundy red suit jacket over a cream blouse. Seen strictly from behind, no face visible, hot orange rim light on the hair and shoulders. No text, no lettering, no logos, no numbers.",
+  "refs": [
+   "arte/maya.png"
+  ],
+  "ref_escala": 0.5
+ },
+ {
+  "saida": "arte/coracao.png",
+  "w": 768,
+  "h": 768,
+  "seed": 21,
+  "prompt": "Prestige modern American comic book art of a single object: thick black ink outline, fine ink hatching, digitally painted glossy colors, hot orange light from one side and cold teal light from the other. The object is isolated and centered on a completely plain flat pure white background, no shadow on the ground, nothing else in the picture. One realistic anatomical human heart, glossy deep red with glowing orange veins, dramatic. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/maos.png",
+  "w": 1024,
+  "h": 768,
+  "seed": 63,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. First-person view looking down at one's own two hands, both forearms enter only from the bottom edge of the picture, burgundy red jacket sleeves, brown skin, the two trembling hands hold one small stack of blank white index cards in the center, sweat on the knuckles, the upper half of the picture is pure black darkness. Only two arms and two hands in the whole picture. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/trio.png",
+  "w": 1344,
+  "h": 768,
+  "seed": 21,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. Character cutout: the figure is isolated on a completely plain flat pure white background, clean silhouette, nothing else in the picture. Three separate people standing apart from each other with wide empty white gaps between them, head and shoulders only, each one staring suspiciously straight at the viewer: on the left an old bald man with a white beard and a brown tweed jacket, in the middle a young Asian woman with a short black bob and a teal turtleneck, on the right a heavy man with a red beard, round glasses and an orange plaid shirt. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/tedio.png",
+  "w": 1344,
+  "h": 768,
+  "seed": 21,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. Four audience members in the front row of a dim auditorium, bored and not paying attention: an old bald man with white beard and brown tweed jacket has fallen asleep, a young Asian woman with short black bob and teal turtleneck looks down at the glow of her phone, a heavy red-bearded man with round glasses and orange plaid shirt yawns, an elderly lady looks at the ceiling. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/mentiroso.png",
+  "w": 896,
+  "h": 1024,
+  "seed": 21,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. Character cutout: the figure is isolated on a completely plain flat pure white background, clean silhouette, nothing else in the picture. Medium shot from the waist up: a man in his fifties, slicked-back grey hair, thin moustache, wearing a white shirt with dark green suspenders and a loose black tie, he smiles too hard with eyes looking sideways, tugging his shirt collar with one hand, the other arm hangs at his side. Exactly two arms. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/sombra.png",
+  "w": 1344,
+  "h": 768,
+  "seed": 21,
+  "prompt": "Black and white comic book ink drawing, monochrome grey tones only, no color: a brick wall at night with the giant distorted shadow of a man's head in profile with an absurdly long pointed nose, dramatic noir lighting, heavy black ink, hatching. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/bebida.png",
+  "w": 896,
+  "h": 1024,
+  "seed": 21,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. Character cutout: the figure is isolated on a completely plain flat pure white background, clean silhouette, nothing else in the picture. Medium shot from the waist up: a young Latina woman with a long dark braid and freckles, wearing a yellow knitted sweater and blue overalls, her face twisted in disgust, tongue slightly out, holding one glass of murky green drink in one hand, other arm at her side. Exactly two arms. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/juizes.png",
+  "w": 1344,
+  "h": 768,
+  "seed": 21,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. Two observers sitting behind a table with clipboards, watching the viewer with completely blank, unimpressed, neutral faces: a bald Black man in his forties with a grey sweater vest, and a blonde woman with a ponytail and a navy blazer. Dark room, one hanging lamp. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/maya_calma.png",
+  "w": 896,
+  "h": 1024,
+  "seed": 58,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. Character cutout: the figure is isolated on a completely plain flat pure white background, clean silhouette, nothing else in the picture. Edit the reference image, changing only the facial expression: the same Black woman with exactly the same deep dark brown skin tone and the same warm orange lighting, same curly hair, same burgundy jacket, same pose; her face is now calm and relaxed with a small closed-mouth smile, no sweat. No text, no lettering, no logos, no numbers.",
+  "refs": [
+   "arte/maya.png"
+  ],
+  "ref_escala": 1
+ }
+]

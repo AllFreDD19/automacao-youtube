@@ -347,6 +347,18 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   do 4, perfil/banner, vídeo 4, depois 1, 2, 3. O vídeo 2 (Ava a -3%) é regravado com a Ava atual (-10%), porque o dono achou a de -3% acelerada. Luz no motor: `fx` (amb, luz, sombra que atravessa, faisca, raios, brasa, vento), `ventos` e `estouro` (clarão), ver o
   topo de `arte.js`; exemplo `modelos/nuvem/planos/storyboard_teste_mistura.json`.
 
+- HQ, RECEITA (dono, 2026-12-30, depois das prévias): manter os efeitos do estilo antigo (transições, legendas, objetos que surgem) adaptados
+  à HQ; cena desenhada com personagem SÓ onde antes entraria o boneco; cena longa demais cansa (nada de 13 s na mesma imagem: trocar
+  ou acrescentar algo a cada ~3-6 s); legenda SEMPRE; música sempre audível (`"musica_presente": true`, `"volume_musica": 0.42`).
+  ELENCO VARIADO: personagens diferentes entre as histórias, ou os mesmos com outra roupa; dentro da mesma história o personagem é
+  idêntico em todas as aparições (gerar as poses com `refs` da ficha e conferir cabelo, tom de pele e roupa).
+  Modelos: `hq_frase`, `hq_ficha`, `hq_dado` (arte.js); `hq_globo`, `hq_mar`, `hq_objetos`, `hq_ano`, `hq_barras`, `hq_pergunta`, `hq_trilha`
+  (quadrinho.js); `hq_mesa` (mesa.js: fundo-assinatura vivo + quadros que se acumulam + personagem recortado por cima da borda + energia;
+  temas padrao, medo, frio, roxo, calmo). Transições `"trans"`: fatia, tinta, reticula, relampago, mosaico. Recortes: gerar em fundo branco e
+  `modelos/nuvem/mesa_hq.py recorte`. Exemplos: `modelos/nuvem/planos/storyboard_teste_hq30.json` e `storyboard_teste_hq_mesa.json`.
+  Conferir na folha: base do corpo cortado fora da tela, rosto coberto por letra ou por outro personagem, metade da tela vazia > 2 s.
+  Análise da referência: fim de `referencias_canais/NOTAS.md`. Vídeo de referência = só técnica, nunca personagem, logo ou arte.
+
 ### Modelo para canal novo
 ```
 ### <Nome> (<@handle>, ID <UC...>)

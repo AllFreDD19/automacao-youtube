@@ -48,12 +48,13 @@ def acabar(rgba, saida):
     m = 46
     im = Image.new("RGBA", (rgba.width + 2 * m, rgba.height + 2 * m))
     im.paste(rgba, (m, m))
-    if rgba.getchannel("A").crop((0, rgba.height - 3, rgba.width, rgba.height)).getextrema()[1] > 200:
+    if (np.asarray(rgba)[-3:, :, 3] > 200).mean() > .3:
         im = im.crop((0, 0, im.width, rgba.height + m - 2))  # corpo cortado embaixo: sem contorno na base
     a = np.asarray(im.getchannel("A"))
     k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))
     borda = Image.fromarray(cv2.GaussianBlur(cv2.dilate(a, k), (0, 0), 1))
-    som = Image.fromarray((np.roll(cv2.GaussianBlur(cv2.dilate(a, k), (0, 0), 3), (20, 16), (0, 1)) * .55).astype("uint8"))
+    som = cv2.GaussianBlur(cv2.dilate(a, k), (0, 0), 3) * .55
+    som = Image.fromarray(cv2.warpAffine(som, np.float32([[1, 0, 16], [0, 1, 20]]), im.size).astype("uint8"))
     out = Image.composite(Image.new("RGBA", im.size, (0, 0, 0, 255)), Image.new("RGBA", im.size), som)
     out.putalpha(som)
     out.alpha_composite(Image.merge("RGBA", (*Image.new("RGB", im.size, (250, 238, 208)).split(), borda)))
@@ -63,7 +64,7 @@ def acabar(rgba, saida):
 
 
 def _sem_fundo(arq):
-    from rembg import new_session, remove
+    from rembg import new_session, remove  # isnet leve
     global S
     S = globals().get("S") or new_session("isnet-general-use")
     im = Image.open(arq).convert("RGB")
@@ -89,6 +90,10 @@ if __name__ == "__main__":
     for arq in arqs if modo != "fundo" else []:
         r = _sem_fundo(arq)
         if modo == "recorte":
+            al = np.asarray(r.getchannel("A"))  # migalhas soltas fora
+            n, rot, est, _ = cv2.connectedComponentsWithStats((al > 60).astype("uint8"))
+            bons = [i for i in range(1, n) if est[i, 4] > .05 * est[1:, 4].max()]
+            r.putalpha(Image.fromarray(np.where(np.isin(rot, bons), al, 0).astype("uint8")))
             acabar(r.crop(r.getchannel("A").point(lambda v: 255 if v > 60 else 0).getbbox()), arq.replace(".png", "_rec.png"))
         else:
             al = np.asarray(r.getchannel("A"))

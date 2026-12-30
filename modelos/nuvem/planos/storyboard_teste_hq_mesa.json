@@ -1,0 +1,590 @@
+{
+ "paleta": "sombra",
+ "fonte": "Mont",
+ "musica": "misterio",
+ "volume_musica": 0.42,
+ "musica_presente": true,
+ "destaques": [
+  "nervous",
+  "shaky",
+  "anxious",
+  "transparency",
+  "lies",
+  "disgust",
+  "loud",
+  "quiet"
+ ],
+ "cenas": [
+  {
+   "modelo": "hq_mesa",
+   "camera": false,
+   "params": {
+    "camadas": [
+     {
+      "t": "quadro",
+      "img": "arte/plateia.png",
+      "x": 90,
+      "y": 110,
+      "w": 1330,
+      "h": 760,
+      "ev": "pl",
+      "de": "esq",
+      "rot": -2,
+      "fx": {
+       "raios": 0.35,
+       "luz": 0.3,
+       "lp": [
+        0.5,
+        0.1
+       ]
+      }
+     },
+     {
+      "t": "recorte",
+      "img": "arte/maya_rec.png",
+      "x": 1040,
+      "y": 90,
+      "alt": 1010,
+      "ev": "ma",
+      "de": "dir",
+      "prof": 0.6
+     },
+     {
+      "t": "caixa",
+      "txt": "YOU. ON STAGE.",
+      "x": 150,
+      "y": 70,
+      "ev": "ma+0.35",
+      "tam": 78
+     }
+    ],
+    "tema": "medo",
+    "foco": [
+     1300,
+     450
+    ],
+    "zoom": 0.09
+   },
+   "ev": {
+    "pl": 0.25,
+    "ma": "You're giving"
+   },
+   "ate": "you're nervous."
+  },
+  {
+   "modelo": "hq_mesa",
+   "camera": false,
+   "params": {
+    "camadas": [
+     {
+      "t": "recorte",
+      "img": "arte/coracao_rec.png",
+      "x": 130,
+      "y": 60,
+      "alt": 860,
+      "ev": "co",
+      "de": "zoom",
+      "bate": true
+     },
+     {
+      "t": "energia",
+      "x": 520,
+      "y": 480,
+      "r0": 300,
+      "r": 760,
+      "n": 6,
+      "ev": "ba"
+     },
+     {
+      "t": "letra",
+      "txt": "BA-DUM!",
+      "x": 90,
+      "y": 690,
+      "tam": 210,
+      "ev": "ba",
+      "rot": -8
+     },
+     {
+      "t": "quadro",
+      "img": "arte/maos.png",
+      "x": 1030,
+      "y": 150,
+      "w": 800,
+      "h": 640,
+      "ev": "mo",
+      "de": "dir",
+      "rot": 3,
+      "treme": 5,
+      "z": 1.5,
+      "foco": [
+       0.5,
+       0.56
+      ]
+     },
+     {
+      "t": "letra",
+      "txt": "SHAKE",
+      "x": 1240,
+      "y": 650,
+      "tam": 170,
+      "ev": "mo+0.4",
+      "cor": "#fff",
+      "rot": 5
+     }
+    ],
+    "tema": "medo"
+   },
+   "ev": {
+    "co": 0.05,
+    "ba": "pounding.",
+    "mo": "Your hands"
+   },
+   "ate": "feel shaky.",
+   "trans": "tinta"
+  },
+  {
+   "modelo": "hq_mesa",
+   "camera": false,
+   "params": {
+    "camadas": [
+     {
+      "t": "recorte",
+      "img": "arte/trio_1_rec.png",
+      "x": -70,
+      "y": 110,
+      "alt": 1010,
+      "ev": "a",
+      "de": "esq",
+      "prof": -0.3
+     },
+     {
+      "t": "recorte",
+      "img": "arte/trio_2_rec.png",
+      "x": 470,
+      "y": 30,
+      "alt": 1070,
+      "ev": "b",
+      "de": "cima",
+      "prof": -0.3
+     },
+     {
+      "t": "recorte",
+      "img": "arte/trio_3_rec.png",
+      "x": 1080,
+      "y": 110,
+      "alt": 1010,
+      "ev": "c",
+      "de": "dir",
+      "prof": -0.3
+     },
+     {
+      "t": "recorte",
+      "img": "arte/maya_costas_rec.png",
+      "x": 610,
+      "y": 690,
+      "alt": 620,
+      "ev": 0.05,
+      "de": "baixo",
+      "prof": 1.2
+     },
+     {
+      "t": "caixa",
+      "txt": "THEY ALL KNOW",
+      "x": 90,
+      "y": 70,
+      "ev": "d",
+      "tam": 84
+     }
+    ],
+    "tema": "medo",
+    "emblema": 0.6,
+    "zoom": 0.12,
+    "foco": [
+     960,
+     350
+    ]
+   },
+   "ev": {
+    "a": "audience",
+    "b": "all of it.",
+    "c": "Surely",
+    "d": "anxious"
+   },
+   "ate": "anxious you are.",
+   "trans": "fatia"
+  },
+  {
+   "modelo": "hq",
+   "ate": "But can they?",
+   "segurar": true,
+   "camera": false,
+   "trans": "relampago",
+   "params": {
+    "tom": 0,
+    "quadros": [
+     {
+      "img": "arte/tedio.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "cheio": true,
+      "rot": 0,
+      "foco": [
+       0.5,
+       0.5
+      ],
+      "zoom": 1.05,
+      "par": 0.06,
+      "fx": {
+       "amb": 1.1,
+       "luz": 0.2
+      },
+      "onom": {
+       "txt": "CAN THEY?",
+       "x": 110,
+       "y": 70,
+       "tam": 250,
+       "ev": "q",
+       "cor": "#ffd21f",
+       "rot": -5
+      }
+     }
+    ]
+   },
+   "ev": {
+    "q": "can they?"
+   }
+  },
+  {
+   "modelo": "hq_ano",
+   "ate": "Medvec studied",
+   "camera": false,
+   "trans": "reticula",
+   "cita": "Gilovich, Savitsky & Medvec, 1998",
+   "params": {
+    "numero": 1998,
+    "de": 1967,
+    "antes": "THE YEAR",
+    "sub": "GILOVICH, SAVITSKY & MEDVEC",
+    "cor": "#7b3fa0",
+    "c1": "#8e4a12",
+    "c2": "#1c0c06"
+   },
+   "ev": {
+    "numero": "ninety-eight,",
+    "sub": "Gilovich,"
+   }
+  },
+  {
+   "modelo": "hq_mesa",
+   "camera": false,
+   "params": {
+    "camadas": [
+     {
+      "t": "recorte",
+      "img": "arte/maya_rec.png",
+      "x": 1010,
+      "y": 70,
+      "alt": 1030,
+      "ev": 0.05,
+      "de": "baixo",
+      "img2": "arte/maya_raiox_rec.png",
+      "ev2": "tr",
+      "prof": 0.4
+     },
+     {
+      "t": "energia",
+      "x": 1430,
+      "y": 700,
+      "r0": 170,
+      "r": 900,
+      "n": 7,
+      "ev": "le"
+     },
+     {
+      "t": "letra",
+      "txt": "THE ILLUSION",
+      "x": 130,
+      "y": 180,
+      "tam": 180,
+      "ev": "il",
+      "cor": "#fff",
+      "rot": -4
+     },
+     {
+      "t": "letra",
+      "txt": "OF TRANSPARENCY",
+      "x": 130,
+      "y": 380,
+      "tam": 146,
+      "ev": "tr",
+      "rot": -4
+     },
+     {
+      "t": "caixa",
+      "txt": "FEELINGS LEAKING OUT?",
+      "x": 130,
+      "y": 650,
+      "ev": "le",
+      "tam": 74,
+      "cor": "#f6ecd0"
+     }
+    ],
+    "tema": "frio",
+    "clarao": "tr",
+    "emblema": 0.5,
+    "zoom": 0.04,
+    "foco": [
+     700,
+     600
+    ]
+   },
+   "ev": {
+    "il": "illusion",
+    "tr": "transparency.",
+    "le": "inner states"
+   },
+   "ate": "leaked out.",
+   "trans": "mosaico"
+  },
+  {
+   "modelo": "hq_mesa",
+   "camera": false,
+   "params": {
+    "camadas": [
+     {
+      "t": "quadro",
+      "img": "arte/sombra.png",
+      "x": 70,
+      "y": 90,
+      "w": 1300,
+      "h": 780,
+      "ev": 0.05,
+      "de": "cima",
+      "rot": -1.5,
+      "cinza": true
+     },
+     {
+      "t": "recorte",
+      "img": "arte/mentiroso_rec.png",
+      "x": 1030,
+      "y": 90,
+      "alt": 1010,
+      "ev": "li",
+      "de": "dir",
+      "prof": 0.6
+     },
+     {
+      "t": "letra",
+      "txt": "SO OBVIOUS!",
+      "x": 120,
+      "y": 180,
+      "tam": 200,
+      "ev": "ob",
+      "cor": "#ff4a2a",
+      "sombra": "#0a0a0a",
+      "rot": -7
+     },
+     {
+      "t": "caixa",
+      "txt": "NOT REALLY.",
+      "x": 300,
+      "y": 640,
+      "ev": "nr",
+      "tam": 130
+     }
+    ],
+    "tema": "roxo"
+   },
+   "ev": {
+    "li": "told lies",
+    "ob": "much easier",
+    "nr": "than they really"
+   },
+   "ate": "really were.",
+   "trans": "fatia",
+   "cita": "Gilovich, Savitsky & Medvec, 1998"
+  },
+  {
+   "modelo": "hq_mesa",
+   "camera": false,
+   "params": {
+    "camadas": [
+     {
+      "t": "quadro",
+      "img": "arte/juizes.png",
+      "x": 800,
+      "y": 120,
+      "w": 1040,
+      "h": 700,
+      "ev": "ju",
+      "de": "dir",
+      "rot": 2
+     },
+     {
+      "t": "recorte",
+      "img": "arte/bebida_rec.png",
+      "x": 60,
+      "y": 90,
+      "alt": 1010,
+      "ev": 0.05,
+      "de": "esq",
+      "prof": 0.6,
+      "pb": "nd"
+     },
+     {
+      "t": "letra",
+      "txt": "YUCK!",
+      "x": 560,
+      "y": 60,
+      "tam": 230,
+      "ev": "di",
+      "cor": "#8fdc3a",
+      "sombra": "#0a0a0a",
+      "rot": -9,
+      "sai": "nd"
+     },
+     {
+      "t": "caixa",
+      "txt": "\"SHE LOOKS FINE.\"",
+      "x": 1020,
+      "y": 700,
+      "ev": "nd",
+      "tam": 96
+     }
+    ],
+    "tema": "calmo",
+    "foco": [
+     1300,
+     460
+    ],
+    "zoom": 0.09
+   },
+   "ev": {
+    "di": "disgust",
+    "ju": "tasting",
+    "nd": "Mostly,"
+   },
+   "ate": "observers couldn't.",
+   "trans": "tinta"
+  },
+  {
+   "modelo": "hq_mesa",
+   "camera": false,
+   "params": {
+    "camadas": [
+     {
+      "t": "cor",
+      "c1": "#e0451c",
+      "c2": "#3a0a0c",
+      "corte": [
+       [
+        -60,
+        -60
+       ],
+       [
+        1080,
+        -60
+       ],
+       [
+        840,
+        1140
+       ],
+       [
+        -60,
+        1140
+       ]
+      ],
+      "cx": 480,
+      "cy": 560,
+      "ev": 0.02,
+      "de": "esq"
+     },
+     {
+      "t": "cor",
+      "c1": "#1c7f86",
+      "c2": "#04181f",
+      "corte": [
+       [
+        1110,
+        -60
+       ],
+       [
+        1980,
+        -60
+       ],
+       [
+        1980,
+        1140
+       ],
+       [
+        870,
+        1140
+       ]
+      ],
+      "cx": 1430,
+      "cy": 560,
+      "ev": 0.4,
+      "de": "dir"
+     },
+     {
+      "t": "recorte",
+      "img": "arte/maya_raiox_rec.png",
+      "x": 70,
+      "y": 170,
+      "alt": 930,
+      "ev": 0.1,
+      "de": "baixo"
+     },
+     {
+      "t": "energia",
+      "x": 480,
+      "y": 740,
+      "r0": 160,
+      "r": 700,
+      "n": 6,
+      "ev": "lo",
+      "ate": "qu"
+     },
+     {
+      "t": "letra",
+      "txt": "LOUD!",
+      "x": 120,
+      "y": 70,
+      "tam": 260,
+      "ev": "lo",
+      "rot": -8
+     },
+     {
+      "t": "recorte",
+      "img": "arte/maya_calma_rec.png",
+      "x": 1010,
+      "y": 170,
+      "alt": 930,
+      "ev": "ou",
+      "de": "dir"
+     },
+     {
+      "t": "letra",
+      "txt": "quiet",
+      "x": 1370,
+      "y": 90,
+      "tam": 150,
+      "ev": "qu",
+      "cor": "#fff",
+      "rot": 0,
+      "som": "pop-small-bubble"
+     }
+    ],
+    "tema": "padrao"
+   },
+   "ev": {
+    "lo": "loud",
+    "ou": "On the outside,",
+    "qu": "quiet."
+   },
+   "trans": "relampago"
+  }
+ ]
+}
