@@ -1,0 +1,1286 @@
+{
+ "paleta": "sombra",
+ "fonte": "Mont",
+ "musica": "misterio",
+ "volume_musica": 0.07,
+ "destaques": [
+  "spotlight",
+  "watched",
+  "notice",
+  "transparency",
+  "nervous",
+  "pose",
+  "liking",
+  "beautiful",
+  "mess"
+ ],
+ "cenas": [
+  {
+   "modelo": "hq",
+   "ate": "they actually do.",
+   "params": {
+    "tom": 0,
+    "quadros": [
+     {
+      "img": "arte2/perto.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "cheio": true,
+      "rot": 0,
+      "foco": [
+       0.5,
+       0.42
+      ],
+      "par": 0.05,
+      "img2": "arte2/luz.png",
+      "estouro": "e",
+      "fx": {
+       "cor": [
+        1,
+        0.72,
+        0.38
+       ],
+       "amb": [
+        [
+         0,
+         0.1
+        ],
+        [
+         1,
+         0.4
+        ],
+        [
+         "e",
+         0.6
+        ],
+        [
+         "e+0.1",
+         1
+        ]
+       ],
+       "luz": [
+        [
+         0,
+         0.0
+        ],
+        [
+         1.6,
+         1.2
+        ],
+        [
+         "e",
+         2.4
+        ],
+        [
+         "e+0.1",
+         0.3
+        ]
+       ],
+       "luzx": [
+        [
+         0,
+         1.0
+        ],
+        [
+         "e",
+         0.75
+        ]
+       ],
+       "luzy": 0.3,
+       "raio": 0.55,
+       "sombra": [
+        [
+         0.6,
+         -0.35
+        ],
+        [
+         "e",
+         0.62
+        ],
+        [
+         "e+0.1",
+         -2
+        ]
+       ],
+       "faisca": [
+        [
+         0,
+         0.05
+        ],
+        [
+         "e",
+         0.2
+        ],
+        [
+         "e+0.2",
+         1
+        ]
+       ],
+       "raios": [
+        [
+         0,
+         0
+        ],
+        [
+         "e+0.2",
+         0
+        ],
+        [
+         "e+1",
+         0.35
+        ]
+       ],
+       "vento": [
+        [
+         "e",
+         0
+        ],
+        [
+         "e+0.1",
+         1.3
+        ]
+       ]
+      },
+      "ventos": [
+       {
+        "c": [
+         0.3,
+         0.25
+        ],
+        "r": [
+         0.34,
+         0.42
+        ],
+        "dir": [
+         -1,
+         -0.1
+        ],
+        "ancora": 0.15
+       }
+      ]
+     }
+    ],
+    "id": 1
+   },
+   "ev": {
+    "e": "far more than"
+   },
+   "camera": false
+  },
+  {
+   "modelo": "hq",
+   "ate": "dinner last week.",
+   "ev": {
+    "q2": "your mistake",
+    "q3": "the thing you said"
+   },
+   "params": {
+    "tom": 0,
+    "quadros": [
+     {
+      "img": "arte2/espelho.png",
+      "x": 0,
+      "y": 0,
+      "w": 1180,
+      "h": 1000,
+      "corte": [
+       [
+        0,
+        0.02
+       ],
+       [
+        1,
+        -0.03
+       ],
+       [
+        0.95,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "foco": [
+       0.45,
+       0.45
+      ],
+      "fx": {
+       "cor": [
+        1,
+        0.72,
+        0.38
+       ],
+       "amb": 0.75,
+       "luz": 0.8,
+       "luzx": [
+        [
+         0,
+         0
+        ],
+        [
+         2,
+         0.8
+        ]
+       ],
+       "luzy": 0.2,
+       "raio": 0.5
+      }
+     },
+     {
+      "img": "arte2/reuniao.png",
+      "x": 1170,
+      "y": -40,
+      "w": 1000,
+      "h": 560,
+      "corte": [
+       [
+        0.02,
+        0
+       ],
+       [
+        1,
+        -0.04
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -0.03,
+        1
+       ]
+      ],
+      "ev": "q2",
+      "foco": [
+       0.5,
+       0.4
+      ],
+      "fx": {
+       "cor": [
+        1,
+        0.72,
+        0.38
+       ],
+       "amb": 0.7,
+       "luz": 1,
+       "luzx": [
+        [
+         0,
+         0
+        ],
+        [
+         "q2+2",
+         0.7
+        ]
+       ],
+       "luzy": 0.3,
+       "raio": 0.4
+      }
+     },
+     {
+      "img": "arte2/jantar.png",
+      "x": 1130,
+      "y": 550,
+      "w": 1040,
+      "h": 620,
+      "corte": [
+       [
+        0.01,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -0.04,
+        1
+       ]
+      ],
+      "ev": "q3",
+      "foco": [
+       0.5,
+       0.42
+      ],
+      "linhas": true,
+      "impacto": true,
+      "fx": {
+       "cor": [
+        1,
+        0.72,
+        0.38
+       ],
+       "amb": 0.7,
+       "luz": [
+        [
+         "q3",
+         0.9
+        ],
+        [
+         "q3+1",
+         0.5
+        ],
+        [
+         "q3+1.6",
+         1.1
+        ],
+        [
+         "q3+2.2",
+         0.7
+        ]
+       ],
+       "luzx": 0.5,
+       "luzy": 0.85,
+       "raio": 0.5
+      }
+     }
+    ],
+    "id": 2
+   },
+   "camera": false
+  },
+  {
+   "modelo": "hq",
+   "ate": "bigger than you think.",
+   "params": {
+    "tom": 0,
+    "quadros": [
+     {
+      "img": "arte2/olhos.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "cheio": true,
+      "rot": 0,
+      "foco": [
+       0.5,
+       0.45
+      ],
+      "par": 0.07,
+      "img2": "arte2/olhos_2.png",
+      "impacto": true,
+      "ev2": "e",
+      "fx": {
+       "amb": [
+        [
+         0,
+         0.55
+        ],
+        [
+         "e",
+         0.9
+        ],
+        [
+         "e+0.6",
+         0.75
+        ]
+       ],
+       "brasa": [
+        [
+         0,
+         0
+        ],
+        [
+         0.8,
+         1.1
+        ],
+        [
+         "e-0.1",
+         1.5
+        ],
+        [
+         "e+0.15",
+         0
+        ]
+       ],
+       "faisca": 0.25,
+       "vento": 1
+      },
+      "ventos": [
+       {
+        "c": [
+         0.5,
+         0.85
+        ],
+        "r": [
+         0.12,
+         0.2
+        ],
+        "dir": [
+         1,
+         0
+        ],
+        "ancora": 0.3
+       }
+      ]
+     }
+    ],
+    "id": 3
+   },
+   "ev": {
+    "e": "And it's bigger"
+   },
+   "camera": false
+  },
+  {
+   "modelo": "hq",
+   "ate": "anyone would remember.",
+   "ev": {
+    "p0": "every eye on",
+    "q1": "Maybe you spilled",
+    "q1b": "coffee on your",
+    "p1": "shirt. Maybe",
+    "q2": "Maybe your voice",
+    "q2b": "cracked in",
+    "q3": "For the rest"
+   },
+   "params": {
+    "tom": 0,
+    "quadros": [
+     {
+      "img": "arte2/porta.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "cheio": true,
+      "rot": 0,
+      "foco": [
+       0.5,
+       0.45
+      ],
+      "par": 0.06,
+      "fx": {
+       "cor": [
+        1,
+        0.72,
+        0.38
+       ],
+       "amb": 0.8,
+       "luz": [
+        [
+         0,
+         0.3
+        ],
+        [
+         "p0",
+         1.4
+        ]
+       ],
+       "luzx": 0.5,
+       "luzy": 0.4,
+       "raio": 0.45,
+       "raios": [
+        [
+         0,
+         0.1
+        ],
+        [
+         "p0+0.5",
+         0.7
+        ]
+       ],
+       "faisca": 0.4
+      }
+     },
+     {
+      "img": "arte2/cafe.png",
+      "img2": "arte2/cafe_2.png",
+      "x": 0,
+      "y": 1120,
+      "w": 1080,
+      "h": 1000,
+      "corte": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0.055
+       ],
+       [
+        0.92,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "ev": "q1",
+      "ev2": "p1",
+      "foco": [
+       0.5,
+       0.45
+      ],
+      "impacto": true,
+      "linhas": true,
+      "onom": {
+       "txt": "SPLASH!",
+       "x": 70,
+       "y": 720,
+       "ev": "q1b",
+       "tam": 190,
+       "cor": "#ffd21f",
+       "rot": -10,
+       "som": "props-splash"
+      }
+     },
+     {
+      "img": "arte2/reuniao.png",
+      "x": 1030,
+      "y": 1185,
+      "w": 890,
+      "h": 935,
+      "corte": [
+       [
+        0.05,
+        0
+       ],
+       [
+        1,
+        0.04
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -0.04,
+        1
+       ]
+      ],
+      "ev": "q2",
+      "foco": [
+       0.5,
+       0.4
+      ],
+      "linhas": true,
+      "onom": {
+       "txt": "CRACK!",
+       "x": 190,
+       "y": 690,
+       "ev": "q2b",
+       "tam": 170,
+       "cor": "#ff5a3c",
+       "sombra": "#2a0a0a",
+       "rot": 8,
+       "som": "impact-light-hard"
+      },
+      "fx": {
+       "cor": [
+        1,
+        0.72,
+        0.38
+       ],
+       "amb": 0.8,
+       "luz": 0.8,
+       "luzx": 0.7,
+       "luzy": 0.3,
+       "raio": 0.4
+      }
+     },
+     {
+      "img": "arte2/cama.png",
+      "x": 0,
+      "y": 2160,
+      "w": 1920,
+      "h": 1080,
+      "ev": "q3",
+      "foco": [
+       0.5,
+       0.4
+      ],
+      "cheio": true,
+      "rot": 0,
+      "fx": {
+       "cor": [
+        0.5,
+        0.8,
+        1
+       ],
+       "amb": 0.8,
+       "luz": 0.9,
+       "luzx": [
+        [
+         "q3",
+         -0.3
+        ],
+        [
+         "q3+4",
+         1.3
+        ]
+       ],
+       "luzy": 0.3,
+       "raio": 0.35
+      }
+     }
+    ],
+    "id": 4
+   },
+   "camera": false
+  },
+  {
+   "modelo": "hq",
+   "ate": "bring it up?",
+   "params": {
+    "tom": 0,
+    "quadros": [
+     {
+      "img": "arte2/celular.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "cheio": true,
+      "rot": 0,
+      "foco": [
+       0.5,
+       0.45
+      ],
+      "par": 0.05,
+      "impacto": true,
+      "balao": {
+       "txt": "...hello?",
+       "x": 1180,
+       "y": 120,
+       "ev": "b0",
+       "rabo": [
+        -150,
+        60
+       ]
+      },
+      "fx": {
+       "cor": [
+        1,
+        0.72,
+        0.38
+       ],
+       "amb": [
+        [
+         0,
+         0.9
+        ],
+        [
+         "p0",
+         0.9
+        ],
+        [
+         "b0",
+         0.55
+        ]
+       ],
+       "luz": [
+        [
+         0,
+         0.6
+        ],
+        [
+         "p0+1",
+         1
+        ]
+       ],
+       "luzx": 0.5,
+       "luzy": 0.1,
+       "raio": 0.45,
+       "faisca": 0.15
+      }
+     }
+    ],
+    "id": 5
+   },
+   "ev": {
+    "p0": "why does nobody",
+    "b0": "bring it up"
+   },
+   "segurar": true,
+   "camera": false
+  },
+  {
+   "modelo": "lista",
+   "ate": "how other people actually see them.",
+   "params": {
+    "cabecalho": "COMING UP",
+    "itens": [
+     "A very embarrassing T-shirt",
+     "Why your nerves feel visible",
+     "A confidence pose that failed",
+     "How others see your worst moments"
+    ],
+    "tamanho": 56
+   },
+   "ev": {
+    "item0": "There's an experiment",
+    "item1": "There's a reason",
+    "item2": "There's a famous",
+    "item3": "there's a finding"
+   }
+  },
+  {
+   "modelo": "frase",
+   "ate": "why do we feel watched?",
+   "params": {
+    "texto": "So... why do we feel watched?",
+    "destaque": "watched",
+    "rotulo": "today"
+   },
+   "ev": {
+    "destaque": "watched"
+   }
+  },
+  {
+   "modelo": "hq",
+   "ate": "let's find out.",
+   "params": {
+    "tom": 0,
+    "quadros": [
+     {
+      "img": "arte2/ava.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "cheio": true,
+      "rot": 0,
+      "foco": [
+       0.5,
+       0.4
+      ],
+      "par": 0.05,
+      "impacto": true,
+      "onom": [
+       {
+        "txt": "I'M AVA",
+        "x": 150,
+        "y": 210,
+        "ev": "n",
+        "tam": 130,
+        "cor": "#ffffff",
+        "sombra": "#5b2a86",
+        "rot": -5,
+        "som": "pop-small-bubble"
+       },
+       {
+        "txt": "SO WHY",
+        "x": 130,
+        "y": 400,
+        "ev": "c",
+        "tam": 230,
+        "cor": "#ffd21f",
+        "sombra": "#5b2a86",
+        "rot": -4
+       },
+       {
+        "txt": "DO WE?",
+        "x": 170,
+        "y": 640,
+        "ev": "c+0.35",
+        "tam": 230,
+        "cor": "#ffd21f",
+        "sombra": "#5b2a86",
+        "rot": -4
+       }
+      ],
+      "fx": {
+       "cor": [
+        0.85,
+        0.7,
+        1
+       ],
+       "amb": [
+        [
+         0,
+         0.2
+        ],
+        [
+         1.2,
+         0.9
+        ]
+       ],
+       "luz": [
+        [
+         0,
+         0.2
+        ],
+        [
+         1.2,
+         0.9
+        ]
+       ],
+       "luzx": 0.68,
+       "luzy": 0,
+       "raio": 0.5,
+       "faisca": 0.3,
+       "raios": 0.25,
+       "vento": 0.8
+      },
+      "ventos": [
+       {
+        "c": [
+         0.66,
+         0.4
+        ],
+        "r": [
+         0.14,
+         0.25
+        ],
+        "dir": [
+         -1,
+         0.2
+        ],
+        "ancora": 0.1
+       }
+      ]
+     }
+    ],
+    "id": 6
+   },
+   "ev": {
+    "n": "I'm Ava",
+    "c": "this is So",
+    "s": "subscribe"
+   },
+   "camera": false
+  },
+  {
+   "modelo": "titulo",
+   "ate": "with the T-shirt.",
+   "params": {
+    "antes": "part one",
+    "titulo": "The T-shirt experiment",
+    "sub": "Cornell, 2000",
+    "paleta": "sombra_azul"
+   }
+  },
+  {
+   "modelo": "estudo",
+   "ate": "slightly cruel experiment.",
+   "params": {
+    "rotulo": "THE EXPERIMENT",
+    "ano": "2000",
+    "autores": "Thomas Gilovich, Victoria Medvec & Kenneth Savitsky",
+    "revista": "Journal of Personality and Social Psychology",
+    "achado": "How many people notice your shirt?",
+    "paleta": "sombra_azul",
+    "cita": "Gilovich, Medvec & Savitsky, JPSP, 2000"
+   },
+   "ev": {
+    "achado": "ran a simple"
+   }
+  },
+  {
+   "modelo": "hq",
+   "ate": "they could imagine.",
+   "params": {
+    "tom": 0,
+    "quadros": [
+     {
+      "img": "arte2/camiseta.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "cheio": true,
+      "rot": 0,
+      "foco": [
+       0.5,
+       0.45
+      ],
+      "par": 0.05,
+      "impacto": true,
+      "linhas": true,
+      "fx": {
+       "cor": [
+        1,
+        0.72,
+        0.38
+       ],
+       "amb": [
+        [
+         0,
+         0.85
+        ],
+        [
+         "l",
+         0.6
+        ]
+       ],
+       "luz": [
+        [
+         0,
+         0.4
+        ],
+        [
+         "l+1",
+         1.3
+        ]
+       ],
+       "luzx": 0.5,
+       "luzy": 0.1,
+       "raio": 0.45,
+       "vento": 1
+      },
+      "ventos": [
+       {
+        "c": [
+         0.5,
+         0.75
+        ],
+        "r": [
+         0.25,
+         0.35
+        ],
+        "dir": [
+         0.3,
+         1
+        ],
+        "ancora": 0
+       }
+      ]
+     }
+    ],
+    "id": 7
+   },
+   "ev": {
+    "l": "For students at"
+   },
+   "camera": false
+  },
+  {
+   "modelo": "hq",
+   "ate": "taken back out.",
+   "params": {
+    "tom": 0,
+    "quadros": [
+     {
+      "img": "arte2/sala.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "cheio": true,
+      "rot": 0,
+      "foco": [
+       0.5,
+       0.45
+      ],
+      "par": 0.07,
+      "fx": {
+       "cor": [
+        1,
+        0.72,
+        0.38
+       ],
+       "amb": 0.8,
+       "luz": [
+        [
+         0,
+         0.9
+        ],
+        [
+         "o",
+         0.9
+        ],
+        [
+         "o+1.5",
+         1.3
+        ]
+       ],
+       "luzx": [
+        [
+         0,
+         0.5
+        ],
+        [
+         "o",
+         0.5
+        ]
+       ],
+       "luzy": 0.35,
+       "raio": 0.4,
+       "faisca": 0.2
+      }
+     }
+    ],
+    "id": 8
+   },
+   "ev": {
+    "o": "The student in"
+   },
+   "camera": false
+  },
+  {
+   "modelo": "pergunta",
+   "ate": "noticed who was on your shirt?",
+   "params": {
+    "rotulo": "so how many?",
+    "texto": "How many people do you think noticed your shirt?",
+    "paleta": "sombra_azul"
+   }
+  },
+  {
+   "modelo": "plateia",
+   "ate": "Surely everyone saw it.",
+   "params": {
+    "notam": 0.5,
+    "rotulo": "the wearers guessed: about half",
+    "paleta": "sombra_azul"
+   },
+   "ev": {
+    "olhar": "The students guessed"
+   }
+  },
+  {
+   "modelo": "plateia",
+   "ate": "roughly two times.",
+   "params": {
+    "notam": 0.25,
+    "rotulo": "real answer: about a quarter",
+    "paleta": "sombra_azul"
+   },
+   "ev": {
+    "olhar": "Only about a quarter",
+    "apagar": "could say"
+   },
+   "climax": true
+  },
+  {
+   "modelo": "hq",
+   "ate": "what we do.",
+   "params": {
+    "tom": 0,
+    "quadros": [
+     {
+      "img": "arte2/perto.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "cheio": true,
+      "rot": 0,
+      "foco": [
+       0.5,
+       0.45
+      ],
+      "par": 0.05,
+      "img2": "arte2/holofote.png",
+      "estouro": "e",
+      "fx": {
+       "cor": [
+        1,
+        0.88,
+        0.65
+       ],
+       "amb": [
+        [
+         0,
+         0.25
+        ],
+        [
+         "e",
+         0.6
+        ],
+        [
+         "e+0.1",
+         0.9
+        ]
+       ],
+       "luz": [
+        [
+         0,
+         0.4
+        ],
+        [
+         "e",
+         2.4
+        ],
+        [
+         "e+0.1",
+         0.5
+        ]
+       ],
+       "luzx": [
+        [
+         0,
+         0.9
+        ],
+        [
+         "e",
+         0.6
+        ],
+        [
+         "e+0.1",
+         0.5
+        ]
+       ],
+       "luzy": [
+        [
+         0,
+         0.2
+        ],
+        [
+         "e+0.1",
+         0
+        ]
+       ],
+       "raio": 0.6,
+       "faisca": [
+        [
+         "e",
+         0.1
+        ],
+        [
+         "e+0.2",
+         0.7
+        ]
+       ],
+       "raios": [
+        [
+         "e+0.1",
+         0
+        ],
+        [
+         "e+1",
+         0.8
+        ]
+       ],
+       "vento": [
+        [
+         "e",
+         0
+        ],
+        [
+         "e+0.1",
+         1
+        ]
+       ]
+      },
+      "ventos": [
+       {
+        "c": [
+         0.5,
+         0.5
+        ],
+        "r": [
+         0.12,
+         0.2
+        ],
+        "dir": [
+         -1,
+         0.1
+        ],
+        "ancora": 0.2
+       }
+      ]
+     }
+    ],
+    "id": 9
+   },
+   "ev": {
+    "e": "spotlight effect"
+   },
+   "camera": false
+  },
+  {
+   "modelo": "hq",
+   "ate": "their own shirt.",
+   "params": {
+    "tom": 0,
+    "quadros": [
+     {
+      "img": "arte2/holofote.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "cheio": true,
+      "rot": 0,
+      "foco": [
+       0.5,
+       0.45
+      ],
+      "par": 0.05,
+      "img2": "arte2/holofote_2.png",
+      "ev2": "o",
+      "fx": {
+       "cor": [
+        1,
+        0.88,
+        0.65
+       ],
+       "amb": [
+        [
+         0,
+         0.9
+        ],
+        [
+         "d",
+         0.9
+        ],
+        [
+         "d+0.8",
+         0.3
+        ],
+        [
+         "o",
+         0.3
+        ],
+        [
+         "o+0.7",
+         0.95
+        ]
+       ],
+       "luz": [
+        [
+         0,
+         0.5
+        ],
+        [
+         "d",
+         0.5
+        ],
+        [
+         "d+0.8",
+         0
+        ]
+       ],
+       "luzx": 0.5,
+       "luzy": 0,
+       "raio": 0.6,
+       "raios": [
+        [
+         0,
+         0.8
+        ],
+        [
+         "d",
+         0.8
+        ],
+        [
+         "d+0.8",
+         0
+        ]
+       ],
+       "faisca": 0.2
+      }
+     }
+    ],
+    "id": 10
+   },
+   "ev": {
+    "d": "much dimmer",
+    "o": "They're busy"
+   },
+   "camera": false
+  }
+ ]
+}
