@@ -282,6 +282,15 @@
    "params": {
     "camadas": [
      {
+      "t": "energia",
+      "x": 1430,
+      "y": 700,
+      "r0": 170,
+      "r": 900,
+      "n": 7,
+      "ev": "le"
+     },
+     {
       "t": "recorte",
       "img": "arte/maya_rec.png",
       "x": 1010,
@@ -292,15 +301,6 @@
       "img2": "arte/maya_raiox_rec.png",
       "ev2": "tr",
       "prof": 0.4
-     },
-     {
-      "t": "energia",
-      "x": 1430,
-      "y": 700,
-      "r0": 170,
-      "r": 900,
-      "n": 7,
-      "ev": "le"
      },
      {
       "t": "letra",
@@ -529,15 +529,6 @@
       "de": "dir"
      },
      {
-      "t": "recorte",
-      "img": "arte/maya_raiox_rec.png",
-      "x": 70,
-      "y": 170,
-      "alt": 930,
-      "ev": 0.1,
-      "de": "baixo"
-     },
-     {
       "t": "energia",
       "x": 480,
       "y": 740,
@@ -546,6 +537,15 @@
       "n": 6,
       "ev": "lo",
       "ate": "qu"
+     },
+     {
+      "t": "recorte",
+      "img": "arte/maya_raiox_rec.png",
+      "x": 70,
+      "y": 170,
+      "alt": 930,
+      "ev": 0.1,
+      "de": "baixo"
      },
      {
       "t": "letra",

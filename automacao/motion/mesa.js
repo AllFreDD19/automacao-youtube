@@ -62,6 +62,6 @@ MODELOS.hq_mesa=(el,p,ev,dur)=>{document.body.classList.add('hq');filtros();cons
 Object.assign(TRANS_HQ.tem,{relampago:1,mosaico:1});const ant=TRANS_HQ.entrada.bind(TRANS_HQ);
 TRANS_HQ.entrada=(tr,t,ini,i)=>{if(tr!=='relampago'&&tr!=='mosaico')return ant(tr,t,ini,i);const r={o:t>=ini+.08?1:0,tf:'',f:'',clip:'',mask:''},a=k(t,ini+.08,ini+.5,'inout');if(a>=1)return r;
   if(tr==='relampago'){const x=mix(-260,2180,a),q=Math.floor(t*24);let P=[];for(let j=0;j<=9;j++)P.push([x+(rnd(q+j*3)-.5)*230+(j%2?70:-70),-40+j*130]);r.clip='polygon(-100px -50px,'+P.map(z=>z[0].toFixed(0)+'px '+z[1]+'px').join(',')+',-100px 1130px)';r.linha='M'+P.map(z=>z[0].toFixed(0)+','+z[1]).join('L');r.luz=1}
-  else{let d='';const R=1500*a;for(let n=0;n<4;n++)for(let j=0;j<8;j++){const rr=R*(n/3.2),an=j*Math.PI/4+a*1.1*(n%2?1:-1)+n*.39,l=Math.max(8,R*.42),c=[960+rr*Math.cos(an),540+rr*Math.sin(an)*.75];d+=[0,1,2,3].map(h=>{const z=an+a*1.2+h*Math.PI/2+.78;return (h?'L':'M')+(c[0]+l*Math.cos(z)).toFixed(0)+','+(c[1]+l*Math.sin(z)).toFixed(0)}).join('')+'Z'}r.clip=`path('${d}')`;r.linha=d}
+  else{let d='';const R=1500*a;for(let n=0;n<4;n++)for(let j=0;j<8;j++){const rr=R*(n/3.2),an=j*Math.PI/4+a*1.1*(n%2?1:-1)+n*.39,l=Math.max(8,R*.42),c=[960+rr*Math.cos(an),540+rr*Math.sin(an)*.75];d+=[0,1,2,3].map(h=>{const z=an+a*1.2+h*Math.PI/2+.78;return (h?'L':'M')+(c[0]+l*Math.cos(z)).toFixed(0)+','+(c[1]+l*Math.sin(z)).toFixed(0)}).join('')+'Z'}r.clip=`path('${d}')`} // sem linha: os contornos cruzados viravam um emaranhado
   return r};
 })();
