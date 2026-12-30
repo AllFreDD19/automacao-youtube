@@ -337,7 +337,14 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   sai da pose antiga) e a roupa (repetir a jaqueta no prompt). Motor: `automacao/motion/arte.js`, modelos `hq` (página de
   quadrinhos, câmera de quadro em quadro, balão, onomatopeia) e `desenho` (cartoon em tela cheia); exemplos em
   `modelos/nuvem/planos/storyboard_teste_hq.json` e `_cartoon.json`. Thumbs: `canal_psicologia/thumb_hq.py`. Personagens
-  sempre originais (estilo de HQ, nunca personagem de editora). Estilo do vídeo 4: esperando a escolha do dono.
+  sempre originais (estilo de HQ, nunca personagem de editora). 
+  DECISÃO DO DONO (2026-12-30; referência: edit de HQ com clarão aos 0:09): HQ é o estilo dos vídeos longos do canal, SEMPRE com o
+  mesmo traço (realista, cor pintada sobre a tinta, meia face na sombra, luz laranja/dourada x verde-azulado; prompt-base em
+  `projetos/teste-hq/lote_p*.json`: "prestige modern American superhero comic ... not a cartoon, no halftone dots"); muda só o
+  clima de cor pelo tema. HQ na história e na emoção, motor atual (paletas `sombra*`) nos dados e estudos. SHORTS: variar entre
+  HQ e cartoon. Perfil, banner e thumbs também em HQ. Vídeos 1-3 ainda não estão públicos (o 1 está privado, 2 e 3 não foram
+  postados). Luz no motor: `fx` (amb, luz, sombra que atravessa, faisca, raios, brasa, vento), `ventos` e `estouro` (clarão), ver o
+  topo de `arte.js`; exemplo `modelos/nuvem/planos/storyboard_teste_mistura.json`.
 
 ### Modelo para canal novo
 ```
