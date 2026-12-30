@@ -1,0 +1,73 @@
+[
+ {
+  "saida": "arte/navio.png",
+  "w": 1024,
+  "h": 1024,
+  "seed": 11,
+  "prompt": "Prestige modern American comic book art of a single object: thick black ink outline, fine ink hatching, digitally painted glossy colors, hot orange light from one side and cold teal light from the other. The object is isolated and centered on a completely plain flat pure white background, no shadow on the ground, nothing else in the picture. A large old wooden three-masted sailing ship seen from the side, full hull, torn canvas sails full of wind, leaning in a storm. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/onda.png",
+  "w": 1344,
+  "h": 768,
+  "seed": 11,
+  "prompt": "Prestige modern American comic book art of a single row of ocean waves: thick black ink outline, fine ink hatching, digitally painted glossy colors, hot orange light from one side and cold teal light from the other. The waves are isolated and centered on a completely plain flat pure white background, no shadow on the ground, nothing else in the picture. A long horizontal row of huge stormy ocean waves with curling white foam crests, dark teal water, seen from the side, spanning the whole width from the left edge to the right edge, water fills the lower half, plain white above the crests. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/ceu_mar.png",
+  "w": 1344,
+  "h": 768,
+  "seed": 11,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. No people. Wide view of a violent storm sky over a dark ocean horizon at night, giant swirling black and teal clouds with a hot orange glow breaking through behind them, low horizon line, empty sea, no ships. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/montanha.png",
+  "w": 1344,
+  "h": 768,
+  "seed": 11,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. Epic wide shot: a tiny lone man in a dark green jacket seen from behind, climbing a steep snowy rocky ridge at the lower left, an enormous jagged mountain peak towers above him in the center, hot orange sunset light on one side of the peak, deep teal shadow on the other side, sea of clouds below. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/camiseta.png",
+  "w": 768,
+  "h": 768,
+  "seed": 11,
+  "prompt": "Prestige modern American comic book art of a single object: thick black ink outline, fine ink hatching, digitally painted glossy colors, hot orange light from one side and cold teal light from the other. The object is isolated and centered on a completely plain flat pure white background, no shadow on the ground, nothing else in the picture. A plain mustard yellow cotton T-shirt laid flat, with one big dark brown coffee stain on the chest. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/fala.png",
+  "w": 768,
+  "h": 768,
+  "seed": 11,
+  "prompt": "Prestige modern American comic book art of a single object: thick black ink outline, fine ink hatching, digitally painted glossy colors, hot orange light from one side and cold teal light from the other. The object is isolated and centered on a completely plain flat pure white background, no shadow on the ground, nothing else in the picture. A cracked and shattered blank white comic speech balloon shape with a thick black outline, breaking into pieces, red-orange glow from the cracks. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/tesoura.png",
+  "w": 768,
+  "h": 768,
+  "seed": 11,
+  "prompt": "Prestige modern American comic book art of a single object: thick black ink outline, fine ink hatching, digitally painted glossy colors, hot orange light from one side and cold teal light from the other. The object is isolated and centered on a completely plain flat pure white background, no shadow on the ground, nothing else in the picture. A pair of open steel barber scissors with cut locks of dark curly hair falling around the blades. No text, no lettering, no logos, no numbers."
+ },
+ {
+  "saida": "arte/vigiado.png",
+  "w": 1344,
+  "h": 768,
+  "seed": 11,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. Tight close-up portrait from the shoulders up, no hands visible: the same man from the reference image, same short curly dark hair, same stubble, mustard yellow T-shirt, open dark green jacket, he glances nervously sideways, sweat on his temple; behind him in the dark a crowd of black silhouettes with small glowing orange eyes all staring at him. No text, no lettering, no logos, no numbers.",
+  "refs": [
+   "arte/ficha.png"
+  ],
+  "ref_escala": 0.5
+ },
+ {
+  "saida": "arte/pergunta.png",
+  "w": 1344,
+  "h": 768,
+  "seed": 11,
+  "prompt": "Page art from a prestige modern American superhero comic: realistic adult anatomy and realistic face proportions, fine confident ink linework with hatching, digitally painted colors with smooth airbrushed gradients and glossy highlights, extreme chiaroscuro, large areas of pure black shadow, saturated hot red-orange and gold light against cold teal accents, cinematic movie lighting. Not a cartoon, no halftone dots. Portrait from the chest up, placed on the right third of the picture, no hands visible: the same man from the reference image, same short curly dark hair, same stubble, mustard yellow T-shirt, open dark green jacket, looks up into a single hot spotlight above him, thoughtful, the left two thirds of the picture are pure black empty darkness with faint teal smoke. No text, no lettering, no logos, no numbers.",
+  "refs": [
+   "arte/ficha.png"
+  ],
+  "ref_escala": 0.5
+ }
+]

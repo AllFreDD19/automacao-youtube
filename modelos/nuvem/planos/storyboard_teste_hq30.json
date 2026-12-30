@@ -1,0 +1,279 @@
+{
+ "paleta": "sombra",
+ "fonte": "Mont",
+ "musica": "misterio",
+ "volume_musica": 0.24,
+ "musica_presente": true,
+ "destaques": [
+  "billion",
+  "mountain",
+  "down",
+  "half",
+  "quarter",
+  "watched"
+ ],
+ "cenas": [
+  {
+   "modelo": "hq_globo",
+   "ate": "on this planet.",
+   "camera": false,
+   "params": {
+    "num": "8 BILLION",
+    "numtxt": "PEOPLE, AND COUNTING",
+    "x": 80,
+    "y": 320,
+    "tam": 255,
+    "cx": 1390,
+    "raio": 480,
+    "lon": -60,
+    "vel": 16
+   },
+   "ev": {
+    "num": "eight",
+    "pontos": "people"
+   }
+  },
+  {
+   "modelo": "hq",
+   "ate": "looking at you.",
+   "camera": false,
+   "trans": "tinta",
+   "params": {
+    "tom": 0,
+    "quadros": [
+     {
+      "img": "arte/vigiado.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "cheio": true,
+      "rot": 0,
+      "foco": [
+       0.5,
+       0.42
+      ],
+      "par": 0.05,
+      "fx": {
+       "amb": [
+        [
+         0,
+         0.75
+        ],
+        [
+         1,
+         1
+        ]
+       ],
+       "luz": 0.25,
+       "luzx": 0.2,
+       "luzy": 0.1,
+       "faisca": 0.5,
+       "brasa": 0.35
+      }
+     },
+     {
+      "img": "arte/olhos.png",
+      "x": 2100,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "cheio": true,
+      "rot": 0,
+      "zoom": 1.4,
+      "foco": [
+       0.51,
+       0.42
+      ],
+      "par": 0.05,
+      "ev": "q1",
+      "impacto": true,
+      "fx": {
+       "amb": [
+        [
+         0,
+         0.6
+        ],
+        [
+         "q1",
+         0.5
+        ],
+        [
+         "q1+0.5",
+         1.1
+        ]
+       ],
+       "faisca": 0.5,
+       "brasa": 0.8
+      }
+     }
+    ]
+   },
+   "ev": {
+    "q1": "every"
+   }
+  },
+  {
+   "modelo": "hq_trilha",
+   "ate": "climbing a mountain.",
+   "camera": false,
+   "trans": "fatia",
+   "params": {
+    "img": "arte/montanha.png",
+    "de": "CROSSING A ROOM",
+    "ate": "THE SNACK TABLE",
+    "tam_bandeira": 0.6,
+    "dex": 80,
+    "dey": 850,
+    "atex": 1110,
+    "atey": 60,
+    "pontos": [
+     [
+      575,
+      640
+     ],
+     [
+      700,
+      560
+     ],
+     [
+      770,
+      420
+     ],
+     [
+      880,
+      300
+     ],
+     [
+      968,
+      130
+     ]
+    ]
+   },
+   "ev": {
+    "trilha": "crossing",
+    "bandeira": "climbing"
+   }
+  },
+  {
+   "modelo": "hq_mar",
+   "ate": "ship goes down.",
+   "segurar": true,
+   "camera": false,
+   "trans": "tinta",
+   "params": {
+    "img": "arte/ceu_mar.png",
+    "navio": "arte/navio_rec.png",
+    "onda": "arte/onda_rec.png",
+    "razao_onda": 4.571428571428571,
+    "larg_navio": 860,
+    "onom": {
+     "txt": "CRACK!",
+     "cor": "#ffd21f"
+    }
+   },
+   "ev": {
+    "afunda": "The whole"
+   }
+  },
+  {
+   "modelo": "hq_objetos",
+   "ate": "bad haircut.",
+   "segurar": true,
+   "camera": false,
+   "trans": "fatia",
+   "params": {
+    "itens": [
+     {
+      "img": "arte/camiseta_rec.png",
+      "txt": "THE STAIN",
+      "cor": 2,
+      "som": "props-splash"
+     },
+     {
+      "img": "arte/fala_rec.png",
+      "txt": "THE WRONG WORD",
+      "cor": 1,
+      "som": "foley-glass-touch"
+     },
+     {
+      "img": "arte/tesoura_rec.png",
+      "txt": "THE HAIRCUT",
+      "cor": 3,
+      "som": "props-scissors"
+     }
+    ]
+   },
+   "ev": {
+    "item0": 0.12,
+    "item1": "wrong",
+    "item2": "bad"
+   }
+  },
+  {
+   "modelo": "hq_ano",
+   "ate": "psychologists measured it.",
+   "camera": false,
+   "trans": "reticula",
+   "cita": "Gilovich, Medvec & Savitsky, 2000",
+   "params": {
+    "numero": 2000,
+    "de": 1999,
+    "antes": "THE YEAR",
+    "sub": "TIME TO MEASURE IT"
+   },
+   "ev": {
+    "numero": "2000",
+    "sub": "psychologists"
+   }
+  },
+  {
+   "modelo": "hq_barras",
+   "ate": "a quarter did.",
+   "camera": false,
+   "trans": "fatia",
+   "cita": "Gilovich, Medvec & Savitsky, 2000",
+   "params": {
+    "cabecalho": "WHO NOTICED THE T-SHIRT?",
+    "itens": [
+     {
+      "valor": 50,
+      "num": "HALF",
+      "nome": "WHAT THEY EXPECTED",
+      "cor": 2,
+      "cornum": "#fff"
+     },
+     {
+      "valor": 25,
+      "num": "A QUARTER",
+      "nome": "WHAT REALLY HAPPENED",
+      "cor": 0,
+      "tam": 170
+     }
+    ]
+   },
+   "ev": {
+    "barra0": "People",
+    "barra1": "Only"
+   }
+  },
+  {
+   "modelo": "hq_pergunta",
+   "camera": false,
+   "trans": "tinta",
+   "params": {
+    "img": "arte/pergunta.png",
+    "texto": "SO WHY?",
+    "x": 560,
+    "y": 400,
+    "tx": 250,
+    "ty": 735,
+    "tam": 190
+   },
+   "ev": {
+    "pergunta": "why",
+    "texto": "So"
+   }
+  }
+ ]
+}
