@@ -366,8 +366,8 @@
       "cheio": true,
       "rot": 0,
       "foco": [
-       0.5,
-       0.45
+       0.51,
+       0.42
       ],
       "par": 0.07,
       "img2": "arte2/olhos_2.png",
@@ -377,15 +377,15 @@
        "amb": [
         [
          0,
-         0.55
+         0.6
         ],
         [
          "e",
-         0.9
+         1
         ],
         [
          "e+0.6",
-         0.75
+         0.6
         ]
        ],
        "brasa": [
@@ -409,23 +409,8 @@
        "faisca": 0.25,
        "vento": 1
       },
-      "ventos": [
-       {
-        "c": [
-         0.5,
-         0.85
-        ],
-        "r": [
-         0.12,
-         0.2
-        ],
-        "dir": [
-         1,
-         0
-        ],
-        "ancora": 0.3
-       }
-      ]
+      "ventos": [],
+      "zoom": 1.4
      }
     ],
     "id": 3
@@ -1388,15 +1373,31 @@
    "ate": "Surely everyone saw it.",
    "camera": false,
    "params": {
-    "img": "arte2/fila.png",
+    "img": "arte2/fila4.png",
     "passos": [
      {
       "ev": "g",
-      "n": 4,
+      "n": 2,
       "num": "HALF",
-      "txt": "THE WEARERS GUESSED"
+      "txt": "THE WEARERS GUESSED",
+      "tam": 250
      }
-    ]
+    ],
+    "n": 4,
+    "cortes": [
+     0.3401,
+     0.5018,
+     0.6819,
+     0.8396,
+     1
+    ],
+    "ordem": [
+     1,
+     2,
+     0,
+     3
+    ],
+    "dy": 50
    },
    "ev": {
     "g": "The students guessed"
@@ -1408,29 +1409,45 @@
    "camera": false,
    "climax": true,
    "params": {
-    "img": "arte2/fila.png",
-    "de": 4,
+    "img": "arte2/fila4.png",
+    "de": 2,
     "passos": [
      {
       "ev": 0,
-      "n": 4,
+      "n": 2,
       "txt": "THEY ASKED THE ROOM"
      },
      {
       "ev": "g",
-      "n": 2,
+      "n": 1,
       "num": "A QUARTER",
       "txt": "WHO REALLY NOTICED",
-      "cornum": "#ffd21f"
+      "cornum": "#ffd21f",
+      "tam": 175
      },
      {
       "ev": "o",
-      "n": 2,
-      "num": "TWICE AS MANY",
+      "n": 1,
+      "num": "2X",
       "txt": "THEY EXPECTED",
-      "tam": 200
+      "tam": 300
      }
-    ]
+    ],
+    "n": 4,
+    "cortes": [
+     0.3401,
+     0.5018,
+     0.6819,
+     0.8396,
+     1
+    ],
+    "ordem": [
+     1,
+     2,
+     0,
+     3
+    ],
+    "dy": 50
    },
    "ev": {
     "g": "Only about a quarter",
