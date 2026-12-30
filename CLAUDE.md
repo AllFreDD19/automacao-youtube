@@ -344,7 +344,7 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   clima de cor pelo tema. HQ na história e na emoção, motor atual (paletas `sombra*`) nos dados e estudos. SHORTS: variar entre
   HQ e cartoon. Perfil, banner e thumbs também em HQ. REFAZER os vídeos 1, 2 e 3 em HQ (dono, 2026-12-30;
   nenhum está público): mesmo roteiro e narração, cenas de personagem viram HQ, dados em paleta escura, thumbs novas; ordem: prévia
-  do 4, perfil/banner, vídeo 4, depois 1, 2, 3. O vídeo 2 (Ava a -3%) é regravado com a Ava atual (-10%), que o dono achou melhor. Luz no motor: `fx` (amb, luz, sombra que atravessa, faisca, raios, brasa, vento), `ventos` e `estouro` (clarão), ver o
+  do 4, perfil/banner, vídeo 4, depois 1, 2, 3. O vídeo 2 (Ava a -3%) é regravado com a Ava atual (-10%), porque o dono achou a de -3% acelerada. Luz no motor: `fx` (amb, luz, sombra que atravessa, faisca, raios, brasa, vento), `ventos` e `estouro` (clarão), ver o
   topo de `arte.js`; exemplo `modelos/nuvem/planos/storyboard_teste_mistura.json`.
 
 ### Modelo para canal novo
