@@ -13,15 +13,14 @@ def perfil(img, saida, corte=(0, 0, 1, 1)):
     im.crop((int(corte[0] * w), int(corte[1] * h), int(corte[2] * w), int(corte[3] * h))).resize((800, 800), Image.LANCZOS).save(saida)
 
 
-def marca(img, saida):
-    """Só a bolha: círculo com fundo transparente (pedido do dono)."""
+def marca(img, saida, corte=(.1, .08, .92, .9)):
+    """Só a bolha: círculo com fundo transparente, SEM borda nem aro (pedidos do dono)."""
     im = Image.open(img).convert("RGB")
     w = im.width
-    im = im.crop((int(.1 * w), int(.08 * w), int(.92 * w), int(.9 * w))).resize((1200, 1200), Image.LANCZOS)
+    im = im.crop(tuple(int(c * w) for c in corte)).resize((1200, 1200), Image.LANCZOS)
     m = Image.new("L", im.size, 0)
     ImageDraw.Draw(m).ellipse((8, 8, 1192, 1192), fill=255)
     im.putalpha(m)
-    ImageDraw.Draw(im).ellipse((14, 14, 1186, 1186), outline=(255, 190, 70, 255), width=26)
     im.resize((300, 300), Image.LANCZOS).save(saida)
 
 
@@ -81,5 +80,6 @@ if __name__ == "__main__":
     s.mkdir(parents=True, exist_ok=True)
     perfil(a / "perfil_cerebro.png", s / "2_foto_de_perfil_A_cerebro.png", (.06, .04, .94, .92))
     perfil(a / "perfil_rosto.png", s / "2_foto_de_perfil_B_rosto.png")
-    marca(a / "perfil_cerebro.png", s / "3_marca_dagua_300.png")
+    marca(a / "perfil_cerebro.png", s / "3_marca_dagua_A_cerebro.png")
+    marca(a / "perfil_rosto.png", s / "3_marca_dagua_B_rosto.png", (.12, 0, .92, .8))
     banner(a / "banner.png", s / "1_banner_2560x1440.png")
