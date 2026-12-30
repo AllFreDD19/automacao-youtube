@@ -16,19 +16,29 @@ body.hq #leg:not(:empty){left:50%;right:auto;transform:translateX(-50%) rotate(-
  padding:8px 26px 10px;font-family:ComicN;font-size:42px;text-shadow:none;box-shadow:7px 7px 0 rgba(0,0,0,.75);white-space:nowrap;bottom:52px}
 body.hq #leg b{color:#b3201b}`;document.head.appendChild(st);
 const VS=`attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}`;
+const VIDA=`uniform vec4 o0,o1,o2,o3;uniform vec4 cab;uniform float asi;
+// VIDA (2026-12-30): cab = [x,y,raio,ângulo]; o0..o3 = [x,y,meia-largura,fechado 0..1]
+vec2 gira(vec2 u){if(cab.z<=0.)return u;vec2 q=(u-cab.xy)*vec2(asi,1.);float R=cab.z*asi;float w=smoothstep(2.0,.7,length(q)/R);float a=cab.w*w;vec2 piv=vec2(0.,R*1.1);q-=piv;q=mat2(cos(a),-sin(a),sin(a),cos(a))*q;q+=piv;return cab.xy+q/vec2(asi,1.);}
+vec3 olho(vec2 u,vec4 o){ // devolve [novo y, mistura, traço do cílio]
+  if(o.z<=0.||o.w<=0.)return vec3(u.y,0.,0.);vec2 d=(u-o.xy)*vec2(asi,1.)/(o.z*asi*vec2(1.3,.86));float w=smoothstep(1.08,.8,length(d));if(w<=0.)return vec3(u.y,0.,0.);
+  float yl=mix(-1.,.42,o.w)-d.x*d.x*.22*(1.-o.w);float f=smoothstep(.06,-.06,d.y-yl);return vec3(o.y+o.z*asi*.86*(1.28+.22*(d.y+1.)*.5),w*f,w*smoothstep(.17,.05,abs(d.y-yl))*step(abs(d.x),.93));}
+`;
 const FS=`precision highp float;varying vec2 v;uniform sampler2D A,B,DA,DB;uniform vec2 par,of,sc,px;uniform float m,boil,sd,tom,flash,tp,amb,luz,raio,sombra,faisca,raios,brasa,vento,expo;uniform vec2 lp,ec;uniform vec4 v0,v1,d0,d1;uniform vec3 lcor;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7))+sd*17.3)*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 vec3 am(sampler2D T,sampler2D D,vec2 u){ // anda contra a profundidade (3 passos: o que está perto cobre o fundo)
   vec2 q=u;for(int i=0;i<3;i++){q=u-par*(texture2D(D,q).r-.45);}return texture2D(T,clamp(q,.002,.998)).rgb;}
-float h2(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5);}
+`+VIDA+`float h2(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5);}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
 vec2 ond(vec2 u,vec4 e,vec4 d){ // pano/cabelo: onda que corre na direção do vento e cresce longe da raiz
   if(e.z<=0.)return vec2(0.);vec2 q=(u-e.xy)/e.zw;float k=smoothstep(1.,.45,length(q));float a=max(0.,dot(u-e.xy,d.xy)/e.z+d.z);a=min(1.4,a);
   vec2 o=vec2(-d.y,d.x);float f=dot(u,d.xy)*17.-tp*7.5+n2(u*7.)*4.;return k*a*vento*(o*(sin(f)*.011+sin(f*1.9+1.3)*.005)+d.xy*sin(f*.6+tp*1.3)*.007);}
 float vulto(vec2 p){float c=length((p-vec2(0.,-.2))*vec2(1.12,.9))-.115;float o=(length((p-vec2(0.,.34))/vec2(.27,.4))-1.)*.27;float k=.05,h3=clamp(.5+.5*(o-c)/k,0.,1.);return mix(o,c,h3)-k*h3*(1.-h3);}
 void main(){vec2 w=(vec2(n(v*26.),n(v*26.+9.))-.5)*boil;vec2 u=of+v*sc+w;if(vento>0.)u+=ond(u,v0,d0)+ond(u,v1,d1);
-  vec3 c=m<.001?am(A,DA,u):m>.999?am(B,DB,u):mix(am(A,DA,u),am(B,DB,u),m);
+  u=gira(u);float cil=0.;vec2 ub=u;
+  #define PISCA(o) {vec3 e=olho(ub,o);if(e.y>.001)u.y=mix(u.y,e.x,step(.5,e.y));cil=max(cil,e.z);}
+  PISCA(o0) PISCA(o1) PISCA(o2) PISCA(o3)
+  vec3 c=m<.001?am(A,DA,u):m>.999?am(B,DB,u):mix(am(A,DA,u),am(B,DB,u),m);c*=1.-.86*cil;
   if(brasa>0.){float q=smoothstep(.12,.45,c.r-c.b)*smoothstep(.18,.5,c.r);c+=c*q*brasa*(1.6+.5*sin(tp*5.+u.x*30.+u.y*17.))*vec3(1.5,.8,.35);}
   float asp=px.x/px.y;
   if(amb<1.||luz>0.){float e=.006;float z=texture2D(DA,u).r;if(m>.5)z=texture2D(DB,u).r;
@@ -65,6 +75,8 @@ function efeitos(q,ev){const f=q.fx||{},C={};for(const [n,p] of [['amb',1],['luz
   const te=q.estouro!=null?mom(q.estouro,ev):null;
   return t=>({tp:t,amb:C.amb(t),luz:C.luz(t),lp:[C.luzx(t),C.luzy(t)],raio:C.raio(t),sombra:C.sombra(t),faisca:C.faisca(t),raios:C.raios(t),brasa:C.brasa(t),vento:C.vento(t),lcor:f.cor||[1,.82,.55],
     v0:V[0][0],d0:V[0][1],v1:V[1][0],d1:V[1][1],expo:te==null?0:t<te?Math.pow(Math.max(0,1-(te-t)/.9),2.2):Math.pow(Math.max(0,1-(t-te)/.75),2)})}
+const pisca=(t,id)=>{let c=0;for(let n=Math.max(0,Math.floor(t/3.1)-1);n<=t/3.1+1;n++){const tb=.7+n*3.1+rnd(n*7+id)*1.9;const u=t-tb;if(u>=0&&u<.27)c=Math.max(c,u<.08?u/.08:u<.14?1:1-(u-.14)/.13);if(rnd(n*3+id)<.25&&u>=.34&&u<.56)c=Math.max(c,u<.42?(u-.34)/.08:1-(u-.42)/.14)}return c};
+function vidaU(v,t,id,forca){const f=forca==null?1:forca,O=(v&&v.olhos)||[],r={};for(let i=0;i<4;i++)r['o'+i]=O[i]?[...O[i],pisca(t,id+(i>1?5:0))]:[0,0,0,0];const c=v&&v.cabeca;r.cab=c?[c[0],c[1],c[2],f*(.022*Math.sin(t*.83+id)+.013*Math.sin(t*1.9+id*2.1))]:[0,0,0,0];return r}
 function quadro1(pai,q,W,Hh,id,tom){ // desenho vivo de W x Hh; devolve up(t local, estado{par,zoom,troca,flash})
   const cv=H('canvas',`position:absolute;left:0;top:0;width:${W}px;height:${Hh}px`,null,pai);
   const e=Math.min(1,1920/W);cv.width=Math.round(W*e);cv.height=Math.round(Hh*e);
@@ -73,7 +85,7 @@ function quadro1(pai,q,W,Hh,id,tom){ // desenho vivo de W x Hh; devolve up(t loc
     const ai=A.naturalWidth/A.naturalHeight,ap=W/Hh,z=(q.zoom||1.06)*(s.zoom||1);
     const sx=(ap>ai?1:ap/ai)/z,sy=(ap>ai?ai/ap:1)/z,f=q.foco||[.5,.45];
     const ox=Math.max(0,Math.min(1-sx,f[0]-sx/2)),oy=Math.max(0,Math.min(1-sy,f[1]-sy/2));
-    P0.pinta({of:[ox,oy],sc:[sx,sy],px:[W,Hh],par:s.par||[0,0],m:s.troca||0,boil:.0016,sd:Math.floor(t*8)%7+id,tom:tom||0,flash:s.flash||0,...(s.fx||{tp:t,amb:1,luz:0,expo:0,vento:0,faisca:0,raios:0,brasa:0})})}}
+    const vd=vidaU((s.troca||0)>.5&&q.vida2?q.vida2:q.vida,t,id,q.vida_forca);P0.pinta({asi:ai,...vd,of:[ox,oy],sc:[sx,sy],px:[W,Hh],par:s.par||[0,0],m:s.troca||0,boil:.0016,sd:Math.floor(t*8)%7+id,tom:tom||0,flash:s.flash||0,...(s.fx||{tp:t,amb:1,luz:0,expo:0,vento:0,faisca:0,raios:0,brasa:0})})}}
 function onoma(pai,o,id){const b=H('div',`position:absolute;left:${o.x}px;top:${o.y}px;white-space:nowrap;font-family:Bangers;font-size:${o.tam||170}px;line-height:1;
     transform-origin:50% 50%;z-index:6`,null,pai);
   const ls=[...o.txt].map((c,i)=>{const s=H('span',`display:inline-block;color:${o.cor||'#ffd21f'};-webkit-text-stroke:${(o.tam||170)*.1}px #0a0a0a;paint-order:stroke fill;
@@ -174,5 +186,5 @@ MODELOS.hq_dado=(el,p,ev,dur)=>{ // fila de N pessoas desenhadas: acendem ou apa
   return t=>{const j=Math.max(0,S1.filter(s=>t>=s.te).length-1),n0=j?S1[j-1].n:(p.de||0),n1=S1[j].n,te=S1[j].te;
     ps.forEach((e,i)=>{const o=ordem.indexOf(i),a=o<n0?1:0,b=o<n1?1:0,q=te+.12*Math.min(o,7),w=t<S1[0].te?0:k(t,q,q+.16);op(e,a+(b-a)*w);if(a!==b&&t>=q)SOM(`hd${p.id}_${j}_${i}`,b?'pop-small-bubble':'swish-soft',-5,q)});
     S1.forEach((s,i)=>{const v=i===j&&t>=s.te;if(v){s.cx(t,s.te);if(s.on)s.on(t,s.te+.1)}else{s.cx(-1,0);if(s.on)s.on(-1,0)}});pal.style.transform=`scale(${(1.02+.05*t/dur).toFixed(4)})`}};
-window.HQ={pintor,quadro1,onoma,balao,caixa,img,mom,fundoHQ};
+window.HQ={VIDA,vidaU,pintor,quadro1,onoma,balao,caixa,img,mom,fundoHQ};
 })();

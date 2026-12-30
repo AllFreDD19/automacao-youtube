@@ -109,6 +109,9 @@ def _duracao(arq):
     return float(r.stdout.strip())
 
 
+from .vida import vida  # noqa: E402  (piscar, respirar)
+
+
 def _quadro_arte(pasta, q):
     """Põe o endereço das imagens do quadro e cria (uma vez) o mapa de profundidade usado na paralaxe."""
     q = dict(q)
@@ -123,6 +126,22 @@ def _quadro_arte(pasta, q):
             im = Image.open(arq).convert("RGB")
             Image.fromarray((paralaxe.profundidade(im) * 255).astype("uint8")).convert("RGB").save(mapa)
         q[img], q[prof] = arq.as_uri(), mapa.as_uri()
+        q["vida" if img == "img" else "vida2"] = vida(arq)
+    return q
+
+
+def _recorte(pasta, q):
+    q = dict(q)
+    for k, v in (("img", "vida"), ("img2", "vida2")):
+        if q.get(k):
+            arq = (pasta / q[k]).resolve()
+            if k == "img":
+                from PIL import Image
+                w, h = Image.open(arq).size
+                q["asp"] = w / h
+            if not q.get("obj"):
+                q[v] = vida(arq)
+            q[k] = arq.as_uri()
     return q
 
 
@@ -179,7 +198,7 @@ def montar_dados(pasta):
                     params[chave_img] = (pasta / params[chave_img]).resolve().as_uri()
             if params.get("camadas"):  # hq_mesa: quadro tem profundidade; recorte é PNG transparente
                 params["camadas"] = [_quadro_arte(pasta, q) if q["t"] == "quadro" else
-                                     dict(q, **{k: (pasta / q[k]).resolve().as_uri() for k in ("img", "img2") if q.get(k)})
+                                     _recorte(pasta, q)
                                      for q in params["camadas"]]
             params["itens"] = [dict(o, **({"img": (pasta / o["img"]).resolve().as_uri()} if o.get("img") else {}))
                                for o in params.get("itens", [])]
@@ -232,7 +251,7 @@ def _chromium():
 
 
 def _abrir(p, dados):
-    navegador = p.chromium.launch(executable_path=_chromium(), args=["--allow-file-access-from-files"])
+    navegador = p.chromium.launch(executable_path=_chromium(), args=["--allow-file-access-from-files", "--max-active-webgl-contexts=64"])
     pagina = navegador.new_page(viewport={"width": 1920, "height": 1080})
     pagina.goto(PALCO.resolve().as_uri())
     pagina.evaluate("d => iniciar(d)", dados)
@@ -257,6 +276,17 @@ def amostras(pasta, dados):
 def _musica(nome):
     faixas = sorted(glob.glob(str(config.PASTA_MUSICAS / nome / "*.mp3")))
     return faixas[0] if faixas else None
+
+
+def _trilha(pasta, sb, dados):
+    from . import trilha
+    fim, t0, partes = dados["cenas"][-1]["t1"], 0.0, []
+    limites = {c.get("ate"): d["t1"] for c, d in reversed(list(zip(sb["cenas"], dados["cenas"])))}  # (repetida: vale a primeira) troca sempre em virada de cena
+    for x in sb["trilha"]:
+        t1 = limites[x["ate"]] if x.get("ate") else fim
+        partes.append((config.PASTA_MUSICAS / f"{x['faixa']}.mp3", t0, t1, x.get("ganho", 0)))
+        t0 = t1
+    return trilha.montar(partes, pasta / "trilha.wav", fim), [p[0] for p in partes]
 
 
 def renderizar(pasta, dados, sb, total, de=0.0, ate=None, fps=30):
@@ -290,10 +320,96 @@ def renderizar(pasta, dados, sb, total, de=0.0, ate=None, fps=30):
         nav.close()
     ff.stdin.close()
     ff.wait()
+    juntar_audio(pasta, dados, sb, mudo, destino, de, ate)
+    print(f"pronto: {destino} ({time.time() - t_ini:.0f} s)")
+
+
+def _digital(dados, i):
+    """Impressão digital da cena (ela, a anterior por causa da transição, e as legendas dela)."""
+    import hashlib
+    c = dados["cenas"][i]
+    leg = [x for x in dados["legendas"] if c["t0"] - 1 < (x.get("s", x.get("t0", 0)) if isinstance(x, dict) else x[0]) < c["t1"] + 1]
+    ant = {k: v for k, v in dados["cenas"][i - 1].items() if k != "trans"} if i else None
+    return hashlib.md5(json.dumps([c, ant, leg, dados.get("paleta"), dados.get("fonte")], sort_keys=True).encode()).hexdigest()[:10]
+
+
+def _operario(pasta, dados, fila, fps):
+    """Um navegador que pega cenas da fila e grava cada uma num mp4 próprio (partes/)."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        nav, pg, feitas = None, None, 0
+        while True:
+            try:
+                i = fila.get(timeout=2)
+            except Exception:
+                break
+            if nav is None or feitas >= 8:  # navegador novo de tempos em tempos: solta memória e superfícies WebGL
+                if nav:
+                    nav.close()
+                nav, pg = _abrir(p, dados)
+                feitas = 0
+            feitas += 1
+            c, t = dados["cenas"][i], time.time()
+            q0, q1 = round(c["t0"] * fps), round(c["t1"] * fps)
+            base = pasta / "partes" / f"c{i:03d}_{_digital(dados, i)}"
+            tmp = base.with_suffix(".tmp.mp4")
+            ff = subprocess.Popen([config.ffmpeg(), "-y", "-v", "error", "-f", "image2pipe", "-framerate", str(fps), "-c:v", "mjpeg", "-i", "-",
+                                   "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-threads", "2", str(tmp)],
+                                  stdin=subprocess.PIPE)
+            pg.evaluate("for(const k in SONS)delete SONS[k]")
+            for q in range(q0, q1):
+                pg.evaluate(f"quadro({q / fps})")
+                ff.stdin.write(pg.screenshot(type="jpeg", quality=93))
+            base.with_suffix(".json").write_text(json.dumps(pg.evaluate("Object.values(SONS)")))
+            ff.stdin.close()
+            ff.wait()
+            tmp.rename(base.with_suffix(".mp4"))
+            print(f"  cena {i:3d} {c['modelo']:<12} {(q1 - q0) / fps:5.1f} s em {time.time() - t:4.0f} s", flush=True)
+        if nav:
+            nav.close()
+
+
+def render_partes(pasta, dados, sb, operarios=3, refazer="", so=None, fps=30):
+    """Render por cena com cache (2026-12-30): várias cenas ao mesmo tempo, continua de onde parou, refaz só o que mudou."""
+    import multiprocessing as mp
+    t_ini = time.time()
+    (pasta / "partes").mkdir(exist_ok=True)
+    N = len(dados["cenas"])
+    marc = set(range(N)) if refazer == "tudo" else {int(x) for x in refazer.split(",") if x}
+    arqs = [pasta / "partes" / f"c{i:03d}_{_digital(dados, i)}.mp4" for i in range(N)]
+    falta = [i for i in range(N) if (so is None or i in so) and (i in marc or not arqs[i].exists())]
+    print(f"  {len(falta)} de {N} cenas para renderizar")
+    fila = mp.Queue()
+    for i in sorted(falta, key=lambda i: dados["cenas"][i]["t0"] - dados["cenas"][i]["t1"]):
+        fila.put(i)
+    ps = [mp.Process(target=_operario, args=(pasta, dados, fila, fps)) for _ in range(min(operarios, len(falta)))]
+    [x.start() for x in ps]
+    [x.join() for x in ps]
+    if so is not None:
+        return
+    faltou = [i for i in range(N) if not arqs[i].exists()]
+    if faltou:
+        sys.exit(f"cenas sem vídeo: {faltou} (rodar de novo)")
+    for velho in (pasta / "partes").glob("c*"):
+        if velho.with_suffix(".mp4") not in arqs:
+            velho.unlink()
+    lista = pasta / "partes" / "lista.txt"
+    lista.write_text("".join(f"file '{a.name}'\n" for a in arqs))
+    mudo = pasta / "motion_mudo.mp4"
+    subprocess.run([config.ffmpeg(), "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(mudo)], check=True)
+    dados["sons_tela"] = [list(x) for x in sorted({tuple(z) for a in arqs for z in json.loads(a.with_suffix(".json").read_text())})]
+    juntar_audio(pasta, dados, sb, mudo, pasta / "motion.mp4", 0.0, dados["cenas"][-1]["t1"])
+    print(f"pronto: {pasta / 'motion.mp4'} ({time.time() - t_ini:.0f} s)")
+
+
+def juntar_audio(pasta, dados, sb, mudo, destino, de, ate):
     # áudio: narração + música baixa (sem música no Impérios só se o storyboard disser "nenhuma")
     cmd = [config.ffmpeg(), "-y", "-v", "error", "-i", str(mudo), "-ss", str(de), "-t", str(ate - de),
            "-i", str(pasta / "narracao_usuario.mp3")]
     faixa = _musica(sb.get("musica", "sereno")) if sb.get("musica") != "nenhuma" else None
+    creditos = [Path(faixa)] if faixa else []
+    if sb.get("trilha"):  # várias faixas, uma por parte (trilha.py)
+        faixa, creditos = _trilha(pasta, sb, dados)
     # efeitos sonoros nas ações da tela (2026-12-24): uma faixa só, montada por automacao/motion/sons.py
     sfx = None
     if sb.get("sfx", True):
@@ -301,8 +417,8 @@ def renderizar(pasta, dados, sb, total, de=0.0, ate=None, fps=30):
         sfx = sons.montar(dados, pasta / "sfx.wav", de, ate)
     entradas, rotulos, filtros = 2, ["[1:a]"], []
     if faixa:
-        cmd += ["-stream_loop", "-1", "-i", faixa]
-        filtros.append(f"[{entradas}:a]volume={sb.get('volume_musica', 0.10)},afade=t=out:st={max(ate - de - 2, 0)}:d=2[m0]")
+        cmd += (["-ss", str(de)] if sb.get("trilha") else ["-stream_loop", "-1"]) + ["-i", str(faixa)]
+        filtros.append(f"[{entradas}:a]volume={sb.get('volume_musica', 1.0 if sb.get('trilha') else 0.10)},afade=t=out:st={max(ate - de - 2, 0)}:d=2[m0]")
         if sb.get("musica_presente"):  # 2026-12-30 (dono: "saiu sem música", estava a 7%): alta, recua só de leve sob a voz
             filtros.append("[1:a]asplit[voz][chave];[m0][chave]sidechaincompress=threshold=0.03:ratio=2.2:attack=60:release=500[m]")
             rotulos[0] = "[voz]"
@@ -312,7 +428,8 @@ def renderizar(pasta, dados, sb, total, de=0.0, ate=None, fps=30):
         entradas += 1
     if sfx:
         cmd += ["-i", str(sfx)]
-        rotulos.append(f"[{entradas}:a]")
+        filtros.append(f"[{entradas}:a]volume={sb.get('ganho_sfx', 0)}dB[fx]")
+        rotulos.append("[fx]")
         entradas += 1
     if len(rotulos) > 1:
         filtros.append("".join(rotulos) + f"amix=inputs={len(rotulos)}:duration=first:normalize=0,"
@@ -324,10 +441,8 @@ def renderizar(pasta, dados, sb, total, de=0.0, ate=None, fps=30):
     subprocess.run(cmd, check=True)
     mudo.unlink(missing_ok=True)
     if faixa:
-        (pasta / "creditos_musica.txt").write_text(Path(faixa).with_suffix(".txt").read_text(encoding="utf-8")
-                                                   if Path(faixa).with_suffix(".txt").exists() else Path(faixa).stem,
-                                                   encoding="utf-8")
-    print(f"pronto: {destino} ({time.time() - t_ini:.0f} s)")
+        txt = [f.with_suffix(".txt").read_text(encoding="utf-8") if f.with_suffix(".txt").exists() else f.stem for f in creditos]
+        (pasta / "creditos_musica.txt").write_text("\n\n".join(dict.fromkeys(txt)), encoding="utf-8")
 
 
 def main():
@@ -337,6 +452,9 @@ def main():
     ap.add_argument("--de", type=float, default=0.0)
     ap.add_argument("--ate", type=float)
     ap.add_argument("--fps", type=int, default=30)
+    ap.add_argument("--partes", type=int, help="render por cena, com cache, N navegadores ao mesmo tempo")
+    ap.add_argument("--refazer", default="", help="com --partes: 'tudo' ou números das cenas (0..)")
+    ap.add_argument("--so", help="com --partes: só estas cenas, sem juntar o vídeo")
     a = ap.parse_args()
     pasta = Path(a.pasta)
     dados, sb, total = montar_dados(pasta)
@@ -353,6 +471,8 @@ def main():
         print(f"  aviso: retenção prevista falhou ({e})")
     if a.amostras:
         amostras(pasta, dados)
+    elif a.partes:
+        render_partes(pasta, dados, sb, a.partes, a.refazer, {int(x) for x in a.so.split(',')} if a.so else None, a.fps)
     else:
         renderizar(pasta, dados, sb, total, a.de, a.ate, a.fps)
 

@@ -15,7 +15,8 @@ const RUIDO=`float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.54
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fb(vec2 p){return .5*n(p)+.27*n(p*2.03+3.1)+.15*n(p*4.1+7.7)+.08*n(p*8.3);}
 float pontos(vec2 px,float cel,float a,float cob){vec2 q=mat2(cos(a),-sin(a),sin(a),cos(a))*px/cel;float d=length(fract(q)-.5);float r=sqrt(clamp(cob,0.,1.))*.72;return smoothstep(r+.07,r-.07,d);}`;
-function shader(el,fs,css){const cv=H('canvas',css||'position:absolute;left:0;top:0;width:1920px;height:1080px',null,el);cv.width=1920;cv.height=1080;
+function shader(el,fs,css){let R=null;const real=()=>R||(R=shader0(el,fs,css,cv)),cv=H('canvas',css||'position:absolute;left:0;top:0;width:1920px;height:1080px',null,el);return {tex(...a){real().tex(...a)},pinta(o){real().pinta(o)}}} // o contexto só nasce quando a cena aparece (limite do navegador)
+function shader0(el,fs,css,cv){cv=cv||H('canvas',css||'position:absolute;left:0;top:0;width:1920px;height:1080px',null,el);cv.width=1920;cv.height=1080;
   const g=cv.getContext('webgl',{preserveDrawingBuffer:true,premultipliedAlpha:false}),sh=(t,s)=>{const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw g.getShaderInfoLog(o);return o};
   const pr=g.createProgram();g.attachShader(pr,sh(g.VERTEX_SHADER,VS));g.attachShader(pr,sh(g.FRAGMENT_SHADER,'precision highp float;varying vec2 v;'+RUIDO+fs));g.linkProgram(pr);g.useProgram(pr);
   g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
