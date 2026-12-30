@@ -172,6 +172,8 @@ def montar_dados(pasta):
                 params[chave_img] = arq.as_uri()
         if c["modelo"] in ("hq", "desenho"):  # desenhos da arte_ia: caminho e mapa de profundidade de cada um
             params["quadros"] = [_quadro_arte(pasta, q) for q in params["quadros"]]
+        elif c["modelo"].startswith("hq_"):
+            params = _quadro_arte(pasta, params)
         fala = [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)}
                 for w in palavras[idx:fim_idx + 1]] if not (ultima and not c.get("ate")) else \
                [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)} for w in palavras[idx:]]

@@ -711,35 +711,372 @@
    "camera": false
   },
   {
-   "modelo": "lista",
+   "modelo": "hq",
    "ate": "how other people actually see them.",
-   "params": {
-    "cabecalho": "COMING UP",
-    "itens": [
-     "A very embarrassing T-shirt",
-     "Why your nerves feel visible",
-     "A confidence pose that failed",
-     "How others see your worst moments"
-    ],
-    "tamanho": 56
-   },
+   "camera": false,
    "ev": {
-    "item0": "There's an experiment",
-    "item1": "There's a reason",
-    "item2": "There's a famous",
-    "item3": "there's a finding"
+    "a": "That's what this",
+    "q1": "There's an experiment",
+    "q2": "There's a reason",
+    "q3": "There's a famous",
+    "q4": "there's a finding"
+   },
+   "params": {
+    "tom": 0,
+    "quadros": [
+     {
+      "img": "arte2/porta.png",
+      "x": 0,
+      "y": -1240,
+      "w": 1920,
+      "h": 1080,
+      "ev": "a",
+      "foco": [
+       0.5,
+       0.4
+      ],
+      "folga": 90,
+      "onom": {
+       "txt": "COMING UP",
+       "x": 130,
+       "y": 600,
+       "ev": "a+0.25",
+       "tam": 210,
+       "cor": "#fff",
+       "rot": -3,
+       "som": "foley-paper-touch"
+      },
+      "fx": {
+       "cor": [
+        1,
+        0.72,
+        0.38
+       ],
+       "amb": 0.7,
+       "luz": [
+        [
+         "a",
+         0.3
+        ],
+        [
+         "a+3",
+         1
+        ]
+       ],
+       "luzx": [
+        [
+         "a",
+         0
+        ],
+        [
+         "a+5",
+         0.9
+        ]
+       ],
+       "luzy": 0.25,
+       "raio": 0.45
+      },
+      "cheio": true,
+      "rot": 0
+     },
+     {
+      "img": "arte2/camiseta.png",
+      "x": 0,
+      "y": 0,
+      "w": 1100,
+      "h": 640,
+      "ev": "q1",
+      "foco": [
+       0.5,
+       0.4
+      ],
+      "folga": 90,
+      "onom": {
+       "txt": "THE T-SHIRT",
+       "x": 50,
+       "y": 450,
+       "ev": "q1+0.25",
+       "tam": 120,
+       "cor": "#ffd21f",
+       "rot": -3,
+       "som": "foley-paper-touch"
+      },
+      "fx": {
+       "cor": [
+        1,
+        0.72,
+        0.38
+       ],
+       "amb": 0.7,
+       "luz": [
+        [
+         "q1",
+         0.3
+        ],
+        [
+         "q1+3",
+         1
+        ]
+       ],
+       "luzx": [
+        [
+         "q1",
+         0
+        ],
+        [
+         "q1+5",
+         0.9
+        ]
+       ],
+       "luzy": 0.25,
+       "raio": 0.45
+      },
+      "corte": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0.03
+       ],
+       [
+        0.97,
+        1
+       ],
+       [
+        0,
+        0.96
+       ]
+      ]
+     },
+     {
+      "img": "arte2/reuniao.png",
+      "x": 1140,
+      "y": 0,
+      "w": 1100,
+      "h": 640,
+      "ev": "q2",
+      "foco": [
+       0.5,
+       0.4
+      ],
+      "folga": 90,
+      "onom": {
+       "txt": "VISIBLE NERVES",
+       "x": 50,
+       "y": 450,
+       "ev": "q2+0.25",
+       "tam": 120,
+       "cor": "#ffd21f",
+       "rot": -3,
+       "som": "foley-paper-touch"
+      },
+      "fx": {
+       "cor": [
+        1,
+        0.72,
+        0.38
+       ],
+       "amb": 0.7,
+       "luz": [
+        [
+         "q2",
+         0.3
+        ],
+        [
+         "q2+3",
+         1
+        ]
+       ],
+       "luzx": [
+        [
+         "q2",
+         0
+        ],
+        [
+         "q2+5",
+         0.9
+        ]
+       ],
+       "luzy": 0.25,
+       "raio": 0.45
+      },
+      "corte": [
+       [
+        0,
+        0.03
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        -0.03,
+        0.97
+       ]
+      ]
+     },
+     {
+      "img": "arte2/pose.png",
+      "x": 0,
+      "y": 680,
+      "w": 1100,
+      "h": 640,
+      "ev": "q3",
+      "foco": [
+       0.5,
+       0.4
+      ],
+      "folga": 90,
+      "onom": {
+       "txt": "THE POWER POSE",
+       "x": 50,
+       "y": 450,
+       "ev": "q3+0.25",
+       "tam": 120,
+       "cor": "#ffd21f",
+       "rot": -3,
+       "som": "foley-paper-touch"
+      },
+      "fx": {
+       "cor": [
+        1,
+        0.72,
+        0.38
+       ],
+       "amb": 0.7,
+       "luz": [
+        [
+         "q3",
+         0.3
+        ],
+        [
+         "q3+3",
+         1
+        ]
+       ],
+       "luzx": [
+        [
+         "q3",
+         0
+        ],
+        [
+         "q3+5",
+         0.9
+        ]
+       ],
+       "luzy": 0.25,
+       "raio": 0.45
+      },
+      "corte": [
+       [
+        0,
+        -0.02
+       ],
+       [
+        0.97,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     },
+     {
+      "img": "arte2/perto.png",
+      "x": 1130,
+      "y": 680,
+      "w": 1100,
+      "h": 640,
+      "ev": "q4",
+      "foco": [
+       0.5,
+       0.4
+      ],
+      "folga": 90,
+      "onom": {
+       "txt": "YOUR WORST MOMENTS",
+       "x": 50,
+       "y": 450,
+       "ev": "q4+0.25",
+       "tam": 105,
+       "cor": "#ffd21f",
+       "rot": -3,
+       "som": "foley-paper-touch"
+      },
+      "fx": {
+       "cor": [
+        1,
+        0.72,
+        0.38
+       ],
+       "amb": 0.7,
+       "luz": [
+        [
+         "q4",
+         0.3
+        ],
+        [
+         "q4+3",
+         1
+        ]
+       ],
+       "luzx": [
+        [
+         "q4",
+         0
+        ],
+        [
+         "q4+5",
+         0.9
+        ]
+       ],
+       "luzy": 0.25,
+       "raio": 0.45
+      },
+      "corte": [
+       [
+        -0.02,
+        0
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ]
+     }
+    ],
+    "id": 6
    }
   },
   {
-   "modelo": "frase",
+   "modelo": "hq_frase",
    "ate": "why do we feel watched?",
+   "camera": false,
    "params": {
     "texto": "So... why do we feel watched?",
     "destaque": "watched",
-    "rotulo": "today"
-   },
-   "ev": {
-    "destaque": "watched"
+    "img": "arte2/olhos.png",
+    "sem_legenda": true,
+    "tamanho": 190
    }
   },
   {
@@ -847,7 +1184,7 @@
       ]
      }
     ],
-    "id": 6
+    "id": 7
    },
    "ev": {
     "n": "I'm Ava",
@@ -857,17 +1194,21 @@
    "camera": false
   },
   {
-   "modelo": "titulo",
+   "modelo": "hq_frase",
    "ate": "with the T-shirt.",
+   "camera": false,
    "params": {
-    "antes": "part one",
-    "titulo": "The T-shirt experiment",
-    "sub": "Cornell, 2000",
-    "paleta": "sombra_azul"
+    "texto": "The T-shirt experiment",
+    "destaque": "T-shirt",
+    "rotulo": "PART ONE",
+    "img": "arte2/camiseta.png",
+    "sincronizar": false,
+    "sem_legenda": true,
+    "tamanho": 200
    }
   },
   {
-   "modelo": "estudo",
+   "modelo": "hq_ficha",
    "ate": "slightly cruel experiment.",
    "params": {
     "rotulo": "THE EXPERIMENT",
@@ -876,11 +1217,17 @@
     "revista": "Journal of Personality and Social Psychology",
     "achado": "How many people notice your shirt?",
     "paleta": "sombra_azul",
-    "cita": "Gilovich, Medvec & Savitsky, JPSP, 2000"
+    "cita": "Gilovich, Medvec & Savitsky, JPSP, 2000",
+    "img": "arte2/sala.png",
+    "foco": [
+     0.3,
+     0.5
+    ]
    },
    "ev": {
     "achado": "ran a simple"
-   }
+   },
+   "camera": false
   },
   {
    "modelo": "hq",
@@ -953,7 +1300,7 @@
       ]
      }
     ],
-    "id": 7
+    "id": 8
    },
    "ev": {
     "l": "For students at"
@@ -1016,7 +1363,7 @@
       }
      }
     ],
-    "id": 8
+    "id": 9
    },
    "ev": {
     "o": "The student in"
@@ -1024,39 +1371,71 @@
    "camera": false
   },
   {
-   "modelo": "pergunta",
+   "modelo": "hq_frase",
    "ate": "noticed who was on your shirt?",
+   "camera": false,
    "params": {
-    "rotulo": "so how many?",
     "texto": "How many people do you think noticed your shirt?",
-    "paleta": "sombra_azul"
+    "destaque": "noticed",
+    "rotulo": "SO HOW MANY?",
+    "img": "arte2/sala.png",
+    "sem_legenda": true,
+    "tamanho": 165
    }
   },
   {
-   "modelo": "plateia",
+   "modelo": "hq_dado",
    "ate": "Surely everyone saw it.",
+   "camera": false,
    "params": {
-    "notam": 0.5,
-    "rotulo": "the wearers guessed: about half",
-    "paleta": "sombra_azul"
+    "img": "arte2/fila.png",
+    "passos": [
+     {
+      "ev": "g",
+      "n": 4,
+      "num": "HALF",
+      "txt": "THE WEARERS GUESSED"
+     }
+    ]
    },
    "ev": {
-    "olhar": "The students guessed"
+    "g": "The students guessed"
    }
   },
   {
-   "modelo": "plateia",
+   "modelo": "hq_dado",
    "ate": "roughly two times.",
+   "camera": false,
+   "climax": true,
    "params": {
-    "notam": 0.25,
-    "rotulo": "real answer: about a quarter",
-    "paleta": "sombra_azul"
+    "img": "arte2/fila.png",
+    "de": 4,
+    "passos": [
+     {
+      "ev": 0,
+      "n": 4,
+      "txt": "THEY ASKED THE ROOM"
+     },
+     {
+      "ev": "g",
+      "n": 2,
+      "num": "A QUARTER",
+      "txt": "WHO REALLY NOTICED",
+      "cornum": "#ffd21f"
+     },
+     {
+      "ev": "o",
+      "n": 2,
+      "num": "TWICE AS MANY",
+      "txt": "THEY EXPECTED",
+      "tam": 200
+     }
+    ]
    },
    "ev": {
-    "olhar": "Only about a quarter",
-    "apagar": "could say"
-   },
-   "climax": true
+    "g": "Only about a quarter",
+    "o": "The wearers had"
+   }
   },
   {
    "modelo": "hq",
@@ -1188,7 +1567,7 @@
       ]
      }
     ],
-    "id": 9
+    "id": 10
    },
    "ev": {
     "e": "spotlight effect"
@@ -1279,7 +1658,7 @@
       }
      }
     ],
-    "id": 10
+    "id": 11
    },
    "ev": {
     "d": "much dimmer",
