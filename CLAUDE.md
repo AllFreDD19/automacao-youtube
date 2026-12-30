@@ -359,6 +359,18 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   Conferir na folha: base do corpo cortado fora da tela, rosto coberto por letra ou por outro personagem, metade da tela vazia > 2 s.
   Análise da referência: fim de `referencias_canais/NOTAS.md`. Vídeo de referência = só técnica, nunca personagem, logo ou arte.
 
+- HQ em TODOS os vídeos (dono, 2026-12-30, "vamos refazer todos os vídeos, ficou bem melhor"): estilo `hq_mesa` aprovado; efeitos um pouco mais
+  baixos (`"ganho_sfx": -5`) e música bem presente. Ordem: 4, 1, 2, 3, um por mensagem. Roteiros visuais em `modelos/nuvem/planos/sb_psico_*.py`
+  (atalhos em `hq_base.py`), desenhos em `lote_psico_*.py`, sempre com elenco próprio por vídeo.
+  MÚSICA: `"trilha": [{"faixa": "psico/Cipher", "ate": "<fala>"}, ...]` troca de faixa por parte (`automacao/motion/trilha.py`), com volume acertado
+  pelo que se ouve ACIMA de 300 Hz (a faixa antiga era só grave e sumia no celular). Faixas em `musicas/psico/` (Kevin MacLeod, CC BY 4.0,
+  baixadas do Internet Archive).
+  PERSONAGEM VIVO: recortes e cenas respiram, mexem a cabeça e piscam sozinhos (`automacao/motion/vida.py` acha os olhos; coisas levam `obj: true`).
+  FALA LONGA: golpe de câmera automático quando passa de 6 s sem novidade. Conferir antes: `modelos/nuvem/conferir_ev.py projetos/<pasta>`.
+  RENDER: `python -m automacao.motion.render <pasta> --partes 3` (por cena, com cache: continua de onde parou, refaz só o que mudou).
+  GERADOR LENTO: depois de um reinício a nuvem pode vir sem AMX/BF16 (`grep amx_bf16 /proc/cpuinfo`); `arte_ia.py` percebe e usa int8 próprio
+  (mesma qualidade, ~3-5 min por desenho em vez de ~1,5). Já testados e descartados: int8 padrão do PyTorch (vira mancha) e stable-diffusion.cpp.
+
 ### Modelo para canal novo
 ```
 ### <Nome> (<@handle>, ID <UC...>)
