@@ -100,7 +100,7 @@ function celula(cx,q,W,Hh,id,ev,ti,tom){
     let tr2=0,z=1+.05*v+(q.entra?.16*(1-k(u,0,.5,'expo')):0),fl=(q.impacto?.9:.5)*(1-k(u,0,.16)),L=q.linhas?1-k(u,.35,.8):0;
     if(t2!=null){tr2=k(t,t2,t2+.07);const d=t-t2;z*=1-.025*k(t,t2-.18,t2)*(1-tr2)+(d>0?.055*Math.exp(-d*7)*Math.cos(d*16):0);if(d>0){fl=Math.max(fl,.35*(1-k(d,0,.12)));if(q.linhas2)L=Math.max(L,1-k(d,.3,.75));SOM('tp'+id,q.som2||'swish-soft',-3,t2)}}
     if(tes!=null){tr2=t>=tes?1:0;z*=1+.1*k(t,tes-.9,tes,'inout')*(1-tr2)+(tr2?.12*Math.exp(-(t-tes)*2.2):0);if(t>=tes-.9)SOM('es'+id,'riser-1s-strong',-6,tes);if(t>=tes)SOM('eb'+id,q.som_estouro||'cinematic-slam-big',-3,tes)}
-    const fx=FX?FX(t):null,vi=document.getElementById('vinheta');if(vi)vi.style.opacity=fx?1-Math.min(1,fx.expo*1.4):1;
+    const fx=FX?FX(t):null,vi=document.getElementById('vinheta');if(vi)vi.style.opacity=fx?(1-Math.min(1,fx.expo*1.4))*(q.vinheta2!=null&&tes!=null&&t>=tes?q.vinheta2:1):1; // vinheta2: vinheta depois do estouro (0 em fundo branco)
     des(t,{fx,par:[amp*lado*(v-.5),amp*.35*Math.sin(t*.6+id)],zoom:z,troca:tr2,flash:fl});li(L);
     if(on)on(t,ev[q.onom.ev]!=null?ev[q.onom.ev]:ti+.1);if(ba)ba(t,ev[q.balao.ev]!=null?ev[q.balao.ev]:ti+.5)}}
 
