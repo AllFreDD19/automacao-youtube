@@ -122,9 +122,11 @@ def gerar(lote, passos=4):
             p = Flux2KleinPipeline.from_pretrained(MODELO, transformer=None, vae=None, torch_dtype=tipo)
             if not _tem_bf16():
                 _texto_f32(p.text_encoder)
-            for n, i in enumerate(falta):
-                torch.save(p.encode_prompt(prompt=lote[i]["prompt"])[0].clone(), arqs[i])
-                print(f"  texto {n + 1}/{len(falta)} ({time.time() - t0:.0f} s)", flush=True)
+            for n in range(0, len(falta), 4):  # 4 por vez: divide o custo de converter os pesos
+                g = falta[n:n + 4]
+                for i, e in zip(g, p.encode_prompt(prompt=[lote[i]["prompt"] for i in g])[0]):
+                    torch.save(e[None].clone(), arqs[i])
+                print(f"  textos {n + len(g)}/{len(falta)} ({time.time() - t0:.0f} s)", flush=True)
             del p
             gc.collect()
         textos = [torch.load(a) for a in arqs]

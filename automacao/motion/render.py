@@ -278,6 +278,20 @@ def _musica(nome):
     return faixas[0] if faixas else None
 
 
+def golpes(cenas):
+    """HQ: onde a fala passa de 6 s sem nada novo na tela, marca golpes de câmera (palco.html) para a imagem não cansar."""
+    for c in cenas:
+        if not c["modelo"].startswith("hq") or "golpes" in c:
+            continue
+        dur = c["t1"] - c["t0"]
+        ts = [0.0, *sorted(min(max(v, 0), dur) for v in c["ev"].values()), dur]
+        c["golpes"] = []
+        for a, b in zip(ts, ts[1:]):
+            if b - a > 6 or (b - a > 5 and len(ts) == 2):
+                n = int((b - a) // 5) or 1
+                c["golpes"] += [round(a + (b - a) * (j + 1) / (n + 1), 2) for j in range(n)]
+
+
 def _trilha(pasta, sb, dados):
     from . import trilha
     fim, t0, partes = dados["cenas"][-1]["t1"], 0.0, []
@@ -458,6 +472,7 @@ def main():
     a = ap.parse_args()
     pasta = Path(a.pasta)
     dados, sb, total = montar_dados(pasta)
+    golpes(dados["cenas"])
     (pasta / "motion_dados.json").write_text(json.dumps(dados, ensure_ascii=False, indent=1), encoding="utf-8")
     for c in dados["cenas"]:
         print(f"  {c['t0']:6.2f}-{c['t1']:6.2f}  {c['modelo']:<16} {c['ev']}")

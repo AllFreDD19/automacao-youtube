@@ -8,8 +8,10 @@ FALTA=[]
 Q=lambda img,x,y,w,h,**k:dict(t='quadro',img=f(img),x=x,y=y,w=w,h=h,**k)
 R=lambda img,x,y,alt,**k:dict(t='recorte',img=f(img),x=x,y=y,alt=alt,**({**k,'img2':f(k['img2'])} if 'img2' in k else k))
 O=lambda img,x,y,alt,**k:R(img,x,y,alt,obj=True,**k)
-T=lambda txt,x,y,tam,**k:dict(t='letra',txt=txt,x=x,y=y,tam=tam,**k)
-X=lambda txt,x,y,**k:dict(t='caixa',txt=txt,x=x,y=y,**k)
+def T(txt,x,y,tam,**k): # letra: nunca colada na borda de cima nem em cima da legenda
+    return dict(t='letra',txt=txt,x=max(x,85),y=min(max(y,95),max(95,905-int(tam*1.15))),tam=tam,**k)
+def X(txt,x,y,**k):
+    return dict(t='caixa',txt=txt,x=max(x,70),y=min(max(y,75),885-int(k.get('tam',80)*1.25)),**k)
 B=lambda txt,x,y,**k:dict(t='balao',txt=txt,x=x,y=y,**k)
 RAIO=lambda x,y,**k:dict(t='energia',x=x,y=y,**{**dict(r0=200,r=800,n=6),**k})
 COR=lambda c1,c2,corte,**k:dict(t='cor',c1=c1,c2=c2,corte=corte,**k)
@@ -21,8 +23,8 @@ def H(ate,img,ev,trans=None,cita=None,seg=False,**q):
     return dict(modelo='hq',ate=ate,camera=False,params=dict(tom=0,quadros=[q]),ev=ev,**({'trans':trans} if trans else {}),**({'cita':cita} if cita else {}),**({'segurar':True} if seg else {}))
 def F(ate,texto,destaque,img,trans=None,seg=False,**p):return dict(modelo='hq_frase',ate=ate,camera=False,params=dict(texto=texto,destaque=destaque,img=f(img),sem_legenda=True,**p),**({'trans':trans} if trans else {}),**({'segurar':True} if seg else {}))
 def FI(ate,ano,autores,revista,achado,img,ev,trans='fatia',**p):return dict(modelo='hq_ficha',ate=ate,camera=False,trans=trans,params=dict(rotulo=p.pop('rotulo','THE STUDY'),ano=ano,autores=autores,revista=revista,achado=achado,img=f(img),**p),ev={'achado':ev})
-def ANO(ate,n,de,sub,ev,trans='reticula',cita=None,**p):return dict(modelo='hq_ano',ate=ate,camera=False,trans=trans,params=dict(numero=n,de=de,antes='THE YEAR',sub=sub,**p),ev=ev,**({'cita':cita} if cita else {}))
-on=lambda t,x,y,tam,ev,**k:dict(txt=t,x=x,y=y,tam=tam,ev=ev,**k)
+def ANO(ate,n,de,sub,ev,trans='reticula',cita=None,**p):return dict(modelo='hq_ano',ate=ate,camera=False,trans=trans,params=dict(numero=n,de=de,antes='THE YEAR' if 1700<=n<=2100 else 'IN TOTAL',sub=sub,**p),ev=ev,**({'cita':cita} if cita else {}))
+on=lambda t,x,y,tam,ev,**k:dict(txt=t,x=max(x,130),y=max(y,120),tam=tam,ev=ev,**k)
 
 def salvar(C,trilha,destaques,arq='storyboard.json'):
     json.dump({"paleta":"sombra","fonte":"Mont","trilha":trilha,"musica_presente":True,"ganho_sfx":-5,"destaques":destaques,"cenas":C},open(arq,'w'),indent=1)
