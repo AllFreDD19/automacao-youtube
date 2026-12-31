@@ -457,12 +457,13 @@ def juntar_audio(pasta, dados, sb, mudo, destino, de, ate):
     if sb.get("sfx", True):
         from . import sons
         sfx = sons.montar(dados, pasta / "sfx.wav", de, ate)
-    entradas, rotulos, filtros = 2, ["[1:a]"], []
+    # a narração ganha uma cauda de silêncio: sem ela o -shortest cortava a música seca 0,4 s depois da última palavra
+    entradas, rotulos, filtros = 2, ["[n]"], ["[1:a]apad=pad_dur=2[n]"]
     if faixa:
         cmd += (["-ss", str(de)] if sb.get("trilha") else ["-stream_loop", "-1"]) + ["-i", str(faixa)]
         filtros.append(f"[{entradas}:a]volume={sb.get('volume_musica', 1.0 if sb.get('trilha') else 0.10)},afade=t=out:st={max(ate - de - 2, 0)}:d=2[m0]")
         if sb.get("musica_presente"):  # 2026-12-30 (dono: "saiu sem música", estava a 7%): alta, recua só de leve sob a voz
-            filtros.append("[1:a]asplit[voz][chave];[m0][chave]sidechaincompress=threshold=0.03:ratio=2.2:attack=60:release=500[m]")
+            filtros.append("[n]asplit[voz][chave];[m0][chave]sidechaincompress=threshold=0.03:ratio=2.2:attack=60:release=500[m]")
             rotulos[0] = "[voz]"
         else:
             filtros[-1] = filtros[-1].replace("[m0]", "[m]")
@@ -478,7 +479,7 @@ def juntar_audio(pasta, dados, sb, mudo, destino, de, ate):
                        "alimiter=limit=0.89:level=false[a]")
         cmd += ["-filter_complex", ";".join(filtros), "-map", "0:v", "-map", "[a]"]
     else:
-        cmd += ["-map", "0:v", "-map", "1:a"]
+        cmd += ["-filter_complex", filtros[0], "-map", "0:v", "-map", "[n]"]
     cmd += ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(destino)]
     subprocess.run(cmd, check=True)
     mudo.unlink(missing_ok=True)
