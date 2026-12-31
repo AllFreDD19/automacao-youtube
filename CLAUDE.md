@@ -387,6 +387,13 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   `hq_barras`: 4-5 barras agora cabem (antes de 2026-12-31 a 1a e a última saíam da tela); 1a barra logo no começo da cena. Olhar também os
   quadros do MEIO de cenas com vários eventos, tirados do mp4 final (a amostra do começo não mostra barra cortada).
 
+- HQ, fundos e letras (dono, 2026-12-31, depois dos 4 vídeos: "nos próximos altere o fundo, repetiu o do cérebro", "algumas frases tremem
+  muito depois de aparecer"): `hq_mesa` tem 10 fundos vivos (`"fundo"`: raios, espiral, tinta, reticula, velocidade, labirinto, janelas, relevo,
+  cacos, teia) e aceita um DESENHO de cenário (`fundo='quarto.png'`, tingido pelo tema). Cada vídeo leva 5-6 cenários vazios próprios
+  (`cenarios=[...]` no `salvar` do hq_base) e o `salvar` faz o rodízio sem repetir perto. A colagem do cérebro não é mais usada. Letras dão UM
+  balanço ao pousar e ficam firmes: nunca pôr tremor contínuo em texto. `seg='exato'` segura uma palavra solta entre pausas (teste com quem assiste).
+  Verificar números de estudo na fonte ANTES do roteiro. Nuvem sem AMX: 45 desenhos = várias horas (textos ~47 s cada, mais o desenho).
+
 ### Modelo para canal novo
 ```
 ### <Nome> (<@handle>, ID <UC...>)

@@ -99,3 +99,4 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 - Why You Procrastinate (It's Not Laziness) (procrastinação, apresentado pela Ava) — 2026-12-24
 - Why You Forget Almost Everything You Learn (curva do esquecimento, teste, espaçamento, mito dos estilos; Brian) — 2026-12-28
 - Why You Think Everyone Is Watching You (They're Not) (efeito holofote, ilusão de transparência, power pose, liking gap; Ava, 1o em HQ) — 2026-12-31
+- Why You Remember Things That Never Happened (memórias falsas: Loftus, DRM, shopping, 70% do crime, Challenger; Brian) — 2026-12-31
