@@ -378,6 +378,13 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   GERADOR LENTO: depois de um reinício a nuvem pode vir sem AMX/BF16 (`grep amx_bf16 /proc/cpuinfo`); `arte_ia.py` percebe e usa int8 próprio
   (mesma qualidade, ~3-5 min por desenho em vez de ~1,5). Já testados e descartados: int8 padrão do PyTorch (vira mancha) e stable-diffusion.cpp.
 
+- HQ, lições dos vídeos 1-3 (2026-12-31): os `sb_psico_*.py` põem imagem PROVISÓRIA (tesoura/sala) onde o desenho ainda não existe: rodar de novo
+  depois dos desenhos e antes das amostras ("imagens que faltam: []"). Silêncios > 1 s: `modelos/nuvem/encurtar_silencios.py` (depois refazer
+  storyboard e tempos dos capítulos). Objeto no prompt: assunto primeiro, estilo depois. Mudança de pose com mãos na cabeça sai com 4 braços na edição
+  por referência: descrever o personagem todo de novo, `ref_escala` 0.4. Recorte com sombra de chão: apagar a sombra no desenho antes. Letra grande no
+  topo cobre rosto quando ele está desse lado: descer para y 660-720. `hq_barras` com cabeçalho longo: `"altura": 350`. Short em cartoon: também
+  `"hq":1` (legenda grande). Thumb: deslocar o desenho para a direita (borda esquerda espelhada) quando o rosto encosta no texto. Empacotar uma vez só.
+
 ### Modelo para canal novo
 ```
 ### <Nome> (<@handle>, ID <UC...>)
