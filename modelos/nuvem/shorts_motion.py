@@ -45,8 +45,15 @@ def limpo(pasta, de, ate, janelas=4):
 
 def _ass(pasta, de, ate, arq):
     """Legenda grande de celular: 1 a 3 palavras por vez, a palavra falada em amarelo."""
-    w = json.loads((Path(pasta) / "narracao_usuario_palavras.json").read_text())
-    w = [x for x in (w if isinstance(w, list) else w["palavras"]) if x["s"] >= de - .05 and x["e"] <= ate + .1]
+    exato = Path(pasta) / "narracao_usuario_palavras.json"
+    bruto = json.loads((exato if exato.exists() else Path(pasta) / "palavras.json").read_text())
+    w = []
+    for x in bruto if isinstance(bruto, list) else bruto["palavras"]:
+        if w and x["w"][:1] in "-%":  # o Whisper separa "to -do" e "80 %"
+            w[-1] = {**w[-1], "w": w[-1]["w"] + x["w"], "e": x["e"]}
+        else:
+            w.append(x)
+    w = [x for x in w if x["s"] >= de - .05 and x["e"] <= ate + .1]
     h = lambda t: f"0:{int(t // 60):02d}:{t % 60:05.2f}"
     grupos, g = [], []
     for i, x in enumerate(w):
