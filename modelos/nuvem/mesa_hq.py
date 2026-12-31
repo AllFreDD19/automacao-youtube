@@ -1,6 +1,7 @@
 """Prepara as peças da "mesa de HQ" (automacao/motion/mesa.js):
   fundo:    python modelos/nuvem/mesa_hq.py fundo <saida.png> <cerebro.png> a.png b.png ...   colagem dos NOSSOS desenhos (canal R) + emblema (canal G)
   recorte:  python modelos/nuvem/mesa_hq.py recorte a.png b.png            personagem em fundo branco -> a_rec.png (contorno creme + sombra já no arquivo)
+  objeto:   igual ao recorte, para COISAS: tira também a sombra do chão
   separar:  python modelos/nuvem/mesa_hq.py separar trio.png               várias pessoas numa imagem -> trio_1_rec.png, trio_2_rec.png..."""
 import sys
 
@@ -63,7 +64,7 @@ def acabar(rgba, saida):
     print(saida, out.size)
 
 
-def _sem_fundo(arq):
+def _sem_fundo(arq, sombra=False):
     from rembg import new_session, remove  # isnet leve
     global S
     S = globals().get("S") or new_session("isnet-general-use")
@@ -71,8 +72,12 @@ def _sem_fundo(arq):
     ia = np.asarray(remove(im, session=S, only_mask=True))
     a = np.asarray(im)
     claro = (a.min(axis=2) > 226).astype("uint8")  # branco ligado à borda = fundo com certeza (o contorno de tinta segura)
+    if sombra:  # coisa com traço fechado: a sombra do chão também é fundo; só o traço preto segura
+        claro = cv2.erode((cv2.GaussianBlur(a, (0, 0), 1).max(axis=2) > 78).astype("uint8"), np.ones((5, 5), "uint8"))
     _, rot = cv2.connectedComponents(claro)
     fora = np.isin(rot, [x for x in np.unique(np.concatenate([rot[0], rot[:, 0], rot[:, -1]])) if x])
+    if sombra:
+        fora = cv2.dilate(fora.astype("uint8"), np.ones((5, 5), "uint8")) > 0
     if fora.mean() > .2:
         alfa = np.where(fora | ((ia < 40) & (claro > 0)), 0, 255).astype("uint8")
         alfa = cv2.GaussianBlur(cv2.erode(alfa, np.ones((3, 3), "uint8")), (0, 0), .8)
@@ -88,8 +93,8 @@ if __name__ == "__main__":
     if modo == "fundo":
         fundo(*arqs)
     for arq in arqs if modo != "fundo" else []:
-        r = _sem_fundo(arq)
-        if modo == "recorte":
+        r = _sem_fundo(arq, modo == "objeto")
+        if modo in ("recorte", "objeto"):
             al = np.asarray(r.getchannel("A"))  # migalhas soltas fora
             n, rot, est, _ = cv2.connectedComponentsWithStats((al > 60).astype("uint8"))
             bons = [i for i in range(1, n) if est[i, 4] > .05 * est[1:, 4].max()]

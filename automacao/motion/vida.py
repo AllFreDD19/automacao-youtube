@@ -24,8 +24,10 @@ def _modelo():
 def vida(arq):
     saida = arq.with_name(arq.stem + "_vida.json")
     if saida.exists() and saida.stat().st_mtime >= arq.stat().st_mtime:
-        return json.loads(saida.read_text())
-    d = {"olhos": [], "cabeca": None}
+        d = json.loads(saida.read_text())
+        if d.get("v") == 2:
+            return d
+    d = {"olhos": [], "cabeca": None, "v": 2}
     try:
         import cv2
         import numpy as np
@@ -39,11 +41,13 @@ def vida(arq):
         b = cv2.resize(a, (int(w * e), int(h * e)))
         _, F = cv2.FaceDetectorYN.create(_modelo(), "", (b.shape[1], b.shape[0]), 0.72).detect(b)
         for f in sorted(F if F is not None else [], key=lambda f: -f[2] * f[3])[:2]:
-            x, y, fw, fh, dx, dy, ex, ey = [float(v) / e for v in f[:8]]
+            x, y, fw, fh, dx, dy, ex, ey, nx, ny = [float(v) / e for v in f[:10]]
             dist = ((dx - ex) ** 2 + (dy - ey) ** 2) ** .5
             if d["cabeca"] is None:
                 d["cabeca"] = [round((x + fw / 2) / w, 4), round((y + fh / 2) / h, 4), round(fw * .95 / w, 4)]
-            if dist > .3 * fw and fw > 60:  # de perfil ou pequeno demais: não pisca
+            # nariz longe do meio dos olhos = rosto virado: a pálpebra cairia fora do olho (visto em 2026-12-31)
+            frente = abs((nx - (dx + ex) / 2) * (ex - dx) + (ny - (dy + ey) / 2) * (ey - dy)) / max(dist, 1) ** 2 < .3
+            if frente and dist > .3 * fw and fw > 60:  # de perfil ou pequeno demais: não pisca
                 d["olhos"] += [[round(px / w, 4), round(py / h, 4), round(dist * .27 / w, 4)] for px, py in ((dx, dy), (ex, ey))]
     except Exception as erro:
         print(f"  aviso: sem rosto em {arq.name} ({erro})")
