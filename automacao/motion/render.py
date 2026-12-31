@@ -253,9 +253,16 @@ def _chromium():
 def _abrir(p, dados):
     navegador = p.chromium.launch(executable_path=_chromium(), args=["--allow-file-access-from-files", "--max-active-webgl-contexts=64"])
     pagina = navegador.new_page(viewport={"width": 1920, "height": 1080})
+    pagina.add_init_script("""window.GLS=[];const _gc=HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext=function(t,...a){const g=_gc.call(this,t,...a);if(t==='webgl')GLS.push(g);return g}""")
     pagina.goto(PALCO.resolve().as_uri())
     pagina.evaluate("d => iniciar(d)", dados)
     return navegador, pagina
+
+
+def _gl_perdido(pagina):
+    """O Chromium às vezes perde o contexto WebGL no meio do render e a cena sai sem desenho (visto em 2026-12-31: 2 de 100)."""
+    return pagina.evaluate("GLS.some(g=>!g||g.isContextLost())")
 
 
 def amostras(pasta, dados):
@@ -351,13 +358,13 @@ def _operario(pasta, dados, fila, fps):
     """Um navegador que pega cenas da fila e grava cada uma num mp4 próprio (partes/)."""
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        nav, pg, feitas = None, None, 0
+        nav, pg, feitas, tentou = None, None, 0, {}
         while True:
             try:
                 i = fila.get(timeout=2)
             except Exception:
                 break
-            if nav is None or feitas >= 8:  # navegador novo de tempos em tempos: solta memória e superfícies WebGL
+            if nav is None or feitas >= 6:  # navegador novo de tempos em tempos: solta memória e superfícies WebGL
                 if nav:
                     nav.close()
                 nav, pg = _abrir(p, dados)
@@ -377,6 +384,15 @@ def _operario(pasta, dados, fila, fps):
             base.with_suffix(".json").write_text(json.dumps(pg.evaluate("Object.values(SONS)")))
             ff.stdin.close()
             ff.wait()
+            if _gl_perdido(pg):
+                tentou[i] = tentou.get(i, 0) + 1
+                print(f"  cena {i:3d}: WebGL perdido, refazendo ({tentou[i]})", flush=True)
+                nav.close()
+                nav = None
+                tmp.unlink()
+                if tentou[i] < 4:
+                    fila.put(i)
+                continue
             tmp.rename(base.with_suffix(".mp4"))
             print(f"  cena {i:3d} {c['modelo']:<12} {(q1 - q0) / fps:5.1f} s em {time.time() - t:4.0f} s", flush=True)
         if nav:
@@ -414,6 +430,18 @@ def render_partes(pasta, dados, sb, operarios=3, refazer="", so=None, fps=30):
     dados["sons_tela"] = [list(x) for x in sorted({tuple(z) for a in arqs for z in json.loads(a.with_suffix(".json").read_text())})]
     juntar_audio(pasta, dados, sb, mudo, pasta / "motion.mp4", 0.0, dados["cenas"][-1]["t1"])
     print(f"pronto: {pasta / 'motion.mp4'} ({time.time() - t_ini:.0f} s)")
+
+
+def volume_final(video, alvo=-15.0):
+    """Sobe (ou desce) o som pronto até perto de -15 LUFS, com limitador: o YouTube não aumenta vídeo baixo (2026-12-31)."""
+    r = subprocess.run([config.ffmpeg(), "-nostats", "-i", str(video), "-vn", "-af", "ebur128=framelog=quiet", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    ganho = alvo - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
+    tmp = Path(video).with_suffix(".vol.mp4")
+    subprocess.run([config.ffmpeg(), "-y", "-v", "error", "-i", str(video), "-c:v", "copy", "-af",
+                    f"volume={ganho:.2f}dB,alimiter=limit=0.84:attack=4:release=90:level=false", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", str(tmp)], check=True)
+    tmp.replace(video)
+    print(f"  volume final: {ganho:+.1f} dB (alvo {alvo} LUFS)")
 
 
 def juntar_audio(pasta, dados, sb, mudo, destino, de, ate):
@@ -454,6 +482,7 @@ def juntar_audio(pasta, dados, sb, mudo, destino, de, ate):
     cmd += ["-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(destino)]
     subprocess.run(cmd, check=True)
     mudo.unlink(missing_ok=True)
+    volume_final(destino)
     if faixa:
         txt = [f.with_suffix(".txt").read_text(encoding="utf-8") if f.with_suffix(".txt").exists() else f.stem for f in creditos]
         (pasta / "creditos_musica.txt").write_text("\n\n".join(dict.fromkeys(txt)), encoding="utf-8")

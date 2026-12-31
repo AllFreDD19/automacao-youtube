@@ -24,6 +24,57 @@ def _txt(pasta, nome, texto, largura):
     return str(arq).replace("\\", "/").replace(":", "\\:")
 
 
+def limpo(pasta, de, ate, janelas=4):
+    """Vídeo do trecho SEM a legenda pequena (usa os dados do render e refaz só essas cenas): (arquivo, tempo inicial dele)."""
+    from automacao.motion import render
+    pasta = Path(pasta)
+    dados, sb, _ = render.montar_dados(pasta)
+    render.golpes(dados["cenas"])
+    dados["legendas"] = []
+    ids = {i for i, c in enumerate(dados["cenas"]) if c["t1"] > de and c["t0"] < ate}
+    tmp = pasta / "_short"
+    tmp.mkdir(exist_ok=True)
+    render.render_partes(tmp, dados, sb, janelas, "", ids)
+    arqs = [tmp / "partes" / f"c{i:03d}_{render._digital(dados, i)}.mp4" for i in sorted(ids)]
+    lista = tmp / "lista.txt"
+    lista.write_text("".join(f"file '{a.resolve()}'\n" for a in arqs))
+    saida = tmp / f"trecho_{de:.0f}.mp4"
+    subprocess.run([config.ffmpeg(), "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(saida)], check=True)
+    return saida, round(dados["cenas"][min(ids)]["t0"] * 30) / 30
+
+
+def _ass(pasta, de, ate, arq):
+    """Legenda grande de celular: 1 a 3 palavras por vez, a palavra falada em amarelo."""
+    w = json.loads((Path(pasta) / "narracao_usuario_palavras.json").read_text())
+    w = [x for x in (w if isinstance(w, list) else w["palavras"]) if x["s"] >= de - .05 and x["e"] <= ate + .1]
+    h = lambda t: f"0:{int(t // 60):02d}:{t % 60:05.2f}"
+    grupos, g = [], []
+    for i, x in enumerate(w):
+        g.append(x)
+        prox = w[i + 1]["s"] if i + 1 < len(w) else 1e9
+        if len(g) == 3 or prox - x["e"] > .25 or sum(len(y["w"]) for y in g) > 15:
+            grupos.append(g)
+            g = []
+    if g:
+        grupos.append(g)
+    L = []
+    for k, g in enumerate(grupos):
+        fim = min(g[-1]["e"] + .5, grupos[k + 1][0]["s"] if k + 1 < len(grupos) else 1e9)
+        for j, x in enumerate(g):
+            t0, t1 = max(0, x["s"] - de), (g[j + 1]["s"] if j + 1 < len(g) else fim) - de
+            txt = " ".join(("{\\c&H1AE1FF&}%s{\\c&HFFFFFF&}" if m == j else "%s") % y["w"].upper() for m, y in enumerate(g))
+            L.append(f"Dialogue: 0,{h(t0)},{h(t1)},P,,0,0,0,,{txt}")
+    Path(arq).write_text("""[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
+Style: P,Bangers,118,&H00FFFFFF,&H00100A05,&H00000000,0,9,4,8,40,40,1335
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+""" + "\n".join(L), encoding="utf-8")
+
+
 def fazer(pasta, lista, video="motion.mp4"):
     pasta = Path(pasta)
     fonte = FONTE if Path(FONTE).exists() else config.FONTE_NEGRITO if hasattr(config, "FONTE_NEGRITO") else FONTE
@@ -44,9 +95,17 @@ def fazer(pasta, lista, video="motion.mp4"):
             f"drawtext=fontfile='{fonte}':textfile='{r}':fontcolor=0xFFF4DC:fontsize=46:line_spacing=10:"
             "x=(w-text_w)/2:y=h-420:borderw=4:bordercolor=0x050912[v]"
         )
-        destino = pasta / f"short_{i}.mp4"
-        subprocess.run([config.ffmpeg(), "-y", "-v", "error", "-ss", str(s["de"]), "-to", str(s["ate"]), "-i",
-                        str(pasta / video), "-filter_complex", filtro, "-map", "[v]", "-map", "0:a",
+        destino = pasta / f"short_{s.get('n', i)}.mp4"
+        dur, fonte_v, mapa = s["ate"] - s["de"], [], "0:a"
+        if s.get("hq"):
+            limpa, t0 = limpo(pasta, s["de"], s["ate"])
+            _ass(pasta, s["de"], s["ate"], pasta / "_short" / "leg.ass")
+            pf = str(Path(FONTE).parent).replace(":", "\\:")
+            filtro = filtro.replace("scale=1250:-2,crop=1080:ih", "scale=1130:-2,crop=1080:ih").replace("line_spacing=14:", "line_spacing=6:text_align=C:").replace("y=h-420", "y=h-300")
+            filtro = filtro[:-3] + f"[v2];[v2]ass='{pasta / '_short' / 'leg.ass'}':fontsdir='{pf}'[v]"
+            fonte_v, mapa = ["-ss", f"{s['de'] - t0:.3f}", "-t", f"{dur:.3f}", "-i", str(limpa)], "1:a"
+        subprocess.run([config.ffmpeg(), "-y", "-v", "error", *fonte_v, "-ss", str(s["de"]), "-t", f"{dur:.3f}", "-i",
+                        str(pasta / video), "-filter_complex", filtro, "-map", "[v]", "-map", mapa,
                         "-af", "afade=t=in:d=0.3,afade=t=out:st=%f:d=0.6" % max(s["ate"] - s["de"] - 0.6, 0),
                         "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-pix_fmt", "yuv420p",
                         "-c:a", "aac", "-b:a", "160k", str(destino)], check=True)
