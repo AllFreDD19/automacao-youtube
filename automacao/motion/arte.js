@@ -93,12 +93,13 @@ function onoma(pai,o,id){const b=H('div',`position:absolute;left:${o.x}px;top:${
   return (t,te)=>{const a=k(t,te,te+.08);op(b,a);if(t>=te)SOM('on'+id,o.som||'impact-medium-hard',0,te);
     const tr2=Math.floor(t*12)%2?1:-1,tre=Math.exp(-Math.max(0,t-te)*3)*6;b.style.transform=`rotate(${(o.rot||-7)+tr2*.5}deg) translate(${tr2*tre}px,${-tr2*tre}px) scale(${1+.025*Math.min(3.2,Math.max(0,t-te))})`;
     ls.forEach((l,i)=>{const s=mix(2.6,1,k(t,te+i*.035,te+.2+i*.035,'back'));op(l,t>=te+i*.035?1:0);l.style.transform=`translateY(${Math.sin(i*2.1)*12}px) rotate(${Math.sin(i*1.7)*6}deg) scale(${s.toFixed(3)})`})}}
-function balao(pai,o,id){const n=o.larg||330,m=o.alt||150;const s=S('svg',{viewBox:`0 0 ${n+80} ${m+110}`,style:`position:absolute;left:${o.x}px;top:${o.y}px;width:${n+80}px;height:${m+110}px;overflow:visible;z-index:7`},pai);
+function balao(pai,o,id){const n=o.larg||330,tb=o.tam||46,mx=Math.max(8,Math.floor(n*.8/(tb*.53))),ls=[''];o.txt.split(' ').forEach(w=>{const u=ls.length-1;if(ls[u]&&(ls[u]+' '+w).length>mx)ls.push(w);else ls[u]+=(ls[u]?' ':'')+w}); // texto comprido quebra em linhas e o balão cresce (antes vazava)
+  const m=Math.max(o.alt||150,ls.length*tb*1.15+(ls.length>1?115:60));const s=S('svg',{viewBox:`0 0 ${n+80} ${m+110}`,style:`position:absolute;left:${o.x}px;top:${o.y}px;width:${n+80}px;height:${m+110}px;overflow:visible;z-index:7`},pai);
   const cx=n/2+40,cy=m/2+20,d=o.rabo||[-60,90];
   if(o.pensa){S('ellipse',{cx:cx+d[0]*.7,cy:cy+m/2+22,rx:17,ry:13,fill:'#fff',stroke:'#0a0a0a','stroke-width':5},s);S('ellipse',{cx:cx+d[0],cy:cy+m/2+52,rx:9,ry:7,fill:'#fff',stroke:'#0a0a0a','stroke-width':5},s)}
   const p=`M${cx-n/2},${cy} C${cx-n/2},${cy-m*.62} ${cx+n/2},${cy-m*.62} ${cx+n/2},${cy} C${cx+n/2},${cy+m*.5} ${cx+n*.15},${cy+m*.5} ${cx+18},${cy+m*.42}`+(o.pensa?'':` L${cx+d[0]},${cy+m/2+d[1]*.6}`)+` L${cx-24},${cy+m*.42} C${cx-n*.3},${cy+m*.48} ${cx-n/2},${cy+m*.4} ${cx-n/2},${cy}Z`;
   S('path',{d:p,fill:'#fff',stroke:'#0a0a0a','stroke-width':6,'stroke-linejoin':'round'},s);
-  const x=S('text',{x:cx,y:cy+16,'text-anchor':'middle','font-family':'ComicN','font-size':o.tam||46,fill:'#111'},s);x.textContent=o.txt;
+  const x=S('text',{x:cx,'text-anchor':'middle','font-family':'ComicN','font-size':tb,fill:'#111'},s);ls.forEach((l,i)=>{S('tspan',{x:cx,y:cy+(ls.length>1?6:16)+(i-(ls.length-1)/2)*tb*1.15},x).textContent=l});
   return (t,te)=>{op(s,k(t,te,te+.06));if(t>=te)SOM('ba'+id,'pop-small-bubble',-2,te);s.style.transformOrigin=`${40+n/2+d[0]}px ${m+60}px`;s.style.transform=`scale(${mix(.2,1,k(t,te,te+.28,'back')).toFixed(3)}) rotate(${Math.sin(t*1.6)*.8}deg)`}}
 function linhas(pai,W,Hh,id,c){const s=S('svg',{viewBox:`0 0 ${W} ${Hh}`,style:`position:absolute;left:0;top:0;width:${W}px;height:${Hh}px;z-index:4`},pai);const p=S('path',{fill:'#0a0a0a'},s),R=Math.hypot(W,Hh)*.6;
   return a=>{op(s,a);if(a<=0)return;const f=Math.floor(a*20);let d='';for(let i=0;i<46;i++){const g=(i+rnd(i+f*3+id))*Math.PI*2/46,r=R*(.62+rnd(i*3+f)*.3),w=.012+rnd(i+f)*.02,cx=c[0]*W,cy=c[1]*Hh;
