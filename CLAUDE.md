@@ -368,6 +368,13 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   PERSONAGEM VIVO: recortes e cenas respiram, mexem a cabeça e piscam sozinhos (`automacao/motion/vida.py` acha os olhos; coisas levam `obj: true`).
   FALA LONGA: golpe de câmera automático quando passa de 6 s sem novidade. Conferir antes: `modelos/nuvem/conferir_ev.py projetos/<pasta>`.
   RENDER: `python -m automacao.motion.render <pasta> --partes 3` (por cena, com cache: continua de onde parou, refaz só o que mudou).
+  CONFERÊNCIA (2026-12-31, vídeo 4 entregue): no máximo 3 navegadores e nada pesado junto (sobrecarga perde o WebGL e a cena sai SEM desenho; o render
+  detecta e refaz); depois do render `modelos/nuvem/conferir_render.py projetos/<pasta> [k/n]` compara cada cena e lista letra na borda (diferença > 50 =
+  refazer com `--refazer n,n`). Letras ficam sozinhas na área segura; balão quebra linha. Volume final -15 LUFS e trilha emendada são automáticos.
+  Antes do render: `--amostras` e olhar TODAS as cenas (letra sobre rosto, época errada, idade diferente da do estudo, objeto estranho no fundo).
+  Nenhuma cena > ~7 s sem novidade: dividir (`conferir_ev.py`). No prompt nunca escrever "face is blank" (sai sem olhos).
+  Recorte: `objeto` só para coisa escura de traço fechado; papel, branco ou claro = `recorte`. Whisper inventa palavras em silêncio (corrigir `palavras.json`).
+  Shorts HQ: `shorts_motion.py <pasta> '[{"n":1,"de":..,"ate":..,"gancho":"..","rodape":"..","hq":1}]'`; cartoon = mini projeto (`projetos/psico-zeigarnik-ct`).
   GERADOR LENTO: depois de um reinício a nuvem pode vir sem AMX/BF16 (`grep amx_bf16 /proc/cpuinfo`); `arte_ia.py` percebe e usa int8 próprio
   (mesma qualidade, ~3-5 min por desenho em vez de ~1,5). Já testados e descartados: int8 padrão do PyTorch (vira mancha) e stable-diffusion.cpp.
 
