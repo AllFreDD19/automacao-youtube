@@ -384,6 +384,8 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   por referência: descrever o personagem todo de novo, `ref_escala` 0.4. Recorte com sombra de chão: apagar a sombra no desenho antes. Letra grande no
   topo cobre rosto quando ele está desse lado: descer para y 660-720. `hq_barras` com cabeçalho longo: `"altura": 350`. Short em cartoon: também
   `"hq":1` (legenda grande). Thumb: deslocar o desenho para a direita (borda esquerda espelhada) quando o rosto encosta no texto. Empacotar uma vez só.
+  `hq_barras`: 4-5 barras agora cabem (antes de 2026-12-31 a 1a e a última saíam da tela); 1a barra logo no começo da cena. Olhar também os
+  quadros do MEIO de cenas com vários eventos, tirados do mp4 final (a amostra do começo não mostra barra cortada).
 
 ### Modelo para canal novo
 ```
