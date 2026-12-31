@@ -927,8 +927,8 @@ function quadro(t){
     // (c.foco), começando e terminando devagar; afasta só com "camera": "afastar" (revelar o todo). Reenquadramento das
     // cenas longas vira um movimento lento (1,4 s) e pequeno, nunca um salto.
     // GOLPE DE CÂMERA (2026-12-30, HQ): fala longa sem novidade -> aproximação seca de 12% e depois volta (c.golpes, em segundos)
-    if(c.golpes&&c.golpes.length){let z=1,at=-9;c.golpes.forEach((g,j)=>{const u=t-c.t0-g;if(u<0)return;at=g;const Z=['hq_frase','hq_ficha','hq_barras','hq_dado'].includes(c.modelo)?1.05:1.12,a=j%2?Z:1,b=j%2?1:Z;z=mix(a,b,k(u,0,.2,'expo'))+(j%2?0:.018*Math.exp(-u*7)*Math.cos(u*22))+(j%2?0:.004*Math.min(u,6))});
-      if(at>=0)SOM('golpe'+i+'_'+at.toFixed(1),'whoosh-fast-soft',-7,c.t0+at-ini);const o=c.golpe_foco||(['hq_frase','hq_ficha','hq_barras','hq_dado'].includes(c.modelo)?[50,46]:[14,16]);el.style.transformOrigin=o[0]+'% '+o[1]+'%';tf=`scale(${z.toFixed(4)}) `+tf}
+    if(c.golpes&&c.golpes.length){let z=1,at=-9;c.golpes.forEach((g,j)=>{const u=t-c.t0-g;if(u<0)return;at=g;const Z=['hq_frase','hq_ficha','hq_barras','hq_dado','hq_mesa'].includes(c.modelo)?1.05:1.12,a=j%2?Z:1,b=j%2?1:Z;z=mix(a,b,k(u,0,.2,'expo'))+(j%2?0:.018*Math.exp(-u*7)*Math.cos(u*22))+(j%2?0:.004*Math.min(u,6))});
+      if(at>=0)SOM('golpe'+i+'_'+at.toFixed(1),'whoosh-fast-soft',-7,c.t0+at-ini);const o=c.golpe_foco||(['hq_frase','hq_ficha','hq_barras','hq_dado','hq_mesa'].includes(c.modelo)?[50,46]:[14,16]);el.style.transformOrigin=o[0]+'% '+o[1]+'%';tf=`scale(${z.toFixed(4)}) `+tf}
     if(!D.sem_camera&&c.camera!==false){const dur=Math.max(fim-ini,1),u=k(t,ini,fim+FUSAO,'inout');
       const amp=Math.min(.022*dur,.11);let z=c.camera==='afastar'?1+amp*(1-u):1+amp*u;
       let dx=(u-.5)*Math.min(2.5*dur,18)*(i%2?1:-1),dy=0;

@@ -35,7 +35,7 @@ def main():
                     nav.close()
                 nav, pg = r._abrir(p, dados)
             c = dados["cenas"][i]
-            for f in ((.95,) if so_texto else (.55, .95)):
+            for f in ((.88,) if so_texto else (.5, .88)):
                 q = round((c["t0"] + (c["t1"] - c["t0"]) * f) * 30)
                 pg.evaluate(f"quadro({q / 30})")
                 if r._gl_perdido(pg):  # o próprio conferidor perdeu o WebGL: navegador novo

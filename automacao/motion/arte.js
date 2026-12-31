@@ -91,7 +91,7 @@ function onoma(pai,o,id){const b=H('div',`position:absolute;left:${o.x}px;top:${
   const ls=[...o.txt].map((c,i)=>{const s=H('span',`display:inline-block;color:${o.cor||'#ffd21f'};-webkit-text-stroke:${(o.tam||170)*.1}px #0a0a0a;paint-order:stroke fill;
     filter:drop-shadow(7px 8px 0 ${o.sombra||'#b3201b'})`,c===' '?'&nbsp;':c,b);return s});
   return (t,te)=>{const a=k(t,te,te+.08);op(b,a);if(t>=te)SOM('on'+id,o.som||'impact-medium-hard',0,te);
-    const tr2=Math.floor(t*12)%2?1:-1,tre=Math.exp(-Math.max(0,t-te)*3)*6;b.style.transform=`rotate(${(o.rot||-7)+tr2*.5}deg) translate(${tr2*tre}px,${-tr2*tre}px) scale(${1+.03*Math.max(0,t-te)})`;
+    const tr2=Math.floor(t*12)%2?1:-1,tre=Math.exp(-Math.max(0,t-te)*3)*6;b.style.transform=`rotate(${(o.rot||-7)+tr2*.5}deg) translate(${tr2*tre}px,${-tr2*tre}px) scale(${1+.025*Math.min(3.2,Math.max(0,t-te))})`;
     ls.forEach((l,i)=>{const s=mix(2.6,1,k(t,te+i*.035,te+.2+i*.035,'back'));op(l,t>=te+i*.035?1:0);l.style.transform=`translateY(${Math.sin(i*2.1)*12}px) rotate(${Math.sin(i*1.7)*6}deg) scale(${s.toFixed(3)})`})}}
 function balao(pai,o,id){const n=o.larg||330,m=o.alt||150;const s=S('svg',{viewBox:`0 0 ${n+80} ${m+110}`,style:`position:absolute;left:${o.x}px;top:${o.y}px;width:${n+80}px;height:${m+110}px;overflow:visible;z-index:7`},pai);
   const cx=n/2+40,cy=m/2+20,d=o.rabo||[-60,90];
