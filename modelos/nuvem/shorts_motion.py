@@ -30,13 +30,17 @@ def fazer(pasta, lista, video="motion.mp4"):
     for i, s in enumerate(lista, 1):
         g = _txt(pasta, f"_short{i}_gancho.txt", s["gancho"], 22)
         r = _txt(pasta, f"_short{i}_rodape.txt", s.get("rodape", "Full video on the channel"), 30)
+        if s.get("hq"):  # estilo HQ (2026-12-31): letra de quadrinho amarela com contorno grosso
+            fonte, cor, tam, borda = str(Path(FONTE).parent / "Bangers-Regular.ttf"), "0xFFE11A", 104, 11
+        else:
+            cor, tam, borda = "0xFFC25C", 72, 5
         filtro = (
             "[0:v]split=2[a][b];"
             "[a]scale=-2:1920,crop=1080:1920,boxblur=30:2,eq=brightness=-0.25[fundo];"
             "[b]scale=1250:-2,crop=1080:ih[meio];"
             "[fundo][meio]overlay=(W-w)/2:(H-h)/2[v1];"
-            f"[v1]drawtext=fontfile='{fonte}':textfile='{g}':fontcolor=0xFFC25C:fontsize=72:line_spacing=14:"
-            "x=(w-text_w)/2:y=300:borderw=5:bordercolor=0x050912,"
+            f"[v1]drawtext=fontfile='{fonte}':textfile='{g}':fontcolor={cor}:fontsize={tam}:line_spacing=14:"
+            "x=(w-text_w)/2:y=290:borderw=%d:bordercolor=0x050912," % borda +
             f"drawtext=fontfile='{fonte}':textfile='{r}':fontcolor=0xFFF4DC:fontsize=46:line_spacing=10:"
             "x=(w-text_w)/2:y=h-420:borderw=4:bordercolor=0x050912[v]"
         )
