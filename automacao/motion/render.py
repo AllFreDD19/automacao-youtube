@@ -170,7 +170,7 @@ def montar_dados(pasta):
                 # o Whisper às vezes estica a palavra seguinte por cima do silêncio: começo real ~ fim - 0,35 s
                 inicio = prox["e"] - 0.35 if prox["e"] - prox["s"] > 1.0 else prox["s"]
                 # ...ou põe a palavra seguinte ANTES do silêncio, solta ("The" ... 2 s ... "plan")
-                if fim_idx + 2 < len(palavras) and palavras[fim_idx + 2]["s"] - prox["e"] > 0.8:
+                if c.get("segurar") != "exato" and fim_idx + 2 < len(palavras) and palavras[fim_idx + 2]["s"] - prox["e"] > 0.8:
                     inicio = palavras[fim_idx + 2]["s"] - 0.3
                 t1 = max(t1, inicio - 0.12)
             if ultima:
