@@ -34,7 +34,7 @@ a('biblioteca',B+f"A crowded university library at night: rows of students highl
 a('armadilha',B+"A huge rusty bear trap wide open on a dark floor, and in its center, as bait, one open book glowing with cozy golden light.")
 a('prova_kai',B+f"{KAI} in a dark exam hall stares at one blank sheet of paper in panic, sweat drops, a giant closed book with chains floats in the dark above him."+DOIS)
 R('kai',f"Medium shot from the waist up, front view: {KAI}. Panic: both hands grabbing his bleached hair, wide eyes, teeth clenched."+DOIS)
-R('kai_bem',"Edit the reference image: the same Japanese teenage boy, same clothes, same skin tone, same lighting, but now he smiles proudly with both hands resting on his hips, elbows out."+DOIS,ref='kai',e=1)
+R('kai_bem',f"Medium shot from the waist up, front view: {KAI}. He is calm and proud, a confident closed-mouth smile, his left arm hangs relaxed at his side, his right hand gives a thumbs up in front of his chest, nothing touches his hair."+DOIS,ref='kai',e=.4,s=47)
 R('marge',f"Medium shot from the waist up, front view: {MARGE}. A strict but kind teacher, she raises one index finger, the other hand on her hip."+DOIS)
 R('bo',f"Medium shot from the waist up, front view: {BO}. He wears big headphones, eyes closed, enjoying the sound, one hand on the headphones, the other arm at his side."+DOIS)
 a('estilos',B+"Three anonymous students in three separate glowing booths side by side in a dark hall: one looks at floating pictures, one listens to sound waves, one touches a clay model; each booth has a different light color: orange, teal, violet.")
