@@ -26,6 +26,19 @@ def FI(ate,ano,autores,revista,achado,img,ev,trans='fatia',**p):return dict(mode
 def ANO(ate,n,de,sub,ev,trans='reticula',cita=None,**p):return dict(modelo='hq_ano',ate=ate,camera=False,trans=trans,params=dict(numero=n,de=de,antes='THE YEAR' if 1700<=n<=2100 else 'IN TOTAL',sub=sub,**p),ev=ev,**({'cita':cita} if cita else {}))
 on=lambda t,x,y,tam,ev,**k:dict(txt=t,x=max(x,130),y=max(y,120),tam=tam,ev=ev,**k)
 
-def salvar(C,trilha,destaques,arq='storyboard.json'):
+FUNDOS=['tinta','raios','janelas','cacos','relevo','reticula','teia','velocidade','espiral','labirinto']
+def salvar(C,trilha,destaques,arq='storyboard.json',cenarios=()):
+    # fundo da hq_mesa: rodízio entre os cenários desenhados do vídeo e os 10 procedurais; nunca o mesmo dentro de 5 mesas
+    L=[];cen=[f(c) for c in cenarios];pr=list(FUNDOS)
+    while cen or pr:L+=[x.pop(0) for x in (cen,pr) if x]
+    ult=[];j=0
+    for c in C:
+        if c['modelo']!='hq_mesa':continue
+        P=c['params']
+        if P.get('fundo') and P['fundo'] not in FUNDOS and '/' not in P['fundo']:P['fundo']=f(P['fundo'])
+        while not P.get('fundo'):
+            x=L[j%len(L)];j+=1
+            if x not in ult[-5:]:P['fundo']=x
+        ult.append(P['fundo'])
     json.dump({"paleta":"sombra","fonte":"Mont","trilha":trilha,"musica_presente":True,"ganho_sfx":-5,"destaques":destaques,"cenas":C},open(arq,'w'),indent=1)
     print(len(C),'cenas; imagens que faltam:',sorted(set(FALTA)))

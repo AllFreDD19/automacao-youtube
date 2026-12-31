@@ -91,7 +91,8 @@ function onoma(pai,o,id){const b=H('div',`position:absolute;left:${o.x}px;top:${
   const ls=[...o.txt].map((c,i)=>{const s=H('span',`display:inline-block;color:${o.cor||'#ffd21f'};-webkit-text-stroke:${(o.tam||170)*.1}px #0a0a0a;paint-order:stroke fill;
     filter:drop-shadow(7px 8px 0 ${o.sombra||'#b3201b'})`,c===' '?'&nbsp;':c,b);return s});
   return (t,te)=>{const a=k(t,te,te+.08);op(b,a);if(t>=te)SOM('on'+id,o.som||'impact-medium-hard',0,te);
-    const tr2=Math.floor(t*12)%2?1:-1,tre=Math.exp(-Math.max(0,t-te)*3)*6;b.style.transform=`rotate(${(o.rot||-7)+tr2*.5}deg) translate(${tr2*tre}px,${-tr2*tre}px) scale(${1+.025*Math.min(3.2,Math.max(0,t-te))})`;
+    // 2026-12-31 (dono: "frases tremendo muito depois de aparecer"): bate, balança UMA vez e PARA; depois só cresce devagar
+    const u=Math.max(0,t-te),ba=Math.exp(-u*9)*Math.cos(u*26);b.style.transform=`rotate(${((o.rot||-7)+1.6*ba*(id%2?1:-1)).toFixed(3)}deg) scale(${(1+.022*Math.min(3.2,u)+.02*ba).toFixed(4)})`;
     ls.forEach((l,i)=>{const s=mix(2.6,1,k(t,te+i*.035,te+.2+i*.035,'back'));op(l,t>=te+i*.035?1:0);l.style.transform=`translateY(${Math.sin(i*2.1)*12}px) rotate(${Math.sin(i*1.7)*6}deg) scale(${s.toFixed(3)})`})}}
 function balao(pai,o,id){const n=o.larg||330,tb=o.tam||46,mx=Math.max(8,Math.floor(n*.8/(tb*.53))),ls=[''];o.txt.split(' ').forEach(w=>{const u=ls.length-1;if(ls[u]&&(ls[u]+' '+w).length>mx)ls.push(w);else ls[u]+=(ls[u]?' ':'')+w}); // texto comprido quebra em linhas e o balão cresce (antes vazava)
   const m=Math.max(o.alt||150,ls.length*tb*1.15+(ls.length>1?115:60));const s=S('svg',{viewBox:`0 0 ${n+80} ${m+110}`,style:`position:absolute;left:${o.x}px;top:${o.y}px;width:${n+80}px;height:${m+110}px;overflow:visible;z-index:7`},pai);
@@ -166,7 +167,7 @@ MODELOS.hq_frase=(el,p,ev,dur)=>{ // letras de capa de HQ que batem na tela junt
   const b=H('div',`position:absolute;left:110px;right:110px;top:0;height:${p.legenda?900:1080}px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:${tam*.04}px ${tam*.2}px;font-family:Bangers;font-size:${tam}px;line-height:1.02;transform:rotate(-3deg);z-index:6`,null,el);
   const F=(p.fala||[]).slice();let ult=.15;const W=p.texto.split(/\s+/).map((w,i)=>{const d=Dq.includes(_n(w)),j=p.sincronizar===false?-1:F.findIndex(f=>_n(f.w)===_n(w));let te;if(j>=0){te=F[j].s;F.splice(0,j+1)}else te=ult+(i?.13:0);ult=te;
     return {te,d,e:H('span',`display:inline-block;color:${d?'#ffd21f':'#fff'};font-size:${d?1.22:1}em;-webkit-text-stroke:${tam*.1}px #0a0a0a;paint-order:stroke fill;filter:drop-shadow(8px 9px 0 ${d?'#b3201b':'#0a0a0a'})`,w,b)}});
-  return t=>{bg(t);if(cx)cx(t,.12);let tr=0;W.forEach((w,i)=>{const u=t-w.te;op(w.e,u>=0?1:0);if(u>=0&&w.d)tr+=Math.exp(-u*9)*14;if(u>=0&&(w.d||i%3===0))SOM(`hf${p.id}_${i}`,w.d?'impact-medium-firm':'foley-paper-touch',w.d?-4:-6,w.te);
+  return t=>{bg(t);if(cx)cx(t,.12);let tr=0;W.forEach((w,i)=>{const u=t-w.te;op(w.e,u>=0?1:0);if(u>=0&&w.d)tr=Math.max(tr,Math.exp(-u*14)*9);if(u>=0&&(w.d||i%3===0))SOM(`hf${p.id}_${i}`,w.d?'impact-medium-firm':'foley-paper-touch',w.d?-4:-6,w.te);
       const s=mix(w.d?2.4:1.7,1,k(u,0,.2,'back'))*(1+(w.d?.02*Math.sin(t*3):0));w.e.style.transform=`rotate(${(Math.sin(i*2.3)*2.2).toFixed(2)}deg) scale(${s.toFixed(3)})`});
     b.style.transform=`rotate(-3deg) translate(${(Math.sin(t*95)*tr).toFixed(1)}px,${(Math.cos(t*83)*tr).toFixed(1)}px) scale(${(1+.03*t/dur).toFixed(4)})`}};
 MODELOS.hq_ficha=(el,p,ev,dur)=>{ // estudo = folha de dossiê presa com fita, carimbo, ano enorme

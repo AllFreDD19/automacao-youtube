@@ -193,7 +193,7 @@ def montar_dados(pasta):
             params["quadros"] = [_quadro_arte(pasta, q) for q in params["quadros"]]
         elif c["modelo"].startswith("hq_"):
             params = _quadro_arte(pasta, params)
-            for chave_img in ("navio", "onda"):  # recortes com fundo transparente (modelos/nuvem/recortar_hq.py)
+            for chave_img in ("navio", "onda") + (("fundo",) if "/" in str(params.get("fundo", "")) else ()):  # recortes com fundo transparente (modelos/nuvem/recortar_hq.py)
                 if params.get(chave_img):
                     params[chave_img] = (pasta / params[chave_img]).resolve().as_uri()
             if params.get("camadas"):  # hq_mesa: quadro tem profundidade; recorte é PNG transparente
