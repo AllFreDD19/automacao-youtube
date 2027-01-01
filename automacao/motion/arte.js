@@ -11,6 +11,7 @@
 //   ev:'q0' (quando entra), ev2:'p0' (troca de pose), onom:{txt,x,y,ev,cor,tam,rot}, balao:{txt,x,y,ev,pensa}, linhas:true, impacto}]
 (()=>{
 const st=document.createElement('style');st.textContent=`@font-face{font-family:Bangers;src:url('../../fontes/Bangers-Regular.ttf')}
+@font-face{font-family:Bangers;src:url('../../fontes/Quadrinho-Um.ttf');unicode-range:U+31,U+37}
 @font-face{font-family:ComicN;src:url('../../fontes/ComicNeue-Bold.ttf')}
 body.hq #leg:not(:empty){left:50%;right:auto;transform:translateX(-50%) rotate(-.6deg);background:#fff3c9;color:#17130c;border:4px solid #0a0a0a;
  padding:8px 26px 10px;font-family:ComicN;font-size:42px;text-shadow:none;box-shadow:7px 7px 0 rgba(0,0,0,.75);white-space:nowrap;bottom:52px}
