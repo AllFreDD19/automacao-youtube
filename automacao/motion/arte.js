@@ -20,9 +20,13 @@ const VS=`attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5
 const VIDA=`uniform vec4 o0,o1,o2,o3;uniform vec4 cab;uniform float asi;
 // VIDA (2026-12-30): cab = [x,y,raio,ângulo]; o0..o3 = [x,y,meia-largura,fechado 0..1]
 vec2 gira(vec2 u){if(cab.z<=0.)return u;vec2 q=(u-cab.xy)*vec2(asi,1.);float R=cab.z*asi;float w=smoothstep(2.0,.7,length(q)/R);float a=cab.w*w;vec2 piv=vec2(0.,R*1.1);q-=piv;q=mat2(cos(a),-sin(a),sin(a),cos(a))*q;q+=piv;return cab.xy+q/vec2(asi,1.);}
-vec3 olho(vec2 u,vec4 o){ // devolve [novo y, mistura, traço do cílio]
-  if(o.z<=0.||o.w<=0.)return vec3(u.y,0.,0.);vec2 d=(u-o.xy)*vec2(asi,1.)/(o.z*asi*vec2(1.3,.86));float w=smoothstep(1.08,.8,length(d));if(w<=0.)return vec3(u.y,0.,0.);
-  float yl=mix(-1.,.42,o.w)-d.x*d.x*.22*(1.-o.w);float f=smoothstep(.06,-.06,d.y-yl);return vec3(o.y+o.z*asi*.86*(1.28+.22*(d.y+1.)*.5),w*f,w*smoothstep(.17,.05,abs(d.y-yl))*step(abs(d.x),.93));}
+// pálpebra (2027-01-01): cor da pele logo abaixo do olho (média de 10 pontos, sem listras), só na altura do olho (não cobre a sobrancelha)
+void palp(sampler2D T,vec2 u,vec4 o,inout vec3 c){
+  if(o.z<=0.||o.w<=0.)return;vec2 d=(u-o.xy)*vec2(asi,1.)/(o.z*asi*vec2(1.2,.66));float r=length(d);if(r>1.1)return;float w=smoothstep(1.1,.78,r);
+  float yl=mix(-1.1,.5,o.w)-d.x*d.x*.34;vec3 p=vec3(0.);
+  for(int i=0;i<5;i++){float x=o.x+o.z*((float(i)-2.)*.3+clamp(d.x,-1.,1.)*.45);p+=texture2D(T,vec2(x,o.y+o.z*asi*.92)).rgb+texture2D(T,vec2(x,o.y+o.z*asi*1.2)).rgb;}
+  p*=.1*mix(.78,1.,smoothstep(-.9,.3,d.y));c=mix(c,p,w*smoothstep(.07,-.07,d.y-yl));
+  c*=1.-.85*smoothstep(1.02,.85,abs(d.x))*w*smoothstep(.2,.06,abs(d.y-yl));}
 `;
 const FS=`precision highp float;varying vec2 v;uniform sampler2D A,B,DA,DB;uniform vec2 par,of,sc,px;uniform float m,boil,sd,tom,flash,tp,amb,luz,raio,sombra,faisca,raios,brasa,vento,expo;uniform vec2 lp,ec;uniform vec4 v0,v1,d0,d1;uniform vec3 lcor;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7))+sd*17.3)*43758.5453);}
@@ -36,10 +40,10 @@ vec2 ond(vec2 u,vec4 e,vec4 d){ // pano/cabelo: onda que corre na direção do v
   vec2 o=vec2(-d.y,d.x);float f=dot(u,d.xy)*17.-tp*7.5+n2(u*7.)*4.;return k*a*vento*(o*(sin(f)*.011+sin(f*1.9+1.3)*.005)+d.xy*sin(f*.6+tp*1.3)*.007);}
 float vulto(vec2 p){float c=length((p-vec2(0.,-.2))*vec2(1.12,.9))-.115;float o=(length((p-vec2(0.,.34))/vec2(.27,.4))-1.)*.27;float k=.05,h3=clamp(.5+.5*(o-c)/k,0.,1.);return mix(o,c,h3)-k*h3*(1.-h3);}
 void main(){vec2 w=(vec2(n(v*26.),n(v*26.+9.))-.5)*boil;vec2 u=of+v*sc+w;if(vento>0.)u+=ond(u,v0,d0)+ond(u,v1,d1);
-  u=gira(u);float cil=0.;vec2 ub=u;
-  #define PISCA(o) {vec3 e=olho(ub,o);if(e.y>.001)u.y=mix(u.y,e.x,step(.5,e.y));cil=max(cil,e.z);}
-  PISCA(o0) PISCA(o1) PISCA(o2) PISCA(o3)
-  vec3 c=m<.001?am(A,DA,u):m>.999?am(B,DB,u):mix(am(A,DA,u),am(B,DB,u),m);c*=1.-.86*cil;
+  u=gira(u);
+  vec3 c=m<.001?am(A,DA,u):m>.999?am(B,DB,u):mix(am(A,DA,u),am(B,DB,u),m);
+  if(o0.w+o1.w+o2.w+o3.w>0.){vec2 q=u;if(m>.5){for(int i=0;i<3;i++)q=u-par*(texture2D(DB,q).r-.45);palp(B,q,o0,c);palp(B,q,o1,c);palp(B,q,o2,c);palp(B,q,o3,c);}
+    else{for(int i=0;i<3;i++)q=u-par*(texture2D(DA,q).r-.45);palp(A,q,o0,c);palp(A,q,o1,c);palp(A,q,o2,c);palp(A,q,o3,c);}}
   if(brasa>0.){float q=smoothstep(.12,.45,c.r-c.b)*smoothstep(.18,.5,c.r);c+=c*q*brasa*(1.6+.5*sin(tp*5.+u.x*30.+u.y*17.))*vec3(1.5,.8,.35);}
   float asp=px.x/px.y;
   if(amb<1.||luz>0.){float e=.006;float z=texture2D(DA,u).r;if(m>.5)z=texture2D(DB,u).r;
@@ -76,7 +80,7 @@ function efeitos(q,ev){const f=q.fx||{},C={};for(const [n,p] of [['amb',1],['luz
   const te=q.estouro!=null?mom(q.estouro,ev):null;
   return t=>({tp:t,amb:C.amb(t),luz:C.luz(t),lp:[C.luzx(t),C.luzy(t)],raio:C.raio(t),sombra:C.sombra(t),faisca:C.faisca(t),raios:C.raios(t),brasa:C.brasa(t),vento:C.vento(t),lcor:f.cor||[1,.82,.55],
     v0:V[0][0],d0:V[0][1],v1:V[1][0],d1:V[1][1],expo:te==null?0:t<te?Math.pow(Math.max(0,1-(te-t)/.9),2.2):Math.pow(Math.max(0,1-(t-te)/.75),2)})}
-const pisca=(t,id)=>{let c=0;for(let n=Math.max(0,Math.floor(t/3.1)-1);n<=t/3.1+1;n++){const tb=.7+n*3.1+rnd(n*7+id)*1.9;const u=t-tb;if(u>=0&&u<.27)c=Math.max(c,u<.08?u/.08:u<.14?1:1-(u-.14)/.13);if(rnd(n*3+id)<.25&&u>=.34&&u<.56)c=Math.max(c,u<.42?(u-.34)/.08:1-(u-.42)/.14)}return c};
+const pisca=(t,id)=>{if(window.PISCA!=null)return window.PISCA; /* teste: força a piscada */ let c=0;for(let n=Math.max(0,Math.floor(t/3.1)-1);n<=t/3.1+1;n++){const tb=.7+n*3.1+rnd(n*7+id)*1.9;const u=t-tb;if(u>=0&&u<.27)c=Math.max(c,u<.08?u/.08:u<.14?1:1-(u-.14)/.13);if(rnd(n*3+id)<.25&&u>=.34&&u<.56)c=Math.max(c,u<.42?(u-.34)/.08:1-(u-.42)/.14)}return c};
 function vidaU(v,t,id,forca){const f=forca==null?1:forca,O=(v&&v.olhos)||[],r={};for(let i=0;i<4;i++)r['o'+i]=O[i]?[...O[i],pisca(t,id+(i>1?5:0))]:[0,0,0,0];const c=v&&v.cabeca;r.cab=c?[c[0],c[1],c[2],f*(.022*Math.sin(t*.83+id)+.013*Math.sin(t*1.9+id*2.1))]:[0,0,0,0];return r}
 function quadro1(pai,q,W,Hh,id,tom){ // desenho vivo de W x Hh; devolve up(t local, estado{par,zoom,troca,flash})
   const cv=H('canvas',`position:absolute;left:0;top:0;width:${W}px;height:${Hh}px`,null,pai);

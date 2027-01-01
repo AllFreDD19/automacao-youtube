@@ -394,6 +394,12 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   balanço ao pousar e ficam firmes: nunca pôr tremor contínuo em texto. `seg='exato'` segura uma palavra solta entre pausas (teste com quem assiste).
   Verificar números de estudo na fonte ANTES do roteiro. Nuvem sem AMX: 45 desenhos = várias horas (textos ~47 s cada, mais o desenho).
 
+- HQ, lições do vídeo 5 (2027-01-01): algarismos 1 e 7 vêm de `fontes/Quadrinho-Um.ttf` (`modelos/nuvem/fonte_um.py`; na Bangers "70%" era lido "10%").
+  PISCADA: pálpebra nova na cor da pele; antes do render `modelos/nuvem/conferir_piscada.py projetos/<pasta> folha.jpg` e corrigir `<imagem>_vida.json`
+  (bicho, perfil, óculos, susto: `"olhos": []`). Número do gráfico precisa do evento ~1,5 s antes do fim da cena. Letra longe do rosto: y ~700.
+  `encurtar_silencios.py` aceita `[teto]` (pausas maiores são de propósito). Objeto branco recortado perde o branco: conferir o `_rec.png`.
+  Conferir o mp4 FINAL com 2 quadros por cena (45% e 88%), e os shorts também.
+
 ### Modelo para canal novo
 ```
 ### <Nome> (<@handle>, ID <UC...>)

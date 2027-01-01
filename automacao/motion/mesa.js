@@ -16,10 +16,8 @@ void main(){vec2 u=v;if(obj<.5){float al=smoothstep(1.,.3,u.y);float re=sin(t*1.
     u.x+=.0045*sin(t*.72)*al; // o peso passa de um lado para o outro
     if(cab.z>0.){float lo=length((u-cab.xy)*vec2(asi,1.))/(cab.z*asi);float ca=smoothstep(.75,1.25,lo)*smoothstep(2.4,1.3,lo)*smoothstep(cab.y+cab.z*asi*1.9,cab.y,u.y);u.x+=ca*(.0052*sin(t*2.3+u.y*22.)+.003*sin(t*3.7+u.y*37.));u.y+=ca*.0025*sin(t*2.9+u.x*30.);}
     u=gira(u);}
-  float cil=0.;vec2 ub=u;
-  #define PISCA(o) {vec3 e=olho(ub,o);if(e.y>.001)u.y=mix(u.y,e.x,step(.5,e.y));cil=max(cil,e.z);}
-  PISCA(o0) PISCA(o1) PISCA(o2) PISCA(o3)
-  u=clamp(u,.001,.999);vec4 c=mix(texture2D(A,u),texture2D(B,u),m);c.rgb*=1.-.86*cil;
+  u=clamp(u,.001,.999);vec4 c=mix(texture2D(A,u),texture2D(B,u),m);
+  if(m>.5){palp(B,u,o0,c.rgb);palp(B,u,o1,c.rgb);palp(B,u,o2,c.rgb);palp(B,u,o3,c.rgb);}else{palp(A,u,o0,c.rgb);palp(A,u,o1,c.rgb);palp(A,u,o2,c.rgb);palp(A,u,o3,c.rgb);}
   float fx2=smoothstep(.16,.0,abs(v.x*.8+v.y*.35-fract(t*.13+.2)*2.2+.4));c.rgb+=c.rgb*fx2*.32*luz;gl_FragColor=c;}`;
 function vivo(pai,c,w,h,id){const cv=H('canvas',`position:absolute;left:0;top:0;width:${w}px;height:${h}px;${c.vira?'transform:scaleX(-1);':''}`,null,pai),A=img(c.img,pai),B=c.img2?img(c.img2,pai):A;let g=null,U;
   return (t,m)=>{if(!g){const e=Math.min(1,A.naturalHeight/h*1.15);cv.width=Math.round(w*e);cv.height=Math.round(h*e);g=cv.getContext('webgl',{preserveDrawingBuffer:true,premultipliedAlpha:true,antialias:false});
