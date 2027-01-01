@@ -100,3 +100,4 @@ tinha antes desta lista é permitido. Antes de propor um tema novo, conferir est
 - Why You Forget Almost Everything You Learn (curva do esquecimento, teste, espaçamento, mito dos estilos; Brian) — 2026-12-28
 - Why You Think Everyone Is Watching You (They're Not) (efeito holofote, ilusão de transparência, power pose, liking gap; Ava, 1o em HQ) — 2026-12-31
 - Why You Remember Things That Never Happened (memórias falsas: Loftus, DRM, shopping, 70% do crime, Challenger; Brian) — 2026-12-31
+- Why Nobody Helps (Even When Everyone Sees It) (efeito espectador: fumaça, convulsão, Kitty Genovese, Bom Samaritano, câmeras de Philpot, Beaman; Ava) — 2027-01-01
