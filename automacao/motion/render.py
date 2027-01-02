@@ -205,6 +205,8 @@ def montar_dados(pasta):
         fala = [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)}
                 for w in palavras[idx:fim_idx + 1]] if not (ultima and not c.get("ate")) else \
                [{"w": w["w"], "s": round(w["s"] - t0, 3), "e": round(w["e"] - t0, 3)} for w in palavras[idx:]]
+        if c["modelo"].startswith("hq"):
+            _tempo_de_leitura(ev, t1 - t0)
         cena = {"modelo": c["modelo"], "t0": round(t0, 3), "t1": round(t1, 3), "params": params, "ev": ev, "fala": fala}
         for chave in ("trans", "iris", "foco", "climax", "sfx", "camera", "reenquadrar", "cita"):
             if chave in c:
@@ -214,6 +216,18 @@ def montar_dados(pasta):
     escolher_transicoes(cenas, sb.get("paleta"))
     return {"paleta": sb.get("paleta", "disciple"), "fonte": sb.get("fonte"), "cenas": cenas,
             "legendas": _legendas(palavras, sb.get("destaques", [])) if sb.get("legenda", True) else []}, sb, total
+
+
+def _tempo_de_leitura(ev, dur, leitura=1.7, antes=0.75, entre=0.5):
+    """A letra que chega no fim da cena sumia ~0,5 s depois de pousar (vídeo 6, 2027-01-02). Os últimos momentos entram até
+    `antes` s antes da fala para sobrar `leitura` s, sem encostar no momento anterior."""
+    nomes = sorted(ev, key=ev.get)
+    if not nomes:
+        return
+    ult = nomes[-1]
+    piso = ev[nomes[-2]] + entre if len(nomes) > 1 else 0.25
+    alvo = max(dur - leitura, ev[ult] - antes, piso)
+    ev[ult] = round(min(ev[ult], alvo), 3)
 
 
 def escolher_transicoes(cenas, paleta):

@@ -400,6 +400,12 @@ Se o canal não for dito, perguntar. Campos "[preencher]": perguntar ao dono, nu
   `encurtar_silencios.py` aceita `[teto]` (pausas maiores são de propósito). Objeto branco recortado perde o branco: conferir o `_rec.png`.
   Conferir o mp4 FINAL com 2 quadros por cena (45% e 88%), e os shorts também.
 
+- HQ, lições do vídeo 6 (2027-01-02, efeito espectador, Ava): nos prompts dizer DE ONDE sai a fumaça (grade na parede, "no cigarettes"), a roupa de
+  TODA a multidão (senão sai sem roupa), "feet on the floor" em cena de janela e "exactly two people" em abraço. Papel branco de objeto: pintar
+  de creme antes de recortar. Grade de janelas (linhas retas) com `par=.004`, senão entorta. Letra a y ~700 ou ao lado do rosto.
+  Tempo de leitura: `_tempo_de_leitura` (render.py) adianta a última letra da cena até 0,75 s para ela não sumir logo depois de pousar.
+  Tema com vítima real (Kitty Genovese): só silhuetas sem rosto e tom respeitoso.
+
 ### Modelo para canal novo
 ```
 ### <Nome> (<@handle>, ID <UC...>)
